@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Neuroshima · Przegląd</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/review.css">
+  <script type="module" src="/review.mjs"></script>
+</head>
+<body class="review-page">
+  <header class="rv-top">
+    <a class="rv-back" href="/" aria-label="Wróć do pulpitu">← pulpit</a>
+    <h1>Przegląd<span class="accent">.</span></h1>
+    <div id="rv-waves" class="rv-waves" aria-label="Postęp fal"></div>
+    <span id="rv-save" class="rv-save" role="status" aria-live="polite"></span>
+  </header>
+  <section id="rv-waiting" class="rv-waiting" hidden></section>
+  <div class="rv-body">
+    <aside class="rv-list-pane" aria-label="Kolejka">
+      <div class="rv-filters">
+        <select id="f-wave" aria-label="Fala"></select>
+        <select id="f-kind" aria-label="Rodzaj"></select>
+        <select id="f-state" aria-label="Stan">
+          <option value="todo">do obejrzenia</option>
+          <option value="">wszystkie</option>
+          <option value="ok">ok</option>
+          <option value="do poprawy">do poprawy</option>
+          <option value="pytanie-autor">pytanie → autor</option>
+          <option value="pytanie-MG">pytanie → MG</option>
+          <option value="pominięte">pominięte</option>
+          <option value="nieaktualne">nieaktualne</option>
+        </select>
+        <input id="f-q" type="search" placeholder="szukaj (/)" autocomplete="off" aria-label="Szukaj w tytułach">
+      </div>
+      <p id="rv-count" class="rv-count"></p>
+      <ol id="rv-list" class="rv-list"></ol>
+    </aside>
+    <main class="rv-detail" id="rv-detail" aria-live="polite"><p class="empty">Wybierz pozycję z kolejki.</p></main>
+  </div>
+  <footer class="rv-keys">
+    <kbd>1</kbd> ok · <kbd>2</kbd> do poprawy · <kbd>3</kbd> pytanie → autor · <kbd>4</kbd> pytanie → MG · <kbd>5</kbd> pomiń · <kbd>←</kbd><kbd>→</kbd> poprzednia / następna · <kbd>N</kbd> notatka · <kbd>Esc</kbd> wyjdź z pola
+  </footer>
+</body>
+</html>

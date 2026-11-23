@@ -13,13 +13,18 @@ import { createReviewServer } from "../icons/review/server.mjs";
 import { loadRegistry, destinations, assetUrl, permittedAsset, inside, sendFile, json, fail, bodyJson, MODULE_ID } from "./files.mjs";
 import { createReportStore } from "./reports.mjs";
 import { createJobs, runCli } from "./jobs.mjs";
+import { createReview } from "./review.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = path.resolve(HERE, "../..");
 
-export async function createHub({ moduleRoot = DEFAULT_ROOT, registryFile, config = loadConfig, state = () => ({ mode: readMode(), freeze: readFreeze() }), probe, run = args => runCli(moduleRoot, args), archiveDir } = {}) {
+export async function createHub({ moduleRoot = DEFAULT_ROOT, registryFile, config = loadConfig, state = () => ({ mode: readMode(), freeze: readFreeze() }), probe, run = args => runCli(moduleRoot, args), archiveDir, reviewDir } = {}) {
   const registry = loadRegistry(moduleRoot, registryFile), token = randomBytes(32).toString("hex");
   const reports = createReportStore(moduleRoot);
+  // The rulebook beside a record is read from the private vault at display time: NOE_DIR, a registry root named `noe`,
+  // or `hub.noe` in the local fvtt config — never a path in this repository.
+  const noeRoot = () => { try { return process.env.NOE_DIR || registry.roots.noe || config().hub?.noe || null; } catch { return process.env.NOE_DIR || registry.roots.noe || null; } };
+  const review = createReview({ moduleRoot, dir: reviewDir, noeRoot });
   let entries = destinations(registry), cachedOverview, overviewPromise, overviewAt = 0, graphics = null, graphicsPromise = null, diagnostic = null;
   let revision = null;
   const git = spawn("git", ["rev-parse", "HEAD"], { cwd: moduleRoot, windowsHide: true, shell: false, stdio: ["ignore", "pipe", "ignore"] });
@@ -128,6 +133,7 @@ export async function createHub({ moduleRoot = DEFAULT_ROOT, registryFile, confi
         if (req.headers.origin !== `http://${req.headers.host}` || req.headers["x-hub-token"] !== token) throw fail("Invalid action token or origin", 403);
         const payload = await bodyJson(req);
         if (!payload || Array.isArray(payload) || typeof payload !== "object") throw fail("Expected an action object");
+        if (route === "/api/review/verdict") return json(res, 200, await review.verdict(payload));
         if (route !== "/api/jobs") throw fail("Unknown operation", 404);
         if (Object.keys(payload).some(k => !["action", "params"].includes(k))) throw fail("Unknown request field");
         return json(res, 202, jobs.create(payload.action, payload.params));
@@ -137,6 +143,9 @@ export async function createHub({ moduleRoot = DEFAULT_ROOT, registryFile, confi
       if (route === "/api/session") return json(res, 200, { token });
       if (route === "/api/overview") return json(res, 200, { ...(await overview()), jobs: jobs.list(), diagnostics: diagnostic });
       if (route === "/api/reports") return json(res, 200, reports.list());
+      if (route === "/api/review/queue") return json(res, 200, review.queue(url.searchParams));
+      if (route === "/api/review/noe") return json(res, 200, review.page(url.searchParams.get("ref") ?? ""));
+      if (route === "/api/review/item") return json(res, 200, await review.item(url.searchParams.get("id") ?? ""));
       let match;
       if ((match = /^\/api\/reports\/([\w-]+)$/.exec(route))) return json(res, 200, reports.detail(match[1]));
       if ((match = /^\/api\/reports\/([\w-]+)\/artifacts\/([\w-]+)$/.exec(route))) return sendFile(req, res, reports.artifact(match[1], match[2]));
@@ -147,7 +156,8 @@ export async function createHub({ moduleRoot = DEFAULT_ROOT, registryFile, confi
         return json(res, 200, { label: entry.label, text: fs.readFileSync(inside(registry.roots[entry.root], entry.path), "utf8") });
       }
       if (route === "/" || route === "/index.html") return sendFile(req, res, path.join(HERE, "public/index.html"));
-      if (["/app.mjs", "/style.css"].includes(route)) return sendFile(req, res, path.join(HERE, "public", route.slice(1)));
+      if (route === "/review") return sendFile(req, res, path.join(HERE, "public/review.html"));
+      if (["/app.mjs", "/style.css", "/review.mjs", "/review.css"].includes(route)) return sendFile(req, res, path.join(HERE, "public", route.slice(1)));
       for (const [prefix, mapping] of Object.entries(registry.assetAliases ?? {})) {
         if (route.startsWith(prefix)) {
           const relative = mapping.path + route.slice(prefix.length);
