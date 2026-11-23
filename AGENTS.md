@@ -27,6 +27,7 @@ CDP snippets, not process kills, not asking the GM to close Foundry:
 | GM + players, real combat, clicks — in a throwaway world | `npm run fvtt -- e2e [--suites=…]` (layer 6) |
 | A sandbox world to poke at | `npm run fvtt -- world:create <slug> --fixture=skirmish` |
 | The GM's testing ground (layer 7): stations, personas, findings | `npm run fvtt -- poligon:start --seats=3`, `poligon:reset <station>` (only when the GM asks), `poligon:findings --open --md` — [dev/poligon/README.md](dev/poligon/README.md) |
+| Human review: counts per wave; the "Po" step after a session | `npm run fvtt -- review:status [--md]`, `review:triage` (writes an untracked brief, `triage/<date>.md` beside the registry) — [dev/review/README.md](dev/review/README.md) |
 | Before tagging a release | `npm run release:check -- --tag` |
 
 Mode: `development` (default) — agents may stop/start/restart Foundry unprompted. `runtime` = game
@@ -48,6 +49,7 @@ the campaign is the default profile again. Only the GM switches it.
 | Scenes named `… (2026)` in the world | the Maps repo (Tiled) → `tools/push.py` → `game.neuroshima.maps.update()` | fix maps in Tiled; generated walls edited in Foundry are overwritten |
 | M9 finished assets: `styles/noe/tokens.generated.css`, `ui/noe/signs/`, `ui/noe/banners/`, `icons/finished/`, `scripts/config/finished-icons-data.mjs` | profile `dev/icons/finish/style-profile.json` (a visual change is a new profile version), white masters, art masters in `dev/art/m9/`, `scripts/config/state-colors.mjs`; assignments in `dev/finish/manifest.json` ← `node dev/finish/build-manifest.mjs` (families from pack data, gaps in `dev/finish/REPORT.md`) | `npm run build:finish [-- --only=… --ids=… --preview]`; `-- --check` in `release:check`. Then `fvtt packs` — the pack builder points documents at exported icons by id. Only `pilot`/`approved` subjects export. PLAN_m9_style.md §7 |
 | `fonts/osd/betaflight-default.webp` (drone camera OSD) | `fonts/osd/default.mcm` — the original Betaflight font, a separate GPL-3 asset (`fonts/osd/README.md`) | `python dev/osd/gen_osd_font.py` (`--check` compares) |
+| Human-review registry `dev/review/items.json` (every pack record, probe, WKK rule, RAI row, author question, docs section, UI family) | the repo itself (`packs/`, Poligon stations, `docs/`, `AUDIT_m9_ui.md`); NOE page numbers from `dev/review/noe-pages.json` ← `npm run map:review-noe` (needs the vault) | `npm run build:review` (a stale `items.json` fails `npm test`); `ledger.json` is the GM's verdicts, written only through `dev/review/ledger.mjs` — [dev/review/README.md](dev/review/README.md) |
 | `module.zip` | `dev/release/build-zip.mjs` (the one include list) | `npm run release:check` |
 | Source map "class → file" for Foundry/dnd5e (campaign vault skills) | the installed sources | `node dev/agent/index-sources.mjs …` after a Foundry/dnd5e update |
 

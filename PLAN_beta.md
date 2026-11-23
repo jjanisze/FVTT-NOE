@@ -26,6 +26,12 @@ publikuje listę pozycji nieprzejrzanych; **M9 w całości (33 rodziny UI) przed
 drobne decyzje — domyślne agenta (`PLAN_przeglad.md` §7); v0.22.0 wydane z całą bieżącą pracą; zakończone plany
 idą do `archive/`.
 
+**Decyzje MG 2026-11-23** (dalszy ciąg syntezy; szczegóły przeglądu — `PLAN_przeglad.md` §1, P-D12–P-D19): sesje
+przeglądu bez agenta; K6 (R0–R1) pierwszy po K0; cięcia terminowe uzgodnione z góry (niżej); kandydat jako pre-release
+rc, beta jako zwykłe wydanie (K7); beta wychodzi jako wydanie GitHub z publicznym zwiastunem, **bez zgłoszenia do
+listy pakietów Foundry** przed końcem kampanii styczniowej; serwer testowy i strona fanowska — K9 i K10, plan poza
+repo (vault MG).
+
 **Stan 2026-11-22:** M8 zamknięte (E0–E9, macierz odbioru 42/46 automatycznie, 4 częściowo — reszta na Poligonie
 `ruch`), w `master`. M9: E0–E2 i wycinek E3 zrobione, E4–E6 przed nami. Quench 1663/1663 w czystej piaskownicy.
 Kroki 1–9 dawnej kolejności — §0.8 (historia).
@@ -34,24 +40,30 @@ Kroki 1–9 dawnej kolejności — §0.8 (historia).
 
 | # | Co | Kto | Bramka |
 |---|---|---|---|
-| K0 | **Wydanie v0.22.0** — `release:check --tag`, push `master` i tagu. Kwarantanna w bramce (raportowane, nie blokują): pakiety wizualne zależne od czasu — `QUARANTINE` w `dev/agent/lib/e2e.mjs` (nevada/urban/winter-art z przeciąganiem Shift, *-stream, woda-efekty, woda-duze, pojazd-miejsca, sparse-scenery); przed K7 naprawić i zdjąć. Znany błąd: klienci graczy aktualizują cudze przedmioty, gdy GM/Quench je zmienia („Nie możesz tak po prostu wcisnąć tego komuś!”) | agent | B3, B4, B6 |
+| K0 | **Wydanie v0.22.0** — ✅ **wydane 2026-11-22** (tag na `master`, GitHub „Latest”; sprawdzone 2026-11-23). Zostaje z K0 kwarantanna w bramce (raportowane, nie blokują): pakiety wizualne zależne od czasu — `QUARANTINE` w `dev/agent/lib/e2e.mjs` (nevada/urban/winter-art z przeciąganiem Shift, *-stream, woda-efekty, woda-duze, pojazd-miejsca, sparse-scenery); przed K7 naprawić i zdjąć. Znany błąd: klienci graczy aktualizują cudze przedmioty, gdy GM/Quench je zmienia („Nie możesz tak po prostu wcisnąć tego komuś!”) | agent | B3, B4, B6 |
 | K1 | **M9 E4** — karty i okna, ID 01–25 i 28 z [AUDIT_m9_ui.md](AUDIT_m9_ui.md): BN, pojazd, drużyna, przedmiot, edytory aktywności i efektów, rozwój, okna NOE, dialogi | agent | — |
 | K2 | **M9 E5** — czat, biblioteka, HUD (ID 26, 29–33) razem z PM13 (podsumowania kart dnd5e, `PLAN_migracja_dnd5e6.md` §9) | agent | — |
 | K3 | **M9 E6** — macierz `PLAN_m9_style.md` §10, `DESIGN.md`, zapadka = 0 dla CSS gracza, zrzuty przed/po, sondy Garderoby i Galerii; ocena MG w rejestrze przeglądu | agent → MG | — |
 | K4 | **Dokumentacja** — `docs/Pojazdy-i-wierzchowce.md` (pojazdy poza pościgiem, jazda w turze, awarie, naprawy, wraki, wierzchowce, mechanika pościgu; `docs/Poscigi.md` opisuje tylko planszę), nowy wygląd w `docs/` (wymuszony ciemny motyw — D12 M9), krótkie noty wydań dla graczy obok macierzy | agent | B7 |
 | K5 | **Spójność** — rozmiary w `lang/pl.json` wg NOE (`huge` Wielki, `grg` Ogromny); `tokens/aliases.json`: komentarz („aliases win” przeczy budowniczemu) i 14 martwych aliasów (każda istota ma już własny żeton); ścieżka osobista w `dev/icons/gen_status_numerals.mjs` (odnośnik do vaultu w `archive/PLAN_toolkits.md` usunięty 2026-11-22); 15 obrazów bez eksportu M9 (`PLAN_przeglad.md` §7) | agent | B7, B8 |
-| K6 | **Rejestr przeglądu** R0–R2 (`PLAN_przeglad.md` §6) — przed pierwszą sesją fali A | agent | — |
-| K7 | **Kandydat** — zamrożenie modeli (B2), pełna bramka (B3, B4, B6), przegląd B8, `docs/Stan-przegladu.md` (R3), `resync` kampanii za zgodą MG; numer wersji bety — MG | agent + MG | B1–B8 |
+| K6 | **Rejestr przeglądu** R0–R2 (`PLAN_przeglad.md` §6) — **pierwszy po K0** (MG 2026-11-23): R0–R1 do ≈ 11-28, żeby sesje fali A ruszyły i poprawki zdążyły do kandydata; R2 zaraz potem. **Stan 2026-11-23:** R0 gotowe po stronie agenta (generator, księga, hub „Przegląd”, `review:status`/`triage`, testy), propozycja fali A (R1) czeka na potwierdzenie MG; R2 przed nami | agent | — |
+| K7 | **Kandydat** — zamrożenie modeli (B2), pełna bramka (B3, B4, B6), przegląd B8, `docs/Stan-przegladu.md` (R3), `resync` kampanii za zgodą MG. **Numeracja (MG 2026-11-23):** kandydat **v0.23.0-rc.1** jako pre-release GitHub (`latest` nadal serwuje v0.22.0); po bramce beta = **v0.23.0** jako zwykłe wydanie, poprawki bety v0.23.x. Build wydania zapisuje w pre-release wersjonowane adresy manifestu i archiwum; bramka sprawdza instalację z przypiętego manifestu i to, że Foundry przyjmuje numer z `-rc`. Do wydania: szablon zgłoszeń z polem „identyfikator pozycji” (R4) | agent + MG | B1–B8 |
 | K8 | **Zwiastun** — sceny Poligonu pod ujęcia z konspektu (vault kampanii), zdjęcia po K3 | MG + agent | — |
-| K9 | **Styczeń** — świat „Za garść gambli”, HTTPS, hasło na każdym koncie, testerzy jako Gracz, przekierowany **tylko** port kampanii, `fvtt` w trybie `runtime` na czas sesji, jedna próbna sesja z jednym testerem (szczegóły — §0.8 krok 11) | MG + agent | — |
+| K9 | **Styczeń** — świat „Za garść gambli” na **osobnym profilu `fvtt`** (własna instancja i dane, bez świata kampanii), HTTPS, hasło na każdym koncie, testerzy jako Gracz i tylko przeglądarką, wystawiona **wyłącznie** ta instancja, `fvtt` w trybie `runtime` na czas sesji, jedna próbna sesja z jednym testerem (§0.8 krok 11). Mechanizm ekspozycji wybrany 2026-11-23, plan i bramka bezpieczeństwa poza repo (vault MG); jego etap serwera — **przed styczniem** | MG + agent | — |
+| K10 | **Zaślepka strony fanowskiej** na dzień bety (jedna strona: zwiastun, link instalacyjny, zastrzeżenie); pełna strona po becie. Plan poza repo (vault MG); po stronie MG zmiana DNS **do 12-10**, zaślepka do 12-14. README modułu linkuje do strony dopiero po jej uruchomieniu | MG + agent | — |
 
 Przegląd ludzki — fala A (`PLAN_przeglad.md` §4: tworzenie postaci, walka, handel i postój, wygląd gracza) — biegnie
 obok K1–K7 w budżecie MG poniżej 5 h tygodniowo.
 
-**Harmonogram (cele kalendarzowe):** K0 — do 2026-11-24; K1, K2, K4, K5, K6 równolegle — 2026-11-24 → 12-05; K3 i
-start K7 — 12-05 → 12-08; bramka kandydata, poprawki, beta i K8 — 12-08 → 12-15; zapas do świąt. **Gdy termin
-zagrożony** (propozycja agenta, do decyzji MG): najpierw okna tylko dla MG zostają na wspólnym moście dnd5e bez
-własnego układu (decyzja zapisana w macierzy M9), potem zwiastun przesuwa się za betę; data bety stoi.
+**Harmonogram (cele kalendarzowe):** K0 — zrobione 2026-11-22; **K6 (R0–R1) — od teraz do ≈ 11-28**; K1, K2, K4, K5 — po nim
+albo równolegle (drugi agent), 11-24 → 12-05; sesje przeglądu fali A — 11-28 → 12-07; K3 i start K7 — 12-05 → 12-08;
+bramka kandydata, poprawki, beta, K8 i K10 — 12-08 → 12-15; zapas do świąt.
+
+**Gdy termin zagrożony** (MG 2026-11-23: uzgodnione z góry, uruchamiane punktami kontrolnymi): **cięcie 1** — jeśli K1 i
+K2 nie są w `master` i zielone do **12-03**, okna tylko dla MG zostają na wspólnym moście dnd5e bez własnego układu
+(decyzja zapisana w macierzy M9); **cięcie 2** — jeśli bramka kandydata (K7) nie jest zielona do **12-11**, zwiastun
+(K8) przesuwa się za betę. Agent stosuje cięcie, zapisuje je tu i w macierzy M9 i informuje MG; MG może je cofnąć.
+Data bety stoi.
 
 **Bramki (2026-11-22):**
 
@@ -189,8 +201,9 @@ flowchart LR
 11. **Styczeń: kampania testowa „Za garść gambli”** — świat MG (poza repo, obok świata kampanii na tej samej
    instalacji), testerzy tylko przez przeglądarkę na serwer MG (przekierowany port). Przed pierwszą sesją: HTTPS
    (hasła i ciasteczka sesji nie idą otwartym tekstem), hasło na każdym koncie, testerzy jako Gracz (nie Zaufany
-   — bez wgrywania plików), przekierowany **tylko** port kampanii (nie piaskownice, Poligon, port DevTools Chrome
-   ani serwer przeglądu ikon), `fvtt` w trybie `runtime` na czas sesji. Znaleziska jako wydania bety bez niszczących
+   — bez wgrywania plików), wystawiona **tylko** instancja świata testowego (nie kampania, piaskownice, Poligon, port
+   DevTools Chrome ani serwer przeglądu ikon; mechanizm i bramka bezpieczeństwa — plan poza repo, 2026-11-23),
+   `fvtt` w trybie `runtime` na czas sesji. Znaleziska jako wydania bety bez niszczących
    migracji. Także: pregeni stoją na poziomie 1 (zbudowani kreatorem 2026-11-01, D17); poziomy 2–3 z wyborami
    profesji — MG albo testerzy przy stole (`PLAN_m7_zdolnosci.md` P7). Moduł treści „Za garść gambli” powstaje dopiero po testach bety (plan w repo map, poza tym repo).
 
