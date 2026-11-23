@@ -77,3 +77,11 @@ dev/art/m9/**/*.pdf
 !dev/art/m9/r02/sources/field-kit.png
 !dev/art/m9/r02/sources/pittsburgh-usgs.jpg
 !dev/art/m9/sources/workshop-v1.png
+
+# Human-review registry (dev/review): the GM's free-text notes, the scenario-confirmed wave overlay, the local lock
+# and the triage briefs carry campaign material or the GM's own words — they stay out of the public repo (P-D15).
+dev/review/notes.local.json
+dev/review/scenario.local.json
+dev/review/.ledger.lock
+dev/review/*.tmp
+dev/review/triage/

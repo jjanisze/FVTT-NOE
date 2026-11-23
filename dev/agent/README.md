@@ -45,6 +45,8 @@ to stderr. Exit code `0` ok · `1` failed · `2` refused by a guard · `3` usage
 | `poligon:reset <station…> \| --all \| --list` | rebuild stations in a GM page (`game.poligon.stations.reset`) — **only when the GM asks** (H-D9) |
 | `poligon:obsada [--rebuild] [--only=id,id]` | build the persona compendium through dnd5e's real advancement |
 | `poligon:findings [--since=<min\|ISO>] [--open] [--md]` | the GM's findings (journal "Poligon · Uwagi") as JSON; `--md` → `logs/poligon/` (git-ignored) |
+| `review:status [--md] [--wave=A1] [--kind=…] [--state=…]` | the human-review registry: counts per wave, kind and state (`dev/review/README.md`); no Foundry needed |
+| `review:triage [--no-write]` | the review's "Po" step in one command: collects ❌/❓/stale items, splits them into the cheap tier's and the strong tier's lists, writes an untracked brief (PLAN_przeglad.md §5.1) |
 | `init --mcp-json=<path>` | create the local config (once per machine); on an existing one `--dnd5e-source=<release zip\|folder>` and `--backup-dir=<folder>` set one entry each, and `--force` keeps every entry it does not own |
 
 ## Rules (enforced in code, `lib/guards.mjs`, tested in `test/guards.test.mjs`)

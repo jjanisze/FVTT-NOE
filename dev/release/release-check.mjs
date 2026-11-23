@@ -73,6 +73,8 @@ await step("static", async () => {
     // docs/Kobalt.md — the public list of WKK rules — against scripts/wkk/ and the WKK names in the code.
     node("dev/kobalt-doc-check.mjs"),
     node("--test", "dev/e2e/nevada-stream.test.mjs"),
+    // Human-review registry (PLAN_przeglad.md §3): schema, determinism, ledger discipline — items.json must equal a fresh build.
+    node("--test", "dev/review/review.test.mjs"),
     node("--test", "dev/icons/review/browser.test.mjs"),
     node("--test", ...testFiles),
     run(PYTHON, ["dev/art/m5/test_pack.py"]),

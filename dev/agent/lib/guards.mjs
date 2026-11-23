@@ -27,7 +27,9 @@ export const COMMAND_CLASS = {
   // The Poligon (PLAN_human_testing.md §6): findings are a read; a station reset or the persona build
   // writes into the GM's testing world (testing); init/start/stop move a server (lifecycle).
   "poligon:init": "lifecycle", "poligon:start": "lifecycle", "poligon:stop": "lifecycle",
-  "poligon:reset": "testing", "poligon:obsada": "testing", "poligon:findings": "read", "poligon:clone": "lifecycle"
+  "poligon:reset": "testing", "poligon:obsada": "testing", "poligon:findings": "read", "poligon:clone": "lifecycle",
+  // The human-review registry (PLAN_przeglad.md): reads the repo's JSON; the brief it writes is an untracked file.
+  "review:status": "read", "review:triage": "read", "review:sync": "read"
 };
 
 /**

@@ -1129,6 +1129,72 @@ command("hub", "Open/reuse the independent local project hub. [--registry=<priva
   return ensureHub({ moduleRoot: MODULE_ROOT, registryFile, stop: Boolean(opts.stop) });
 });
 
+/* Human-review registry (PLAN_przeglad.md): plain code over dev/review/, no Foundry needed. */
+async function reviewState() {
+  const { readItems, readLedger, readNotes, DEFAULT_DIR } = await import("../review/ledger.mjs");
+  const { readOverlay } = await import("../review/waves.mjs");
+  return { items: readItems().items, ledger: readLedger(), notes: readNotes(), overlay: readOverlay(DEFAULT_DIR) };
+}
+
+command("review:status", "Human-review registry: counts per wave, kind and state. [--md] [--wave=A1] [--kind=proba] [--state=nowe|ok|…] (PLAN_przeglad.md §3.7)", async opts => {
+  const { summarize, queue, statusMarkdown } = await import("../review/status.mjs");
+  const s = await reviewState();
+  const summary = summarize(s);
+  const rows = opts.wave || opts.kind || opts.state ? queue({ ...s, wave: opts.wave, kind: opts.kind, state: opts.state }) : null;
+  return { ok: true, ...summary, ...(rows ? { count: rows.length, items: rows.slice(0, 200).map(i => ({ id: i.id, title: i.title, wave: i.wave, state: i.state })) } : {}), ...(opts.md ? { markdown: statusMarkdown(summary) } : {}) };
+});
+
+/**
+ * Poligon verdicts → ledger (PLAN_przeglad.md §3.5, R2). `--from=<json>` reads an export (the verdict map, or an object
+ * holding it as `werdykty`) instead of the running Poligon; `--dry` plans without writing.
+ */
+async function reviewSync(opts, { optional = false } = {}) {
+  const { planSync, applySync } = await import("../review/sync.mjs");
+  let werdykty;
+  if (typeof opts.from === "string") {
+    const raw = JSON.parse(fs.readFileSync(opts.from, "utf8").replace(/^\uFEFF/, ""));
+    werdykty = raw.werdykty ?? raw;
+  } else {
+    try {
+      const ctx = poligonContext(opts);
+      guard(ctx, "review:sync");
+      await requireRunningPoligon(ctx);
+      const browser = await browserSession(ctx.cdp);
+      try {
+        const page = await poligonGmPage(ctx, browser);
+        werdykty = await callPoligon(ctx, browser, page, "game.poligon.werdykty.get()");
+      } finally { browser.close(); }
+    } catch (error) {
+      if (!optional) throw error;
+      return { ran: false, reason: error.message };
+    }
+  }
+  const s = await reviewState();
+  const plan = planSync({ items: s.items, ledger: s.ledger, notes: s.notes, werdykty });
+  const d = new Date(), date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const done = opts.dry ? { applied: 0, notes: 0 } : await applySync(plan, { date });
+  return {
+    ran: true, dry: Boolean(opts.dry), verdicts: Object.keys(werdykty ?? {}).length, ...done,
+    wouldApply: plan.apply.length, wouldNote: plan.notes.length, unchanged: plan.unchanged, keptNewer: plan.older.length, unknownProbes: plan.unknown.length
+  };
+}
+
+command("review:sync", "Poligon verdicts (poligonWerdykty) → the review ledger; notes go to the untracked notes file. [--from=<json export>] [--dry] (PLAN_przeglad.md §3.5)", async opts => ({ ok: true, ...(await reviewSync(opts)) }));
+
+command("review:triage", "The review's 'Po' step in one command: sync Poligon verdicts when it runs, collect ❌/❓/stale items, split cheap vs strong tier, write dev/review/triage/<date>.md (untracked). [--no-write] [--no-sync] [--from=<json export>] (PLAN_przeglad.md §5.1)", async opts => {
+  const { classify, fixCommit, writeBrief } = await import("../review/triage.mjs");
+  const sync = opts["no-sync"] ? { ran: false, reason: "--no-sync" } : await reviewSync(opts, { optional: true });
+  const s = await reviewState();
+  const groups = classify({ ...s, fixOf: id => fixCommit(id, MODULE_ROOT) });
+  const d = new Date(), date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const file = opts["no-write"] ? null : writeBrief(groups, { date });
+  return {
+    ok: true, sync,
+    waitingForGm: groups.gm.length, mechanical: groups.mechanical.length, judgement: groups.judgement.length,
+    ...(file ? { brief: path.relative(MODULE_ROOT, file).replaceAll("\\", "/") } : {})
+  };
+});
+
 command("help", "This list.", async () => ({ ok: true, usage: "npm run fvtt -- <command> [--profile=campaign|sandbox|release|poligon] [--key=value]", commands: HELP }));
 
 /* ------------------------------------------------------------------------------------ */
