@@ -32,6 +32,9 @@ import { registerSheetRows } from "./ui/sheet-rows.mjs";
 import { registerFinishedItemIcons } from "./config/finished-icons.mjs";
 import { registerExhaustion } from "./config/exhaustion.mjs";
 import { registerLevelledConditions, levelledConditionsApi } from "./actors/levelled-conditions.mjs";
+import { registerStanyTooltip } from "./actors/stany-tooltip.mjs";
+import { registerBanerStartowy } from "./actors/baner-startowy.mjs";
+import { registerAwansOkno } from "./actors/awans-okno.mjs";
 import { registerRestOverrides } from "./config/rest.mjs";
 import { registerRestActivities, restActivitiesApi } from "./actors/rest-activities.mjs";
 import { registerPauseScreen } from "./config/pause-screen.mjs";
@@ -295,6 +298,9 @@ Hooks.once("init", () => {
   registerFinishedItemIcons();
   registerExhaustion();
   registerLevelledConditions();
+  registerStanyTooltip();
+  registerBanerStartowy();
+  registerAwansOkno();
   registerRestOverrides();
   // Zajęcia na odpoczynku (produkcja, czyszczenie broni…) — po nadpisaniu okien odpoczynku.
   registerRestActivities();

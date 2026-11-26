@@ -24,6 +24,7 @@ import { KOBALT_CLASS_FEATURES } from "../wkk/config/class-features-data.mjs";
 import { filterKobaltPool } from "../actors/kobalt-advancement.mjs";
 import { MODULE_ID, scratchActor, scratchCleanup, waitFor } from "./helpers.mjs";
 import { UDZWIG_MAX_STATUS } from "../actors/udzwig-slowdown.mjs";
+import { decorateStanRow } from "../actors/stany-tooltip.mjs";
 
 /** Sprawdza, że plik istnieje na serwerze — literówka w ścieżce ikony jest niewidoczna w UI. */
 async function assetExists(path) {
@@ -52,6 +53,43 @@ export function registerConfigTests(quench) {
       it("każde zagrożenie i każdy znacznik są zarejestrowane", function () {
         for (const key of Object.keys(NEUROSHIMA_ZAGROZENIA)) expect(conditions(), key).to.have.property(key);
         for (const key of Object.keys(NEUROSHIMA_MARKERS)) expect(statuses(), key).to.have.property(key);
+      });
+
+      it("podpowiedź Stanu: wiersz bez `reference` dostaje tekst podręcznika, nigdy spinner bez końca", function () {
+        // Regresja (Uwaga Poligonu 2026-11-25): dnd5e drukuje `{{ dnd5e-tooltip }}` = pusty znacznik „ładuję”
+        // i rozwiązuje go tylko dla wierszy z `reference`; my kasujemy `reference` wszystkich Stanów.
+        const loading = "<section class=\"loading\"><i class=\"fas fa-spinner fa-spin-pulse\" inert></i></section>";
+        for (const [key, def] of Object.entries(conditions())) {
+          const row = document.createElement("li");
+          row.className = "condition";
+          Object.assign(row.dataset, { conditionId: key, uuid: "", tooltipHtml: loading });
+          expect(decorateStanRow(row), key).to.equal("set");
+          expect(row.dataset.tooltipHtml, `${key}: spinner`).to.not.contain("class=\"loading\"");
+          expect(row.dataset.tooltipHtml, `${key}: nazwa`).to.contain(def.name);
+          expect(row.dataset.tooltipHtml, `${key}: opis`).to.contain(def.description.slice(0, 20));
+        }
+        const bare = document.createElement("li");
+        Object.assign(bare.dataset, { conditionId: "nieistniejacy", uuid: "", tooltipHtml: loading });
+        expect(decorateStanRow(bare)).to.equal("cleared");
+        expect(bare.dataset.tooltipHtml, "Stan bez opisu traci podpowiedź zamiast dostać spinner").to.equal(undefined);
+        const linked = document.createElement("li");
+        Object.assign(linked.dataset, { conditionId: "prone", uuid: "JournalEntry.x.JournalEntryPage.y", tooltipHtml: loading });
+        expect(decorateStanRow(linked), "wiersz z reference zostaje dnd5e").to.equal("kept");
+        expect(linked.dataset.tooltipHtml).to.equal(loading);
+      });
+
+      it("karta postaci: żaden wiersz listy Stanów nie zostaje ze spinnerem", async function () {
+        this.timeout(10000);
+        const actor = await scratchActor();
+        await actor.sheet.render({ force: true });
+        try {
+          await waitFor(() => actor.sheet.rendered && actor.sheet.element?.querySelector("li.condition"), { label: "lista Stanów" });
+          const rows = [...actor.sheet.element.querySelectorAll("li.condition")];
+          expect(rows.length, "wiersze Stanów na karcie").to.be.greaterThan(0);
+          for (const row of rows) {
+            expect(row.dataset.tooltipHtml ?? "", row.dataset.conditionId).to.not.contain("class=\"loading\"");
+          }
+        } finally { await actor.sheet.close(); }
       });
 
       it("nazwy stanów są unikalne", function () {

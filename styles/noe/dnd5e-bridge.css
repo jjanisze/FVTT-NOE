@@ -1106,3 +1106,116 @@
   font-family: var(--noe-font-ui);
   color: var(--noe-text);
 }
+
+/* ============================================= */
+/* 12. Okno awansu (AdvancementManager)           */
+/* ============================================= */
+
+/* dnd5e rysuje tytuł okna jako duży napis POD przezroczystym paskiem (pozycja absolutna, z-index -1) i
+   zostawia na niego margines. Nasz pasek jest pełny (K1), więc tytuł i podtytuł „Zwiadowca • Poziom 1 • Krok 1 z 6”
+   wpadały na treść (Uwaga MG 2026-11-25). Wracają do paska: tytuł w pierwszym rzędzie, podtytuł w drugim. */
+.noe.dnd5e2.advancement.manager:not(.minimized) .window-header {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-content: center;
+  margin-block-end: 0;
+  padding-block-end: var(--noe-sp-2);
+}
+.noe.dnd5e2.advancement.manager:not(.minimized) .window-header :is(h1, h2) {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  margin: 0;
+  text-align: start;
+  text-shadow: none;
+}
+.noe.dnd5e2.advancement.manager:not(.minimized) .window-header .window-icon { margin-right: 0; }
+.noe.dnd5e2.advancement.manager:not(.minimized) .window-header h2.window-subtitle {
+  order: 10;
+  flex: 1 0 100%;
+  font-family: var(--noe-font-label);
+  font-size: var(--noe-fs-12);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--noe-text-muted);
+}
+
+/* Krok: tytuł przepływu jak nagłówek sekcji (K5), podpowiedź czytelnymi akapitami, odstęp przed wybieraczką. */
+.noe.advancement.manager [data-application-part="manager"] > .step h3 {
+  margin: 0 0 var(--noe-sp-3);
+  padding: var(--noe-sp-2) var(--noe-sp-3);
+  background: var(--noe-raised);
+  border: 0;
+  border-left: var(--noe-border-section) solid var(--noe-accent);
+  font-family: var(--noe-font-label);
+  font-size: var(--noe-fs-16);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--noe-text);
+}
+.noe.advancement.manager .advancement.flow [data-application-part="header"] {
+  margin-block-end: var(--noe-sp-4);
+  font-family: var(--noe-font-ui);
+  font-size: var(--noe-fs-13);
+  line-height: 1.45;
+  color: var(--noe-text-muted);
+}
+.noe.advancement.manager .advancement.flow [data-application-part="header"] :is(p, ul) { margin: 0 0 var(--noe-sp-2); }
+.noe.advancement.manager .advancement.flow [data-application-part="header"] :is(p, ul):last-child { margin-block-end: 0; }
+.noe.advancement.manager .advancement.flow [data-application-part="header"] strong { color: var(--noe-text); }
+
+/* Wybieraczka i listy w kroku: M9 zamiast domyślnych krojów dnd5e. */
+.noe.advancement.manager .advancement.flow fieldset {
+  margin: 0;
+  padding: var(--noe-sp-3) var(--noe-sp-4) var(--noe-sp-4);
+  border: var(--noe-border) solid var(--noe-line);
+  border-radius: var(--noe-r-panel);
+}
+.noe.advancement.manager .advancement.flow fieldset > legend {
+  padding: 0 var(--noe-sp-2);
+  font-family: var(--noe-font-num);
+  font-size: var(--noe-fs-10);
+  letter-spacing: var(--noe-track);
+  text-transform: uppercase;
+  color: var(--noe-text-muted);
+}
+.noe.advancement.manager .advancement.flow .items-section .header .item-name {
+  padding: var(--noe-sp-2) var(--noe-sp-3);
+  font-family: var(--noe-font-num);
+  font-size: var(--noe-fs-10);
+  font-variant: normal;
+  letter-spacing: var(--noe-track);
+  text-transform: uppercase;
+  color: var(--noe-text-muted);
+}
+.noe.advancement.manager .advancement.flow .items-section .item-name .title {
+  font-family: var(--noe-font-ui);
+  font-size: var(--noe-fs-13);
+  color: var(--noe-text);
+}
+.noe.advancement.manager .advancement.flow .breakdown label {
+  font-family: var(--noe-font-num);
+  font-size: var(--noe-fs-10);
+  letter-spacing: var(--noe-track);
+  text-transform: uppercase;
+  color: var(--noe-text-muted);
+}
+.noe.advancement.manager .advancement.flow .breakdown span:not(.separator) {
+  font-family: var(--noe-font-num);
+  font-size: var(--noe-fs-16);
+  font-variant-numeric: tabular-nums;
+  color: var(--noe-text);
+}
+
+/* Przyciski nawigacji kroku: typografia K12. */
+.noe.advancement.manager [data-application-part="manager"] nav > button {
+  min-height: var(--noe-control-h);
+  font-family: var(--noe-font-label);
+  font-size: var(--noe-fs-12);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  text-shadow: none;
+  box-shadow: none;
+  border-radius: var(--noe-r-chip);
+}

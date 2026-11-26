@@ -87,6 +87,8 @@ import { registerZdolnosciPoRzucieTests } from "./zdolnosci-po-rzucie.test.mjs";
 import { registerZdolnosciWsparcieTests } from "./zdolnosci-wsparcie.test.mjs";
 import { registerZdolnosciWalkaTests } from "./zdolnosci-walka.test.mjs";
 import { registerZdolnosciEfektyTests } from "./zdolnosci-efekty.test.mjs";
+import { registerBanerStartowyTests } from "./baner-startowy.test.mjs";
+import { registerAwansOknoTests } from "./awans-okno.test.mjs";
 import { runTests, listBatches } from "./runner.mjs";
 
 export function registerQuenchTests() {
@@ -166,6 +168,8 @@ export function registerQuenchTests() {
     registerZdolnosciWalkaTests(quench);
     // PLAN_m7 E3: zdolności jako dane (R1, R2).
     registerZdolnosciEfektyTests(quench);
+    registerBanerStartowyTests(quench);
+    registerAwansOknoTests(quench);
     console.log("Neuroshima 5e | Quench batches registered");
   });
 }

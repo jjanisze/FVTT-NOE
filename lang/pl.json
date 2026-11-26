@@ -916,6 +916,43 @@
         "title": "Języki",
         "other": "Języki"
       },
+      "Armor": {
+        "title": "Biegłości w pancerzach",
+        "one": "Biegłość w pancerzach",
+        "other": "Biegłości w pancerzach"
+      },
+      "Skill": {
+        "title": "Biegłości w umiejętnościach",
+        "one": "Biegłość w umiejętności",
+        "other": "Biegłości w umiejętnościach"
+      },
+      "Tool": {
+        "title": "Biegłości w narzędziach",
+        "one": "Biegłość w narzędziach",
+        "other": "Biegłości w narzędziach"
+      },
+      "Weapon": {
+        "title": "Biegłości w broni",
+        "one": "Biegłość w broni",
+        "other": "Biegłości w broni"
+      },
+      "Save": {
+        "title": "Biegłości w Rzutach Obronnych",
+        "one": "Biegłość w Rzutach Obronnych",
+        "other": "Biegłości w Rzutach Obronnych"
+      },
+      "Generic": {
+        "title": "Biegłości",
+        "one": "Biegłość",
+        "other": "Biegłości"
+      },
+      "Choose": {
+        "AnyCounted": "{count} do wyboru ({type})",
+        "AnyUncounted": "do wyboru ({type})",
+        "Other": "{count} kolejne ({type})",
+        "List": "{count} z: {list}",
+        "Wrapper": "Do wyboru: {choices}"
+      },
       "Action": {
         "Configure": "Konfiguruj: {trait}"
       }
@@ -1034,7 +1071,94 @@
       },
       "Manager": {
         "Title": {
-          "LevelNewClass": "Dodaj klasę"
+          "Default": "Awans",
+          "LevelIncreased": "Awans postaci",
+          "LevelNewClass": "Dodaj klasę",
+          "ModifyChoices": "Zmiana wyborów"
+        },
+        "Steps": "Krok {current} z {total}",
+        "Action": {
+          "Complete": "Zakończ",
+          "NextStep": "Dalej",
+          "PreviousStep": "Wstecz",
+          "Restart": "Od nowa"
+        },
+        "ClosePrompt": {
+          "Title": "Przerwać awans",
+          "Message": "<p>Jeśli przerwiesz awans, dotychczasowe wybory przepadną i postać pozostanie bez zmian.</p>",
+          "Action": {
+            "Continue": "Kontynuuj",
+            "Stop": "Przerwij awans"
+          }
+        },
+        "RestartPrompt": {
+          "Title": "Wybory od nowa",
+          "Message": "Cofnąć wszystkie dotychczasowe wybory?"
+        }
+      },
+      "HitPoints": {
+        "Breakdown": {
+          "Previous": "Dotąd",
+          "Max": "Klasa",
+          "Roll": "Rzut",
+          "Average": "Za poziom",
+          "Bonus": "Premia",
+          "Final": "Razem"
+        },
+        "Options": "Opcje",
+        "TakeAverage": "Weź średnią",
+        "Action": {
+          "RollDie": "Rzuć {die}"
+        },
+        "Warning": {
+          "Empty": "Wpisz wynik rzutu albo weź średnią.",
+          "Invalid": "Punkty Wytrzymałości muszą być liczbą całkowitą."
+        }
+      },
+      "Trait": {
+        "Action": {
+          "SelectTrait": "Wybierz biegłość",
+          "RemoveTrait": "Usuń wybór"
+        },
+        "ChoicesRemaining": "Wybierz jeszcze {count} ({type})"
+      },
+      "ItemChoice": {
+        "Action": {
+          "SelectGeneric": "Wybierz",
+          "SelectSpecific": "Wybierz: {type}"
+        },
+        "Chosen": "Wybrano: {current} z {max}",
+        "Replacement": {
+          "None": "Bez zamiany"
+        },
+        "Warning": {
+          "MaxSelected": "Nie da się wybrać więcej — najpierw odznacz coś innego."
+        }
+      },
+      "AbilityScoreImprovement": {
+        "CapDisplay": {
+          "one": "Maks. {points} na cechę",
+          "other": "Maks. {points} na cechę"
+        },
+        "PointsRemaining": {
+          "one": "Punkty do rozdania: {points}",
+          "other": "Punkty do rozdania: {points}"
+        },
+        "FIELDS": {
+          "points": {
+            "decrease": "Zmniejsz",
+            "increase": "Zwiększ"
+          }
+        }
+      },
+      "Subclass": {
+        "Action": {
+          "Select": "Wybierz profesję"
+        }
+      },
+      "Size": {
+        "Action": {
+          "SelectSize": "Wybierz rozmiar"
         }
       }
     },

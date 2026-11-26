@@ -35,8 +35,11 @@ domyślnych kompendiów SRD dnd5e (te reprezentują fantasy, nie post-apo).
    ustawiona od razu.
 2. Nadaj cechy wg zasad z podręcznika (SIŁ/ZRC/KON/INT/MDR/CHA — moduł już przemianował cechy
    dnd5e na te nazwy).
-3. Przeciągnij klasę z kompendium **Neuroshima — Klasy** na kartę. Okno awansu przeprowadzi cię
-   przez Kość Wytrzymałości, wybór umiejętności i zdolności klasy (np. Wyjadacz Twardziela).
+3. Przeciągnij klasę z kompendium **Neuroshima — Klasy** na kartę (czysta karta ma na górze baner „Ta postać
+   nie ma jeszcze klasy” z przyciskiem otwierającym to kompendium; znika sam po upuszczeniu klasy, a MG może go
+   ukryć przyciskiem **Ukryj** dla postaci, która ma zostać bez klasy). Okno awansu przeprowadzi cię
+   przez Punkty Wytrzymałości, wybór biegłości i zdolności klasy (np. Wyjadacz Twardziela), a Zwiadowcę także przez
+   wybór ulubionych biomów (Mój biom). Jeśli w kroku czegoś nie wybierzesz, okno zapyta, zanim pójdziesz dalej.
    Postać startuje z pełnymi PW wg Neuroshimy (np. Twardziel 16 + mod. KON). Profesję wybierasz w tym
    samym oknie, gdy klasa ją daje (3. poziom) — nie przeciągasz jej osobno. Biegłości klasy i profesji
    (umiejętności, zestawy narzędzi, instrumenty, kategorie broni) okno nadaje samo — stałe i do wyboru;

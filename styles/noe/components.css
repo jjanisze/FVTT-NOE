@@ -782,3 +782,60 @@
   .noe-pulse { animation: noe-pulse 1.6s ease-in-out infinite; }
 }
 @keyframes noe-pulse { 50% { opacity: 0.45; } }
+
+/* ============================================= */
+/* Wezwanie (callout) — jedna rzecz do zrobienia  */
+/* ============================================= */
+
+/* Ikona, tytuł, jedno zdanie i przyciski. `--attention` bierze barwę `--noe-warn` (jedyny ciepły odcień na chłodnej
+   karcie), ale tylko na obrysie, ikonie i lekkim tle — reszta zostaje w szarościach okna. Przy pierwszym narysowaniu
+   `.is-fresh` daje rozbłysk, który wygasa przejściem (nie pętlą); pętla pulsu jest niżej i podlega P8. */
+.noe-callout {
+  --callout: var(--noe-info);
+  position: relative; /* nad banerem karty (`.noe-banner::before` bywa pozycjonowany) — bez tego sąsiad statyczny jest pod nim */
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--noe-sp-4);
+  margin: var(--noe-sp-3) var(--noe-sp-3) 0;
+  padding: var(--noe-sp-3) var(--noe-sp-4);
+  background: color-mix(in srgb, var(--callout) 7%, var(--noe-panel));
+  border: var(--noe-border) solid color-mix(in srgb, var(--callout) 45%, var(--noe-line));
+  border-left: var(--noe-border-section) solid var(--callout);
+  border-radius: var(--noe-r-panel);
+  box-shadow: 0 0 0 0 transparent;
+  font-family: var(--noe-font-ui);
+  font-size: var(--noe-fs-13);
+  line-height: 1.4;
+  color: var(--noe-text);
+  transition: background-color 1.6s ease-out, border-color 1.6s ease-out, box-shadow 1.6s ease-out;
+}
+.noe-callout--attention { --callout: var(--noe-warn); }
+.noe-callout.is-fresh {
+  background: color-mix(in srgb, var(--callout) 20%, var(--noe-panel));
+  border-color: var(--callout);
+  box-shadow: 0 0 var(--noe-sp-5) color-mix(in srgb, var(--callout) 45%, transparent);
+  transition: none;
+}
+.noe-callout__icon { font-size: var(--noe-fs-20); color: var(--callout); }
+.noe-callout__body { display: flex; flex-direction: column; gap: var(--noe-sp-1); min-width: 0; }
+.noe-callout__title {
+  font-family: var(--noe-font-label);
+  font-size: var(--noe-fs-14);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--noe-text);
+}
+.noe-callout__text { color: var(--noe-text-muted); }
+.noe-callout__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--noe-sp-3); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .noe-callout--pulse { animation: noe-callout-pulse 3.2s ease-in-out infinite; }
+}
+@keyframes noe-callout-pulse {
+  50% {
+    border-color: var(--callout);
+    box-shadow: 0 0 var(--noe-sp-4) color-mix(in srgb, var(--callout) 30%, transparent);
+  }
+}

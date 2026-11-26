@@ -3494,28 +3494,34 @@ img[src*="/neuroshima-2026-overrides/icons/tools/"]:not(.neuro-kit-icon) {
 .neuro-biom-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px;
-  margin: 6px 0;
+  gap: var(--noe-sp-2);
+  margin: var(--noe-sp-3) 0;
 }
 
 .neuro-biom-option {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 3px 5px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 3px;
+  gap: var(--noe-sp-3);
+  min-height: var(--noe-control-h);
+  padding: var(--noe-sp-1) var(--noe-sp-3);
+  border: var(--noe-border) solid var(--noe-line);
+  border-radius: var(--noe-r-chip);
+  font-family: var(--noe-font-ui);
+  font-size: var(--noe-fs-13);
+  color: var(--noe-text);
   cursor: pointer;
 }
+.neuro-biom-option > i { width: 1.25em; text-align: center; color: var(--noe-text-muted); }
 
 .neuro-biom-option:has(input:disabled) { opacity: 0.45; cursor: default; }
-.neuro-biom-option:has(input:checked) { border-color: #e0a458; background: rgba(224, 164, 88, 0.16); }
+.neuro-biom-option:has(input:checked) { border-color: var(--noe-accent); background: var(--noe-raised); }
+.neuro-biom-option:has(input:checked) > i { color: var(--noe-text); }
 
 .neuro-biom-korzysci {
-  margin: 6px 0 0;
-  padding-left: 18px;
-  font-size: var(--font-size-11, 11px);
-  opacity: 0.8;
+  margin: var(--noe-sp-3) 0 0;
+  padding-left: var(--noe-sp-5);
+  font-size: var(--noe-fs-11);
+  color: var(--noe-text-muted);
 }
 
 .neuro-zle { color: #e05858; }

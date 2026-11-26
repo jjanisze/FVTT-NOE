@@ -1,7 +1,7 @@
 {
   "schema": "noe-style-ratchet/v1",
   "totals": {
-    "color": 688,
+    "color": 685,
     "font": 18,
     "motion": 8,
     "core": 0,
@@ -105,7 +105,7 @@
       "inline": 1
     },
     "styles/neuroshima.css": {
-      "color": 581,
+      "color": 578,
       "font": 18,
       "motion": 8
     },

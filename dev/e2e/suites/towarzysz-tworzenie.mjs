@@ -164,12 +164,26 @@ async function advance({ picks = {} }) {
       }
       if (assigned() < total) throw new Error(`Rozwój Cechy: ${assigned()}/${total} points spent`);
     }
+    // Mój biom (Zwiadowca): the step offers biome checkboxes (actors/awans-okno.mjs); a player ticks as many as there are
+    // slots, so the walk does too — otherwise "Dalej" asks about an unfinished choice. The grid redraws on every click.
+    for (let k = 0; k < 10 && type === "ScaleValueAdvancement"; k++) {
+      const box = el.querySelector("[data-neuro-biom-wybor] input[type=checkbox]:not(:checked):not(:disabled)");
+      if (!box) break;
+      box.click();
+      await __e2e.sleep(100);
+    }
     const btn = mgr.element.querySelector('button[data-action="complete"]') ?? mgr.element.querySelector('button[data-action="next"]');
     if (!btn) throw new Error(`no Next/Complete on step ${type}:${title}`);
     btn.click();
     // „Complete” on the Sztuczka choice is not the end: the chosen Sztuczka's own steps (its „Rozwój Cechy”) join
     // the manager only once it is picked, and the manager moves on to them instead of closing.
-    await __e2e.until(() => !mgr.rendered || (mgr.step?.flow && mgr.step.flow !== flow),
+    await __e2e.until(() => {
+        // "Niedokończony wybór" (actors/awans-okno.mjs) is a player's question; the walk has nobody to answer it, so it
+        // says yes and records that it happened.
+        const ask = [...foundry.applications.instances.values()].find(a => a.constructor.name === "DialogV2" && a.rendered && a.title === "Niedokończony wybór");
+        if (ask && !ask.__walkAnswered) { ask.__walkAnswered = true; seen.push(`⚠ ${title}: niedokończony wybór`); ask.element.querySelector("button[data-action=yes]")?.click(); }
+        return !mgr.rendered || (mgr.step?.flow && mgr.step.flow !== flow);
+      },
       { timeoutMs: 15_000, message: `the manager to close or move on after ${title}` });
     if (!mgr.rendered) return seen;
     await __e2e.sleep(200);

@@ -2,7 +2,7 @@
 
 Full Bestiary audit, 2026-10-31: **52/52 native creature tokens and 52/52 native portraits**.
 No creature graphics remain missing in this catalog. Spawacz p06/t10 is approved and delivered.
-**No outstanding file requests remain in this queue as of 2026-11-01.**
+**No outstanding file requests remained in this queue as of 2026-11-01; one was added 2026-11-26 (see "Open requests").**
 All seven vehicle sounds, including the optional siren, are delivered and normalized
 from six verified CC0 originals. The GM approved all seven; runtime integration is complete.
 [Sources, trims, normalization and audition](../art/m4/AUDIO.md).
@@ -50,6 +50,12 @@ M9 has zero assignment gaps and all 782 finishes are approved:
 
 <!-- icon-style-review:start -->
 <!-- icon-style-review:end -->
+
+## Open requests
+
+| Class | Asset | Target | Brief | Source |
+|---|---|---|---|---|
+| A (white glyph) | Armour proficiency row **Pancerz lekki** | `icons/armor/pancerz-lekki.svg` + `.webp`, then repoint `ARMOR_PROFICIENCY_ICONS.lgt` in `scripts/config/proficiency-icons-data.mjs` | The row currently reuses the item glyph `pancerz-skorzany.svg`, which the GM reads as a medieval, hand-sewn leather cuirass. Wanted: a light, modern/post-apocalyptic protection (a padded or studded jacket, a bike jacket with plates) that stays distinct from the medium row (`kamizelka-taktyczna`) at 24 px in the Traits list. | GM Uwaga 2026-11-25 (Kreator → Zwiadowca, Biegłości step) |
 
 ## How an item gets added here
 
