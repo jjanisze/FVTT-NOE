@@ -76,9 +76,10 @@ test("ledger.json: schema — no free text, known ids' statuses and codes only",
 });
 
 test("ledger.json is the tracked file; notes, overlay, lock and briefs are ignored", () => {
-  const ignore = fs.readFileSync(path.join(ROOT, ".gitignore"), "utf8");
-  for (const f of ["dev/review/notes.local.json", "dev/review/scenario.local.json", "dev/review/.ledger.lock", "dev/review/triage/"]) assert.ok(ignore.split("\n").includes(f), `${f} must be in .gitignore`);
-  assert.ok(!ignore.split("\n").some(l => /^dev\/review\/(ledger|items)\.json$/.test(l)), "ledger.json and items.json are tracked");
+  // A Windows checkout gets CRLF (core.autocrlf): split on either, or a fresh worktree fails here.
+  const ignore = fs.readFileSync(path.join(ROOT, ".gitignore"), "utf8").split(/\r?\n/);
+  for (const f of ["dev/review/notes.local.json", "dev/review/scenario.local.json", "dev/review/.ledger.lock", "dev/review/triage/"]) assert.ok(ignore.includes(f), `${f} must be in .gitignore`);
+  assert.ok(!ignore.some(l => /^dev\/review\/(ledger|items)\.json$/.test(l)), "ledger.json and items.json are tracked");
 });
 
 test("setVerdict: free text goes to the local notes, never to the ledger", async () => {
