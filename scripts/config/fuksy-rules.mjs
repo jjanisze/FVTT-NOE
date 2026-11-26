@@ -8,7 +8,7 @@
  *
  *   - Najwyżej **trzy** Fuksy naraz; nie można ich przekazać (s. 17). Przyznanie przy komplecie — odmowa (RAW),
  *     karta MG może zamienić najkrócej ważny.
- *   - **Trwałe**: z Fantów i z Nagrody publiczności (s. 17, 57, D24) — przechodzą na następne sesje.
+ *   - **Trwałe**: startowy (s. 51), z Fantów i z Nagrody publiczności (s. 17, 57, D24) — przechodzą na następne sesje.
  *     **Ulotne** — termin z RAW: Gotowanie 24 h (s. 46), Pieśń otuchy 24 h (s. 105), Rozrywka 7 dni (s. 47);
  *     WKK Bogaty 7 dni (D38); MG — termin z wyboru; Kolory — do końca sesji (po becie).
  *   - Zużycie — najpierw ten, który wygasa najwcześniej (trwały na końcu); remis — starszy.
@@ -33,6 +33,8 @@ export const ZRODLA_FUKSOW = Object.freeze({
   bogaty: Object.freeze({ label: "Bogate życie", termin: 7 * DZIEN, kolor: "#e6c35c", wkk: true }),
   mg: Object.freeze({ label: "Od MG", termin: null, kolor: "#9aa5b1", wybor: true }),
   sesja: Object.freeze({ label: "Do końca sesji", termin: null, kolor: "#7fb069", doKoncaSesji: true }),
+  // „Zaczynasz grę z jednym Fuksem” (s. 51) — trwały, przyznaje go [Zatwierdź] tworzenia postaci (Rtęć: brak, s. 202).
+  start: Object.freeze({ label: "Na start", termin: null, kolor: "#e8d7a6", s: 51 }),
   przedM5: Object.freeze({ label: "Sprzed M5", termin: null, kolor: "#b0a58f" })
 });
 

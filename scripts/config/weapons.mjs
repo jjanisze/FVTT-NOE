@@ -15,7 +15,8 @@ const MODULE_ID = "neuroshima-2026-overrides";
 /*  Weapon types                                  */
 /* -------------------------------------------- */
 
-const NEURO_WEAPON_TYPES = {
+/** Kategorie broni Neuroshimy — klucz biegłości (`system.traits.weaponProf`) → etykieta. */
+export const NEURO_WEAPON_TYPES = {
   biala:        "Broń biała",
   miotana:      "Broń miotana",
   palnaKrotka:  "Broń palna krótka",

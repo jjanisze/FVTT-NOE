@@ -350,7 +350,7 @@ export const SZTUCZKI = Object.freeze({
   },
   kuloodpornosc: {
     label: "Kuloodporność",
-    req: "ZRC 15+, CHA/MDR/INT 15+, brak pancerza",
+    req: "ZRC 15+, CHA/MDR/INT 15+, brak pancerza, hełmu i tarczy",
     text: "Bez pancerza: TT + Premia Biegłości.",
     category: "mobilnosc",
     legacyAbilityKeys: ["kuloodpornosc"],

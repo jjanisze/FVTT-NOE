@@ -4,8 +4,9 @@
  * Ta sama treść, której używa silnik losowania w module (`scripts/config/szabrowanie-data.mjs`, `fanty-data.mjs`),
  * dla MG, który woli losować natywnie: komplikacje szabrowania (k10), Tabela losowych przedmiotów (k100) z
  * odnośnikami do tabel kategorii, kolumny k100/k12 tabel sprzętu, kategorie bez kolumny jako tabele ważone
- * dostępnością (D9), Fanty (k100), Zdobyczna apteczka. Wyniki-dokumenty wskazują przedmioty paczek modułu,
- * Schematy, aktorów Bestiariusza i tabele tej paczki (core losuje zagnieżdżone tabele rekurencyjnie).
+ * dostępnością (D9), Fanty (k100), Zdobyczna apteczka; tabele tworzenia postaci (PLAN_tworzenie_postaci E0: klasy,
+ * Pochodzenia, ich zdolności i zachowania, sylwetka, choroby przewlekłe, fobie). Wyniki-dokumenty wskazują przedmioty
+ * paczek modułu, Schematy, aktorów Bestiariusza i tabele tej paczki (core losuje zagnieżdżone tabele rekurencyjnie).
  *
  * Klucze LevelDB jak w paczce RollTable core: `!tables!<id>`, `!tables.results!<tableId>.<resultId>`,
  * `!folders!<id>`; pole `results` tabeli trzyma identyfikatory.
@@ -19,6 +20,11 @@ import { FANTY, idFantu, FANT_RZUC_DWA_RAZY } from "../../scripts/config/fanty-d
 import { KATALOG } from "../../scripts/config/recipes-data.mjs";
 import { BESTIARY } from "../../scripts/config/bestiary-data.mjs";
 import { uuidWKompendium } from "../../scripts/production/wynik.mjs";
+import { CLASSES } from "../../scripts/config/classes-data.mjs";
+import { POCHODZENIA, ORIGIN_ABILITIES, ZACHOWANIA } from "../../scripts/config/pochodzenia-data.mjs";
+import { CHRONIC_DISEASES } from "../../scripts/config/diseases-data.mjs";
+import { PHOBIAS } from "../../scripts/config/phobias-data.mjs";
+import { PODSUMOWANIE_KLAS, SYLWETKI, NAZWY_CECH } from "../../scripts/config/tworzenie-data.mjs";
 
 const IKONA = "icons/svg/d20-black.svg";
 const IKONA_TEKSTU = "icons/svg/book.svg";
@@ -165,6 +171,85 @@ export async function budujTabele({ idFor, MODULE_ID }) {
       wynikDok("zdobyczna-apteczka", 1, { name: "Lekarstwa — drugi rzut (2k10 dawek)", uuid: uuidTabeli("lekarstwa"), od: 1, do_: 1 })
     ]
   });
+
+  // Tworzenie postaci (PLAN_tworzenie_postaci E0): te same dane, z których losuje okno „Tworzenie postaci”
+  // (`config/tworzenie-data.mjs`, `pochodzenia-data.mjs`, choroby i fobie). Wyniki-dokumenty wskazują klasę,
+  // Pochodzenie albo jego zdolność w paczkach modułu.
+  {
+    const FOLDER = idFor("tabela-folder", "tworzenie");
+    folders.push({ _id: FOLDER, name: "Tworzenie postaci", type: "RollTable", folder: null, sorting: "m", sort: 200000, color: null, flags: {}, description: "" });
+    const uuidKlasy = id => `Compendium.${MODULE_ID}.klasy.Item.${idFor("class", id)}`;
+    const uuidPochodzenia = id => `Compendium.${MODULE_ID}.pochodzenia.Item.${idFor("origin", id)}`;
+    const uuidZdolnosci = id => `Compendium.${MODULE_ID}.zdolnosci-pochodzenia.Item.${idFor("origin-ability", id)}`;
+    const zakres = zapis => {
+      const m = /^(\d+)(?:\s*[–-]\s*(\d+))?$/.exec(String(zapis).trim());
+      return { od: Number(m[1]), do_: Number(m[2] ?? m[1]) };
+    };
+    let s = 0;
+
+    tabela("tw-klasy", {
+      name: "Klasy (k6)", formula: "1d6", folder: FOLDER, sort: s++,
+      opis: "<p>NOE s. 48 — Podsumowanie klas: wybierz albo wylosuj klasę.</p>",
+      results: Object.entries(PODSUMOWANIE_KLAS).map(([id, k], i) => {
+        const r = CLASSES[id].requirement;
+        return wynikDok("tw-klasy", i, {
+          name: CLASSES[id].label, uuid: uuidKlasy(id), od: k.k6, do_: k.k6,
+          opis: `<p>Lubi: ${k.lubi}. Wymagana Cecha: ${NAZWY_CECH[r.ability]} ${r.value}. Złożoność: ${k.zlozonosc}. Umiejętności: ${k.umiejetnosci}.</p>`
+        });
+      })
+    });
+
+    tabela("tw-pochodzenia", {
+      name: "Pochodzenia (k12)", formula: "1d12", folder: FOLDER, sort: s++,
+      opis: "<p>NOE s. 50 — Podsumowanie pochodzeń: wybierz albo wylosuj pochodzenie.</p>",
+      results: Object.entries(POCHODZENIA).map(([id, p], i) => wynikDok("tw-pochodzenia", i, {
+        name: p.label, uuid: uuidPochodzenia(id), ...zakres(p.roll),
+        opis: `<p>${p.attrs.map(a => `${NAZWY_CECH[a]} +1`).join(", ")}.</p>`
+      }))
+    });
+
+    tabela("tw-sylwetka", {
+      name: "Sylwetka (k6)", formula: "1d6", folder: FOLDER, sort: s++,
+      opis: "<p>NOE s. 56 — Tabela wzrostu i wagi według sylwetki. Wiek: wybierz albo 10 + 5k10 lat.</p>",
+      results: Object.entries(SYLWETKI).map(([, sy], i) => wynikTekst("tw-sylwetka", i, {
+        name: sy.label, od: sy.k6[0], do_: sy.k6.at(-1),
+        opis: `<p>Wzrost ${sy.wzrost.baza} cm + ${sy.wzrost.k10}k10 cm, waga ${sy.waga.baza} kg + ${sy.waga.k10}k10 kg.</p>`
+      }))
+    });
+
+    tabela("tw-choroby", {
+      name: "Choroby przewlekłe (k8)", formula: "1d8", folder: FOLDER, sort: s++,
+      opis: "<p>NOE s. 109 — przy tworzeniu dwa rzuty k8, przyjmujesz jedną chorobę (+1 do wybranej Cechy, najwyżej 18) "
+        + "albo żadnej (−1 do jednej Cechy). Do choroby 3 dawki lekarstwa.</p>",
+      results: Object.values(CHRONIC_DISEASES).sort((a, b) => a.roll - b.roll).map((d, i) => wynikTekst("tw-choroby", i, {
+        name: d.label, od: d.roll, do_: d.roll,
+        opis: `<p>Lekarstwo: ${[d.medicine, ...(d.medicineAlt ?? [])].join(" albo ")}.</p>`
+      }))
+    });
+
+    tabela("tw-fobie", {
+      name: "Fobie (k8)", formula: "1d8", folder: FOLDER, sort: s++,
+      opis: "<p>NOE s. 112 — przy tworzeniu dwa rzuty k8, przyjmujesz jedną fobię (+1 do wybranej Cechy, najwyżej 18) "
+        + "albo żadnej (−1 do jednej Cechy).</p>",
+      results: Object.values(PHOBIAS).sort((a, b) => a.roll - b.roll).map((p, i) => wynikTekst("tw-fobie", i, {
+        name: p.label, od: p.roll, do_: p.roll
+      }))
+    });
+
+    for (const [id, p] of Object.entries(POCHODZENIA)) {
+      const zdolnosci = Object.entries(ORIGIN_ABILITIES).filter(([, a]) => a.origin === id);
+      tabela(`tw-zdolnosci-${id}`, {
+        name: `${p.label} — zdolność (k6)`, formula: "1d6", folder: FOLDER, sort: s++,
+        opis: `<p>NOE s. 60–65 — lista zdolności Pochodzenia: wybierz albo wylosuj jedną.</p>`,
+        results: zdolnosci.map(([aid, a], i) => wynikDok(`tw-zdolnosci-${id}`, i, { name: a.label, uuid: uuidZdolnosci(aid), ...zakres(a.roll) }))
+      });
+      tabela(`tw-zachowania-${id}`, {
+        name: `${p.label} — zachowanie (k4)`, formula: "1d4", folder: FOLDER, sort: s++,
+        opis: `<p>NOE s. 60–65 — Tabela zachowań: możesz wybrać albo wylosować jedno.</p>`,
+        results: (ZACHOWANIA[id] ?? []).map((z, i) => wynikTekst(`tw-zachowania-${id}`, i, { name: z, od: i + 1, do_: i + 1 }))
+      });
+    }
+  }
 
   return { tables, folders };
 }

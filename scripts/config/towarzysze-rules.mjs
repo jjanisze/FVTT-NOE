@@ -25,6 +25,8 @@
  */
 
 import { RODZAJE, TURY, KONTROLERY, AGREGAT_L_NA_H } from "./towarzysze-data.mjs";
+import { KOSZT_CECHY, BUDZET_ZAKUPU } from "./tworzenie-data.mjs";
+import { kupowanieCech as kupowanieCechBudzet } from "./tworzenie-rules.mjs";
 import { NAPRAWA, NAPRAWA_KOLEJNOSC, parseSurowce } from "./production-rules.mjs";
 import {
   ULAMKI_NAPRAWY_KOBALT, CHEMIA_NAPRAWY_KOBALT, NAPRAWA_AWARII_KOBALT
@@ -257,8 +259,8 @@ export function wartosciPochodne(rodzaj, { wlasciciel = null, tworca = null, ope
 /** Zestaw Cech Bazowych towarzysza. */
 export const ZESTAW_CECH = Object.freeze([14, 14, 12, 12, 10, 8]);
 
-/** Tabela Kupowania cech (s. 48) — koszt wartości 8–15, jak w 5e. */
-export const KOSZT_CECHY = Object.freeze({ 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 });
+/** Tabela Kupowania cech (s. 48) — wspólna z tworzeniem BG (`tworzenie-data.mjs`). */
+export { KOSZT_CECHY };
 
 /** Czy rozkład (6 wartości, dowolna kolejność) to zestaw 14,14,12,12,10,8. */
 export function jestZestawemCech(rozklad) {
@@ -267,22 +269,13 @@ export function jestZestawemCech(rozklad) {
 }
 
 /**
- * Kupowanie cech z budżetem (RAI: „24 punkty do dowolnego rozdzielenia” = tabela kupowania, U5).
+ * Kupowanie cech z budżetem (RAI: „24 punkty do dowolnego rozdzielenia” = tabela kupowania, U5). Ta sama funkcja,
+ * co przy tworzeniu BG (27 pkt, `tworzenie-rules.mjs`); tu domyślny budżet towarzysza.
  * @param {number[]|Record<string, number>} rozklad  sześć wartości (tablica albo `{str: 8, …}`)
  * @returns {{poprawny: boolean, wydane: number, budzet: number, bledy: string[]}}
  */
-export function kupowanieCech(rozklad, budzet = 24) {
-  const wartosci = Array.isArray(rozklad) ? rozklad : ABILITIES.map(id => rozklad?.[id]);
-  const bledy = [];
-  if (wartosci.length !== 6) bledy.push(`potrzeba 6 wartości, jest ${wartosci.length}`);
-  let wydane = 0;
-  for (const v of wartosci) {
-    const k = KOSZT_CECHY[_num(v)];
-    if (k === undefined) bledy.push(`wartość ${v} poza tabelą kupowania (8–15)`);
-    else wydane += k;
-  }
-  if (wydane > budzet) bledy.push(`wydane ${wydane} > budżet ${budzet}`);
-  return { poprawny: !bledy.length, wydane, budzet, bledy };
+export function kupowanieCech(rozklad, budzet = BUDZET_ZAKUPU.towarzysz) {
+  return kupowanieCechBudzet(rozklad, budzet);
 }
 
 /* -------------------------------------------- */

@@ -1,0 +1,429 @@
+/**
+ * Neuroshima 5e — tworzenie postaci: czyste zasady i dane RAW (PLAN_tworzenie_postaci.md E0).
+ *
+ * Warstwa 1 (tabele): zestawy i gotowe wartości (s. 48–49), Podsumowanie klas, Pochodzenia z k12, ich zdolności z k6
+ * i zachowania z k4 (s. 60–65), sylwetka (s. 56), choroby i fobie k8 (s. 109, 112), leki w paczce, Kolory jak w
+ * ustawieniu świata, każde `req` Sztuczki rozebrane na znane klucze, tabele tworzenia w paczce `tabele`.
+ * Warstwa 4 (predykaty): ocena Cech z D2, wymaganie klasy i nowej klasy (s. 59), limit 18/20 i księga (D1, D16),
+ * obowiązki z wieku i Koloru (D3, D4), nagroda i kara, budżet sprzętu, reszta → amunicja (D5, D6), PW i Fuks z
+ * Koloru (D12, D19). Regresja kreatora towarzysza: zakup za 24 pkt dalej przez tę samą funkcję.
+ *
+ * Bez dokumentów — paczka nie dotyka świata (paczki kompendiów tylko czyta).
+ */
+
+import {
+  rozkladCech, kupowanieCech, ktoryZestaw, gotoweCechy, wymaganieKlasy, spelniaWymaganieKlasy, ocenBaze,
+  ZRODLA_KSIEGI, limitWpisu, zastosujDelte, wpisyBazy, przeliczKsiege, zmienBaze, pozaKsiega, ostrzezeniaLimitu,
+  utraconeZAsi, klasaZRzutu, mozeAwansowacW, wZakresie, pochodzenieZRzutu, zdolnoscPochodzeniaZRzutu,
+  zachowanieZRzutu, SZTUCZKA_SZYBKA, mnoznikCeny, pwKoloruZaPoziom, korektaPwKoloru, pwZaPoziom, fuksyStartowe,
+  sylwetkaZRzutu, wzorySylwetki, wzrostIWaga, WZOR_WIEKU, wiekZRzutu, obowiazki, chorobaZRzutu, fobiaZRzutu,
+  lekiChoroby, cechyDoNagrody, rozstrzygnijChorobeFobie, budzetSprzetu, nowkaSztuka, kalibryNaReszte,
+  resztaNaAmunicje, najtanszyNaboj
+} from "../config/tworzenie-rules.mjs";
+import {
+  CECHY, ZESTAWY_CECH, KOSZT_CECHY, BUDZET_ZAKUPU, LIMIT_CECHY, PODSUMOWANIE_KLAS, GOTOWE_CECHY, SYLWETKI,
+  KOLORY_TWORZENIA
+} from "../config/tworzenie-data.mjs";
+import {
+  parsujWymagania, ocenWymagania, opisWarunku, stanPostaci, wymaganiaSztuczek, wymaganiaSztuczki, wymaganiaKlasy
+} from "../config/wymagania.mjs";
+import { kupowanieCech as kupowanieTowarzysza, KOSZT_CECHY as KOSZT_TOWARZYSZA, ZESTAW_CECH } from "../config/towarzysze-rules.mjs";
+import { CLASSES, CLASS_IDS } from "../config/classes-data.mjs";
+import { POCHODZENIA, ORIGIN_ABILITIES, ZACHOWANIA } from "../config/pochodzenia-data.mjs";
+import { CHRONIC_DISEASES } from "../config/diseases-data.mjs";
+import { PHOBIAS } from "../config/phobias-data.mjs";
+import { SZTUCZKI } from "../config/sztuczki-data.mjs";
+import { AMMO_CALIBERS } from "../config/ammo-data.mjs";
+import { ZRODLA_FUKSOW, jestTrwaly, nowyFuks } from "../config/fuksy-rules.mjs";
+import { KOLORY_NEUROSHIMY } from "../config/settings.mjs";
+import { MODULE_ID } from "./helpers.mjs";
+
+/** Stan z czystych danych w kształcie `actor.system`. */
+const stan = ({ cechy = {}, skills = {}, tools = {}, bron = [], pancerze = [], noszone = {} } = {}) => stanPostaci({
+  abilities: Object.fromEntries(CECHY.map(c => [c, { value: cechy[c] ?? 10 }])),
+  skills: Object.fromEntries(Object.entries(skills).map(([k, v]) => [k, { value: v }])),
+  tools: Object.fromEntries(Object.entries(tools).map(([k, v]) => [k, { value: v }])),
+  traits: { weaponProf: { value: new Set(bron) }, armorProf: { value: pancerze } }
+}, noszone);
+
+export function registerTworzenieZasadyTests(quench) {
+  quench.registerBatch(`${MODULE_ID}.tworzenie-zasady`, context => {
+    const { describe, it, expect } = context;
+
+    describe("Dane RAW (warstwa 1)", function () {
+      it("każdy zestaw A/B/C to legalny zakup za dokładnie 27 pkt (s. 48)", function () {
+        for (const [k, z] of Object.entries(ZESTAWY_CECH)) {
+          expect(kupowanieCech(z, 27), k).to.deep.equal({ poprawny: true, wydane: 27, budzet: 27, bledy: [] });
+          expect(ktoryZestaw([...z].reverse()), k).to.equal(k);
+        }
+      });
+
+      it("Gotowe wartości według klas (s. 49): każda klasa, zestaw A, wymaganie klasy spełnione", function () {
+        expect(Object.keys(GOTOWE_CECHY)).to.have.members(CLASS_IDS);
+        for (const id of CLASS_IDS) {
+          const g = gotoweCechy(id);
+          expect(ktoryZestaw(g), id).to.equal("A");
+          expect(spelniaWymaganieKlasy(id, g).spelnia, id).to.equal(true);
+          expect(ocenBaze({ baza: g, klasa: id })).to.include({ poprawny: true, gotowe: true });
+        }
+      });
+
+      it("Podsumowanie klas (s. 48): k6 1–6 bez powtórzeń, kolejność klas, wymagana Cecha 15", function () {
+        expect(Object.keys(PODSUMOWANIE_KLAS)).to.have.members(CLASS_IDS);
+        expect(CLASS_IDS.map(id => PODSUMOWANIE_KLAS[id].k6)).to.deep.equal([1, 2, 3, 4, 5, 6]);
+        for (const k6 of [1, 2, 3, 4, 5, 6]) expect(klasaZRzutu(k6)).to.equal(CLASS_IDS[k6 - 1]);
+        for (const id of CLASS_IDS) {
+          expect(wymaganieKlasy(id), id).to.deep.equal({ cecha: CLASSES[id].requirement.ability, min: 15 });
+          expect(PODSUMOWANIE_KLAS[id].lubi, id).to.be.a("string").and.not.be.empty;
+        }
+        expect(klasaZRzutu(7)).to.equal(null);
+      });
+
+      it("Pochodzenia: k12 domknięte; zdolności k6 1–6 w każdym; zachowania k4 dosłownie po 4 (s. 60–65)", function () {
+        const wyniki = Array.from({ length: 12 }, (_, i) => pochodzenieZRzutu(i + 1));
+        expect(new Set(wyniki).size).to.equal(12);
+        expect(wyniki).to.have.members(Object.keys(POCHODZENIA));
+        expect(Object.keys(ZACHOWANIA)).to.have.members(Object.keys(POCHODZENIA));
+        for (const id of Object.keys(POCHODZENIA)) {
+          const z = [1, 2, 3, 4, 5, 6].map(k6 => zdolnoscPochodzeniaZRzutu(id, k6));
+          expect(z.every(Boolean), id).to.equal(true);
+          expect([...new Set(z)], id).to.have.members(
+            Object.entries(ORIGIN_ABILITIES).filter(([, a]) => a.origin === id).map(([k]) => k));
+          expect(new Set(z).size, `${id}: trzy zdolności`).to.equal(3);
+          expect(ZACHOWANIA[id], id).to.have.length(4);
+          for (const k4 of [1, 2, 3, 4]) expect(zachowanieZRzutu(id, k4), `${id} k4=${k4}`).to.match(/\.$/);
+        }
+        expect(zachowanieZRzutu("vegas", 5)).to.equal(null);
+      });
+
+      it("Sylwetka (s. 56): każda ściana k6 dokładnie raz; wzory i wynik", function () {
+        const sciany = Object.values(SYLWETKI).flatMap(s => s.k6).sort();
+        expect(sciany).to.deep.equal([1, 2, 3, 4, 5, 6]);
+        expect(sylwetkaZRzutu(1)).to.equal("atletyczna");
+        expect(sylwetkaZRzutu(4)).to.equal("krepa");
+        expect(sylwetkaZRzutu(6)).to.equal("szczupla");
+        expect(wzorySylwetki("atletyczna")).to.deep.equal({ wzrost: "170 + 5d10", waga: "80 + 5d10" });
+        expect(wzrostIWaga("krepa", 22, 18)).to.deep.equal({ wzrost: 172, waga: 88 });
+        expect(WZOR_WIEKU).to.equal("10 + 5d10");
+        expect(wiekZRzutu(5)).to.equal(15);
+        expect(wiekZRzutu(50)).to.equal(60);
+      });
+
+      it("choroby przewlekłe i fobie: k8 1–8 (s. 109, 112); każdy lek jest w paczce `lekarstwa`", async function () {
+        const choroby = [1, 2, 3, 4, 5, 6, 7, 8].map(chorobaZRzutu);
+        const fobie = [1, 2, 3, 4, 5, 6, 7, 8].map(fobiaZRzutu);
+        expect(choroby).to.have.members(Object.keys(CHRONIC_DISEASES));
+        expect(fobie).to.have.members(Object.keys(PHOBIAS));
+        expect(lekiChoroby("hemofilia"), "Hemofilia ma dwa leki (D21)").to.have.length(2);
+        const pack = game.packs.get(`${MODULE_ID}.lekarstwa`);
+        expect(pack, "paczka lekarstwa").to.exist;
+        const nazwy = new Set((await pack.getIndex()).map(e => e.name));
+        for (const ch of choroby) for (const lek of lekiChoroby(ch)) expect(nazwy.has(lek), `${ch} → ${lek}`).to.equal(true);
+      });
+
+      it("Kolory tworzenia mają te same klucze, co ustawienie świata", function () {
+        expect(Object.keys(KOLORY_TWORZENIA)).to.have.members(Object.keys(KOLORY_NEUROSHIMY));
+      });
+
+      it("Fuks startowy (s. 51) to źródło trwałe", function () {
+        expect(ZRODLA_FUKSOW.start, "źródło start").to.exist;
+        expect(jestTrwaly(nowyFuks("start", 0))).to.equal(true);
+      });
+
+      it("tabele tworzenia są w paczce `tabele`: 5 głównych i po 2 na każde Pochodzenie", async function () {
+        const pack = game.packs.get(`${MODULE_ID}.tabele`);
+        expect(pack, "paczka tabele").to.exist;
+        const idx = await pack.getIndex({ fields: ["formula", `flags.${MODULE_ID}.tabela`] });
+        const klucze = new Map(idx.map(e => [foundry.utils.getProperty(e, `flags.${MODULE_ID}.tabela`), e.formula]));
+        const oczekiwane = { "tw-klasy": "1d6", "tw-pochodzenia": "1d12", "tw-sylwetka": "1d6", "tw-choroby": "1d8", "tw-fobie": "1d8" };
+        for (const id of Object.keys(POCHODZENIA)) {
+          oczekiwane[`tw-zdolnosci-${id}`] = "1d6";
+          oczekiwane[`tw-zachowania-${id}`] = "1d4";
+        }
+        for (const [k, f] of Object.entries(oczekiwane)) expect(klucze.get(k), k).to.equal(f);
+      });
+    });
+
+    describe("Wymagania Sztuczek jako struktura (warstwa 1)", function () {
+      it("każde `req` z 53 Sztuczek jest rozebrane; „Brak” tylko tam, gdzie tekst to „Brak”", function () {
+        const wszystkie = wymaganiaSztuczek();
+        expect(Object.keys(wszystkie)).to.have.length(Object.keys(SZTUCZKI).length);
+        for (const [id, w] of Object.entries(wszystkie)) {
+          expect(w.brak, id).to.equal(SZTUCZKI[id].req === "Brak");
+          if (!w.brak) expect(w.warunki.length, id).to.be.above(0);
+        }
+      });
+
+      it("klucze w rozebranych wymaganiach istnieją w konfiguracji (umiejętności polskie)", function () {
+        const sprawdz = (w, id) => {
+          if (w.typ === "lub") return w.warunki.forEach(x => sprawdz(x, id));
+          if (w.typ === "cecha") for (const c of w.cechy) expect(CONFIG.DND5E.abilities[c], `${id}: ${c}`).to.exist;
+          if (w.typ === "umiejetnosc") expect(CONFIG.DND5E.skills[w.klucz], `${id}: ${w.klucz}`).to.exist;
+          if (w.typ === "narzedzie") expect(CONFIG.DND5E.tools[w.klucz], `${id}: ${w.klucz}`).to.exist;
+          if (w.typ === "bron") for (const k of w.kategorie) expect(CONFIG.DND5E.weaponProficiencies[k], `${id}: ${k}`).to.exist;
+          if (w.typ === "pancerz") expect(CONFIG.DND5E.armorProficiencies[w.klucz], `${id}: ${w.klucz}`).to.exist;
+        };
+        for (const [id, w] of Object.entries(wymaganiaSztuczek())) w.warunki.forEach(x => sprawdz(x, id));
+      });
+
+      it("struktury: lub, kilka Cech, kategorie broni, zestawy narzędzi, brak pancerza, hełmu i tarczy", function () {
+        expect(wymaganiaSztuczki("aramis").warunki).to.deep.equal([{ typ: "lub", warunki: [
+          { typ: "cecha", cechy: ["dex"], min: 15 }, { typ: "cecha", cechy: ["str"], min: 15 }] }]);
+        expect(wymaganiaSztuczki("pakowanie").warunki).to.deep.equal([{ typ: "cecha", cechy: ["int", "wis"], min: 13 }]);
+        expect(wymaganiaSztuczki("ruchomeGniazdoCkm").warunki).to.deep.include({ typ: "bron", kategorie: ["palnaPosr", "palnaCiezka"] });
+        expect(wymaganiaSztuczki("fabrykator").warunki).to.deep.include({ typ: "zestawyNarzedzi", ile: 3 });
+        expect(wymaganiaSztuczki("plugAndPlay").warunki).to.deep.equal([
+          { typ: "umiejetnosc", klucz: "tch" }, { typ: "narzedzie", klucz: "hakera" }]);
+        expect(wymaganiaSztuczki("kuloodpornosc").warunki).to.deep.equal([
+          { typ: "cecha", cechy: ["dex"], min: 15 }, { typ: "cecha", cechy: ["cha", "wis", "int"], min: 15 },
+          { typ: "bezPancerza", helm: true, tarcza: true }]);
+        expect(wymaganiaSztuczki("pancerny").warunki).to.deep.include({ typ: "pancerz", klucz: "hvy" });
+        expect(opisWarunku(wymaganiaSztuczki("kuloodpornosc").warunki[2])).to.equal("brak pancerza, hełmu i tarczy");
+      });
+
+      it("fraza spoza słownika rzuca — nowa Sztuczka z nieznanym `req` nie przejdzie", function () {
+        expect(() => parsujWymagania("SIŁ 15+, umie latać")).to.throw(/nieznana fraza/);
+        expect(() => parsujWymagania("Biegłość: Gotowanie")).to.throw(/nieznana biegłość/);
+        expect(() => parsujWymagania("biegłość broń laserowa")).to.throw(/kategoria broni/);
+        expect(() => parsujWymagania("XYZ 15+")).to.throw();
+        expect(() => parsujWymagania("")).to.throw();
+      });
+    });
+
+    describe("Ocena wymagań (warstwa 4)", function () {
+      it("biegłość to value ≥ 1; ½ się nie liczy; zbiór i tablica", function () {
+        const s = stan({ skills: { med: 1, osz: 0.5, his: 2 }, bron: ["biala"], pancerze: ["lgt"] });
+        expect([...s.umiejetnosci]).to.have.members(["med", "his"]);
+        expect(ocenWymagania(wymaganiaSztuczki("aspirynaIMietusy"), s).braki).to.deep.equal(["biegłość: Oszustwo"]);
+        expect(ocenWymagania(wymaganiaSztuczki("szkolenieWSrednimPancerzu"), stan({ cechy: { str: 10 }, pancerze: ["lgt"] })).spelnia).to.equal(true);
+      });
+
+      it("„ZRC 15+ lub SIŁ 15+”: wystarczy jedna; 14 i 14 nie", function () {
+        const w = wymaganiaSztuczki("aramis");
+        expect(ocenWymagania(w, stan({ cechy: { str: 15, dex: 8 } })).spelnia).to.equal(true);
+        expect(ocenWymagania(w, stan({ cechy: { str: 8, dex: 15 } })).spelnia).to.equal(true);
+        const nie = ocenWymagania(w, stan({ cechy: { str: 14, dex: 14 } }));
+        expect(nie.spelnia).to.equal(false);
+        expect(nie.braki[0]).to.include("ZRC 14").and.include("SIŁ 14");
+      });
+
+      it("Fabrykator: instrumenty nie są zestawami narzędzi", function () {
+        const w = wymaganiaSztuczki("fabrykator");
+        const z2i1 = stan({ cechy: { int: 18 }, tools: { kowala: 1, hakera: 1, akordeon: 1 } });
+        expect(ocenWymagania(w, z2i1).spelnia).to.equal(false);
+        expect(ocenWymagania(w, stan({ cechy: { int: 18 }, tools: { kowala: 1, hakera: 1, medyka: 1 } })).spelnia).to.equal(true);
+      });
+
+      it("Kuloodporność: noszony hełm albo tarcza nie spełnia; nic noszonego spełnia", function () {
+        const w = wymaganiaSztuczki("kuloodpornosc");
+        const cechy = { dex: 15, int: 15 };
+        expect(ocenWymagania(w, stan({ cechy })).spelnia).to.equal(true);
+        expect(ocenWymagania(w, stan({ cechy, noszone: { helm: true } })).spelnia).to.equal(false);
+        expect(ocenWymagania(w, stan({ cechy, noszone: { tarcza: true } })).spelnia).to.equal(false);
+        expect(ocenWymagania(w, stan({ cechy, noszone: { pancerz: true } })).spelnia).to.equal(false);
+      });
+
+      it("wymaganie klasy idzie przez tę samą ocenę (E3b)", function () {
+        expect(ocenWymagania(wymaganiaKlasy("spec"), stan({ cechy: { int: 14 } })).spelnia).to.equal(false);
+        expect(ocenWymagania(wymaganiaKlasy("spec"), stan({ cechy: { int: 15 } })).spelnia).to.equal(true);
+        expect(ocenWymagania(wymaganiaKlasy("nieistniejaca"), stan()).spelnia).to.equal(true);
+      });
+    });
+
+    describe("Cechy Bazowe (warstwa 4)", function () {
+      it("legalność nie zależy od zakładki; D2 zawęża sposoby", function () {
+        const b = [15, 15, 15, 8, 8, 8];
+        expect(ocenBaze({ baza: b, klasa: "brutal" }).poprawny).to.equal(true);
+        expect(ocenBaze({ baza: b, klasa: "brutal", dozwolone: ["zestaw"] }).poprawny).to.equal(true);
+        expect(ocenBaze({ baza: b, klasa: "brutal", dozwolone: ["zakup"] }).poprawny).to.equal(true);
+        const zakup = [15, 15, 14, 9, 8, 8];
+        expect(ocenBaze({ baza: zakup, klasa: "brutal", dozwolone: ["zakup"] }).poprawny).to.equal(true);
+        expect(ocenBaze({ baza: zakup, klasa: "brutal", dozwolone: ["zestaw"] }).bledy).to.deep.equal(["to nie jest żaden z zestawów A, B, C"]);
+      });
+
+      it("zakup: 28 pkt i 16 odpadają; wymaganie klasy z powodem", function () {
+        expect(ocenBaze({ baza: [15, 15, 15, 9, 8, 8], klasa: "brutal" }).poprawny, "28 pkt").to.equal(false);
+        expect(ocenBaze({ baza: [16, 8, 8, 8, 8, 8], klasa: "brutal" }).poprawny, "16").to.equal(false);
+        const r = ocenBaze({ baza: rozkladCech([15, 15, 15, 8, 8, 8]), klasa: "spec" });
+        expect(r.poprawny).to.equal(false);
+        expect(r.bledy).to.deep.equal(["Spec wymaga INT 15 (jest 8)"]);
+      });
+
+      it("regresja kreatora towarzysza: 24 pkt, ta sama tabela", function () {
+        expect(KOSZT_TOWARZYSZA).to.equal(KOSZT_CECHY);
+        expect(kupowanieTowarzysza(ZESTAW_CECH).wydane).to.equal(24);
+        expect(kupowanieTowarzysza([15, 15, 15, 8, 8, 8]).poprawny, "27 > 24").to.equal(false);
+        expect(kupowanieCech([15, 15, 15, 8, 8, 8], BUDZET_ZAKUPU.bg).poprawny).to.equal(true);
+        expect(kupowanieCech([15, 15, 15, 8, 8, 8], BUDZET_ZAKUPU.towarzysz).poprawny).to.equal(false);
+      });
+    });
+
+    describe("Limit 18/20 i księga (warstwa 4, D1, D16)", function () {
+      it("dodatnia premia ponad limit przepada; ujemna nie zna limitu; nad limitem nie spada", function () {
+        expect(zastosujDelte(17, 2, 18)).to.deep.equal({ wartosc: 18, zastosowano: 1, utracone: 1 });
+        expect(zastosujDelte(18, 1, 18)).to.deep.equal({ wartosc: 18, zastosowano: 0, utracone: 1 });
+        expect(zastosujDelte(19, 1, 18)).to.deep.equal({ wartosc: 19, zastosowano: 0, utracone: 1 });
+        expect(zastosujDelte(8, -1, 18)).to.deep.equal({ wartosc: 7, zastosowano: -1, utracone: 0 });
+        expect(zastosujDelte(18, 2, 20)).to.deep.equal({ wartosc: 20, zastosowano: 2, utracone: 0 });
+      });
+
+      it("limit wpisu: 18 przy tworzeniu, 20 dla awansu i MG, jawny wygrywa", function () {
+        expect(limitWpisu({ zrodlo: "pochodzenie" })).to.equal(LIMIT_CECHY.tworzenie);
+        expect(limitWpisu({ zrodlo: "awans" })).to.equal(LIMIT_CECHY.bg);
+        expect(limitWpisu({ zrodlo: "mg" })).to.equal(20);
+        expect(limitWpisu({ zrodlo: "sztuczka", limit: 20 })).to.equal(20);
+        expect(Object.keys(ZRODLA_KSIEGI)).to.include.members(["baza", "pochodzenie", "sztuczka", "choroba", "fobia", "odmowa", "awans"]);
+      });
+
+      it("Pochodzenie +1 na 18 przepada, Rozwój Cechy z awansu idzie do 20; ponowienie bazy przelicza", function () {
+        const baza = { str: 15, dex: 17, con: 13, int: 12, wis: 10, cha: 8 };
+        const ksiega = [...wpisyBazy(baza),
+          { cecha: "dex", delta: 1, zrodlo: "pochodzenie" },
+          { cecha: "dex", delta: 2, zrodlo: "sztuczka" },
+          { cecha: "dex", delta: 2, zrodlo: "awans" }];
+        const r = przeliczKsiege(ksiega);
+        expect(r.wartosci.dex).to.equal(20);
+        expect(r.utracone.map(w => [w.zrodlo, w.utracone])).to.deep.equal([["sztuczka", 2]]);
+        // Krok Cech ponowiony z niższą ZRC: wcześniej utracone +2 wchodzi, bo liczymy od żądanych delt.
+        const r2 = przeliczKsiege(zmienBaze(ksiega, { ...baza, dex: 15 }));
+        expect(r2.wartosci.dex).to.equal(20);
+        expect(r2.utracone).to.deep.equal([]);
+        expect(r2.wpisy.filter(w => w.zrodlo === "baza")).to.have.length(6);
+        expect(() => przeliczKsiege([{ cecha: "sila", delta: 1, zrodlo: "mg" }])).to.throw(/nieznana Cecha/);
+      });
+
+      it("„poza księgą” pokazuje różnicę karty i księgi (D16)", function () {
+        const w = przeliczKsiege(wpisyBazy([15, 14, 13, 12, 10, 8])).wartosci;
+        expect(pozaKsiega(w, { ...w })).to.deep.equal([]);
+        expect(pozaKsiega(w, { ...w, str: 16 })).to.deep.equal([{ cecha: "str", karta: 16, ksiega: 15, opis: "SIŁ 16 (księga 15)" }]);
+      });
+
+      it("ostrzeżenie przed zatwierdzeniem ASI i strata odczytana z advancementu", function () {
+        expect(ostrzezeniaLimitu({ dex: 18, wis: 15 }, { dex: 1, wis: 1 })).to.deep.equal([
+          { cecha: "dex", utracone: 1, opis: "+1 ZRC przepada — limit 18 przy tworzeniu" }]);
+        expect(utraconeZAsi({ dex: 1, wis: 1 }, { dex: 0, wis: 1 })).to.deep.equal({ dex: 1 });
+        expect(utraconeZAsi({ dex: 1 }, { dex: 1 })).to.deep.equal({});
+      });
+    });
+
+    describe("Klasa i wieloklasowość (warstwa 4, s. 58–59)", function () {
+      it("kolejny poziom posiadanej klasy bez warunku; nowa klasa — jej wymaganie", function () {
+        expect(mozeAwansowacW({ klasa: "brutal", klasyPostaci: ["brutal"], cechy: { str: 8 } })).to.include({ spelnia: true, nowa: false });
+        const spec = mozeAwansowacW({ klasa: "spec", klasyPostaci: ["brutal"], cechy: { str: 15, int: 14 } });
+        expect(spec).to.include({ spelnia: false, nowa: true });
+        expect(spec.wymaganie.opis).to.equal("Spec wymaga INT 15 (jest 14)");
+        expect(mozeAwansowacW({ klasa: "spec", klasyPostaci: ["brutal"], cechy: { int: 15 } }).spelnia).to.equal(true);
+      });
+    });
+
+    describe("Obowiązki, choroba i fobia (warstwa 4, D3, D4)", function () {
+      it("wiek: < 30 nic, 30–49 jedna z dwóch, ≥ 50 obie", function () {
+        const o = w => obowiazki({ wiek: w });
+        for (const w of [null, 15, 29]) {
+          expect(o(w).jednaZDwoch, String(w)).to.equal(false);
+          expect(o(w).choroba.obowiazkowa || o(w).fobia.obowiazkowa, String(w)).to.equal(false);
+        }
+        for (const w of [30, 35, 49]) expect(o(w).jednaZDwoch, String(w)).to.equal(true);
+        for (const w of [50, 60]) {
+          expect(o(w).choroba.obowiazkowa && o(w).fobia.obowiazkowa, String(w)).to.equal(true);
+          expect(o(w).jednaZDwoch).to.equal(false);
+        }
+      });
+
+      it("Kolory: Rdza choroba, Rtęć fobia; obowiązek z Koloru spełnia wymóg wieku 30–49; wybór gracza (D4)", function () {
+        expect(obowiazki({ kolor: "rdza" }).choroba).to.deep.equal({ obowiazkowa: true, zrodla: ["rdza"] });
+        expect(obowiazki({ kolor: "rtec" }).fobia).to.deep.equal({ obowiazkowa: true, zrodla: ["rtec"] });
+        const rdza35 = obowiazki({ kolor: "rdza", wiek: 35 });
+        expect(rdza35.jednaZDwoch).to.equal(false);
+        expect(rdza35.fobia.obowiazkowa).to.equal(false);
+        expect(obowiazki({ wiek: 35, wybor: "fobia" }).fobia).to.deep.equal({ obowiazkowa: true, zrodla: ["wiek"] });
+        expect(obowiazki({ kolor: "stal", wiek: 20 }).choroba.obowiazkowa).to.equal(false);
+      });
+
+      it("przyjęcie +1 (≤ 18, Cechy na limicie wyłączone), choroba z 3 dawkami; odmowa −1 tylko dobrowolnie", function () {
+        const cechy = { str: 18, dex: 15 };
+        expect(cechyDoNagrody(cechy).find(c => c.cecha === "str")).to.deep.include({ dostepna: false });
+        expect(rozstrzygnijChorobeFobie({ rodzaj: "choroba", wybor: "paranoja", cecha: "str", cechy }).ok).to.equal(false);
+        expect(rozstrzygnijChorobeFobie({ rodzaj: "choroba", wybor: "paranoja", cecha: "dex", cechy }))
+          .to.deep.equal({ ok: true, blad: null, wpis: { cecha: "dex", delta: 1, zrodlo: "choroba", opis: "paranoja" }, dawki: 3 });
+        expect(rozstrzygnijChorobeFobie({ rodzaj: "fobia", wybor: "akrofobia", cecha: "dex", cechy }).dawki).to.equal(0);
+        expect(rozstrzygnijChorobeFobie({ rodzaj: "fobia", wybor: null, cecha: "str", cechy }).wpis)
+          .to.deep.equal({ cecha: "str", delta: -1, zrodlo: "odmowa", opis: "fobia" });
+        expect(rozstrzygnijChorobeFobie({ rodzaj: "choroba", wybor: null, obowiazkowa: true, cecha: "str", cechy }).ok).to.equal(false);
+        expect(rozstrzygnijChorobeFobie({ rodzaj: "choroba", wybor: "grypa", cecha: "dex", cechy }).ok).to.equal(false);
+      });
+    });
+
+    describe("Sprzęt, budżet i Kolory (warstwa 4, D5, D6, D12, D19)", function () {
+      it("budżet: (A) klasy, 50 za Sztuczkę, 100 gb × poziom tylko przy starcie wyżej", function () {
+        const a = { brutal: 150, cwaniak: 150, spec: 170, twardziel: 200, zlodziej: 150, zwiadowca: 150 };
+        for (const [id, gb] of Object.entries(a)) expect(budzetSprzetu({ klasa: id }).gb, id).to.equal(gb);
+        expect(budzetSprzetu({ klasa: "brutal", opcja: "B" }).gb).to.equal(0);
+        expect(budzetSprzetu({ klasa: "brutal", opcja: "B", gamble: true }).gb).to.equal(50);
+        expect(budzetSprzetu({ klasa: "spec", gamble: true, poziom: 4 }).gb).to.equal(170 + 50 + 400);
+        expect(budzetSprzetu({ klasa: "spec", poziom: 1 }).skladniki.map(s => s.zrodlo)).to.deep.equal(["klasa"]);
+      });
+
+      it("Kolor a ceny: Rdza ×2 wszystko, Stal ½ amunicja i broń, Chrom ½ leczenie", function () {
+        expect(mnoznikCeny("brak", "amunicja")).to.equal(1);
+        expect(mnoznikCeny("rdza")).to.equal(2);
+        expect(mnoznikCeny("rdza", "amunicja")).to.equal(2);
+        expect(mnoznikCeny("stal", "amunicja")).to.equal(0.5);
+        expect(mnoznikCeny("stal", "bron")).to.equal(0.5);
+        expect(mnoznikCeny("stal", null)).to.equal(1);
+        expect(mnoznikCeny("chrom", "leczenie")).to.equal(0.5);
+        expect(mnoznikCeny("rtec", "amunicja")).to.equal(1);
+      });
+
+      it("reszta → amunicja: 15 gb = 7× 9 mm (D5), Rdza 3×, Stal ½ ceny; reszta z dzielenia przepada", function () {
+        const k9 = AMMO_CALIBERS.find(c => c.id === "9mm");
+        expect(resztaNaAmunicje(15, k9)).to.deep.equal({ sztuk: 7, cena: 2, koszt: 14, przepada: 1 });
+        expect(resztaNaAmunicje(15, k9, { kolor: "rdza" })).to.deep.equal({ sztuk: 3, cena: 4, koszt: 12, przepada: 3 });
+        expect(resztaNaAmunicje(15, k9, { kolor: "stal" })).to.deep.equal({ sztuk: 15, cena: 1, koszt: 15, przepada: 0 });
+        expect(resztaNaAmunicje(1, { price: 0 }).sztuk).to.equal(0);
+      });
+
+      it("kalibry do reszty: cena i dostępność > 0, Kobalt tylko z Kobaltem; najtańszy .22 LR", function () {
+        const noe = kalibryNaReszte(AMMO_CALIBERS);
+        expect(noe.every(c => c.price > 0 && c.avail > 0)).to.equal(true);
+        expect(noe.map(c => c.id)).to.not.include.members(["pogromca-ogien", "44mag_dd", "race"]);
+        expect(kalibryNaReszte(AMMO_CALIBERS, { kobalt: true }).map(c => c.id)).to.include("44mag_dd");
+        expect(najtanszyNaboj(noe)).to.deep.include({ cena: 1 });
+        expect(najtanszyNaboj(noe, { kolor: "stal" }).cena).to.equal(0.5);
+      });
+
+      it("Nówka sztuka: do 100 gb z mnożnikiem Koloru", function () {
+        expect(nowkaSztuka(100).dozwolona).to.equal(true);
+        expect(nowkaSztuka(101).dozwolona).to.equal(false);
+        expect(nowkaSztuka(60, { kolor: "rdza" }).dozwolona).to.equal(false);
+      });
+
+      it("PW za poziom: klasa + mod. KON + Kolor; korekta liczy tylko awanse", function () {
+        expect(pwKoloruZaPoziom("rdza")).to.equal(-2);
+        expect(pwKoloruZaPoziom("rtec")).to.equal(-3);
+        expect(pwKoloruZaPoziom("stal")).to.equal(1);
+        expect(pwKoloruZaPoziom("chrom")).to.equal(2);
+        expect(pwKoloruZaPoziom("brak")).to.equal(0);
+        expect(pwZaPoziom({ klasa: "zwiadowca", modKon: 3 })).to.equal(7);
+        expect(pwZaPoziom({ klasa: "cwaniak", modKon: 2, kolor: "rdza" })).to.equal(3);
+        expect(korektaPwKoloru("chrom", 1)).to.equal(0);
+        expect(korektaPwKoloru("chrom", 4)).to.equal(6);
+        expect(korektaPwKoloru("rtec", 3)).to.equal(-6);
+      });
+
+      it("Fuks startowy: 1, w Rtęci 0; Sztuczka szybka to Ćwiczenie czyni mistrza", function () {
+        expect(fuksyStartowe("brak")).to.equal(1);
+        expect(fuksyStartowe("stal")).to.equal(1);
+        expect(fuksyStartowe("rtec")).to.equal(0);
+        expect(SZTUCZKI[SZTUCZKA_SZYBKA]?.label).to.equal("Ćwiczenie czyni mistrza");
+      });
+
+      it("zapis zakresu kości: „3–4”, „7”, śmieci", function () {
+        expect(wZakresie("3–4", 4)).to.equal(true);
+        expect(wZakresie("3-4", 5)).to.equal(false);
+        expect(wZakresie("7", 7)).to.equal(true);
+        expect(wZakresie("abc", 1)).to.equal(false);
+      });
+    });
+  });
+}

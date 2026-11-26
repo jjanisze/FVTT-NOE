@@ -128,6 +128,85 @@ export const POCHODZENIA = Object.freeze({
 });
 
 /**
+ * Tabela zachowań każdego Pochodzenia (NOE s. 60–65, „wybierz lub wylosuj jedno”, k4) — dosłownie z podręcznika.
+ * Indeks = wynik k4 − 1. Zachowanie trafia do `details.trait` postaci (PLAN_tworzenie_postaci D11).
+ */
+export const ZACHOWANIA = Object.freeze({
+  asgard: Object.freeze([
+    "Wierzę, że ludzkość pokona Molocha.",
+    "Lubię dzielić się swoją wiedzą.",
+    "Mówię innym, jak mogą zrobić coś lepiej.",
+    "Nie rozumiem tego całego gamblingu."
+  ]),
+  "czlowiek-pustyni": Object.freeze([
+    "Zbieram węże.",
+    "Myję się piaskiem.",
+    "Gardzę bronią palną.",
+    "Nie chodzę środkiem drogi."
+  ]),
+  detroit: Object.freeze([
+    "Mam fioła na punkcie samochodów.",
+    "Kocham motocykle.",
+    "Uwielbiam się ścigać.",
+    "Marzę o uzbrojonym wozie."
+  ]),
+  appalachy: Object.freeze([
+    "Zawsze dotrzymuję danego słowa.",
+    "Gardzę ludźmi bez honoru.",
+    "Stosuję savoir-vivre i wymagam go od innych.",
+    "Zbieram przedwojenne antyki."
+  ]),
+  miami: Object.freeze([
+    "Gwiżdżę szanty przy każdej możliwej okazji.",
+    "Chwalę się, co najobrzydliwszego zjadłem w życiu.",
+    "Marzę o własnej korwecie i załodze takich zawadiaków jak ja.",
+    "Zmyślam historie o swoich epickich przygodach."
+  ]),
+  missisipi: Object.freeze([
+    "Uśmiecham się, gdy mutanty cierpią.",
+    "Lubię się napić czegoś mocniejszego.",
+    "Marzę o budowie takiej tratwy, jaką miał Huck Finn.",
+    "Uwielbiam smak surowej ryby."
+  ]),
+  "nowy-jork": Object.freeze([
+    "Chełpię się pochodzeniem z Nowego Jorku.",
+    "Marzę o zbudowaniu bazy na odludziu.",
+    "Wierzę w pokonanie Molocha i odbudowę USA.",
+    "Chwalę się wiedzą przy każdej okazji."
+  ]),
+  hegemonia: Object.freeze([
+    "Lubię rozwiązywać sprawy siłowo.",
+    "Ludzie powinni się mnie bać.",
+    "Nie pozwalam, żeby ktoś mnie obrażał.",
+    "W imię Bano skoczę w ogień."
+  ]),
+  posterunek: Object.freeze([
+    "Gry wideo są moim uzależnieniem.",
+    "Niszczenie maszyn Molocha jest sensem mojego życia.",
+    "Marzę o własnym czołgu.",
+    "Nie lubię nieprzydatnych ludzi."
+  ]),
+  "salt-lake-city": Object.freeze([
+    "Opowiadam ludziom o swoim ostatnim objawieniu.",
+    "Modlę się przed każdym posiłkiem.",
+    "Karzę się za popełnione grzechy i zaniedbania.",
+    "Marzę o budowie świątyni."
+  ]),
+  teksas: Object.freeze([
+    "Nie ufam jedzeniu, którego sam nie przyrządzam.",
+    "Marzę o własnym ranczu pełnym krów i koni.",
+    "Uprawiam sport, bo sport to zdrowie.",
+    "Kocham zwierzęta, ludzi nienawidzę."
+  ]),
+  vegas: Object.freeze([
+    "Lubię kogoś oszukać od czasu do czasu.",
+    "Chwalę się swoimi oszustwami.",
+    "Ryzykuję, bo wiem, że szczęście mi sprzyja.",
+    "Hazard jest moją pasją."
+  ])
+});
+
+/**
  * @typedef {object} OriginAbilityDef
  * @property {string} id                Slug — `_id` w packu i klucz ikony.
  * @property {string} origin            Klucz w `POCHODZENIA`.
@@ -648,6 +727,7 @@ export function pochodzenieItemData(key, { _id } = {}) {
   const rows = abilitiesOf(key)
     .map(a => `<tr><td>${a.roll}</td><td><strong>${a.label}</strong></td><td>${a.text}</td></tr>`)
     .join("");
+  const zachowania = (ZACHOWANIA[key] ?? []).map((z, i) => `<tr><td>${i + 1}</td><td>${z}</td></tr>`).join("");
 
   const data = {
     name: def.label,
@@ -660,7 +740,11 @@ export function pochodzenieItemData(key, { _id } = {}) {
           + `<p><strong>Zdolność:</strong> jedna z poniższych — wybrana albo wylosowana k6.`
           + ` Spec na poz. 5 dobiera drugą, Sztuczka <em>Patriota</em> kolejną.</p>`
           + `<table><thead><tr><th>k6</th><th>Zdolność</th><th>Opis</th></tr></thead>`
-          + `<tbody>${rows}</tbody></table>`,
+          + `<tbody>${rows}</tbody></table>`
+          + (zachowania
+            ? `<p><strong>Zachowanie</strong> (możesz wybrać albo wylosować k4):</p>`
+              + `<table><thead><tr><th>k4</th><th>Zachowanie</th></tr></thead><tbody>${zachowania}</tbody></table>`
+            : ""),
         chat: ""
       },
       source: { custom: "Neuroshima RPG", rules: "2024" },
