@@ -49,8 +49,8 @@ Kroki 1–9 dawnej kolejności — §0.8 (historia).
 | K6 | **Rejestr przeglądu** R0–R2 (`PLAN_przeglad.md` §6) — **pierwszy po K0** (MG 2026-11-23): R0–R1 do ≈ 11-28, żeby sesje fali A ruszyły i poprawki zdążyły do kandydata; R2 zaraz potem. **Stan 2026-11-23:** R0 gotowe po stronie agenta (generator, księga, hub „Przegląd”, `review:status`/`triage`, testy), propozycja fali A (R1) czeka na potwierdzenie MG; R2 kod gotowy. **Przed K1 (MG 2026-11-23):** wspólna powłoka narzędzi lokalnych (pulpit, Przegląd, recenzje ikon i portretów) — [HANDOFF_hub_shell.md](HANDOFF_hub_shell.md) | agent | — |
 | K7 | **Kandydat** — zamrożenie modeli (B2), pełna bramka (B3, B4, B6), przegląd B8, `docs/Stan-przegladu.md` (R3), `resync` kampanii za zgodą MG. **Numeracja (MG 2026-11-23):** kandydat **v0.23.0-rc.1** jako pre-release GitHub (`latest` nadal serwuje v0.22.0); po bramce beta = **v0.23.0** jako zwykłe wydanie, poprawki bety v0.23.x. Build wydania zapisuje w pre-release wersjonowane adresy manifestu i archiwum; bramka sprawdza instalację z przypiętego manifestu i to, że Foundry przyjmuje numer z `-rc`. Do wydania: szablon zgłoszeń z polem „identyfikator pozycji” (R4) | agent + MG | B1–B8 |
 | K8 | **Zwiastun** — sceny Poligonu pod ujęcia z konspektu (vault kampanii), zdjęcia po K3 | MG + agent | — |
-| K9 | **Styczeń** — świat „Za garść gambli” na **osobnym profilu `fvtt`** (własna instancja i dane, bez świata kampanii), HTTPS, hasło na każdym koncie, testerzy jako Gracz i tylko przeglądarką, wystawiona **wyłącznie** ta instancja, `fvtt` w trybie `runtime` na czas sesji, jedna próbna sesja z jednym testerem (§0.8 krok 11). Mechanizm ekspozycji wybrany 2026-11-23, plan i bramka bezpieczeństwa poza repo (vault MG); jego etap serwera — **przed styczniem** | MG + agent | — |
-| K10 | **Zaślepka strony fanowskiej** na dzień bety (jedna strona: zwiastun, link instalacyjny, zastrzeżenie); pełna strona po becie. Plan poza repo (vault MG); po stronie MG zmiana DNS **do 12-10**, zaślepka do 12-14. README modułu linkuje do strony dopiero po jej uruchomieniu | MG + agent | — |
+| K9 | **Styczeń** — świat „Za garść gambli” na **osobnym profilu `fvtt`** (własna instancja i dane, bez świata kampanii), HTTPS, hasło na każdym koncie, testerzy jako Gracz i tylko przeglądarką, `fvtt` w trybie `runtime` na czas sesji, jedna próbna sesja z jednym testerem (§0.8 krok 11). Mechanizm ekspozycji, plan i bramka bezpieczeństwa poza repo (vault MG); jego etap serwera — **przed styczniem** | MG + agent | — |
+| K10 | **Strona fanowska** — pełna strona startuje razem ze zwiastunem (≈ dzień bety); termin własny MG, bety nie blokuje. Plan poza repo (vault MG). README modułu linkuje do strony dopiero po jej uruchomieniu | MG + agent | — |
 
 Przegląd ludzki — fala A (`PLAN_przeglad.md` §4: tworzenie postaci, walka, handel i postój, wygląd gracza) — biegnie
 obok K1–K7 w budżecie MG poniżej 5 h tygodniowo.
@@ -198,11 +198,10 @@ flowchart LR
    czatu, PM13) **po M7**, bo E1 M7 dokłada przyciski „po rzucie” do kart rzutu — restyl kart raz, po nich. Grafika
    (ilustracje, Garderoba, Galeria) może iść równolegle od zaraz. *2026-11-02:* M7 zrobione — kod stylów odblokowany.
 10. **Kandydat do wydania → beta i zwiastun przed świętami** — zamrożenie modeli (B2), bramki B1–B8, dokumenty.
-11. **Styczeń: kampania testowa „Za garść gambli”** — świat MG (poza repo, obok świata kampanii na tej samej
-   instalacji), testerzy tylko przez przeglądarkę na serwer MG (przekierowany port). Przed pierwszą sesją: HTTPS
-   (hasła i ciasteczka sesji nie idą otwartym tekstem), hasło na każdym koncie, testerzy jako Gracz (nie Zaufany
-   — bez wgrywania plików), wystawiona **tylko** instancja świata testowego (nie kampania, piaskownice, Poligon, port
-   DevTools Chrome ani serwer przeglądu ikon; mechanizm i bramka bezpieczeństwa — plan poza repo, 2026-11-23),
+11. **Styczeń: kampania testowa „Za garść gambli”** — świat MG (poza repo, na osobnym profilu `fvtt`), testerzy
+   tylko przez przeglądarkę. Przed pierwszą sesją: HTTPS (hasła i ciasteczka sesji nie idą otwartym tekstem), hasło
+   na każdym koncie, testerzy jako Gracz (nie Zaufany — bez wgrywania plików); piaskownice, Poligon, port DevTools
+   Chrome i serwer przeglądu ikon nigdy nie są wystawione (mechanizm i bramka bezpieczeństwa — plan poza repo),
    `fvtt` w trybie `runtime` na czas sesji. Znaleziska jako wydania bety bez niszczących
    migracji. Także: pregeni stoją na poziomie 1 (zbudowani kreatorem 2026-11-01, D17); poziomy 2–3 z wyborami
    profesji — MG albo testerzy przy stole (`PLAN_m7_zdolnosci.md` P7). Moduł treści „Za garść gambli” powstaje dopiero po testach bety (plan w repo map, poza tym repo).
