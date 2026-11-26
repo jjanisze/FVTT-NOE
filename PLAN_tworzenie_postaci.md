@@ -1,6 +1,6 @@
 # PLAN — Tworzenie postaci zgodne z NOE (RAW)
 
-> Status: **ZATWIERDZONY KIERUNEK, nic nie wykonane** (2026-11-26). Jedna decyzja otwarta: **plecak** (§7).
+> Status: **ZATWIERDZONY, nic nie wykonane** (2026-11-26). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D, §7).
 > **Priorytet (MG 2026-11-26):** tworzenie postaci idzie **pierwsze**, przed K1–K5 z `PLAN_beta.md` §0, a termin
 > kandydata przesuwa się o tyle, ile trzeba. Powód: tworzenie to pierwsza rzecz, z którą styka się każdy gracz.
 > Postacie będą tworzone seriami na Arenę Poligonu i co najmniej raz na każdą postać w kampanii testowej
@@ -88,6 +88,9 @@ tego planu (poprawka w E1).
 | D15 | **Pregeni Jazdy Próbnej** — przebudowa do RAW (§3.7). |
 | D16 | **Bez blokady karty.** Kreator pilnuje zasad; ręczna edycja Cechy na karcie to świadoma decyzja gracza i nie jest blokowana. Kreator ma zapobiegać pomyłkom z nieuwagi lub niewiedzy (także udawanym), a nie oszustwu. Księga tworzenia pokazuje, co jest legalne (§3.1). |
 | D17 | **Każda pozycja zestawu to przedmiot.** Pozycja z wierszem w rozdziale *Sprzęt* to przedmiot NOE (brakujące dopisujemy do katalogu). Pozycja bez wiersza to przedmiot **WKK „zawsze”** (działa bez Koloru Kobaltu, wpis w `docs/Kobalt.md`) z ceną i wagą domową (§3.4). |
+| D22 | **Plecak: wariant D, plecak-paczka** (§7). Przejście na A zmieniłoby tylko E4b. |
+| D23 | **Postacie kampanii dostają plecak migracją**, niezależnie od wariantu. |
+| D24 | **Slot Plecy to RAI**: doprecyzowanie systemu, którego podręcznik nie opisuje (zasada „wypełniania luk” lalki), bez nowej mechaniki ani zmiany balansu. **Zdjęcie, upuszczenie i podniesienie plecaka kosztuje Akcję**, np. przeciążona postać zrzuca plecak, uciekając przed Megatorem. |
 
 ### Domyślne agenta (MG może zmienić; `PLAN_przeglad.md` §7)
 
@@ -106,12 +109,8 @@ tego planu (poprawka w E1).
 | D19 | Kolory a PW za poziom wchodzą do zakresu, bo start na wyższym poziomie przechodzi przez awanse. |
 | D20 | Wymaganie wieloklasowości i Sztuczek przy awansie sprawdza ta sama ocena wymagań (E3b). |
 | D21 | Hemofilia ma dwa leki: 3 dawki tego, który wybierze gracz. |
-
-### Otwarta
-
-| # | Pytanie |
-|---|---|
-| D22 | **Plecak**: czym jest sam plecak (§7). Od tej decyzji zależy tylko etap E4b. |
+| D25 | Bez noszonego plecaka nowe przedmioty spoza slotów są **„luzem”**: zostają na postaci, liczą się do udźwigu, a lalka pokazuje „Luzem — brak plecaka”. Bez blokady i bez samoczynnego zrzucania na ziemię (duch D16). Po założeniu plecaka trafiają do niego same. |
+| D26 | Wariant D dotyczy postaci (`character`: BG i ludzcy towarzysze). BN z Bestiariusza, pojazdy i drony bez zmian. |
 
 ---
 
@@ -184,7 +183,7 @@ lądują na czacie, więc działa Dice So Nice, a MG widzi wyniki. Te same tabel
 
 Przycisk banera „Ta postać nie ma jeszcze klasy” zmienia się na **[Stwórz postać]**; postać w trakcie ma pigułki
 kroków w nagłówku. Okno dotyczy postaci bez klasy albo otwartych przez MG. Postaci kampanii i person Poligonu nie
-ruszamy: bez migracji i bez przeliczania (wyjątek: pregeni, §3.7).
+ruszamy: bez przeliczania Cech ani kroków tworzenia. Wyjątki: pregeni (§3.7) i plecak dla każdej postaci (D23, §7.2).
 
 ### 3.6. Arena i serie (D18)
 
@@ -255,7 +254,7 @@ i zrzutem w hand-offie.
 ### E4 — Sprzęt początkowy (≈1,5)
 
 - Plecak klasy, przedmioty z wyboru, (A) albo (B); sklep z budżetem; Nówka sztuka; reszta → amunicja (§3.4).
-- **E4b — plecak** według D22 (§7): od ≈ 0 do ≈ 2 sesji, zależnie od wariantu.
+- **E4b — plecak-paczka** (D22–D26, §7.2) i migracja postaci kampanii (≈ 2).
 
 ### E5 — Wygląd, wiek, choroba, fobia (≈1)
 
@@ -286,7 +285,7 @@ i zrzutem w hand-offie.
   IMPLEMENTATION.md, `npm run build:review`.
 - Pregeni (§3.7): propozycja Cech → zatwierdzenie MG → kopia zapasowa → przebudowa.
 
-**Razem ≈ 10–12 sesji** (plus E4b). Rdzeń zgłoszony przez MG to E0–E2, E5 i E6. Przy D0 = „pierwsze” wszystko to idzie
+**Razem ≈ 12–14 sesji** (z E4b). Rdzeń zgłoszony przez MG to E0–E2, E5 i E6. Przy D0 = „pierwsze” wszystko to idzie
 przed K1.
 
 ---
@@ -309,11 +308,12 @@ przed K1.
 
 - Mechanika pozostałych zdolności Pochodzenia: ciąg dalszy PLAN_m7.
 - Juki, Znajomi (karta s. 3): biografia i schowek pojazdu.
-- Pełne pojemniki (juki, skrzynie, schowek): ewentualny osobny plan, jeśli D22 nie wybierze wariantu A (§7).
+- Pełne pojemniki (juki, skrzynie, torby w plecaku): osobny plan, gdy będą potrzebne; wariant D przechodzi wtedy w A
+  (§7.1).
 
 ---
 
-## 7. Plecak — możliwe rozwiązania (D22, do decyzji MG)
+## 7. Plecak — możliwe rozwiązania (D22: wybrany D)
 
 **Co już mamy.** Oporządzenie (lalka, RAI) zna implicytny plecak: wszystko, co nie jest w ręce, na pasie, w
 pochwie, w kaburze ani noszone, jest „w plecaku”, a wyjęcie stamtąd kosztuje akcję (s. 54; `actors/doll-model.mjs`).
@@ -345,7 +345,49 @@ zostaje tylko to, co jest w slotach i na pasie. Sprzedaż plecaka zabiera to, co
 płaska jak dziś. Paczka na Kafelku już istnieje. Jeśli juki albo skrzynie będą kiedyś potrzebować struktury,
 D przechodzi w A bez wyrzucania pracy (slot Plecy, paczka, potwierdzenia zostają).
 
-**Pytania do D22, jeśli MG wybierze D:**
-1. Postacie kampanii bez plecaka: dostają „Plecak” migracją (zapis w świecie kampanii, kopia zapasowa, zgoda MG)
-   czy zostają przy C do pierwszej zmiany?
-2. Rozszerzenie lalki o slot Plecy to dopowiedzenie RAI („wypełnianie luk” autora jak przy reszcie lalki), czy WKK?
+### 7.1. A a D: czym naprawdę się różnią
+
+Różnica dotyczy tylko tego, **gdzie zapisane jest „ten przedmiot jest w plecaku”**.
+
+- **A:** każdy przedmiot ma zapisane, w którym jest pojemniku (`system.container`). Pojemników może być wiele
+  (plecak, torba medyczna, skrzynka, juki), mogą być jeden w drugim, a przedmiot może też leżeć poza wszystkimi.
+- **D:** na przedmiotach nic nie jest zapisane. Obowiązuje jedna reguła: **co nie jest na lalce, jest w noszonym
+  plecaku**. Jeden plecak naraz, bez toreb w środku i bez innej struktury.
+
+| Sytuacja | A | D |
+|---|---|---|
+| Przeciążony, ucieka przed Megatorem: zrzuca plecak (Akcja), później go podnosi | ✅ | ✅ to samo |
+| Ktoś podnosi albo kradnie zrzucony plecak i ma jego zawartość | ✅ | ✅ to samo |
+| Sprzedaż plecaka | ✅ pusty albo z zawartością | ✅ z zawartością albo „najpierw wyjmij” |
+| Zakładka Ekwipunek | plecak jako kafelek, zawartość w osobnym oknie (chyba że zbudujemy własną listę) | bez zmian, jak dziś |
+| Trzy medpaki w torebce, torebka do Iris | ✅ | ❌ daje się trzy medpaki, jak dziś |
+| Drugi plecak z łupem dla kolegi, bez twoich rzeczy | ✅ | ❌ drugi plecak to pusty przedmiot |
+| Juki, skrzynie, schowki z zawartością | to fundament pod nie | wymaga przejścia na A |
+| Migracja postaci kampanii | plecak plus przepięcie każdego przedmiotu spoza slotów | jeden przedmiot w slocie Plecy, nic się nie przesuwa |
+| Ryzyko w istniejącym kodzie | każde nasze przenoszenie musi znać zagnieżdżenie | wyszukiwania i udźwig bez zmian |
+
+D to więc A bez „toreb w torbach”. Wszystko, co przy stole robi się z plecakiem, działa tak samo; gracz nie może
+tylko poukładać rzeczy w osobne pojemniki. Gdy przyjdą juki albo skrzynie, D przechodzi w A: slot Plecy, paczka na
+ziemi i potwierdzenia sprzedaży zostają, a dochodzi zapis `system.container`.
+
+### 7.2. Wariant D — specyfikacja (E4b)
+
+- **Przedmiot „Plecak”**: sam worek nie ma wiersza w *Sprzęcie*, więc to WKK „zawsze” (D17) z wagą i ceną domową.
+  Zestawy klas zostają nazwami zestawów (turysty, oszusta…), a plecak z zestawu trafia od razu na Plecy.
+- **Slot Plecy** (`SLOT_GROUPS.back`, 1 miejsce, noszony) i rodzina przedmiotów `backpack`. Wpis RAI w
+  `scripts/wkk/README.md`, w wierszu Lalki (D24), oraz komentarz w kodzie.
+- **Koszt**: założenie, zdjęcie, upuszczenie i podniesienie plecaka to 1 Akcja (D24). Tabela kosztów lalki pokazuje
+  koszt, ale go nie liczy ani nie blokuje (D7 lalki). Mimowolna utrata (np. Wytrącenie) — bez kosztu, jak dziś.
+- **Zrzucenie** = jedna paczka na Kafelku (rozszerzenie dzisiejszej paczki broń + magazynek): plecak i wszystko
+  „w plecaku”, z linią na czacie („Kluczyk zrzuca plecak”). Z postacią zostaje to, co na lalce; udźwig spada sam.
+- **Podniesienie**: kto podnosi, dostaje plecak z zawartością. Jeśli już nosi plecak, zawartość idzie do jego
+  plecaka, a podniesiony plecak staje się zwykłym przedmiotem w środku. Jeśli nie nosi, podniesiony plecak trafia na
+  Plecy.
+- **Sprzedaż, wymiana, oddanie** (`postoj/wymiana.mjs`, handlarz): noszony plecak pyta „Plecak z zawartością
+  (N przedmiotów)” → [Razem] albo [Najpierw wyjmij: zawartość na ziemię]. Nienoszony plecak to zwykły przedmiot.
+- **Bez plecaka**: przedmioty „luzem” (D25); po założeniu plecaka trafiają do niego same.
+- **Migracja (D23)**: każda postać kampanii (BG i ludzcy towarzysze, `character`) dostaje „Plecak” na Plecy, bez
+  przesuwania przedmiotów. Najpierw przebieg próbny z liczbami, potem kopia zapasowa świata i uruchomienie za zgodą
+  MG. Pregeni dostają plecak przy przebudowie (§3.7), persony Poligonu przy ponownym zasianiu na polecenie MG.
+- **Testy**: Quench (koszt, paczka, podniesienie przy noszonym i bez noszonego plecaka, luzem, migracja idempotentna);
+  e2e: zrzucenie i podniesienie w walce, sprzedaż z zawartością; sonda Poligonu `plecak` na Arenie.

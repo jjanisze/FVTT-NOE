@@ -34,7 +34,7 @@ repo (vault MG).
 
 **Decyzja MG 2026-11-26:** tworzenie postaci zgodne z NOE (**K11**, [PLAN_tworzenie_postaci.md](PLAN_tworzenie_postaci.md))
 idzie **pierwsze**, przed K1–K5: to pierwsza rzecz, której dotyka każdy gracz, a postacie będą tworzone seriami na Arenę
-i dla testerów „Za garść gambli”. Termin kandydata przesuwa się o czas K11 (≈ 10–12 sesji agenta).
+i dla testerów „Za garść gambli”. Termin kandydata przesuwa się o czas K11 (≈ 12–14 sesji agenta).
 
 **Stan 2026-11-22:** M8 zamknięte (E0–E9, macierz odbioru 42/46 automatycznie, 4 częściowo — reszta na Poligonie
 `ruch`), w `master`. M9: E0–E2 i wycinek E3 zrobione, E4–E6 przed nami. Quench 1663/1663 w czystej piaskownicy.
@@ -55,7 +55,7 @@ Kroki 1–9 dawnej kolejności — §0.8 (historia).
 | K8 | **Zwiastun** — sceny Poligonu pod ujęcia z konspektu (vault kampanii), zdjęcia po K3 | MG + agent | — |
 | K9 | **Styczeń** — świat „Za garść gambli” na **osobnym profilu `fvtt`** (własna instancja i dane, bez świata kampanii), HTTPS, hasło na każdym koncie, testerzy jako Gracz i tylko przeglądarką, `fvtt` w trybie `runtime` na czas sesji, jedna próbna sesja z jednym testerem (§0.8 krok 11). Mechanizm ekspozycji, plan i bramka bezpieczeństwa poza repo (vault MG); jego etap serwera — **przed styczniem** | MG + agent | — |
 | K10 | **Strona fanowska** — pełna strona startuje razem ze zwiastunem (≈ dzień bety); termin własny MG, bety nie blokuje. Plan poza repo (vault MG). README modułu linkuje do strony dopiero po jej uruchomieniu | MG + agent | — |
-| K11 | **Tworzenie postaci zgodne z NOE** — [PLAN_tworzenie_postaci.md](PLAN_tworzenie_postaci.md) E0–E7: okno „Tworzenie postaci” (Klasa, Cechy, Pochodzenie, Sztuczka albo gamble, Sprzęt, wygląd i wiek, choroba i fobia, podsumowanie), limit 18 przy tworzeniu, narzędzie MG „Nowa postać” z poziomem startowym, losowa postać na Arenę, pregeni przebudowani do RAW. **Pierwsze, przed K1–K5 (MG 2026-11-26).** Otwarte: plecak (D22, §7 planu) | agent → MG | B3, B4, B6 |
+| K11 | **Tworzenie postaci zgodne z NOE** — [PLAN_tworzenie_postaci.md](PLAN_tworzenie_postaci.md) E0–E7: okno „Tworzenie postaci” (Klasa, Cechy, Pochodzenie, Sztuczka albo gamble, Sprzęt, wygląd i wiek, choroba i fobia, podsumowanie), limit 18 przy tworzeniu, narzędzie MG „Nowa postać” z poziomem startowym, losowa postać na Arenę, pregeni przebudowani do RAW. **Pierwsze, przed K1–K5 (MG 2026-11-26).** Plecak jako paczka w slocie Plecy (RAI), migracja postaci kampanii (D22–D24) | agent → MG | B3, B4, B6 |
 
 Przegląd ludzki — fala A (`PLAN_przeglad.md` §4: tworzenie postaci, walka, handel i postój, wygląd gracza) — biegnie
 obok K1–K7 w budżecie MG poniżej 5 h tygodniowo.
