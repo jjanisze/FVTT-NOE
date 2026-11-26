@@ -4,6 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import http from "node:http";
+import net from "node:net";
 import { createHub } from "./server.mjs";
 import { createReportStore, summarizeReport } from "./reports.mjs";
 import { inside, permittedAsset } from "./files.mjs";
@@ -30,6 +31,12 @@ async function fixture(t, options = {}) {
   const cfg = { installDir: path.join(dir, "install") };
   for (const name of ["campaign", "poligon", "sandbox", "release"]) { cfg[name] = { dataPath: path.join(dir, name), world: name === "campaign" ? "campaign-world" : name }; write(cfg[name].dataPath, "Config/options.json", { port: 12345, routePrefix: "fixture" }); }
   const registry = write(dir, "private/registry.json", { roots: { vault: "../vault" }, entries: [{ id: "private-preview", label: "Zażółć gęślą", root: "vault", path: "previews/hello space.html", kind: "gallery", group: "Private" }, { id: "private-doc", label: "Guide", root: "vault", path: "notes/guide.md", kind: "document" }] });
+  if (options.extraTabs) {
+    const source = new URL("../icons/review/server.mjs", import.meta.url).href;
+    write(dir, "private/factory.mjs", `import { createReviewServer } from ${JSON.stringify(source)};\nexport function createPrivateGraphicsReview({ shell, ...options }) { return createReviewServer({ ...options, shell: { ...shell, extraTabs: ${JSON.stringify(options.extraTabs)} } }); }\n`);
+    const data = JSON.parse(fs.readFileSync(registry, "utf8")); data.graphicsFactory = "./factory.mjs";
+    fs.writeFileSync(registry, JSON.stringify(data));
+  }
   write(dir, "vault/previews/hello space.html", "<!doctype html><title>Fixture</title>"); write(dir, "vault/notes/guide.md", "# Guide Ł"); write(dir, "vault/private.json", { secret: "not served" });
   write(root, "dev/visual/m9-components/index.html", "<title>Components</title>"); write(root, "icons/a.svg", "<svg/>"); write(root, "package.json", { private: true });
   write(root, "logs/e2e/2026-11-17T08-00-00/report.json", { run: "new", startedAt: "2026-11-17T08:00:00Z", finishedAt: "2026-11-17T08:01:00Z", ok: false, suites: [{ name: "boot", ok: false, consoleErrors: { gm: ["Fixture error"] }, screenshots: ["logs/e2e/2026-11-17T08-00-00/view.jpg", "../../private.json"] }] });
@@ -52,9 +59,31 @@ test("offline overview, curated Unicode destinations, saved reports and static a
   assert.equal(overview.chrome.up, false); assert.equal(overview.profiles.campaign.reachable, false); assert.deepEqual(f.calls, []);
   assert.ok(overview.destinations.some(d => d.label === "Zażółć gęślą" && d.available));
   const entry = overview.destinations.find(d => d.id === "private-preview"); assert.equal((await fetch(f.base + entry.href)).status, 200);
-  assert.match(await (await fetch(f.base + "/")).text(), /Project desk/);
+  assert.match(await (await fetch(f.base + "/")).text(), /Pulpit projektu/);
   assert.equal((await fetch(f.base + "/modules/neuroshima-2026-overrides/icons/a.svg")).status, 200);
   assert.equal(overview.latest.e2e.state, "failed"); assert.ok(overview.latest.findings);
+});
+
+test("shell connects desk and graphics, with live in-process status and no cross-origin API", async t => {
+  const f = await fixture(t, { extraTabs: [["/extra/", "Dodatkowy przegląd"]] });
+  const before = await (await fetch(f.base + "/_shell/context.json")).json();
+  assert.equal(before.self, "hub"); assert.equal(before.hubUrl, f.base + "/"); assert.equal(before.graphicsUrl, null);
+  assert.ok(before.tabs.some(tab => tab.action === "graphics-start"));
+  assert.equal(before.status.poligon.active, true); assert.equal(before.status.chrome.up, true);
+  const job = await f.finish(await f.post("graphics-start"));
+  assert.equal(job.state, "passed");
+  const graphics = await (await fetch(new URL("/_shell/context.json", job.result.href))).json();
+  assert.equal(graphics.hubUrl, f.base + "/"); assert.equal(graphics.self, "graphics");
+  assert.equal(graphics.status.poligon.world, "poligon");
+  assert.ok(graphics.tabs.some(tab => tab.label === "Przegląd" && tab.href === f.base + "/review"));
+  assert.ok(graphics.tabs.some(tab => tab.href === new URL("/creatures/", job.result.href).href));
+  const after = await (await fetch(f.base + "/_shell/context.json")).json();
+  assert.equal(after.graphicsUrl, job.result.href); assert.ok(after.tabs.every(tab => !tab.action));
+  assert.ok(after.tabs.some(tab => tab.label === "Dodatkowy przegląd" && tab.href === new URL("/extra/", job.result.href).href), "the hub also adopts private factory tabs");
+  f.services.chrome.up = false; f.services.poligon.active = false; await f.hub.overview(true);
+  const refreshed = await (await fetch(new URL("/_shell/context.json", job.result.href))).json();
+  assert.equal(refreshed.status.chrome.up, false); assert.equal(refreshed.status.poligon.active, false);
+  assert.deepEqual(f.calls, [], "navigation starts neither Foundry nor Chrome");
 });
 
 test("mutations reject wrong origin, token, host and unrestricted command arguments", async t => {
@@ -69,6 +98,20 @@ test("mutations reject wrong origin, token, host and unrestricted command argume
   assert.equal((await f.post("poligon-open", { seat: "Gamemaster; anything" })).status, 400);
   assert.equal((await fetch(f.base + "/api/jobs", { method: "POST", headers: { origin: f.base, "x-hub-token": f.token, "content-type": "application/json" }, body: "null" })).status, 400);
   assert.deepEqual(f.calls, []);
+});
+
+test("an idle hub closes incomplete HTTP requests when stopped without launching an operation", async t => {
+  const f = await fixture(t), address = f.hub.server.address();
+  const socket = net.createConnection({ host: "127.0.0.1", port: address.port });
+  socket.on("error", () => {});
+  await new Promise(resolve => socket.once("connect", resolve));
+  socket.write(`POST /api/jobs HTTP/1.1\r\nHost: 127.0.0.1:${address.port}\r\nOrigin: ${f.base}\r\nX-Hub-Token: ${f.token}\r\nContent-Type: application/json\r\nContent-Length: 1000\r\n\r\n{`);
+  await new Promise(resolve => setTimeout(resolve, 20));
+  let timer;
+  try {
+    await Promise.race([f.hub.close(), new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("Hub shutdown held by an incomplete request")), 1500); })]);
+    assert.equal(f.hub.jobs.busy(), false); assert.deepEqual(f.calls, []);
+  } finally { clearTimeout(timer); socket.destroy(); }
 });
 
 test("gallery grants cannot be escaped by traversal, encoded separators or junctions", async t => {
@@ -127,6 +170,37 @@ test("normal Poligon opens isolated seats through login and starting a player se
   f.services.poligon = { reachable: false, active: false };
   await f.finish(await f.post("poligon-open", { seat: "Gracz 1" }));
   assert.deepEqual(f.calls[1], ["poligon:start", "--profile=poligon", "--no-gm", "--seats=Gracz 1"]);
+});
+
+test("a probe's station opens through poligon:go; a stopped Poligon is started first and a failed start stops there", async t => {
+  const f = await fixture(t, { run: async args => (args[0] === "poligon:start" && f?.failStart ? { exitCode: 2, result: { ok: false, code: "refused-humans" } } : { exitCode: 0, result: { ok: true } }) });
+  const job = await f.finish(await f.post("poligon-go", { station: "kreator" }));
+  assert.equal(job.state, "passed");
+  assert.deepEqual(f.calls, [["poligon:go", "kreator", "--profile=poligon", "--panel", "--front"]]);
+  f.services.poligon = { reachable: false, active: false };
+  const rebuilt = await f.finish(await f.post("poligon-go", { station: "arena", rebuild: true }));
+  assert.equal(rebuilt.result.startedPoligon, true);
+  assert.deepEqual(f.calls.slice(1), [["poligon:start", "--profile=poligon"], ["poligon:go", "arena", "--profile=poligon", "--panel", "--front", "--rebuild"]]);
+  f.failStart = true;
+  const refused = await f.finish(await f.post("poligon-go", { station: "bazar" }));
+  assert.equal(refused.state, "refused");
+  assert.deepEqual(f.calls.slice(3), [["poligon:start", "--profile=poligon"]], "the refused start was tried, and no go followed it");
+});
+
+test("poligon-go takes a station id and nothing else, and respects chrome, the clone and runtime mode", async t => {
+  const f = await fixture(t);
+  for (const bad of [{}, { station: "kreator; calc" }, { station: "../x" }, { station: "Kreator" }, { station: "kreator", extra: 1 }, { station: "kreator", rebuild: "yes" }]) {
+    assert.equal((await f.post("poligon-go", bad)).status, 400, JSON.stringify(bad));
+  }
+  assert.deepEqual(f.calls, []);
+  f.services.poligon = { reachable: true, active: true, world: "campaign-world" };
+  const clone = await f.finish(await f.post("poligon-go", { station: "kreator" }));
+  assert.equal(clone.state, "failed"); assert.match(clone.result.hint, /Poligon/); assert.deepEqual(f.calls, []);
+  f.services.poligon = { reachable: true, active: true, world: "poligon" }; f.services.chrome.up = false;
+  assert.equal((await f.finish(await f.post("poligon-go", { station: "kreator" }))).state, "failed");
+  f.services.chrome.up = true; f.guardState.mode.mode = "runtime";
+  assert.equal((await f.finish(await f.post("poligon-go", { station: "kreator" }))).state, "refused");
+  assert.deepEqual(f.calls, [], "none of the refusals ran a command");
 });
 
 test("clone switches require explicit intent and preserve CLI human guards without force", async t => {

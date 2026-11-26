@@ -31,7 +31,7 @@
 <article><h2>Syrena — opcjonalna</h2><p>Sucha amerykańska syrena mechaniczna: szczyt i opadające wycie.</p>
 <audio controls preload="none"><source src="syrena.ogg" type="audio/ogg"></audio>
 <p class="measure">5 s · peak -13.1 dB · RMS -23 dB</p>
-<p class="source">CC0 · <a href="https://freesound.org/people/craigsmith/sounds/479899/" target="_blank" rel="noopener">R18-43-Siren Recorded in Studio.wav</a> — craigsmith</p></article></main><script type="module" src="/navigation.mjs"></script><script>
+<p class="source">CC0 · <a href="https://freesound.org/people/craigsmith/sounds/479899/" target="_blank" rel="noopener">R18-43-Siren Recorded in Studio.wav</a> — craigsmith</p></article></main><script>
 const tracks=[...document.querySelectorAll('audio')],volume=document.querySelector('#volume');
 function update(){tracks.forEach(a=>a.volume=Number(volume.value))}volume.addEventListener('input',update);update();
 tracks.forEach(a=>a.addEventListener('play',()=>tracks.forEach(other=>{if(other!==a)other.pause()})));

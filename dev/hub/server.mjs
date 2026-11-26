@@ -14,6 +14,8 @@ import { loadRegistry, destinations, assetUrl, permittedAsset, inside, sendFile,
 import { createReportStore } from "./reports.mjs";
 import { createJobs, runCli } from "./jobs.mjs";
 import { createReview } from "./review.mjs";
+import { guardRequest } from "../shell/kit.mjs";
+import { serveShell } from "../shell/http.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = path.resolve(HERE, "../..");
@@ -52,7 +54,7 @@ export async function createHub({ moduleRoot = DEFAULT_ROOT, registryFile, confi
       entries = destinations(registry);
       const reportList = reports.list();
       return cachedOverview = {
-        title: registry.title ?? "Neuroshima · Project", subtitle: registry.subtitle ?? "Campaign, workshop and development",
+        title: registry.title ?? "Neuroshima · Pulpit projektu", subtitle: registry.subtitle ?? "Kampania, Poligon i pracownia",
         at: new Date().toISOString(), ...guardState, profiles, chrome: { up: chrome },
         graphics: graphics ? { available: true, href: graphics.url } : { available: false },
         diagnostics: diagnostic, revision, destinations: entries,
@@ -68,10 +70,11 @@ export async function createHub({ moduleRoot = DEFAULT_ROOT, registryFile, confi
     if (graphicsPromise) return graphicsPromise;
     graphicsPromise = (async () => {
       let listener;
+      const shell = { self: "graphics", hubUrl: `http://127.0.0.1:${server.address().port}/`, status: shellStatus };
       if (registry.graphicsFactory) {
         const factory = await import(pathToFileURL(registry.graphicsFactory));
-        listener = await factory.createPrivateGraphicsReview({ moduleRoot, workspaceRoot: path.dirname(registry.graphicsFactory) });
-      } else listener = createReviewServer({ moduleRoot });
+        listener = await factory.createPrivateGraphicsReview({ moduleRoot, workspaceRoot: path.dirname(registry.graphicsFactory), shell });
+      } else listener = createReviewServer({ moduleRoot, shell });
       await listenOnSafePort(listener, "127.0.0.1");
       graphics = { server: listener, url: `http://127.0.0.1:${listener.address().port}/` };
       overviewAt = 0;
@@ -106,6 +109,22 @@ export async function createHub({ moduleRoot = DEFAULT_ROOT, registryFile, confi
       const outcome = await run(["poligon:findings", "--profile=poligon", "--open", "--md"]);
       reports.list(true); overviewAt = 0; return outcome;
     }
+    if (action === "poligon-go") {
+      // A probe's station on screen (review page): start the Poligon first when it is down, then the panel's [Idź].
+      const p = fresh.profiles.poligon;
+      if (p.active && p.world !== "poligon") throw Object.assign(fail("The Poligon server is running the campaign clone."), { hint: "Przełącz z pulpitu na Poligon (Otwórz rolę), potem ponów." });
+      checkMode(state().mode, "poligon:go", { profile: "poligon" });
+      let started = null;
+      if (!p.active) {
+        checkMode(state().mode, "poligon:start", { profile: "poligon" });
+        started = await run(["poligon:start", "--profile=poligon"]);
+        overviewAt = 0;
+        if (started.exitCode !== 0 || started.result.ok === false) return started;
+      }
+      const outcome = await run(["poligon:go", params.station, "--profile=poligon", "--panel", "--front", ...(params.rebuild ? ["--rebuild"] : [])]);
+      overviewAt = 0;
+      return started ? { ...outcome, result: { ...outcome.result, startedPoligon: true } } : outcome;
+    }
     const seat = params.seat ?? "Gamemaster", p = fresh.profiles.poligon;
     if (p.active && p.world !== "poligon" && !params.switchWorld) throw Object.assign(fail("The Poligon server is running the campaign clone."), { hint: "Choose “Switch to Poligon” explicitly to return to the normal testing world." });
     const args = p.active && p.world === "poligon" ? ["login", "--profile=poligon", `--user=${seat}`] : ["poligon:start", "--profile=poligon", ...(seat === "Gamemaster" ? [] : ["--no-gm", `--seats=${seat}`])];
@@ -116,19 +135,18 @@ export async function createHub({ moduleRoot = DEFAULT_ROOT, registryFile, confi
   const previousDoctor = jobs.list().find(job => job.action === "doctor" && job.finishedAt && job.result);
   if (previousDoctor) diagnostic = { at: previousDoctor.finishedAt, exitCode: previousDoctor.exitCode, data: previousDoctor.result };
 
-  function checkHost(req) {
-    const expected = `127.0.0.1:${req.socket.localPort}`;
-    if (req.headers.host !== expected && req.headers.host !== `localhost:${req.socket.localPort}`) throw fail("Invalid host", 403);
-    const origin = req.headers.origin;
-    if ((origin && origin !== `http://${req.headers.host}`) || req.headers["sec-fetch-site"] === "cross-site") throw fail("Invalid request origin", 403);
+  async function shellStatus() {
+    const o = await overview();
+    return { mode: o.mode, freeze: o.freeze, campaign: o.profiles.campaign, poligon: o.profiles.poligon, chrome: o.chrome, revision: o.revision };
   }
 
   const server = http.createServer(async (req, res) => {
     try {
-      checkHost(req);
+      guardRequest(req);
       res.setHeader("x-frame-options", "DENY"); res.setHeader("referrer-policy", "no-referrer");
       const url = new URL(req.url, `http://${req.headers.host}`);
       let route; try { route = decodeURIComponent(url.pathname); } catch { throw fail("Invalid URL encoding"); }
+      if (await serveShell(req, res, { self: "hub", status: shellStatus, graphicsUrl: () => graphics?.url, extraTabs: graphics?.server.shell?.extraTabs })) return;
       if (req.method === "POST") {
         if (req.headers.origin !== `http://${req.headers.host}` || req.headers["x-hub-token"] !== token) throw fail("Invalid action token or origin", 403);
         const payload = await bodyJson(req);
@@ -175,5 +193,12 @@ export async function createHub({ moduleRoot = DEFAULT_ROOT, registryFile, confi
     } catch (error) { if (!res.headersSent) json(res, error.status ?? 500, { error: error.message }); else res.destroy(); }
   });
   server.requestTimeout = 15_000;
-  return { server, jobs, reports, overview, async close() { if (jobs.busy()) throw fail("An operation is running; wait before closing the hub.", 409); await Promise.all([gitFinished, ...[server, graphics?.server].filter(s => s?.listening).map(s => new Promise(resolve => s.close(resolve)))]); } };
+  return { server, jobs, reports, overview, async close() {
+    if (jobs.busy()) throw fail("An operation is running; wait before closing the hub.", 409);
+    await Promise.all([gitFinished, ...[server, graphics?.server].filter(Boolean).map(s => new Promise(resolve => {
+      s.close(resolve);
+      // Browser keep-alives and incomplete requests must not leave a stopped desk half alive.
+      s.closeAllConnections();
+    }))]);
+  } };
 }

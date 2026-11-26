@@ -108,7 +108,6 @@ figcaption{font:11px ui-monospace,monospace;color:${theme.muted};margin-top:4px}
 .tools label{display:grid;gap:4px}.tools select,.tools input{font:inherit;padding:7px;background:${theme.panel};color:${theme.foreground};border:1px solid ${theme.divider};border-radius:3px}.card[hidden]{display:none}
 </style>
 <main>
-<nav class="asset-tabs" aria-label="Asset tools"></nav>
 <h1>NOE · podgląd wykończeń</h1>
 <p>Profil <code>${esc(profile.id)}</code>, zatwierdzony ${esc(profile.approvedOn)}. Strona offline z <code>npm run build:finish -- --preview</code>.
 Ikony to rzeczywiste piksele eksportu (128 / 256 px), pomniejszane przez przeglądarkę do 64 / 44 / 32 / 24 / 16 CSS px — tak, jak zrobi to Foundry.
@@ -129,7 +128,6 @@ ${signList}
 const family=document.querySelector('#family'),search=document.querySelector('#search'),cards=[...document.querySelectorAll('.card')];
 function filter(){const query=search.value.toLocaleLowerCase('pl');let shown=0;for(const card of cards){card.hidden=Boolean((family.value&&card.dataset.family!==family.value)||(query&&!card.dataset.search.toLocaleLowerCase('pl').includes(query)));if(!card.hidden)shown++;}document.querySelector('#count').textContent=shown+' / '+cards.length+' tematów';const params=new URLSearchParams();if(family.value)params.set('family',family.value);if(query)params.set('q',search.value);history.replaceState(null,'',location.pathname+(params.size?'?'+params:''));}
 const params=new URLSearchParams(location.search);family.value=params.get('family')??'';search.value=params.get('q')??'';family.addEventListener('change',filter);search.addEventListener('input',filter);filter();
-if(location.pathname==='/m9-finishes.html')import('/navigation.mjs');
 </script></html>
 `;
   const file = path.join(dir, "index.html");

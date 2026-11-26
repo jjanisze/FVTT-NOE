@@ -49,7 +49,9 @@ export function createReview({ moduleRoot, dir = DEFAULT_DIR, noeRoot = () => pr
     }
     if (kind === "proba") {
       probes ??= await probeItems({ root: moduleRoot });
-      return { format: "text", text: probes.find(p => p.id === item.id)?.text ?? "" };
+      const probe = probes.find(p => p.id === item.id);
+      // A probe is a script to perform in the Poligon, not a record to compare: the card says where and how.
+      return { format: "proba", station: probe?.station ?? null, stationName: probe?.stationName ?? null, title: item.title, how: probe?.how ?? "", group: item.ref, layer: item.layer };
     }
     const list = await TEXT_SOURCES[kind]?.({ root: moduleRoot }) ?? [];
     return { format: "text", text: list.find(p => p.id === item.id)?.text ?? "" };

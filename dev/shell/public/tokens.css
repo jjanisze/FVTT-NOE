@@ -1,0 +1,2 @@
+@font-face{font-family:DeskMono;src:url('/_shell/roboto-mono.woff2') format('woff2');font-display:swap}
+:root,:host{--ds-bg:#15191c;--ds-panel:#1c2125;--ds-line:#465257;--ds-text:#edf0ea;--ds-muted:#a4afaf;--ds-mint:#a6cbb7;--ds-gold:#cfb586;--ds-red:#efa99d;--ds-mono:DeskMono,'Cascadia Code',Consolas,monospace;--ds-sans:'Segoe UI',system-ui,sans-serif}

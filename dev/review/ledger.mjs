@@ -13,6 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { LEDGER_FIELDS, LINK_RE, SKIP_REASONS, STORED, validId } from "./model.mjs";
+import { withFileLock as withLock, writeTextAtomic as writeAtomic } from "../shell/kit.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_DIR = HERE;
@@ -32,11 +33,6 @@ const readJson = (file, fallback) => {
 /** Keys sorted, two-space indent, trailing newline, LF — a stable diff. */
 const sortedJson = value => JSON.stringify(value, (key, v) => v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)) : v, 2) + "\n";
 
-function writeAtomic(file, text) {
-  const tmp = `${file}.${process.pid}.tmp`;
-  fs.writeFileSync(tmp, text);
-  fs.renameSync(tmp, file);
-}
 
 export function readItems(dir = DEFAULT_DIR) {
   return readJson(files(dir).items, { version: 1, items: [] });
@@ -65,22 +61,6 @@ export function checkEntry(id, entry) {
   if (entry.ref !== undefined && !LINK_RE.test(entry.ref)) throw new Error(`ledger ${id}: ref must be a short link, not prose`);
 }
 
-async function withLock(lock, run, { timeoutMs = 8000, staleMs = 15000 } = {}) {
-  const started = Date.now();
-  for (;;) {
-    try { fs.closeSync(fs.openSync(lock, "wx")); break; }
-    catch (error) {
-      if (error.code !== "EEXIST") throw error;
-      let age = 0;
-      try { age = Date.now() - fs.statSync(lock).mtimeMs; } catch { continue; }
-      if (age > staleMs) { try { fs.unlinkSync(lock); } catch { /* another process took it */ } continue; }
-      if (Date.now() - started > timeoutMs) throw new Error("ledger is locked by another writer; try again");
-      await new Promise(resolve => setTimeout(resolve, 40));
-    }
-  }
-  try { return await run(); }
-  finally { try { fs.unlinkSync(lock); } catch { /* already gone */ } }
-}
 
 /**
  * `change({ ledger, notes, items })` edits the two maps in place; both files are rewritten if they differ.

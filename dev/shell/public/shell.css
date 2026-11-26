@@ -1,0 +1,4 @@
+/* Small shared desk/review rules. Page bodies keep their own layout and controls. */
+:root{color-scheme:dark;--bg:var(--ds-bg);--panel:var(--ds-panel);--line:var(--ds-line);--text:var(--ds-text);--muted:var(--ds-muted);--mint:var(--ds-mint);--gold:var(--ds-gold);--red:var(--ds-red);--mono:var(--ds-mono);--sans:var(--ds-sans)}
+neuro-shell{flex:none;min-width:0}
+:focus-visible{outline:2px solid var(--ds-mint);outline-offset:3px}

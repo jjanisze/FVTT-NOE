@@ -131,7 +131,10 @@ zobaczy gracz (opis, liczby, aktywności, efekty, plakietka pokrycia), po prawej
 przyciski ✅ ok · ❌ do poprawy · ❓ pytanie→autor · ❓ pytanie→MG · ⏭ pomiń (powód z listy) z krótką notatką lokalną;
 klawiatura: 1 ok, 2 do poprawy, 3 pytanie→autor, 4 pytanie→MG, 5 pomiń, strzałki — następny/poprzedni. Na początku
 sesji hub pokazuje listę `pytanie→MG` z poprzedniej sesji (P-D17). Dla prób
-— skrót do panelu Poligonu zamiast duplikowania werdyktu. Hub zostaje narzędziem deweloperskim: poza `module.zip`.
+— skrót do panelu Poligonu zamiast duplikowania werdyktu. **Zrobione 2026-11-25:** karta próby pokazuje stanowisko i „Jak”,
+przycisk **▶ Otwórz stanowisko** (klawisz G) uruchamia zadanie `poligon-go` (Poligon startuje sam, gdy stoi, potem
+`fvtt poligon:go <stanowisko> --panel --front`); werdykt próby daje się w panelu Poligonu albo tu, a `review:sync` je łączy.
+Hub zostaje narzędziem deweloperskim: poza `module.zip`.
 
 ### 3.7. Raport
 

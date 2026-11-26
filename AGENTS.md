@@ -14,6 +14,8 @@ check for a `HANDOFF_*.md` before starting module work.
 npm run fvtt -- doctor        # Foundry + Chrome up? who is logged in? mode? anything held or broken?
 ```
 
+Local project desk and shared review navigation: `npm run fvtt -- hub` (set `hub.registry` in the private local configuration to reuse the desktop shortcut); [dev/shell/README.md](dev/shell/README.md).
+
 `fvtt` ([dev/agent/README.md](dev/agent/README.md)) is how agents drive Foundry — not hand-written
 CDP snippets, not process kills, not asking the GM to close Foundry:
 
@@ -26,7 +28,7 @@ CDP snippets, not process kills, not asking the GM to close Foundry:
 | Run the Quench batches (layers 1–5) | `npm run fvtt -- quench [--filter=…]` |
 | GM + players, real combat, clicks — in a throwaway world | `npm run fvtt -- e2e [--suites=…]` (layer 6) |
 | A sandbox world to poke at | `npm run fvtt -- world:create <slug> --fixture=skirmish` |
-| The GM's testing ground (layer 7): stations, personas, findings | `npm run fvtt -- poligon:start --seats=3`, `poligon:reset <station>` (only when the GM asks), `poligon:findings --open --md` — [dev/poligon/README.md](dev/poligon/README.md) |
+| The GM's testing ground (layer 7): stations, personas, findings | `npm run fvtt -- poligon:start --seats=3`, `poligon:go <station>` (the panel's [Idź]; the review page's station button), `poligon:reset <station>` (only when the GM asks), `poligon:findings --open --md` — [dev/poligon/README.md](dev/poligon/README.md) |
 | Human review: counts per wave; the "Po" step after a session | `npm run fvtt -- review:status [--md]`, `review:triage` (writes an untracked brief, `triage/<date>.md` beside the registry) — [dev/review/README.md](dev/review/README.md) |
 | Before tagging a release | `npm run release:check -- --tag` |
 

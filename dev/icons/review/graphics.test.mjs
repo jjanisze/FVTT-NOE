@@ -12,7 +12,8 @@ const SOURCE=path.dirname(fileURLToPath(import.meta.url));
 async function fixture(t){
   const root=fs.mkdtempSync(path.join(os.tmpdir(),"graphics-review-")),review=path.join(root,"dev/icons/review"),art=path.join(root,"dev/art/creatures");
   const put=(relative,value)=>{const file=path.join(root,relative);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,typeof value==="string"?value:JSON.stringify(value));return file;};
-  for(const file of["index.html","browser.html","dnd5e.html","navigation.mjs","navigation.css"])put("dev/icons/review/"+file,fs.readFileSync(path.join(SOURCE,file),"utf8"));
+  for(const file of["index.html","browser.html","dnd5e.html","m9-audit.html","m9-process.html"])put("dev/icons/review/"+file,fs.readFileSync(path.join(SOURCE,file),"utf8"));
+  put("dev/icons/review/audio/pojazdy/index.html",fs.readFileSync(path.join(SOURCE,"audio/pojazdy/index.html"),"utf8"));
   put("dev/icons/review/overlays/water/preview.html",fs.readFileSync(path.join(SOURCE,"overlays/water/preview.html"),"utf8"));
   for(const file of["index.html","app.mjs","style.css","queue.mjs","image-viewer.mjs"])put("dev/art/creatures/review/"+file,fs.readFileSync(path.join(SOURCE,"../../art/creatures/review",file),"utf8"));
   put("dev/icons/review/manifest.json",{items:[{id:"icon",name:"Icon",candidates:[{id:"i01",src:"icon.webp"}]}]});
@@ -30,8 +31,10 @@ async function fixture(t){
 }
 test("icons, creatures, references, overlay and shared tabs are served by one listener",async t=>{
   const f=await fixture(t);
-  for(const route of["/","/browser.html","/dnd5e.html","/overlays/water/preview.html","/creatures/","/creatures/app.mjs","/creatures/queue.mjs","/creatures/image-viewer.mjs","/navigation.mjs","/navigation.css"]){
-    const response=await fetch(f.url+route);assert.equal(response.status,200,route);if(route.endsWith("html")||route==="/"||route==="/creatures/")assert.match(await response.text(),/navigation\.mjs/);
+  for(const route of["/","/browser.html","/dnd5e.html","/m9-audit.html","/m9-process.html","/m9-finishes.html","/audio/pojazdy/index.html","/overlays/water/preview.html","/creatures/","/creatures/app.mjs","/creatures/queue.mjs","/creatures/image-viewer.mjs","/_shell/shell.mjs","/_shell/tokens.css","/_shell/shell.css"]){
+    const response=await fetch(f.url+route);assert.equal(response.status,200,route);if(route.endsWith("html")||route==="/"||route==="/creatures/"){
+      const html=await response.text();assert.equal((html.match(/src="\/_shell\/shell\.mjs"/g)??[]).length,1,route);assert.doesNotMatch(html,/navigation\.mjs|<nav class="asset-tabs"/);
+    }
   }
   assert.equal((await fetch(f.url+"/creatures",{redirect:"manual"})).headers.get("location"),"/creatures/");
   const c=await(await fetch(f.url+"/creatures/api/catalog")).json();assert.equal(c.entries[0].id,"horse");
@@ -44,7 +47,7 @@ test("the completed finish gallery exposes only its fixed preview and public UI 
   assert.equal((await fetch(f.url+"/m9-finishes.html")).status,200);
   assert.equal((await fetch(f.url+"/ui/noe/signs/action.svg")).status,200);
   assert.equal((await fetch(f.url+"/dev/finish/manifest.json")).status,404);
-  assert.equal((await fetch(f.url+"/ui/noe/..%2F..%2F..%2Fdev/finish/manifest.json")).status,400);
+  assert.equal((await fetch(f.url+"/ui/noe/..%2F..%2F..%2Fdev/finish/manifest.json")).status,403);
 });
 test("ratings stay isolated and retain prior decisions and creature provenance",async t=>{
   const f=await fixture(t),post=(route,body)=>fetch(f.url+route,{method:"POST",headers:{"content-type":"application/json",origin:f.url},body:JSON.stringify(body)});

@@ -6,19 +6,24 @@ import path from "node:path";
 import { createHub } from "./server.mjs";
 import { indexNoe, pageRange } from "./noe.mjs";
 import { authorItems } from "../review/sources/texts.mjs";
+import { probeItems } from "../review/sources/probes.mjs";
 import { render } from "../review/build.mjs";
 import { readLedger, readNotes } from "../review/ledger.mjs";
 import { listenOnSafePort } from "../agent/lib/ports.mjs";
 
 const write = (root, relative, text) => { const f = path.join(root, relative); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); };
 
-async function reviewFixture(t) {
+async function reviewFixture(t, { probes = false } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "noe-hub-test-review-"));
   const root = path.join(dir, "module"), reviewDir = path.join(dir, "review"), noe = path.join(dir, "NOE");
   write(root, "package.json", "{}");
   write(root, "docs/Pytania-do-autora.md", "# Pytania\n\n## 1. Emiter EMP (s. 12)\n\nOdczyt modułu: pierwszy.\n\n## 2. Drugie pytanie (s. 99)\n\nTreść drugiego.\n");
   write(noe, "03 WALKA/00 WALKA.md", "---\nstrony: \"11–12\"\n---\n\n<!-- s. 11 -->\n\n# WALKA\nPierwsza strona.\n\n<!-- s. 12 -->\n\nEmiter EMP ignoruje TT z opancerzenia.\n");
-  const items = (await authorItems({ root })).map(({ text, ...i }) => ({ ...i, wave: "A1" }));
+  let items = (await authorItems({ root })).map(({ text, ...i }) => ({ ...i, wave: "A1" }));
+  if (probes) {
+    write(root, "dev/poligon/stations/index.mjs", `export const STATIONS = [{ id: "kreator", name: "Kreator", gracze: 4, proby: [{ id: "awans", grupa: "Awans", tekst: "Poziom 1 → 3", jak: "Gracz 2: przycisk awansu.", warstwa: "NOE" }] }];\n`);
+    items = [...items, ...(await probeItems({ root })).map(({ text, station, stationName, how, seats, ...i }) => ({ ...i, wave: "A1" }))];
+  }
   write(reviewDir, "items.json", render(items.map(i => Object.fromEntries(Object.entries(i)))));
   const previous = process.env.NOE_DIR;
   process.env.NOE_DIR = noe;
@@ -77,4 +82,13 @@ test("review page assets are served and the whole page needs no network", async 
   for (const route of ["/review", "/review.mjs", "/review.css"]) assert.equal((await fetch(f.base + route)).status, 200, route);
   const html = await (await fetch(f.base + "/review")).text();
   assert.ok(!/https?:\/\//.test(html), "no external references");
+});
+
+test("a probe's record names its station and keeps the how-to apart from the title", async t => {
+  const f = await reviewFixture(t, { probes: true });
+  const item = await f.get(`/api/review/item?id=${encodeURIComponent("proba:kreator/awans")}`);
+  assert.equal(item.record.format, "proba");
+  assert.deepEqual([item.record.station, item.record.stationName, item.record.title, item.record.how, item.record.layer, item.record.group],
+    ["kreator", "Kreator", "Poziom 1 → 3", "Gracz 2: przycisk awansu.", "NOE", "Awans"]);
+  assert.equal(item.source.pages.length, 0, "a probe has no rulebook page of its own");
 });

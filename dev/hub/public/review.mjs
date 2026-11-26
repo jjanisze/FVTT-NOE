@@ -101,6 +101,63 @@ function moduleColumn(record) {
   return el("section", { class: "rv-col" }, el("h3", { text: "Moduł — co zobaczy gracz" }), body);
 }
 
+/* ---- Probes: a script to perform in the Poligon, so the card names the station and opens it. ---- */
+const LAYER_HELP = { NOE: "oceń względem podręcznika", RAI: "odczyt zasady (RAI)", WKK: "zasada wariantu Kobalt (WKK)", VETO: "weto MG z planu modułu" };
+const stationRuns = new Map(); // station id → { state: running | passed | failed, text, stale }
+
+function stationControl(record) {
+  const run = stationRuns.get(record.station);
+  const go = el("button", { type: "button", class: "rv-go-btn",
+    title: "Poligon sam ustawia scenę, postaci i miejsca graczy tego stanowiska (jak [Idź] w panelu); wystartuje, jeśli stoi. Klawisz G." },
+    el("kbd", { text: "G" }), `▶ Otwórz stanowisko: ${record.stationName}`);
+  go.disabled = run?.state === "running";
+  go.onclick = () => openStation(record.station, record.stationName);
+  const box = el("div", { class: "rv-go", id: "rv-go" }, go,
+    el("p", { class: `rv-go-status${run?.state === "failed" ? " bad" : ""}`, role: "status", text: run?.text ?? "Poligon wystartuje sam, jeśli jeszcze nie działa." }));
+  if (run?.state === "passed") {
+    const again = el("button", { type: "button", class: "rv-go-again", title: "Zastępuje dokumenty tego stanowiska świeżymi (próby zużywają stan). Werdykty zostają." },
+      run.stale ? "↻ Zbuduj od nowa (stare)" : "↻ Zbuduj od nowa");
+    again.onclick = () => { if (window.confirm(`Zbudować ${record.stationName} od nowa? Jego dokumenty w Poligonie zostaną zastąpione; werdykty zostają.`)) openStation(record.station, record.stationName, true); };
+    box.append(again);
+  }
+  return box;
+}
+function refreshGo() { const box = $("#rv-go"); if (box && current?.record?.station) box.replaceWith(stationControl(current.record)); }
+
+async function openStation(station, name, rebuild = false) {
+  if (stationRuns.get(station)?.state === "running") return;
+  const set = (state, text, extra = {}) => { stationRuns.set(station, { state, text, ...extra }); refreshGo(); };
+  set("running", rebuild ? `Buduję ${name} od nowa…` : `Otwieram ${name} w Poligonie… Gdy Poligon stoi albo stanowisko nigdy nie było budowane, trwa to dłużej.`);
+  try {
+    let job = await api("/api/jobs", { action: "poligon-go", params: { station, ...(rebuild ? { rebuild: true } : {}) } });
+    while (job.state === "running") { await new Promise(resolve => setTimeout(resolve, 750)); job = await api(`/api/jobs/${job.id}`); }
+    const r = job.result ?? {};
+    if (job.state !== "passed") return set("failed", [r.error ?? "Nie udało się otworzyć stanowiska.", r.hint].filter(Boolean).join(" "));
+    const built = r.rebuilt ? "zbudowane od nowa" : r.before?.state === "never" ? "zbudowane teraz" : r.before?.state === "stale" ? `zbudowane na starszym commicie ${String(r.before.commit ?? "").slice(0, 7)}` : "bez przebudowy";
+    const parts = [`${name} jest na ekranie MG w Poligonie`, r.scene && `scena „${r.scene}”`, built, r.now?.missing && `braki w budowie: ${r.now.missing} (Karta prób)`, r.now?.error && `błąd budowy: ${r.now.error}`];
+    set("passed", `${parts.filter(Boolean).join(" · ")}.`, { stale: r.before?.state === "stale" && !r.rebuilt });
+  } catch (error) { set("failed", error.message); }
+}
+
+function probeColumn(record) {
+  const body = el("div", { class: "body" },
+    el("p", { class: "rv-label", text: "Co ocenić" }), el("p", { class: "rv-probe-title", text: record.title }),
+    el("p", { class: "rv-label", text: "Jak" }), el("p", { class: "rv-probe-how", text: record.how || "Wykonaj to, co opisuje tytuł próby, i oceń wynik." }),
+    record.layer ? el("p", { class: "rv-note-off", text: `Warstwa ${record.layer}: ${LAYER_HELP[record.layer] ?? ""}` }) : null,
+    record.station ? stationControl(record) : el("p", { class: "rv-note-off", text: "Brak stanowiska dla tej próby." }));
+  return el("section", { class: "rv-col" }, el("h3", { text: "Próba — do przejścia w Poligonie" }), body);
+}
+function probeGuide() {
+  const step = (head, text) => el("li", {}, el("b", { text: head }), ` ${text}`);
+  return el("section", { class: "rv-col" }, el("h3", { text: "Jak przejść próbę" }), el("div", { class: "body" },
+    el("ol", { class: "rv-steps" },
+      step("Otwórz stanowisko", "(przycisk po lewej). Poligon ustawia scenę, postaci i miejsca graczy; Karta prób otwiera się obok."),
+      step("Zrób to, co opisuje „Jak”,", "i oceń: czy wybory i liczby zgadzają się z podręcznikiem oraz czy dobrze się to czyta i gra."),
+      step("Werdykt daj tam, gdzie stoisz:", "w panelu Poligonu (Karta prób: ✅ ❌ 💬 — zapamięta commit i dołączy Uwagę ze zrzutem) albo tutaj klawiszami 1–5. Werdykty z Poligonu trafiają tu przez review:sync."),
+      step("Coś nie działa?", "Ctrl+Shift+U w Poligonie składa Uwagę z kontekstem. Gdy próby nie da się przejść: ⏭ pomiń z powodem „blokada”.")),
+    el("p", { class: "rv-note-off", text: "To nie przegląd kodu ani pisanie testów — testy już są. Oceniasz to, czego test nie rozstrzyga: zgodność z Twoją lekturą i to, czy dobrze się gra." })));
+}
+
 async function show(id) {
   const seq = ++loadSeq;
   const data = await api(`/api/review/item?id=${encodeURIComponent(id)}`);
@@ -110,16 +167,30 @@ async function show(id) {
   const head = el("header", { class: "rv-head" }, el("h2", { text: item.title }),
     el("div", { class: "meta" }, badge(data.state), ...[item.wave, item.layer, item.group, item.id, item.noe, data.entry && `ostatni werdykt ${data.entry.at}${data.entry.reason ? ` · ${data.entry.reason}` : ""}`].filter(Boolean).map(piece)));
   const bar = actionBar(data);
-  $("#rv-detail").replaceChildren(head, el("div", { class: "rv-cols" }, moduleColumn(data.record), sourceColumn(data.source)), bar);
+  const columns = data.record.format === "proba" ? [probeColumn(data.record), probeGuide()] : [moduleColumn(data.record), sourceColumn(data.source)];
+  $("#rv-detail").replaceChildren(head, el("div", { class: "rv-cols" }, ...columns), bar);
 }
 
+const VERDICT_HELP = {
+  ok: "Zgadza się z moją lekturą albo działa i dobrze się czyta. Nic więcej.",
+  "do poprawy": "Błąd albo źle się czyta. Agent poprawia po sesji; pozycja wraca jako „nieaktualne” do jednego kliknięcia.",
+  "pytanie-autor": "Podręcznik jest niejednoznaczny. Agent wpisze to do docs/Pytania-do-autora.md; Ty nic więcej.",
+  "pytanie-MG": "Decyzja po mojej stronie, nie teraz. Wróci na górze następnej sesji; agent tego nie rusza.",
+  pominięte: "Świadomie nie oceniam (powód obok). Liczy się jako pominięte, nie jako ok."
+};
+const REASON_HELP = {
+  blokada: "nie dało się wykonać (błąd) — dodaj Uwagę ze zrzutem; wraca do kolejki, gdy treść się zmieni",
+  "poza zakresem": "nie dotyczy stycznia ani bety",
+  "ufam testom": "testy automatyczne to pokrywają, nie oglądam",
+  inne: "inny powód — opisz w notatce"
+};
 function actionBar(data) {
   const stored = data.entry?.s, mk = (key, status, cls, label) => {
-    const b = el("button", { class: `${cls} ${stored === status && data.state !== "nieaktualne" ? "on" : ""}`, type: "button", "data-status": status }, el("kbd", { text: key }), label);
+    const b = el("button", { class: `${cls} ${stored === status && data.state !== "nieaktualne" ? "on" : ""}`, type: "button", "data-status": status, title: VERDICT_HELP[status] }, el("kbd", { text: key }), label);
     b.onclick = () => verdict(status);
     return b;
   };
-  const reason = el("select", { id: "rv-reason", "aria-label": "Powód pominięcia" }, ...meta.reasons.map(r => el("option", { value: r, text: r })));
+  const reason = el("select", { id: "rv-reason", "aria-label": "Powód pominięcia", title: "Powód pominięcia (tylko dla ⏭)" }, ...meta.reasons.map(r => el("option", { value: r, text: r, title: REASON_HELP[r] ?? "" })));
   reason.value = data.entry?.reason ?? "inne";
   const note = el("textarea", { id: "rv-note", placeholder: "notatka lokalna (nie trafia do repozytorium) — N", "aria-label": "Notatka" });
   note.value = data.note;
@@ -153,6 +224,7 @@ document.addEventListener("keydown", event => {
   if (typing || event.ctrlKey || event.metaKey || event.altKey) return;
   const map = { 1: "ok", 2: "do poprawy", 3: "pytanie-autor", 4: "pytanie-MG", 5: "pominięte" };
   if (map[event.key]) { event.preventDefault(); verdict(map[event.key]); }
+  else if (event.key.toLowerCase() === "g" && current?.record?.station) { event.preventDefault(); openStation(current.record.station, current.record.stationName); }
   else if (event.key === "ArrowRight" || event.key === "j") { event.preventDefault(); select(index + 1); }
   else if (event.key === "ArrowLeft" || event.key === "k") { event.preventDefault(); select(index - 1); }
   else if (event.key.toLowerCase() === "n") { event.preventDefault(); $("#rv-note")?.focus(); }

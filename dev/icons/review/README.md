@@ -5,6 +5,7 @@
 `review:graphics`, `review:icons` and `review:creatures` start the same server. Open its
 printed URL; portrait/token review is at `/creatures/`. One listener and shared navigation
 serve icon reviews, their library, 5e references, portraits/tokens and the water preview.
+Navigation now comes from the [shared shell](../../shell/README.md), injected by the server into each HTML response, including generated previews. When launched from the hub, the shell links back to Pulpit and Przegląd and displays live service status. Standalone launches show graphics tabs only. Private wrappers add destinations through `shell.extraTabs`, without rewriting a navigation script. The servers check Host on every request and require a matching Origin for writes; existing review stores and approval rules are unchanged.
 The **Dźwięki pojazdów** tab adds the seven normalized M4 vehicle cues, individual
 audio controls, a shared audition-volume slider and source credits. Sources and exact
 normalization recipes: [M4 audio](../../art/m4/AUDIO.md).

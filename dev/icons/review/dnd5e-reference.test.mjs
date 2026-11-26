@@ -62,7 +62,7 @@ test("server exposes allowlisted images from both installations and preserves re
     assert.ok(!(await response.text()).includes(roots.systemRoot));
   }
   assert.equal((await fetch(`${origin}/reference-assets/class-fighter`, {
-    method: "POST", headers: { "content-type": "application/json" }, body: "{}"
+    method: "POST", headers: { "content-type": "application/json", origin }, body: "{}"
   })).status, 405);
   assert.equal(fs.readFileSync(path.join(reviewRoot, "feedback.json"), "utf8"), feedback);
   assert.ok(!fs.existsSync(path.join(moduleRoot, "icons")));

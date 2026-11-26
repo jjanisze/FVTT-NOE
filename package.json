@@ -12,7 +12,7 @@
     "fvtt": "node dev/agent/fvtt.mjs",
     "poligon:ikony": "node dev/poligon/ikony-m9.mjs",
     "test:agent": "node --test \"dev/agent/test/*.test.mjs\"",
-    "test:hub": "node --test dev/hub/hub.test.mjs dev/hub/review.test.mjs",
+    "test:hub": "node --test dev/shell/shell.test.mjs dev/hub/hub.test.mjs dev/hub/review.test.mjs",
     "build:zip": "node dev/release/build-zip.mjs",
     "release:check": "node dev/release/release-check.mjs",
     "validate:tests": "node dev/validate-tests.mjs",

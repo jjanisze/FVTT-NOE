@@ -133,12 +133,12 @@ test("HTTP routes save style flags independently and reject cross-origin or non-
   assert.equal((await fetch(base + "/icons/weapons/odd%20name.svg")).status, 200);
   const input = payload(catalog.icons[0]);
   const post = headers => fetch(base + "/api/style-feedback", { method: "POST", headers, body: JSON.stringify(input) });
-  assert.equal((await post({ "content-type": "text/plain" })).status, 400);
-  assert.equal((await post({ "content-type": "application/json", origin: "https://untrusted.invalid" })).status, 400);
+  assert.equal((await post({ "content-type": "text/plain", origin: base })).status, 400);
+  assert.equal((await post({ "content-type": "application/json", origin: "https://untrusted.invalid" })).status, 403);
   assert.equal((await post({ "content-type": "application/json", origin: base })).status, 200);
   const approved = (await (await fetch(base + "/api/feedback")).json()).items["older-approved"];
   assert.equal(approved.decision, "approve");
-  const response = await fetch(base + "/api/feedback", { method: "POST", headers: { "content-type": "application/json" },
+  const response = await fetch(base + "/api/feedback", { method: "POST", headers: { "content-type": "application/json", origin: base },
     body: JSON.stringify({ itemId: "older-approved", decision: "approve", candidateId: "old", notes: "Existing GM decision" }) });
   assert.equal(response.status, 200);
 });

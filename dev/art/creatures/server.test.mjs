@@ -19,7 +19,7 @@ async function fixture(t){
   const server=createCreatureReviewServer({moduleRoot:root,artRoot:art});await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
   const origin=`http://127.0.0.1:${server.address().port}`;
   t.after(async()=>{await new Promise(resolve=>server.close(resolve));fs.rmSync(root,{recursive:true,force:true});});
-  const post=async(kind,c,extra={})=>fetch(origin+"/api/feedback",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({creatureId:"dog",kind,candidateId:c.id,sha256:c.sha256,decision:"approve",rating:4,notes:"Ładna sylwetka",...extra})});
+  const post=async(kind,c,extra={})=>fetch(origin+"/api/feedback",{method:"POST",headers:{"content-type":"application/json",origin},body:JSON.stringify({creatureId:"dog",kind,candidateId:c.id,sha256:c.sha256,decision:"approve",rating:4,notes:"Ładna sylwetka",...extra})});
   return{root,art,origin,p,p2,token,post,get:async()=>await(await fetch(origin+"/api/catalog")).json()};
 }
 

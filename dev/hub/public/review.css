@@ -23,7 +23,7 @@
 .st{font:11px var(--mono);padding:1px 6px;border-radius:2px;border:1px solid var(--line);color:var(--muted)}
 .st-ok{color:var(--mint);border-color:#4a6a5a}.st-do-poprawy{color:var(--red);border-color:#7a4a44}.st-nieaktualne{color:var(--gold);border-color:#7a6a46}
 .st-pytanie-autor,.st-pytanie-MG{color:#9cc3ef;border-color:#46607a}.st-pominięte{color:var(--muted)}
-.rv-detail{overflow:auto;padding:16px 22px 90px;min-width:0}
+.rv-detail{overflow:auto;padding:16px 22px 90px;min-width:0;margin:0;max-width:none}
 .rv-head h2{margin:0 0 4px;font-size:22px;line-height:1.25}
 .rv-head .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--muted);font:12px var(--mono)}
 .rv-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
@@ -51,3 +51,35 @@
 .rv-footer-note{padding:6px 18px;color:var(--muted);font-size:12px}
 footer.rv-keys{position:static;display:block;padding:4px 18px;border-top:1px solid var(--line);margin-bottom:62px}
 footer.rv-keys kbd{font:11px var(--mono);background:#0f1416;border-radius:2px;padding:0 4px;margin:0 2px}
+
+/* Keep the queue and verdict form reachable when the shared shell takes vertical space. */
+@media(max-width:700px){
+  .review-page{height:auto;min-height:100dvh;overflow:visible}
+  .rv-top{gap:10px;align-items:flex-start}.rv-top h1{flex:1}
+  .rv-waves{order:3;flex-basis:100%;min-width:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}
+  .rv-wave{flex:none;white-space:nowrap}.rv-save{min-width:0}
+  .rv-body{display:block;flex:none}.rv-list-pane{min-height:260px;max-height:42vh;border-right:0;border-bottom:1px solid var(--line)}
+  .rv-detail{overflow:visible;padding:16px}.rv-head{overflow-wrap:anywhere}
+  .rv-col .body{max-height:none}.rv-bar{position:static;margin-top:18px;padding:12px 0}
+  .rv-bar textarea{min-width:0;flex-basis:100%}footer.rv-keys{margin-bottom:0}
+}
+
+/* Probe card: a script to perform in the Poligon, with its station one click away. */
+.rv-label{margin:12px 0 2px;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rv-label:first-child{margin-top:0}
+.rv-probe-title{margin:0;font-size:16px;line-height:1.45}
+.rv-probe-how{margin:0;font-size:14px;line-height:1.55;color:var(--text)}
+.rv-go{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.rv-go-btn{display:inline-flex;gap:8px;align-items:center;padding:9px 14px;font-weight:600;background:var(--mint);color:#0d1513;border:0;border-radius:3px;cursor:pointer}
+.rv-go-btn:disabled{opacity:.55;cursor:progress}
+.rv-go-btn kbd{background:#0d151344;border-radius:2px;padding:0 5px;font:11px var(--mono)}
+.rv-go-status{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.rv-go-status.bad{color:var(--red)}
+.rv-go-again{margin-top:8px;background:transparent;border:1px solid var(--line);color:var(--muted);font-size:12px;padding:3px 9px;border-radius:3px;cursor:pointer}
+.rv-go-again:hover{color:var(--text);border-color:var(--muted)}
+.rv-steps{margin:0 0 12px;padding-left:20px;font-size:14px;line-height:1.55}.rv-steps li{margin:0 0 8px}
+.rv-legend{margin:0 0 6px}.rv-legend summary{cursor:pointer;color:var(--muted)}
+.rv-legend dl{margin:8px 0 4px;display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:12px;line-height:1.5}
+.rv-legend dt{font-weight:600;color:var(--text)}.rv-legend dd{margin:0;color:var(--muted)}
+.rv-legend code{font:11px var(--mono)}
+@media(max-width:700px){.rv-legend dl{grid-template-columns:1fr}}

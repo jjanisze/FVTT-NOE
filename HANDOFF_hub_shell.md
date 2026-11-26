@@ -1,6 +1,6 @@
 # Hand-off: one shared shell for the local dev tools (desk, review, graphics reviewers)
 
-Date: 2026-11-23. Status: **approved by the GM, to be done now, before K1** (the beta does not depend on it: all of this is dev
+Date: 2026-11-23. Status: **implemented and verified in the working tree** (the beta does not depend on it: all of this is dev
 tooling excluded from `module.zip`). Baseline: `master` at the commit that adds this file; the K6 review registry is already
 committed (`0b9e3a0e`, `44ec9665`, `0d444cb7`), so the tree is clean — keep your diff reviewable on its own.
 
@@ -142,3 +142,33 @@ and the bar shows tabs only (S-D7).
 | Two hub instances confuse "which code am I looking at" | §7 step 2; the footer of the bar shows the source revision the hub already knows (`overview().revision`) |
 | The vault wrapper and its test live outside git | backup copy before editing; the vault test is part of the gate |
 | Scope creep into the queue component | non-goal; list it, do not start it |
+
+## 10. Implementation result — 2026-11-23
+
+The GM clarified that practical integration takes priority over visual unification, and the existing desktop shortcut remains the main entrance. The implementation therefore keeps the graphics page bodies and existing review workflows. Changes are local and uncommitted; there was no push or release.
+
+| Phase | Result |
+|---|---|
+| P0 | All five baseline gates green. Desk before-screenshot retained in private scratch storage. Full before-screenshot coverage was not obtained: the old registry hub did not yet serve `/review`; final browser coverage includes every target. |
+| P1 | `dev/shell/kit.mjs` owns request guards, file serving, JSON bodies, junction-aware paths, atomic writes and locking. Hub, graphics and creature servers use it. |
+| P2 | Shadow-DOM shell, one tab catalog, same-origin context/assets, bundled font, status polling and lazy graphics launch implemented. Standalone servers omit hub links and status. |
+| P3 | Desk/review adopt shared tokens and Polish chrome. Retired navigation files and per-page tab rows removed; generator templates updated. Existing generated finish previews are cleaned in the HTTP response until regenerated. |
+| P4 | Hub context reaches the private wrapper through options. The wrapper appends its campaign tab and exposes effective `server.shell` options so that the same private destination also appears on the desk/review. Wrapper and test backed up before editing. |
+| P5 | Ledger and art stores use shared persistence helpers. Fixed-input ledger bytes, sorted keys, backup recovery, concurrency and workflow isolation checked. No real verdict, manifest or approval data changed. |
+| P6 | Body restyling skipped on the GM's priority. Small-screen navigation/status rows scroll horizontally; the review queue and verdict controls remain reachable through a narrow-layout correction. |
+| P7 | Shared-shell, hub, icon-review and review-registry docs updated. Private `hub.registry` configured with a backup; idle duplicate hubs replaced with one current desktop registry hub. Default CLI launch verified to reuse it. |
+
+Verification:
+
+- `npm test`: static/style/language/migration checks, 7 scenery tests and 14 review tests pass.
+- `test:hub`: 16 → 25 tests; `test:agent`: 53 → 53; `test:graphics-review`: 20 → 20; `test:creature-art`: 7 Node + 4 Python → unchanged. Private wrapper: 4 → 5.
+- Browser: desk, review, all nine graphics destinations and the private campaign reviewer; one shell, one active marker, no old tab row, live status, zero broken image sources and no horizontal page overflow. Six main pages additionally checked in a narrow viewport; screenshots retained in private scratch storage.
+- Shell text contrast measured at 7.86:1 or higher; visible keyboard focus confirmed. No shell animations or external resources added.
+- Registry smoke: 20 galleries, 144 resources, 10 documents, 4 reports, diagnostics and graphics startup pass. The pre-existing optional legacy Font Awesome compatibility font remains absent and unused.
+- Instruction link audit: 1,849 references across 21 instruction files, zero dead references. Release include list still excludes `dev/`.
+
+Assertion changes strengthen the new guard contract: art foreign-Origin and traversal responses are now explicitly 403; valid fixture writes supply a matching Origin; navigation assertions cover every shell target and require exactly one injected module. No tests were skipped or removed. Full gates were run at baseline and integration/final milestones rather than redundantly after each editing step.
+
+Additional integration fix: stopping an idle hub now closes incomplete HTTP requests and browser connections, preventing a half-stopped instance during replacement. A regression test covers it; active jobs still prevent shutdown. No Foundry or Chrome process was restarted.
+
+Follow-ups remain as scoped in §1: shared queue/decision components, an art-server write token, store/workflow redesign and any broader page-body styling. No Poligon station or Foundry runtime change was needed for this local tooling.

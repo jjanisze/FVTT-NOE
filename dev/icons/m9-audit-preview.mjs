@@ -70,8 +70,7 @@ body{margin:0}header,main{max-width:1400px;margin:auto;padding:24px}h1{font-size
 .tools{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.tools label{display:grid;gap:4px}input,select,button{font:inherit;color:inherit;background:${profile.theme.panel};border:1px solid ${profile.theme.divider};border-radius:3px;padding:8px}input{min-width:240px}button{cursor:pointer}
 #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}.card{border:1px solid ${profile.theme.divider};padding:16px;border-radius:4px;overflow-wrap:anywhere}.card h2{font-size:16px;margin:4px 0}.group,.path{font:12px/1.5 ui-monospace,monospace}.path{margin:6px 0}.strip{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:12px 0}.sample{display:grid;gap:4px;text-align:center;font:10px ui-monospace,monospace;color:${profile.theme.muted}}
 .tile{display:block;position:relative}.mask{display:block;width:100%;height:100%;mask-size:contain;mask-position:center;mask-repeat:no-repeat;-webkit-mask-size:contain;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat}.card details{margin-top:12px}.card li{font-size:12px}#more{margin-top:20px}.failed{outline:2px solid #ff554d}
-</style></head><body><header><nav class="asset-tabs"></nav>
-<h1>M9 · braki i wykończenia ikon</h1>
+</style></head><body><header><h1>M9 · braki i wykończenia ikon</h1>
 <p>Audyt ${audit.date} · profil ${profile.id} · katalog tej samej przeglądarki ikon.</p>
 <div class="notice"><strong>Pokrycie plikami jest pełne; osobno oceniaj jakość istniejących glifów.</strong>
 <p>${stats.assignmentGapWrappers} różnych ścieżek ma luki w regułach przypisania (${stats.assignmentGapOccurrences} wpisów kategorii, bo część się powtarza).
@@ -108,7 +107,7 @@ function render(){
 }
 stage.value=${JSON.stringify(stats.actionableAssignmentGapWrappers ? "gaps" : stats.finishReviews.approved ? "approved" : "planned")};const params=new URLSearchParams(location.search);if([...stage.options].some(o=>o.value===params.get('stage')))stage.value=params.get('stage');groups();if([...group.options].some(o=>o.value===params.get('group')))group.value=params.get('group');query.value=params.get('q')??'';
 stage.addEventListener('change',()=>{visible=36;groups();render();});group.addEventListener('change',()=>{visible=36;render();});query.addEventListener('input',()=>{visible=36;render();});more.addEventListener('click',()=>{visible+=36;render();});render();
-</script><script type="module" src="/navigation.mjs"></script></body></html>\n`;
+</script></body></html>\n`;
   fs.writeFileSync(abs("dev/icons/review/m9-audit.html"), html);
   const report = `# M9 — audyt braków ikon · ${audit.date}
 

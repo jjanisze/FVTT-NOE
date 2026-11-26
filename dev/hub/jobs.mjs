@@ -37,10 +37,12 @@ export function createJobs({ moduleRoot, execute, archiveDir = path.join(moduleR
   }
   function create(action, params = {}) {
     if (typeof action !== "string" || !params || Array.isArray(params) || typeof params !== "object") throw fail("Invalid action");
-    if (!["doctor", "campaign-start", "poligon-open", "poligon-findings", "graphics-start"].includes(action)) throw fail("Unknown action");
-    const allowed = action === "poligon-open" ? ["seat", "switchWorld"] : [];
+    if (!["doctor", "campaign-start", "poligon-open", "poligon-go", "poligon-findings", "graphics-start"].includes(action)) throw fail("Unknown action");
+    const allowed = action === "poligon-open" ? ["seat", "switchWorld"] : action === "poligon-go" ? ["station", "rebuild"] : [];
     if (Object.keys(params).some(key => !allowed.includes(key))) throw fail("Unknown action parameter");
     if (action === "poligon-open" && (!/^(?:Gamemaster|Gracz [1-5])$/.test(params.seat ?? "Gamemaster") || (params.switchWorld !== undefined && typeof params.switchWorld !== "boolean"))) throw fail("Invalid Poligon seat");
+    // The station id goes to a command line: the shape of a station file name, nothing else. The CLI checks it against the live list.
+    if (action === "poligon-go" && (!/^[a-z][a-z0-9-]{0,40}$/.test(params.station ?? "") || (params.rebuild !== undefined && typeof params.rebuild !== "boolean"))) throw fail("Invalid Poligon station");
     const running = [...jobs.values()].find(job => job.state === "running");
     if (running) {
       if (running.action === action && JSON.stringify(running.params) === JSON.stringify(params)) return running;

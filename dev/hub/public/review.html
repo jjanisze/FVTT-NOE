@@ -6,12 +6,13 @@
   <meta name="color-scheme" content="dark">
   <title>Neuroshima · Przegląd</title>
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/_shell/tokens.css">
+  <link rel="stylesheet" href="/_shell/shell.css">
   <link rel="stylesheet" href="/review.css">
   <script type="module" src="/review.mjs"></script>
 </head>
 <body class="review-page">
   <header class="rv-top">
-    <a class="rv-back" href="/" aria-label="Wróć do pulpitu">← pulpit</a>
     <h1>Przegląd<span class="accent">.</span></h1>
     <div id="rv-waves" class="rv-waves" aria-label="Postęp fal"></div>
     <span id="rv-save" class="rv-save" role="status" aria-live="polite"></span>
@@ -40,7 +41,17 @@
     <main class="rv-detail" id="rv-detail" aria-live="polite"><p class="empty">Wybierz pozycję z kolejki.</p></main>
   </div>
   <footer class="rv-keys">
-    <kbd>1</kbd> ok · <kbd>2</kbd> do poprawy · <kbd>3</kbd> pytanie → autor · <kbd>4</kbd> pytanie → MG · <kbd>5</kbd> pomiń · <kbd>←</kbd><kbd>→</kbd> poprzednia / następna · <kbd>N</kbd> notatka · <kbd>Esc</kbd> wyjdź z pola
+    <details class="rv-legend">
+      <summary>Co znaczą przyciski?</summary>
+      <dl>
+        <dt>✅ ok</dt><dd>Zgadza się z Twoją lekturą albo działa i dobrze się czyta. Nic więcej.</dd>
+        <dt>❌ do poprawy</dt><dd>Błąd albo źle się czyta. Agent poprawia po sesji; pozycja wraca jako „nieaktualne” do potwierdzenia jednym kliknięciem.</dd>
+        <dt>❓ autor</dt><dd>Podręcznik jest niejednoznaczny. Agent wpisze pytanie do <code>docs/Pytania-do-autora.md</code>; Ty nic więcej.</dd>
+        <dt>❓ MG</dt><dd>Decyzja po Twojej stronie, nie teraz. Wraca na górze następnej sesji; agent jej nie rusza.</dd>
+        <dt>⏭ pomiń</dt><dd>Świadomie nie oceniasz; liczy się jako pominięte, nie jako ok. Powód: <b>blokada</b> — nie dało się wykonać (to jedyny, który wraca do kolejki po zmianie treści) · <b>poza zakresem</b> · <b>ufam testom</b> — testy to pokrywają · <b>inne</b>.</dd>
+      </dl>
+    </details>
+    <kbd>1</kbd> ok · <kbd>2</kbd> do poprawy · <kbd>3</kbd> pytanie → autor · <kbd>4</kbd> pytanie → MG · <kbd>5</kbd> pomiń · <kbd>←</kbd><kbd>→</kbd> poprzednia / następna · <kbd>G</kbd> otwórz stanowisko (próby) · <kbd>N</kbd> notatka · <kbd>Esc</kbd> wyjdź z pola
   </footer>
 </body>
 </html>

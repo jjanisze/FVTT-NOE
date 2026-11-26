@@ -5,25 +5,14 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { readJson as read, readWithBackup, writeJsonAtomic, bodyJson } from "../../icons/review/review-store.mjs";
+import { inside, json, fail, sendFile, guardRequest } from "../../shell/kit.mjs";
+import { serveShell } from "../../shell/http.mjs";
 
 const HERE=path.dirname(fileURLToPath(import.meta.url));
 const ROOT=path.resolve(HERE,"../../..");
 const hash=p=>createHash("sha256").update(fs.readFileSync(p)).digest("hex");
-const fail=(message,status=400)=>Object.assign(new Error(message),{status});
 
-function inside(root,relative){
-  const p=path.resolve(root,relative),prefix=path.resolve(root)+path.sep;
-  if(!p.startsWith(prefix))throw fail("Path outside asset root",403);
-  if(fs.existsSync(p)){
-    const actual=fs.realpathSync(p),base=fs.realpathSync(root)+path.sep;
-    if(!actual.toLowerCase().startsWith(base.toLowerCase()))throw fail("Asset link outside root",403);
-  }
-  return p;
-}
-
-function json(res,status,value){res.writeHead(status,{"content-type":"application/json; charset=utf-8","cache-control":"no-store"});res.end(JSON.stringify(value));}
-
-export function createCreatureReviewHandler({moduleRoot=ROOT,artRoot=path.join(moduleRoot,"dev/art/creatures"),basePath=""}={}){
+export function createCreatureReviewHandler({moduleRoot=ROOT,artRoot=path.join(moduleRoot,"dev/art/creatures"),basePath="",shell}={}){
   const manifestPath=path.join(artRoot,"manifest.json"),feedbackPath=path.join(artRoot,"review/feedback.json");
   const manifest=()=>read(manifestPath,{version:1,entries:[],references:[]});
   const feedback=()=>readWithBackup(feedbackPath,{version:1,items:{},history:[]});
@@ -75,22 +64,16 @@ export function createCreatureReviewHandler({moduleRoot=ROOT,artRoot=path.join(m
     writeJsonAtomic(feedbackPath,saved);
     return entry;
   };
-  const send=(res,file)=>{
-    if(!fs.existsSync(file))throw fail("Image not found",404);
-    const types={".webp":"image/webp",".png":"image/png",".html":"text/html; charset=utf-8",".mjs":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8"};
-    res.writeHead(200,{"content-type":types[path.extname(file)]??"application/octet-stream","cache-control":"no-store"});fs.createReadStream(file).pipe(res);
-  };
   return async(req,res)=>{
     try{
-      const port=req.socket.localPort,hosts=[`127.0.0.1:${port}`,`localhost:${port}`];
-      if(!hosts.includes(req.headers.host))throw fail("Invalid host",403);
+      guardRequest(req);
+      if(await serveShell(req,res,shell??{graphicsTabs:[[basePath+"/","Portrety i żetony"]]}))return;
       const url=new URL(req.url,`http://${req.headers.host}`);
       if(basePath&&!url.pathname.startsWith(basePath+"/"))throw fail("Not found",404);
       const pathname=basePath?url.pathname.slice(basePath.length):url.pathname;
       if(req.method==="GET"&&pathname==="/api/catalog")return json(res,200,catalog());
       if(req.method==="GET"&&pathname==="/api/feedback")return json(res,200,feedback());
       if(req.method==="POST"&&pathname==="/api/feedback"){
-        if(req.headers.origin&&req.headers.origin!==url.origin)throw fail("Invalid origin",403);
         if(!req.headers["content-type"]?.startsWith("application/json"))throw fail("Expected JSON");
         return json(res,200,save(validate(await bodyJson(req))));
       }
@@ -109,11 +92,11 @@ export function createCreatureReviewHandler({moduleRoot=ROOT,artRoot=path.join(m
         if(!allowed.has(relative))throw fail("Unknown image",404);
         const file=inside(moduleRoot,relative);
         if(originals.has(relative)&&fs.existsSync(file)&&hash(file)!==originals.get(relative))throw fail("Original source changed",409);
-        return send(res,file);
+        return sendFile(req,res,file);
       }
       const files={"/":"index.html","/app.mjs":"app.mjs","/style.css":"style.css","/queue.mjs":"queue.mjs","/image-viewer.mjs":"image-viewer.mjs"};
       if(!files[pathname])throw fail("Not found",404);
-      send(res,path.join(artRoot,"review",files[pathname]));
+      sendFile(req,res,path.join(artRoot,"review",files[pathname]));
     }catch(error){if(!res.headersSent)json(res,error.status??400,{error:error.message});else res.destroy(error);}
   };
 }
