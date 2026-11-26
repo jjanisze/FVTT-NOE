@@ -1,0 +1,351 @@
+# PLAN — Tworzenie postaci zgodne z NOE (RAW)
+
+> Status: **ZATWIERDZONY KIERUNEK, nic nie wykonane** (2026-11-26). Jedna decyzja otwarta: **plecak** (§7).
+> **Priorytet (MG 2026-11-26):** tworzenie postaci idzie **pierwsze**, przed K1–K5 z `PLAN_beta.md` §0, a termin
+> kandydata przesuwa się o tyle, ile trzeba. Powód: tworzenie to pierwsza rzecz, z którą styka się każdy gracz.
+> Postacie będą tworzone seriami na Arenę Poligonu i co najmniej raz na każdą postać w kampanii testowej
+> „Za garść gambli”.
+>
+> Skąd: przejście Poligonu `kreator` (2026-11-25) pokazało, że „kreator” to dziś tylko okno awansu dnd5e po
+> upuszczeniu klasy. Poprawki z tamtego przejścia (baner, okno awansu po polsku, podpowiedzi Stanów) są w `0029c937`;
+> ten plan na nich buduje.
+>
+> RAW: NOE s. 18 (zakres Cech), 48–59 (*Tworzenie postaci*), 60–65 (*Pochodzenie*), 102–108 (*Sztuczki*),
+> 109–112 (*Choroby i fobie*), 113–134 (*Ekwipunek*), 201–203 (*Kolory Neuroshimy*), rozdziały klas (*Sprzęt
+> początkowy*, *Jako postać wieloklasowa*).
+
+---
+
+## 1. Stan dzisiaj, krok po kroku
+
+Legenda: ✅ działa · 🟡 jest, ale poza przebiegiem albo niepełne · ❌ brak.
+
+### Krok 1 — Klasa (s. 48)
+
+| RAW | Dziś | Stan |
+|---|---|---|
+| Wybierz **albo wylosuj (k6)** klasę; tabela *Podsumowanie klas* (Lubi, wymagana Cecha, Złożoność, Umiejętności) | Przeciągnięcie z kompendium; baner prowadzi do paczki `klasy`. Brak losowania i tabeli porównawczej | 🟡 |
+| PW na 1. poz. 16/12 + mod. KON, 1 KW | `actors/pw.mjs`, krok PW w `actors/awans-okno.mjs` | ✅ |
+| RO, umiejętności, narzędzia, broń, pancerz, zdolności 1. poz. | Awans klasy dnd5e (`AdvancementManager`) | ✅ |
+| Start na wyższym poziomie: tworzenie od 1. i awans poziom po poziomie; sprzęt +100 gb/poziom (s. 59) | Awans dnd5e działa, budżetu brak | 🟡 |
+| Kolory a PW za poziom: Rdza −2, Rtęć −3, Stal +1, Chrom +2 (s. 201–203) | Z Kolorów działa tylko krwawienie (`combat/bleeding.mjs`) | ❌ |
+| Wieloklasowość: wymaganie Cechy nowej klasy (s. 59) | Nic go nie sprawdza | ❌ |
+
+### Krok 2 — Cechy Bazowe (s. 48–49)
+
+| RAW | Dziś | Stan |
+|---|---|---|
+| Sposób 1: zestaw **A** 15,14,13,12,10,8 · **B** 15,15,15,8,8,8 · **C** 15,12,12,12,12,10 | Ręczne wpisywanie | ❌ |
+| Sposób 2: zakup za **27 pkt** (8–15) | Brak dla BG; kreator towarzysza ma wariant 24 pkt (`config/towarzysze-rules.mjs`, `kupowanieCech`) | ❌ (wzorzec jest) |
+| MG może dopuścić tylko jeden sposób | Brak ustawienia | ❌ |
+| *Gotowe wartości według klas* | Brak | ❌ |
+| **Minimalne wymaganie klasy** (Cecha główna 15) | `CLASSES[*].requirement` jest w danych, nic go nie sprawdza | ❌ |
+| Przy tworzeniu żadna Cecha nie przekracza **18** (s. 49, 50); BG nigdy nie przekracza **20** (s. 18) | ASI dnd5e: limit 20 (`ability.max`, domyślnie `CONFIG.DND5E.maxAbilityScore`) | 🟡 (20 jest, 18 brak) |
+
+### Krok 3 — Pochodzenie (s. 50, 60–65)
+
+| RAW | Dziś | Stan |
+|---|---|---|
+| Wybierz **albo wylosuj (k12)** | 12 itemów `background` w paczce `pochodzenia`; przeciąga się ręcznie, nic o nie nie prosi | 🟡 |
+| +1/+1 do dwóch Cech | ASI `fixed` w itemie | ✅ |
+| Jedna zdolność z trzech, **albo wylosowana (k6)** | `ItemChoice` z pulą regionu; bez losowania | 🟡 |
+| *Tabela zachowań* (k4, „możesz”) | Brak danych i brak pola | ❌ |
+
+### Krok 4 — Sztuczka albo 50 gambli (s. 50)
+
+| RAW | Dziś | Stan |
+|---|---|---|
+| Jedna Sztuczka, **której wymagania spełniasz** | Ręczne przeciągnięcie; `req` to wolny tekst (53 wpisy, `config/sztuczki-data.mjs`), nikt go nie sprawdza | 🟡 |
+| **Albo 50 gambli** na wyposażenie | Portfel ukryty, gamble to towar, więc tej opcji nie da się wybrać | ❌ |
+| Szybka ścieżka: Ćwiczenie czyni mistrza (maks. 18) | Sztuczka jest | 🟡 (limit) |
+
+### Krok 5 — Detale (s. 50–56)
+
+| RAW | Dziś | Stan |
+|---|---|---|
+| Modyfikatory, PB, Inicjatywa, Pasywna Percepcja, TT, Szybkość 9 m | dnd5e i moduł (`actors/character-defaults.mjs`) | ✅ |
+| **Zaczynasz z jednym Fuksem** (s. 51); Rtęć: brak Fuksów (s. 202) | `ZRODLA_FUKSOW` nie ma źródła startowego; nowa postać ma 0 | ❌ |
+| **Sprzęt początkowy klasy**: plecak + (A) N gb albo (B) zestaw; Cwaniak i Spec także przedmiot z wyboru | Dane w `CLASSES[*].startingEquipment`, do paczki trafiają tylko jako flaga, nikt ich nie przyznaje. Pozycje (B) rozwiązują się na katalog; **zawartość pięciu plecaków nie**: na ≈ 55 pozycji brakuje ≈ 40 (prowiant i woda to Zasoby; reszta to m.in. menażka, scyzoryk, śpiwór, notatnik, talia kart) | ❌ |
+| **Choroba**: obowiązkowa w Rdzy albo z wyboru; 2×k8, wybierz jedną → +1 Cecha (≤ 18); odmowa obu → −1; **3 dawki leku** (s. 109) | `addDisease` ręcznie w panelu Zdrowia; reszty brak. Leki wszystkich 8 chorób są w paczce `lekarstwa` | 🟡 |
+| **Fobia**: obowiązkowa w Rtęci albo z wyboru; 2×k8, ta sama nagroda i kara (s. 112) | `addPhobia` ręcznie; reszty brak | 🟡 |
+| **Sylwetka** k6 → wzrost i waga; **wiek** albo 10+5k10; 30–50 → choroba lub fobia; 50+ → obie (s. 56) | Pola `details.height/weight/age` dnd5e (tekstowe) są; nic z nich nie wynika | ❌ |
+
+**Dokumenty:** IMPLEMENTATION.md podaje „Tworzenie postaci ✅”. Do czasu E6 powinno tam być 🟡 z odsyłaczem do
+tego planu (poprawka w E1).
+
+---
+
+## 2. Decyzje
+
+### Rozstrzygnięte przez MG (2026-11-26)
+
+| # | Decyzja |
+|---|---|
+| D0 | **Tworzenie postaci pierwsze**, przed K1–K5; termin kandydata się przesuwa (`PLAN_beta.md` §0, K11). |
+| D1 | **Limit 18 przy tworzeniu, 20 potem**, bez sprzeczności z rozdziałem Sztuczek: s. 18 mówi, że 20 to najwyższa wartość dla BG, a s. 49/50 ograniczają tworzenie do 18. Kreator **zatrzymuje** próbę przekroczenia; punkt ponad limit **przepada**, a karta **ostrzega** (§3.2). Nie da się „wyklikać” 19 ani 20. |
+| D3 | Gdy choroba lub fobia jest **obowiązkowa** (Rdza, Rtęć, wiek), opcji odmowy obu (−1 Cecha) nie ma. Przy losowaniu dobrowolnym jest. |
+| D5 | **Niewydany budżet → amunicja.** Gracz wybiera kaliber i dostaje `⌊reszta ÷ cena naboju⌋` sztuk (np. 7× 9 mm); reszta z dzielenia przepada (§3.4). |
+| D15 | **Pregeni Jazdy Próbnej** — przebudowa do RAW (§3.7). |
+| D16 | **Bez blokady karty.** Kreator pilnuje zasad; ręczna edycja Cechy na karcie to świadoma decyzja gracza i nie jest blokowana. Kreator ma zapobiegać pomyłkom z nieuwagi lub niewiedzy (także udawanym), a nie oszustwu. Księga tworzenia pokazuje, co jest legalne (§3.1). |
+| D17 | **Każda pozycja zestawu to przedmiot.** Pozycja z wierszem w rozdziale *Sprzęt* to przedmiot NOE (brakujące dopisujemy do katalogu). Pozycja bez wiersza to przedmiot **WKK „zawsze”** (działa bez Koloru Kobaltu, wpis w `docs/Kobalt.md`) z ceną i wagą domową (§3.4). |
+
+### Domyślne agenta (MG może zmienić; `PLAN_przeglad.md` §7)
+
+| # | Domyślnie |
+|---|---|
+| D2 | Ustawienie świata: oba sposoby ustalania Cech i tabela wg klas; MG może zostawić jeden (s. 48). |
+| D4 | Wiek 30–50: czy choroba, czy fobia, wybiera gracz. |
+| D6 | Kolor Rdzy: ceny ×2 także w sklepie startowym i przy zamianie reszty na amunicję; dostępności się przy tworzeniu nie losuje. |
+| D7 | Niespełnione wymaganie Sztuczki blokuje gracza; MG może nadpisać, z adnotacją w księdze. |
+| D8 | Wejście: przycisk banera i pigułki w nagłówku; bez wyskakującego okna. |
+| D9 | Kolejność RAW (Klasa → Cechy → …) z wycofaniem do czasu [Zatwierdź]. |
+| D11 | Zachowanie z Pochodzenia → `details.trait`. |
+| D12 | Fuks startowy: 1 (Rtęć: 0). Fuksy sesyjne Stali i Chromu zostają przy MG (źródło `sesja`). |
+| D14 | Broń ze sprzętu niezaładowana; amunicja w Zasobach. |
+| D18 | **Arena:** szybka ścieżka i losowa postać, narzędzie MG „Nowa postać” z poziomem startowym (§3.6). |
+| D19 | Kolory a PW za poziom wchodzą do zakresu, bo start na wyższym poziomie przechodzi przez awanse. |
+| D20 | Wymaganie wieloklasowości i Sztuczek przy awansie sprawdza ta sama ocena wymagań (E3b). |
+| D21 | Hemofilia ma dwa leki: 3 dawki tego, który wybierze gracz. |
+
+### Otwarta
+
+| # | Pytanie |
+|---|---|
+| D22 | **Plecak**: czym jest sam plecak (§7). Od tej decyzji zależy tylko etap E4b. |
+
+---
+
+## 3. Kształt rozwiązania
+
+Jedno okno **„Tworzenie postaci”** (tytuł jak rozdział podręcznika) w stylu M9, z krokami w kolejności RAW:
+
+```
+ 1 Klasa ─ 2 Cechy ─ 3 Pochodzenie ─ 4 Sztuczka albo gamble ─ 5 Sprzęt ─ 6 Wygląd i wiek ─ 7 Choroba i fobia ─ 8 Podsumowanie
+   k6, tabela  A/B/C,      k12, +1/+1,     wymagania sprawdzone,    plecak, A/B,    sylwetka k6,     2×k8, +1 / −1,       księga Cech,
+   klas,       27 pkt,     zdolność k6,    Ćwiczenie = szybko,      sklep, reszta   wzrost, waga,    3 dawki leku         Fuks, wybory
+   poziom N    wg klasy    zachowanie k4   albo +50 gb              → amunicja      wiek → obowiązki                      na później
+```
+
+Każdy krok ma **[Szybko]** (domyślny wybór RAW: „jeśli chcesz to mieć szybko za sobą”) i **[Losuj]** (rzut RAW).
+Wzorce są już w repozytorium: kroki kreatora towarzysza w nagłówku karty (`actors/towarzysze-tworzenie.mjs`),
+`AdvancementManager` dnd5e dla wszystkiego, co jest itemem z advancementem, i baner czystej karty jako wejście.
+
+### 3.1. Stan i księga tworzenia
+
+- `flags.<mod>.tworzenie = { wersja, krok, zrobione[], poziomDocelowy, metodaCech, baza{6}, ksiega[], budzet{…},
+  obowiazki{…}, zakonczono }`. Okno da się zamknąć i wznowić, a postać pamięta, gdzie skończyła.
+- **Księga** (`ksiega`) to lista `{ cecha, delta, zrodlo, utracone? }`: baza, Pochodzenie, Sztuczka, choroba, fobia,
+  odmowa, a po zatwierdzeniu także Rozwój Cechy z awansu (hak zakończenia awansu dopisuje deltę). Wartość w
+  `system.abilities` to wynik księgi, więc ponowienie kroku Cech po Pochodzeniu przelicza wynik zamiast go nadpisywać.
+- **Legalność widać, ale nikt jej nie wymusza (D16):** gdy wartość na karcie różni się od sumy księgi, podsumowanie i
+  widok MG pokazują „poza księgą: SIŁ 16 (księga 15)”. Gracz nie dostaje blokady ani ponaglenia.
+
+### 3.2. Limit 18 (D1): jak dokładnie
+
+1. Od otwarcia okna do [Zatwierdź] każda Cecha ma w danych `abilities.<k>.max = 18`. dnd5e sam z tego korzysta:
+   flow ASI nie da wybrać ponad 18 (kontrolki), a stała premia, np. +1 z Pochodzenia, jest obcinana
+   (`delta = min(delta, max − value)` w `AbilityScoreImprovementAdvancement#apply`). To jest „zatrzymanie”
+   i „przepada”.
+2. **Ostrzeżenie** jest nasze. Hak renderu flow ASI pisze „+1 ZRC przepada — limit 18 przy tworzeniu” *przed*
+   zatwierdzeniem kroku. Po zamknięciu menedżera różnica między `configuration.fixed` a `value.assignments` trafia do
+   księgi jako `utracone` i do podsumowania.
+3. Nasze własne zapisy (nagroda i kara z choroby i fobii) idą przez tę samą funkcję zasad. W wyborze Cechy do
+   nagrody Cechy z 18 są wyłączone, z powodem obok.
+4. [Zatwierdź] przywraca `max` na `null`, czyli domyślne 20 dnd5e, zgodne z s. 18.
+5. Start na wyższym poziomie: 18 dotyczy budowy 1. poziomu, a awanse po niej idą już do 20.
+6. Przy budowie zgodnej z RAW strata punktu prawie się nie zdarza: baza ≤ 15, +1 z Pochodzenia, +2 z Ćwiczenia daje
+   co najwyżej 18, a nagrody z wyborem wyłączają Cechy na limicie. Limit chroni przed danymi spoza RAW, czyli
+   ręcznie wpisaną bazą, przypisanym przez MG albo starymi kartami.
+
+### 3.3. Pisze to, co już istnieje
+
+Klasa, Pochodzenie i Sztuczka idą przez `AdvancementManager` (z poprawkami `awans-okno.mjs`). Wycofanie to
+`AdvancementManager.forDeletedItem` (cofa ASI i biegłości). Choroby i fobie idą przez `addDisease`/`addPhobia`,
+Fuksy przez `przyznaj` z nowym źródłem `start`, a przedmioty z paczek przez kopiowanie z `keepId: false`. Rzuty
+lądują na czacie, więc działa Dice So Nice, a MG widzi wyniki. Te same tabele idą jako RollTable do paczki `tabele`.
+
+### 3.4. Sprzęt, budżet, reszta
+
+- **Budżet** = (A) klasy + 50 za rezygnację ze Sztuczki + 100 gb/poziom przy starcie wyżej (s. 59). Nówka sztuka to
+  osobne miejsce na jeden przedmiot ≤ 100 gb. Jego niewykorzystana część nie przechodzi do budżetu.
+- **Sklep startowy**: katalog paczek, ceny z podręcznika (×2 w Rdzy), licznik budżetu i udźwig na żywo.
+- **Reszta → amunicja (D5)**: do wyboru każdy kaliber z `AMMO_CALIBERS` z ceną > 0 i dostępnością > 0 (kalibry
+  Kobaltu tylko przy włączonym Kobalcie); `sztuk = ⌊reszta ÷ (cena × mnożnik Koloru)⌋`. Okno pokazuje wynik i to, co
+  przepada, a amunicja trafia do Zasobów tą samą drogą co [DODAJ amunicję]. Reszta mniejsza niż cena najtańszego
+  naboju (dziś .22 LR, 1 gb) przepada z komunikatem.
+- **Zestawy (D17)**: plecak klasy, (B) i przedmioty z wyboru (instrument do 50 gb, „jeden dowolny zestaw narzędzi”)
+  rozwiązują się na przedmioty; prowiant i woda idą do Zasobów. Pozycja bez wiersza w *Sprzęcie* staje się przedmiotem
+  WKK „zawsze”: jedna reguła w `docs/Kobalt.md` („Zawartość plecaków klas”) z tabelą nazw, żeby `kobalt-doc-check`
+  je widział. **Niezmiennik w `validate-packs`:** suma wag pozycji (z samym plecakiem) równa się wadze zestawu z
+  podręcznika (turysty 22 kg u Brutala, 21 kg u Zwiadowcy, bo 3 kg prowiantu zamiast 2; oszusta 10; naukowca 10;
+  żołnierza 15; włamywacza 15).
+
+### 3.5. Wejście, pigułki, istniejące postacie
+
+Przycisk banera „Ta postać nie ma jeszcze klasy” zmienia się na **[Stwórz postać]**; postać w trakcie ma pigułki
+kroków w nagłówku. Okno dotyczy postaci bez klasy albo otwartych przez MG. Postaci kampanii i person Poligonu nie
+ruszamy: bez migracji i bez przeliczania (wyjątek: pregeni, §3.7).
+
+### 3.6. Arena i serie (D18)
+
+- **Narzędzie MG „Nowa postać”** (katalog aktorów): imię, właściciel, poziom startowy N. Tworzy aktora z
+  prawami gracza i otwiera mu okno, tak jak „Nowy towarzysz”.
+- **Poziom N**: po kroku 7 okno prowadzi przez awanse 2…N tym samym menedżerem (PW z Kolorem, D19; Sztuczki na 4/8/12
+  ze sprawdzanymi wymaganiami), a budżet sprzętu rośnie o 100 gb/poziom.
+- **[Losowa postać]** przechodzi wszystkie kroki rzutami RAW i zostawia graczowi tylko wybory, których RAW nie
+  losuje (np. umiejętności klasy). Każdy wynik jest legalny, bo idzie przez te same zasady.
+- **Obsada Poligonu** (`poligon:obsada`, `dev/poligon/lib/advancement.mjs`) sprawdza persony tymi samymi zasadami.
+  Persona spoza RAW musi to mieć jawnie zapisane w swoich danych.
+
+### 3.7. Pregeni (D15)
+
+Wszystkich sześciu ma dziś Cechy spoza RAW. Sprawdzone 2026-11-26 na aktorach kampanii (kopia bazy): Carson ZRC 17,
+Iris INT 17 i Kluczyk ZRC 19 (bazy 16–17); Buźka, Dante i Góra po 29–30 z 27 punktów. W repozytorium, planach,
+skarbcu ani na aktorach nie ma śladu wcześniejszego wyrównania do RAW; jedyna zapisana zmiana Cech to D16 z M7
+(Iris INT 18 → 16 → 17). E7 przebudowuje ich kreatorem: agent proponuje najbliższe legalne Cechy (ta sama klasa,
+Pochodzenie, Sztuczka, ekwipunek i grafika), **MG zatwierdza liczby przed przebudową**, potem kopia zapasowa świata,
+budowa i stare karty do „alfa”. `pregeny.js` odrzuca nielegalne `cechy` tą samą funkcją zasad.
+
+---
+
+## 4. Etapy
+
+Rozmiar to przybliżona liczba sesji agenta. Każdy etap kończy się zielonym `npm test`, a od E1 także sondą Poligonu
+i zrzutem w hand-offie.
+
+### E0 — Zasady i dane, bez interfejsu (≈1,5)
+
+- `config/tworzenie-rules.mjs` (czyste): zestawy, zakup z budżetem jako parametrem (27 BG, 24 towarzysz; przenosi
+  `kupowanieCech`), wymagania klas i wieloklasowości, limit 18/20 i księga, obowiązki z wieku i Koloru, sylwetka,
+  nagroda i kara z choroby i fobii, budżet i reszta → amunicja, PW za poziom wg Koloru. Quench `tworzenie-zasady`
+  (także regresja kreatora towarzysza).
+- **Wymagania Sztuczek jako struktura**: 53 teksty `req` to zamknięty słownik („Cecha N+”, „lub”, biegłość:
+  umiejętność, kategoria broni, pancerz, narzędzie, „3 zestawy narzędzi”, „brak pancerza”). Parser plus test, który
+  nie przepuści żadnego niesparsowanego `req`. Klucze umiejętności polskie.
+- **Dane RAW**: *Tabela zachowań* (12×k4), kolumny klas (Lubi, Złożoność, Umiejętności), *Gotowe wartości według
+  klas*, sylwetka i wiek.
+- **Zestawy (D17)**: każda pozycja pięciu plecaków jako przedmiot. Wiersz w *Sprzęcie* → NOE (dopisać brakujące:
+  m.in. śpiwór, lina, zapałki, świece, książki); brak wiersza → WKK „zawsze” w `scripts/wkk/` plus reguła w
+  `docs/Kobalt.md`. Niezmiennik wag w `validate-packs`; każde odwołanie zestawu musi trafić w przedmiot.
+- RollTables w `dev/packs/tabele.mjs`: Klasy k6, Pochodzenia k12, zdolności Pochodzenia k6 ×12, Zachowania k4 ×12,
+  Sylwetka k6, Choroby przewlekłe k8, Fobie k8.
+
+### E1 — Okno, stan, Klasa, narzędzie MG (≈1)
+
+- `actors/tworzenie-postaci.mjs`: okno, flaga stanu, kroki (zrobione / bieżący / zablokowany), wznowienie, widok MG.
+- Krok **Klasa**: sześć kart z tabelą *Podsumowanie klas*, [Losuj k6], wymaganie przy klasie; „Wybierz” uruchamia
+  menedżera klasy. Okno czeka na **zamknięcie** menedżera, nie na „complete”.
+- Baner [Stwórz postać], pigułki; narzędzie MG „Nowa postać” (imię, właściciel, poziom N).
+- IMPLEMENTATION.md: wiersz „Tworzenie postaci” → 🟡 z odsyłaczem tutaj.
+
+### E2 — Cechy i Pochodzenie (≈1,5)
+
+- **Cechy**: zakładki Zestaw A/B/C, Zakup 27 pkt, Gotowe wg klasy (wg D2). Wymaganie klasy blokuje [Dalej] z powodem
+  przy Cesze. Zapis do księgi; limit 18 włączony (§3.2).
+- **Pochodzenie**: 12 kart, [Losuj k12], menedżer tła (ASI i ItemChoice); [Losuj k6] zaznacza zdolność w kroku;
+  zachowanie z listy albo k4. Ostrzeżenie o utraconym +1 w flow ASI.
+
+### E3 — Sztuczka albo gamble (≈1)
+
+- Lista ze stanem wymagań (spełnione / czego brakuje), filtr „tylko dostępne”, Ćwiczenie czyni mistrza jako [Szybko].
+  Wybór przez menedżera (Rozwój Cechy z limitem 18) albo [Biorę 50 gambli] (+50 do budżetu).
+- **E3b**: ta sama ocena w awansie, czyli ItemChoice Sztuczki na poz. 4/8/12 i PROFESJA_LUB_SZTUCZKA, oraz wymaganie
+  wieloklasowości przed upuszczeniem drugiej klasy (D20).
+
+### E4 — Sprzęt początkowy (≈1,5)
+
+- Plecak klasy, przedmioty z wyboru, (A) albo (B); sklep z budżetem; Nówka sztuka; reszta → amunicja (§3.4).
+- **E4b — plecak** według D22 (§7): od ≈ 0 do ≈ 2 sesji, zależnie od wariantu.
+
+### E5 — Wygląd, wiek, choroba, fobia (≈1)
+
+- Sylwetka, wzrost i waga (rzuty), imię, płeć i opis. Wiek wpisany albo 10+5k10, a z niego obowiązki (D4) i obowiązki
+  z Koloru.
+- Losowanie 2×k8 osobno dla choroby i fobii; przyjęcie daje +1 do wybranej Cechy (≤ 18), odmowa −1 (gdy dozwolona,
+  D3). Ten sam wynik dwa razy to dwie karty tej samej choroby. 3 dawki leku przypięte do wpisu (`itemId`).
+
+### E6 — Podsumowanie, [Zatwierdź], losowa postać, poziom N (≈1,5)
+
+- Księga Cech (źródła, utracone punkty, „poza księgą”), wymaganie klasy, obowiązki, **wybory na później** (Ulubiona
+  broń, Mój biom, Wychuchana spluwa, Mój wróg…) z przyciskami i znacznikiem „nie ustawiono” na zdolności, póki wybór
+  jest pusty (Uwaga `qy1geur4`).
+- [Zatwierdź]: Fuks startowy, `max` → `null`, `zakonczono`, szept do MG. Potem awanse 2…N, jeśli N > 1.
+- [Losowa postać] składa kroki E1–E5.
+
+### E7 — Testy, dokumentacja, Poligon, pregeni (≈1,5)
+
+- Quench `tworzenie` (kolejność, ponowienie Cech, księga, limit, utracone +1, odmowa, budżet, reszta → amunicja,
+  Fuks, wycofanie klasy, poziom N z Kolorem).
+- e2e `tworzenie-postaci` w oknie gracza: Spec (zakup 27, Sztuczka z wymaganiem, wiek 35 → fobia); Brutal (zestaw B,
+  50 gb, Rdza → choroba bez odmowy, reszta → amunicja); losowa postać na poziomie 4 z narzędzia MG. Regresja `postac`
+  i `towarzysz-tworzenie`.
+- Poligon `kreator`: `od-zera` na okno; nowe sondy `cechy`, `limit-18`, `pochodzenie`, `sztuczka-albo-gamble`,
+  `sprzet`, `wiek-choroba-fobia`, `podsumowanie`, `losowa-postac`, `nowa-postac-mg`. Na Arenie sonda serii (pięć
+  losowych postaci na poziomie 3). Ponowne zasianie stanowisk tylko na polecenie MG.
+- `docs/Pierwsze-kroki.md` §4, `docs/Umieranie-i-zdrowie.md` (choroby, fobie), `docs/Kobalt.md` (zestawy WKK),
+  IMPLEMENTATION.md, `npm run build:review`.
+- Pregeni (§3.7): propozycja Cech → zatwierdzenie MG → kopia zapasowa → przebudowa.
+
+**Razem ≈ 10–12 sesji** (plus E4b). Rdzeń zgłoszony przez MG to E0–E2, E5 i E6. Przy D0 = „pierwsze” wszystko to idzie
+przed K1.
+
+---
+
+## 5. Pułapki znane z wcześniejszych prac
+
+- **„Complete” to jeszcze nie koniec**: Sztuczka z Rozwojem Cechy wewnątrz ItemChoice idzie dalej; czekać na
+  zamknięcie menedżera. `flow.points` w ASI jest puste do pierwszego narysowania.
+- **`importFromCompendium` nadpisuje po id**: kopie zawsze z `keepId: false`.
+- **Kolejność wyniku `createEmbeddedDocuments` jest niestabilna**: dopasowywać po nazwie albo fladze, nie po pozycji.
+- **Świat po angielsku z polską nakładką**: `Intl.ListFormat` mówi „or”; zdania budujemy sami.
+- **Klucze umiejętności polskie**; **pusty opis to `<p></p>`**.
+- **M9**: tylko tokeny i komponenty `noe-*`; zapadka stylu w `npm test`.
+- **Nazwy dla gracza po polsku i w świecie gry**: „Tworzenie postaci”, „Sprzęt początkowy”, bez „kreator”.
+- **Gracz pisze tylko do swojego aktora**: przedmioty, flagi, Fuks od właściciela i choroby działają bez przekaźnika
+  MG. Tworzenie aktora przez „Nowa postać” robi MG.
+- **Stos amunicji**: reszta → amunicja dokłada do istniejącego stosu (`dodajDoEkwipunku`), nie tworzy drugiego.
+
+## 6. Poza planem
+
+- Mechanika pozostałych zdolności Pochodzenia: ciąg dalszy PLAN_m7.
+- Juki, Znajomi (karta s. 3): biografia i schowek pojazdu.
+- Pełne pojemniki (juki, skrzynie, schowek): ewentualny osobny plan, jeśli D22 nie wybierze wariantu A (§7).
+
+---
+
+## 7. Plecak — możliwe rozwiązania (D22, do decyzji MG)
+
+**Co już mamy.** Oporządzenie (lalka, RAI) zna implicytny plecak: wszystko, co nie jest w ręce, na pasie, w
+pochwie, w kaburze ani noszone, jest „w plecaku”, a wyjęcie stamtąd kosztuje akcję (s. 54; `actors/doll-model.mjs`).
+Upuszczenie przedmiotu tworzy Kafelek z **paczką** (`actors/ground-items.mjs`: broń spada razem z magazynkiem,
+podniesienie odtwarza oba i przepina identyfikatory). Lalka nie ma slotu „Plecy”.
+
+**Co daje dnd5e 6** (`module/data/item/container.mjs`, `base-actor-sheet.mjs`): przedmiot w pojemniku zostaje
+osadzony na aktorze z `system.container = id`, więc każde wyszukiwanie po `actor.items` dalej go widzi (przeładowanie,
+dawki, surowce, narzędzia). Udźwig dolicza wagę pojemnika z zawartością. Okno pojemnika z przeciąganiem do środka i na
+zewnątrz już jest, tak samo kopia z zawartością (`Item5e.createWithContents`) i usuwanie z zawartością
+(`deleteContents`). **Czego nie daje:** zawartość nie pokazuje się w liście Ekwipunku, tylko w osobnym oknie pojemnika
+(kafelek pod listą). Nie zna też naszych dróg przenoszenia: Kafelek na ziemi, wymiana, handlarz i `przenoszenie.mjs`
+spłaszczają dziś `system.container`.
+
+**Czemu to nie jest CDDA:** nie ma objętości, kieszeni, kosztu dostępu zależnego od zagnieżdżenia ani płynów. RAW zna
+tylko udźwig i to, że wyjęcie z plecaka kosztuje akcję. Trudne części ogranicza to do (1) zasad dostępu w lalce,
+(2) przenoszenia całego plecaka z zawartością i (3) tego, co się dzieje, gdy postać nie ma plecaka.
+
+| Wariant | Jak działa | Co trzeba zrobić | Słabe strony | Koszt |
+|---|---|---|---|---|
+| **A. Prawdziwy pojemnik dnd5e** | Plecak to `container` w slocie Plecy; „w plecaku” = `system.container` noszonego plecaka | Slot Plecy (rozszerzenie RAI lalki); nowe przedmioty trafiają do plecaka (`preCreateItem`); własna lista „Plecak” w Ekwipunku, bo dnd5e chowa zawartość; paczka plecaka na ziemi z przepięciem `container`; wymiana i sprzedaż całego plecaka albo „najpierw opróżnij”; stosy w obrębie pojemnika; co z przedmiotami luzem bez plecaka; migracja postaci kampanii | Lista Ekwipunku się zmienia; każde nasze przenoszenie musi znać zagnieżdżenie. Na tym samym fundamencie da się potem zrobić juki i skrzynie | ≈ 3–5 sesji, osobny plan |
+| **B. Ukrywanie (pomysł MG)** | Plecak to przedmiot w slocie Plecy, bez zawartości w danych; gdy nie jest noszony, wszystko spoza slotów jest **niewidoczne i niedostępne** | Filtr dostępu w każdym miejscu, które szuka przedmiotów: 62 pliki w `scripts/` przeszukują `actor.items`/`itemTypes` (amunicja, magazynki, dawki, surowce, narzędzia, granaty, Zasoby, drużyna, udźwig…) | Zawartość nie odchodzi z plecakiem: kto podniesie albo kupi plecak, dostaje pusty worek, a właściciel dalej ma rzeczy, tylko niewidoczne. Jedno przeoczone wyszukiwanie daje cichy błąd typu „mam, a mówi, że nie mam” | ≈ 3–4 sesji plus stałe ryzyko |
+| **C. Bez przedmiotu plecaka** | Plecak „przyrośnięty”; zawartość luzem, lalka jak dziś | Nic. Waga samego worka wchodzi w pozycje zestawu | Nie da się sprzedać, zgubić ani ukraść plecaka | 0 |
+| **D. Plecak-paczka** (polecam) | Plecak to przedmiot w slocie Plecy, który **niejawnie zawiera wszystko spoza Oporządzenia**. Zdjęcie, upuszczenie albo sprzedaż przenosi **całą paczkę**: plecak i wszystko „w plecaku”. Bez `system.container` | Slot Plecy; upuszczenie plecaka jako jedna paczka na Kafelku (rozszerzenie dzisiejszej paczki broń + magazynek) z komunikatem na czacie; podniesienie: zawartość trafia do plecaka podnoszącego; sprzedaż i wymiana z potwierdzeniem „Plecak z zawartością (34 przedmioty)” albo „najpierw wyjmij”; zasada „bez plecaka”: rzeczy spoza slotów lecą na ziemię razem z nim | Jeden noszony plecak naraz (drugi to zwykły przedmiot); zawartość nie ma struktury (nie ma „torby w plecaku”). Postacie bez plecaka (kampania) potrzebują decyzji: dostają plecak albo zostają przy C | ≈ 1,5–2 sesji |
+
+**Dlaczego D.** Zachowanie, które MG opisał, wynika tu z fizyki, nie z ukrywania. Upuszczony plecak to paczka na
+ziemi, więc jego zawartość naprawdę zniknęła z postaci: wyszukiwania i udźwig nie wymagają zmian, a z postacią
+zostaje tylko to, co jest w slotach i na pasie. Sprzedaż plecaka zabiera to, co w nim jest. Lista Ekwipunku zostaje
+płaska jak dziś. Paczka na Kafelku już istnieje. Jeśli juki albo skrzynie będą kiedyś potrzebować struktury,
+D przechodzi w A bez wyrzucania pracy (slot Plecy, paczka, potwierdzenia zostają).
+
+**Pytania do D22, jeśli MG wybierze D:**
+1. Postacie kampanii bez plecaka: dostają „Plecak” migracją (zapis w świecie kampanii, kopia zapasowa, zgoda MG)
+   czy zostają przy C do pierwszej zmiany?
+2. Rozszerzenie lalki o slot Plecy to dopowiedzenie RAI („wypełnianie luk” autora jak przy reszcie lalki), czy WKK?

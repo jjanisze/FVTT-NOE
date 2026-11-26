@@ -32,6 +32,10 @@ rc, beta jako zwykłe wydanie (K7); beta wychodzi jako wydanie GitHub z publiczn
 listy pakietów Foundry** przed końcem kampanii styczniowej; serwer testowy i strona fanowska — K9 i K10, plan poza
 repo (vault MG).
 
+**Decyzja MG 2026-11-26:** tworzenie postaci zgodne z NOE (**K11**, [PLAN_tworzenie_postaci.md](PLAN_tworzenie_postaci.md))
+idzie **pierwsze**, przed K1–K5: to pierwsza rzecz, której dotyka każdy gracz, a postacie będą tworzone seriami na Arenę
+i dla testerów „Za garść gambli”. Termin kandydata przesuwa się o czas K11 (≈ 10–12 sesji agenta).
+
 **Stan 2026-11-22:** M8 zamknięte (E0–E9, macierz odbioru 42/46 automatycznie, 4 częściowo — reszta na Poligonie
 `ruch`), w `master`. M9: E0–E2 i wycinek E3 zrobione, E4–E6 przed nami. Quench 1663/1663 w czystej piaskownicy.
 Kroki 1–9 dawnej kolejności — §0.8 (historia).
@@ -51,13 +55,15 @@ Kroki 1–9 dawnej kolejności — §0.8 (historia).
 | K8 | **Zwiastun** — sceny Poligonu pod ujęcia z konspektu (vault kampanii), zdjęcia po K3 | MG + agent | — |
 | K9 | **Styczeń** — świat „Za garść gambli” na **osobnym profilu `fvtt`** (własna instancja i dane, bez świata kampanii), HTTPS, hasło na każdym koncie, testerzy jako Gracz i tylko przeglądarką, `fvtt` w trybie `runtime` na czas sesji, jedna próbna sesja z jednym testerem (§0.8 krok 11). Mechanizm ekspozycji, plan i bramka bezpieczeństwa poza repo (vault MG); jego etap serwera — **przed styczniem** | MG + agent | — |
 | K10 | **Strona fanowska** — pełna strona startuje razem ze zwiastunem (≈ dzień bety); termin własny MG, bety nie blokuje. Plan poza repo (vault MG). README modułu linkuje do strony dopiero po jej uruchomieniu | MG + agent | — |
+| K11 | **Tworzenie postaci zgodne z NOE** — [PLAN_tworzenie_postaci.md](PLAN_tworzenie_postaci.md) E0–E7: okno „Tworzenie postaci” (Klasa, Cechy, Pochodzenie, Sztuczka albo gamble, Sprzęt, wygląd i wiek, choroba i fobia, podsumowanie), limit 18 przy tworzeniu, narzędzie MG „Nowa postać” z poziomem startowym, losowa postać na Arenę, pregeni przebudowani do RAW. **Pierwsze, przed K1–K5 (MG 2026-11-26).** Otwarte: plecak (D22, §7 planu) | agent → MG | B3, B4, B6 |
 
 Przegląd ludzki — fala A (`PLAN_przeglad.md` §4: tworzenie postaci, walka, handel i postój, wygląd gracza) — biegnie
 obok K1–K7 w budżecie MG poniżej 5 h tygodniowo.
 
 **Harmonogram (cele kalendarzowe):** K0 — zrobione 2026-11-22; **K6 (R0–R1) — od teraz do ≈ 11-28**; K1, K2, K4, K5 — po nim
 albo równolegle (drugi agent), 11-24 → 12-05; sesje przeglądu fali A — 11-28 → 12-07; K3 i start K7 — 12-05 → 12-08;
-bramka kandydata, poprawki, beta, K8 i K10 — 12-08 → 12-15; zapas do świąt.
+bramka kandydata, poprawki, beta, K8 i K10 — 12-08 → 12-15; zapas do świąt. **Od 2026-11-26 K11 idzie przed K1–K5,
+więc te daty przesuną się o jego czas; nowy harmonogram po E0 K11, gdy szacunek będzie pewniejszy.**
 
 **Gdy termin zagrożony** (MG 2026-11-23: uzgodnione z góry, uruchamiane punktami kontrolnymi): **cięcie 1** — jeśli K1 i
 K2 nie są w `master` i zielone do **12-03**, okna tylko dla MG zostają na wspólnym moście dnd5e bez własnego układu
