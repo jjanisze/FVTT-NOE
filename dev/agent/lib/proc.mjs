@@ -35,6 +35,13 @@ export const NO_THROTTLE_FLAGS = Object.freeze([
   "--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding", "--disable-background-timer-throttling"
 ]);
 
+/**
+ * Lets `getDisplayMedia({ preferCurrentTab: true })` capture the tab without the consent bubble. The Poligon's Uwaga
+ * form (Ctrl+Shift+U) shoots the tab on every press; without the flag Chrome asks each time. Not needed for anything
+ * else, so it is advice (`doctor` hint), never a problem.
+ */
+export const TAB_CAPTURE_FLAG = "--auto-accept-this-tab-capture";
+
 /** The no-throttle flags missing from a Chrome browser-process command line. */
 export function missingNoThrottleFlags(cmd) {
   return NO_THROTTLE_FLAGS.filter(f => !String(cmd ?? "").split(/\s+/).includes(f));
@@ -51,7 +58,10 @@ export function debugChrome() {
     + "Select-Object ProcessId, CommandLine"
   );
   if (!rows.length) return null;
-  return { pid: rows[0].ProcessId, missing: missingNoThrottleFlags(rows[0].CommandLine) };
+  return {
+    pid: rows[0].ProcessId, missing: missingNoThrottleFlags(rows[0].CommandLine),
+    autoTabCapture: String(rows[0].CommandLine ?? "").split(/\s+/).includes(TAB_CAPTURE_FLAG)
+  };
 }
 
 /** All candidate processes, with command lines. One PowerShell round-trip. */

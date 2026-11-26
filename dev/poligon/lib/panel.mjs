@@ -18,9 +18,11 @@ const TABS = [
 
 let instance = null;
 
-export function openPanel() {
+/** `tab`: a TABS id to land on (`fvtt poligon:go` opens "proby" beside the station it put on screen). */
+export function openPanel(tab = null) {
   if (!game.user.isGM) return ui.notifications.warn("Panel Poligonu jest dla MG.");
   instance ??= new PoligonPanel();
+  if (typeof tab === "string" && TABS.some(([id]) => id === tab)) instance.tab = tab;
   instance.render({ force: true });
   return instance;
 }

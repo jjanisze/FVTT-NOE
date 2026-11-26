@@ -40,20 +40,65 @@ export function classify({ items, ledger, notes = {}, overlay = new Map(), fixOf
   return out;
 }
 
-export function briefMarkdown(groups, { date }) {
-  const list = (title, rows, withAction) => [`## ${title} (${rows.length})`, "",
-    ...(rows.length ? rows.flatMap(r => [`- \`${r.id}\` — ${r.title} _[${r.wave}, ${r.state}]_${r.ref ? ` → ${r.ref}` : ""}${withAction && r.action ? ` — **${r.action}**` : ""}`, ...(r.note ? [`  - GM: ${r.note}`] : [])]) : ["_(nothing)_"]), ""];
-  return [`# Triaż przeglądu — ${date}`, "",
-    "> Brief poza gitem (zawiera notatki MG). Warstwy: PLAN_przeglad.md §5.2. Pozycji „czeka na MG” agent nie rusza.", "",
-    ...list("Czeka na MG", groups.gm, false),
-    ...list("Mechaniczne — tania warstwa", groups.mechanical, true),
-    ...list("Osąd — mocna warstwa", groups.judgement, true)].join("\n");
+/**
+ * Open Poligon findings (Uwagi) → the same two tiers (§5.2): one that a commit already names is mechanical (close it and
+ * mark it), every other one carries judgement. A finding is not a registry item: its id is the journal page id, which is
+ * also what `game.poligon.uwagi.oznacz(id, …)` takes.
+ */
+export function classifyUwagi(findings, { fixOf = () => null } = {}) {
+  const out = { mechanical: [], judgement: [] };
+  for (const f of findings ?? []) {
+    if (f.status) continue;
+    const text = String(f.text ?? f.name ?? "").trim();
+    const fix = fixOf(f.id);
+    const row = {
+      uwaga: true, id: `uwaga:${f.id}`, page: f.id, text, severity: f.severity ?? null, at: String(f.createdAt ?? "").slice(0, 10),
+      station: f.context?.station ?? null, probe: f.context?.probe ?? null, scene: f.context?.scene?.name ?? null, actor: f.context?.actor ?? null,
+      commit: f.context?.commit ?? null, dirty: f.context?.dirty ?? null, shot: f.shot ?? null
+    };
+    if (fix) out.mechanical.push({ ...row, fix, action: `close: fix ${fix} exists` });
+    else out.judgement.push(row);
+  }
+  return out;
 }
 
-export function writeBrief(groups, { dir = DEFAULT_DIR, date }) {
+const oneLine = (text, max = 110) => { const t = String(text).replace(/\s+/g, " ").trim(); return t.length > max ? `${t.slice(0, max - 1)}…` : t; };
+
+function uwagaRows(r, withAction) {
+  const where = [r.station, r.probe].filter(Boolean).join("/");
+  const tag = [where || "bez stanowiska", r.severity, r.at].filter(Boolean).join(", ");
+  const seen = [r.scene && `scena „${r.scene}”`, r.actor && `aktor „${r.actor}”`, r.commit && `commit ${r.commit}${r.dirty ? ` (+${r.dirty} niezatwierdzonych plików)` : ""}`].filter(Boolean).join(", ");
+  return [`- 🐞 \`${r.id}\` — ${oneLine(r.text)} _[${tag}]_${withAction && r.action ? ` — **${r.action}**` : ""}`,
+    ...(r.text.length > 110 ? [`  - GM: ${r.text}`] : []),
+    ...(seen ? [`  - widziane: ${seen}`] : []), ...(r.shot ? [`  - zrzut: ${r.shot}`] : [])];
+}
+
+/**
+ * `uwagi`: `{ ran: true, mechanical, judgement }` from `classifyUwagi`, or `{ ran: false, reason }` when the Poligon could
+ * not be asked — the brief then says so out loud, because a brief with no Uwagi must never mean "there were none".
+ */
+export function briefMarkdown(groups, { date, uwagi = null }) {
+  const extra = key => (uwagi?.ran ? uwagi[key] : []);
+  const list = (title, rows, withAction, uwagiRows = []) => {
+    const all = [...rows, ...uwagiRows];
+    return [`## ${title} (${all.length})`, "",
+      ...(all.length ? all.flatMap(r => r.uwaga ? uwagaRows(r, withAction) : [`- \`${r.id}\` — ${r.title} _[${r.wave}, ${r.state}]_${r.ref ? ` → ${r.ref}` : ""}${withAction && r.action ? ` — **${r.action}**` : ""}`, ...(r.note ? [`  - GM: ${r.note}`] : [])]) : ["_(nothing)_"]), ""];
+  };
+  const uwagiLine = !uwagi ? null
+    : uwagi.ran ? `> Uwagi Poligonu otwarte: ${uwagi.mechanical.length + uwagi.judgement.length} — 🐞 poniżej, w warstwie, do której należą; po naprawie \`game.poligon.uwagi.oznacz(id, "→ link")\`.`
+    : `> ⚠ **Uwagi Poligonu NIEPOBRANE** (${uwagi.reason}). Ten brief jest niekompletny: uruchom Poligon i ponów \`fvtt review:triage\`, albo daj \`--from=<eksport poligon:findings>\`.`;
+  return [`# Triaż przeglądu — ${date}`, "",
+    "> Brief poza gitem (zawiera notatki MG i Uwagi). Warstwy: PLAN_przeglad.md §5.2. Pozycji „czeka na MG” agent nie rusza.",
+    ...(uwagiLine ? [uwagiLine] : []), "",
+    ...list("Czeka na MG", groups.gm, false),
+    ...list("Mechaniczne — tania warstwa", groups.mechanical, true, extra("mechanical")),
+    ...list("Osąd — mocna warstwa", groups.judgement, true, extra("judgement"))].join("\n");
+}
+
+export function writeBrief(groups, { dir = DEFAULT_DIR, date, uwagi = null }) {
   const folder = path.join(dir, "triage");
   fs.mkdirSync(folder, { recursive: true });
   const file = path.join(folder, `${date}.md`);
-  fs.writeFileSync(file, briefMarkdown(groups, { date }));
+  fs.writeFileSync(file, briefMarkdown(groups, { date, uwagi }));
   return file;
 }

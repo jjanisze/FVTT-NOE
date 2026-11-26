@@ -26,7 +26,7 @@ import { serverState, startServer, stopServer } from "./lib/server.mjs";
 import { holders, lockExclusive, lockShared } from "./lib/mutex.mjs";
 import { readLog } from "./lib/logs.mjs";
 import { FoundryClient } from "./lib/foundry-http.mjs";
-import { debugChrome, killTree } from "./lib/proc.mjs";
+import { debugChrome, killTree, TAB_CAPTURE_FLAG } from "./lib/proc.mjs";
 import { heldDatabases } from "./lib/leveldb.mjs";
 import { initSandbox, relinkPackage } from "./lib/sandbox.mjs";
 import { bootstrapWorld, createWorld, deleteWorld, launchWorld, listWorlds, shutdownWorldAndWait, DEFAULT_MODULES, DEFAULT_PLAYERS } from "./lib/worlds.mjs";
@@ -36,7 +36,7 @@ import {
 } from "./lib/poligon.mjs";
 import { seedFixture } from "./lib/fixtures.mjs";
 import { runE2E, suiteNames } from "./lib/e2e.mjs";
-import { browserSession, browserVersion, evaluate, hardReload, waitGameReady, withConsole } from "./lib/cdp.mjs";
+import { bringToFront, browserSession, browserVersion, evaluate, hardReload, waitGameReady, withConsole } from "./lib/cdp.mjs";
 import { DEEP_STACKS, parseCompatWarning, summariseCompat } from "./lib/compat.mjs";
 import {
   disposeContexts, duplicateSessions, foundryPages, loginInContext, namedContext, rememberSessions, resolveUser, restoreSessions
@@ -316,9 +316,13 @@ command("doctor", "Everything at once: config, mode, secret, servers, Chrome, mu
   } else {
     const dc = (() => { try { return debugChrome(); } catch { return null; } })();
     out.chrome.noThrottle = dc ? dc.missing.length === 0 : null;
+    out.chrome.autoTabCapture = dc ? dc.autoTabCapture : null;
     if (dc?.missing.length) {
       problems.push(`Chrome runs without ${dc.missing.join(" ")} — agent test windows behind other windows are throttled as hidden (e2e steps 3–30× slower, spurious core errors).`);
       hints.push("Close Chrome and start it with the campaign vault's chrome-debug launcher, which adds the flags (TESTING.md, warstwa 6).");
+    }
+    if (dc && !dc.autoTabCapture) {
+      hints.push(`Chrome runs without ${TAB_CAPTURE_FLAG}: every Poligon Uwaga (Ctrl+Shift+U) asks the browser for tab capture. The chrome-debug launcher adds the flag on the next start (optional).`);
     }
     const browser = await browserSession(ctx.cdp);
     try {
@@ -1082,6 +1086,43 @@ command("poligon:reset", "Rebuild Poligon stations in a GM page: <station…> | 
   }
 });
 
+command("poligon:go", "Put a Poligon station on screen — the panel's [Idź]: its main scene active for everyone, its seats back on Gracz 1–5, its key sheets open; a station never built is built first. <station> | --list [--rebuild] [--panel[=tab]] [--front]. The hub's review page calls it (--panel --front) for a probe's station.", async opts => {
+  const ctx = poligonContext(opts);
+  guard(ctx, "poligon:go");
+  await requireRunningPoligon(ctx);
+  writeStamp(ctx, MODULE_ROOT);
+  const browser = await browserSession(ctx.cdp);
+  try {
+    const page = await poligonGmPage(ctx, browser);
+    const stations = await callPoligon(ctx, browser, page, "game.poligon.stations.list()");
+    if (opts.list) return { ok: true, stations };
+    const id = String(opts._[0] ?? "");
+    if (!id) throw new CliError("Name a station.", { code: "usage", hint: "`fvtt poligon:go --list` lists them." });
+    const before = stations.find(s => s.id === id);
+    if (!before) throw new CliError(`No station "${id}".`, { code: "usage", hint: `Stations: ${stations.map(s => s.id).join(", ")}.` });
+    const timeoutMs = seconds(opts.timeout, 900_000);
+    // A rebuild is the station's own documents only (its verdicts live in a world setting); asked for by name.
+    let rebuilt = false;
+    if (opts.rebuild) {
+      const built = await callPoligon(ctx, browser, page, `game.poligon.stations.reset(${JSON.stringify([id])}, { source: "fvtt" })`, { timeoutMs });
+      if (!built.every(r => r.ok)) return { ok: false, page, station: id, error: built.find(r => !r.ok)?.error ?? "The rebuild failed.", results: built };
+      rebuilt = true;
+    }
+    const went = await callPoligon(ctx, browser, page, `game.poligon.stations.go(${JSON.stringify(id)})`, { timeoutMs });
+    const tab = opts.panel === true ? "proby" : typeof opts.panel === "string" ? opts.panel : null;
+    if (tab) await callPoligon(ctx, browser, page, `(game.poligon.panel.open(${JSON.stringify(tab)}), true)`, { timeoutMs: 30_000 });
+    if (opts.front) await bringToFront(browser, page);
+    const now = (await callPoligon(ctx, browser, page, "game.poligon.stations.list()")).find(s => s.id === id);
+    return {
+      ok: true, page, station: id, name: before.name, scene: went.scene, rebuilt, front: Boolean(opts.front),
+      before: { state: before.state, commit: before.commit, builtAt: before.builtAt },
+      now: { state: now?.state ?? null, commit: now?.commit ?? null, builtAt: now?.builtAt ?? null, missing: now?.missing ?? 0, error: now?.error ?? null }
+    };
+  } finally {
+    browser.close();
+  }
+});
+
 command("poligon:obsada", "Build the persona compendium (Poligon · Obsada) through dnd5e's real advancement. [--rebuild] [--only=id,id]", async opts => {
   const ctx = poligonContext(opts);
   guard(ctx, "poligon:obsada");
@@ -1153,7 +1194,7 @@ async function reviewSync(opts, { optional = false } = {}) {
   let werdykty;
   if (typeof opts.from === "string") {
     const raw = JSON.parse(fs.readFileSync(opts.from, "utf8").replace(/^\uFEFF/, ""));
-    werdykty = raw.werdykty ?? raw;
+    werdykty = raw.werdykty ?? (Array.isArray(raw.findings) ? {} : raw);
   } else {
     try {
       const ctx = poligonContext(opts);
@@ -1181,16 +1222,47 @@ async function reviewSync(opts, { optional = false } = {}) {
 
 command("review:sync", "Poligon verdicts (poligonWerdykty) → the review ledger; notes go to the untracked notes file. [--from=<json export>] [--dry] (PLAN_przeglad.md §3.5)", async opts => ({ ok: true, ...(await reviewSync(opts)) }));
 
-command("review:triage", "The review's 'Po' step in one command: sync Poligon verdicts when it runs, collect ❌/❓/stale items, split cheap vs strong tier, write dev/review/triage/<date>.md (untracked). [--no-write] [--no-sync] [--from=<json export>] (PLAN_przeglad.md §5.1)", async opts => {
-  const { classify, fixCommit, writeBrief } = await import("../review/triage.mjs");
+/**
+ * The Poligon's open findings (Uwagi) for the triage brief. `{ ran: true, findings }`, or `{ ran: false, reason }` when
+ * the Poligon cannot be asked — the brief names that instead of looking empty. `--from=<json>` takes a `poligon:findings` export.
+ */
+async function openUwagi(opts) {
+  if (opts["no-sync"]) return { ran: false, reason: "--no-sync" };
+  if (typeof opts.from === "string") {
+    const raw = JSON.parse(fs.readFileSync(opts.from, "utf8").replace(/^﻿/, ""));
+    return Array.isArray(raw.findings) ? { ran: true, findings: raw.findings } : { ran: false, reason: "--from has no findings" };
+  }
+  try {
+    const ctx = poligonContext(opts);
+    guard(ctx, "poligon:findings");
+    await requireRunningPoligon(ctx);
+    const browser = await browserSession(ctx.cdp);
+    try {
+      const page = await poligonGmPage(ctx, browser);
+      const res = await callPoligon(ctx, browser, page, `game.poligon.uwagi.export(${JSON.stringify({ since: null, open: true })})`);
+      return { ran: true, findings: res.findings };
+    } finally { browser.close(); }
+  } catch (error) {
+    return { ran: false, reason: error.message };
+  }
+}
+
+command("review:triage", "The review's 'Po' step in one command: sync Poligon verdicts and read the open Uwagi when it runs, collect ❌/❓/stale items, split cheap vs strong tier, write dev/review/triage/<date>.md (untracked). [--no-write] [--no-sync] [--from=<json export>] (PLAN_przeglad.md §5.1)", async opts => {
+  const { classify, classifyUwagi, fixCommit, writeBrief } = await import("../review/triage.mjs");
   const sync = opts["no-sync"] ? { ran: false, reason: "--no-sync" } : await reviewSync(opts, { optional: true });
+  const fetched = await openUwagi(opts);
   const s = await reviewState();
-  const groups = classify({ ...s, fixOf: id => fixCommit(id, MODULE_ROOT) });
+  const fixOf = id => fixCommit(id, MODULE_ROOT);
+  const groups = classify({ ...s, fixOf });
+  const uwagi = fetched.ran ? { ran: true, ...classifyUwagi(fetched.findings, { fixOf }) } : fetched;
   const d = new Date(), date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  const file = opts["no-write"] ? null : writeBrief(groups, { date });
+  const file = opts["no-write"] ? null : writeBrief(groups, { date, uwagi });
+  const fromUwagi = uwagi.ran ? { mechanical: uwagi.mechanical.length, judgement: uwagi.judgement.length } : null;
   return {
     ok: true, sync,
-    waitingForGm: groups.gm.length, mechanical: groups.mechanical.length, judgement: groups.judgement.length,
+    uwagi: uwagi.ran ? { ran: true, open: fromUwagi.mechanical + fromUwagi.judgement, ...fromUwagi } : uwagi,
+    waitingForGm: groups.gm.length,
+    mechanical: groups.mechanical.length + (fromUwagi?.mechanical ?? 0), judgement: groups.judgement.length + (fromUwagi?.judgement ?? 0),
     ...(file ? { brief: path.relative(MODULE_ROOT, file).replaceAll("\\", "/") } : {})
   };
 });

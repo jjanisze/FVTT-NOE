@@ -184,6 +184,7 @@ async function take(personaId, { owner = null } = {}) {
 /* -------------------------------------------- */
 
 export async function createApi(kind) {
+  uwagi.watchPage();
   installDice();
   installCounters();
   wariant.badge();

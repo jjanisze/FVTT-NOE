@@ -243,6 +243,16 @@ export async function cascadeWindows(browser, targetIds, area) {
   return bounds;
 }
 
+/**
+ * Show a page's tab and raise its window — only for a command the GM asked for by name (`poligon:go --front`).
+ * Everything else keeps clients in the background (Chrome's no-throttle flags): the e2e runs depend on it.
+ * Windows may refuse to raise a window for a background process; the tab is then active and the window not.
+ */
+export async function bringToFront(browser, targetId) {
+  await browser.send("Target.activateTarget", { targetId }).catch(() => {});
+  await withPage(browser, targetId, page => page.send("Page.bringToFront")).catch(() => {});
+}
+
 export async function openPage(browser, url, browserContextId) {
   const { targetId } = await browser.send("Target.createTarget", {
     url, ...(browserContextId ? { browserContextId } : {})

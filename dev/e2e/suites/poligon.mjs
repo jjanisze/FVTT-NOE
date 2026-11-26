@@ -86,6 +86,51 @@ async function zakladki() {
   return { ids, failed };
 }
 
+/**
+ * The Uwaga form (Ctrl+Shift+U): the context carries the window stack, the front window's text and the page's last
+ * errors, and the tab is shot BEFORE the form opens. `getDisplayMedia` asks for consent in a real Chrome, so a canvas
+ * stream stands in (repainted — a static canvas never emits a frame). Everything it makes is deleted again.
+ */
+async function uwaga() {
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const real = navigator.mediaDevices.getDisplayMedia;
+  const canvas = document.createElement("canvas");
+  canvas.width = 320;
+  canvas.height = 180;
+  const g = canvas.getContext("2d");
+  const repaint = setInterval(() => { g.fillStyle = `hsl(${Date.now() % 360} 60% 40%)`; g.fillRect(0, 0, 320, 180); }, 50);
+  let calls = 0;
+  navigator.mediaDevices.getDisplayMedia = async () => { calls++; return canvas.captureStream(10); };
+  const hadAuto = localStorage.getItem("poligon.uwagaZrzut");
+  try {
+    localStorage.removeItem("poligon.uwagaZrzut");
+    console.error("e2e: uwaga context probe");
+    const done = game.poligon.uwagi.form({ severity: "pomysl" });
+    let dlg;
+    for (let i = 0; i < 60 && !dlg; i++) {
+      await wait(150);
+      dlg = [...foundry.applications.instances.values()].find(a => a.constructor.name === "DialogV2" && a.rendered && a.element.querySelector(".poligon-uwaga"));
+    }
+    const preview = !!dlg?.element.querySelector("img.poligon-shot");
+    dlg.element.querySelector("textarea[name=text]").value = "[e2e] uwaga — do usunięcia";
+    dlg.element.querySelector("button[data-action=save]").click();
+    const page = await done;
+    const u = page.flags["neuroshima-2026-overrides"].poligon.uwaga;
+    const res = {
+      calls, preview, shot: u.shot, okna: Array.isArray(u.context.okna), windows: Array.isArray(u.context.windows),
+      digest: u.context.digest === null || typeof u.context.digest?.text === "string",
+      console: u.context.konsola.some(k => k.msg.includes("e2e: uwaga context probe"))
+    };
+    // The picture file stays in the throwaway world's uwagi folder; the sandbox is deleted after the run.
+    await page.delete();
+    return res;
+  } finally {
+    clearInterval(repaint);
+    navigator.mediaDevices.getDisplayMedia = real;
+    if (hadAuto === null) localStorage.removeItem("poligon.uwagaZrzut"); else localStorage.setItem("poligon.uwagaZrzut", hadAuto);
+  }
+}
+
 export default {
   name: "poligon",
   clients: ["gm"],
@@ -151,6 +196,15 @@ export default {
       const r = await t.gm.eval(zakladki);
       t.assert(r.ids.length >= 10, `only ${r.ids.length} tabs`, r);
       t.assert(!r.failed.length, `tabs: ${r.failed.join(" | ")}`, r);
+    });
+
+    await t.step("Uwaga: the context carries the window stack and page errors; the tab is shot before the form opens", async () => {
+      const r = await t.gm.eval(uwaga);
+      t.equal(r.calls, 1, "one capture per Uwaga");
+      t.assert(r.preview, "the form opens with the picture already attached", r);
+      t.assert(r.shot, "the picture is stored with the finding", r);
+      t.assert(r.okna && r.windows && r.digest, "context: window stack, titles, front window digest", r);
+      t.assert(r.console, "context: the page's recent console errors", r);
     });
 
     await t.step("server log: no errors since the run started", async () => {

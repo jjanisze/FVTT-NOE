@@ -13,6 +13,8 @@ npm run fvtt -- poligon:start --seats=3 # the GM's window + Gracz 1–3, each it
 
 In the GM's window: the flask button in the token controls (or **Ctrl+Shift+P**) opens the panel.
 **Stanowiska → Idź** puts a station on screen for everyone; **Reset** rebuilds just that station.
+The same [Idź] runs from outside as `npm run fvtt -- poligon:go <station> --panel --front`; the hub's **Przegląd** page
+calls it behind **▶ Otwórz stanowisko** on every probe (it starts the Poligon first when it is down).
 **Ctrl+Shift+U** (or the flag button) files a finding — from any seat, players' included.
 
 | Where | What |

@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import { ITEM_FIELDS, KINDS, TITLE_MAX, WAVES, fingerprint, idKind, stateOf, validId } from "./model.mjs";
 import { checkEntry, files, readItems, readLedger, readNotes, setVerdict } from "./ledger.mjs";
 import { buildItems, render } from "./build.mjs";
-import { classify, briefMarkdown } from "./triage.mjs";
+import { classify, classifyUwagi, briefMarkdown } from "./triage.mjs";
 import { summarize, queue } from "./status.mjs";
 import { normalize } from "./sources/packs.mjs";
 import { waveOf, readOverlay, effectiveWave } from "./waves.mjs";
@@ -88,6 +88,18 @@ test("setVerdict: free text goes to the local notes, never to the ledger", async
   const entry = readLedger(dir)[item.id];
   assert.deepEqual(entry, { s: "do poprawy", fp: item.fp, at: "2026-11-24", commit: "abc1234", ref: "uwaga:2026-11-24" });
   assert.equal(readNotes(dir)[item.id].note, "opis niezgodny z NOE s. 55");
+  assert.equal(fs.readFileSync(files(dir).ledger, "utf8"), `{
+  "entries": {
+    "${item.id}": {
+      "at": "2026-11-24",
+      "commit": "abc1234",
+      "fp": "${item.fp}",
+      "ref": "uwaga:2026-11-24",
+      "s": "do poprawy"
+    }
+  },
+  "version": 1
+}\n`, "the shared writer preserves sorted keys, spacing and LF bytes");
   assert.ok(!fs.readFileSync(files(dir).ledger, "utf8").includes("NOE"), "the ledger carries no prose");
   await setVerdict(item.id, { status: null }, { dir });
   assert.deepEqual(readLedger(dir), {});
@@ -135,6 +147,23 @@ test("triage: cheap tier gets questions-to-author and verified fixes, strong tie
   assert.deepEqual(groups.mechanical.map(r => r.id), ["proba:s/a", "proba:s/d"]);
   assert.deepEqual(groups.judgement.map(r => r.id), ["proba:s/c", "proba:s/e"]);
   assert.match(briefMarkdown(groups, { date: at }), /GM: kolor/);
+});
+
+test("triage: open Poligon findings join the tiers, and a brief without them says why", () => {
+  const finding = (id, extra = {}) => ({ id, text: `Opis ${id}`, severity: "blad", createdAt: "2026-11-25T21:22:51Z", status: null, context: { station: "kreator", probe: null, scene: { name: "Kreator" }, actor: "Postać", commit: "ea272c60", dirty: 3 }, ...extra });
+  const found = classifyUwagi([finding("fixedOne"), finding("openOne"), finding("closedOne", { status: "naprawione" })], { fixOf: id => id === "fixedOne" ? "9f8e7d6" : null });
+  assert.deepEqual(found.mechanical.map(r => r.id), ["uwaga:fixedOne"]);
+  assert.deepEqual(found.judgement.map(r => r.id), ["uwaga:openOne"]);
+
+  const groups = { gm: [], mechanical: [], judgement: [] };
+  const brief = briefMarkdown(groups, { date: "2026-11-25", uwagi: { ran: true, ...found } });
+  assert.match(brief, /Mechaniczne — tania warstwa \(1\)[\s\S]*uwaga:fixedOne[\s\S]*close: fix 9f8e7d6 exists/);
+  assert.match(brief, /Osąd — mocna warstwa \(1\)[\s\S]*uwaga:openOne[\s\S]*scena „Kreator”, aktor „Postać”, commit ea272c60 \(\+3 niezatwierdzonych plików\)/);
+  assert.doesNotMatch(brief, /closedOne/, "a finding already marked is not work");
+
+  const blind = briefMarkdown(groups, { date: "2026-11-25", uwagi: { ran: false, reason: "Poligon nie działa" } });
+  assert.match(blind, /Uwagi Poligonu NIEPOBRANE.*Poligon nie działa/);
+  assert.doesNotMatch(briefMarkdown(groups, { date: "2026-11-25" }), /Uwagi Poligonu/, "no Uwagi argument, no claim about them");
 });
 
 test("status: counts per wave and state; the overlay moves an item between waves; orphans are named", () => {

@@ -20,7 +20,9 @@ export async function probeItems({ root }) {
         id: `proba:${station.id}/${probe.id}`, kind: "proba", title: probe.tekst, group: station.name,
         file, ref: probe.grupa ?? null, noe: null, layer: probe.warstwa ?? null, wave: null,
         fp: fingerprint({ tekst: probe.tekst, jak: probe.jak, grupa: probe.grupa, warstwa: probe.warstwa ?? null }),
-        text: [probe.tekst, probe.jak].filter(Boolean).join("\n\n")
+        // Hidden from items.json (build.mjs keeps ITEM_FIELDS only): the hub's probe card reads them.
+        text: [probe.tekst, probe.jak].filter(Boolean).join("\n\n"),
+        station: station.id, stationName: station.name, how: probe.jak ?? "", seats: station.gracze ?? 0
       });
     }
   }

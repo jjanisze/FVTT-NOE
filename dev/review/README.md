@@ -2,7 +2,7 @@
 
 The GM's review of the whole module — content, rules, documentation, look — as one list with a status per item
 ([PLAN_przeglad.md](../../PLAN_przeglad.md)). This folder is the registry; the hub's **Przegląd** page (`fvtt hub`,
-rail → REVIEW) is where the GM works through it; `fvtt review:status` and `review:triage` are the agents' handles.
+shared navigation → Przegląd) is where the GM works through it; `fvtt review:status` and `review:triage` are the agents' handles.
 
 ## Files
 
@@ -48,7 +48,7 @@ NOE_DIR=<Podrecznik/NOE> npm run map:review-noe   # then build:review
 npm run test:review                        # schema, determinism, ledger discipline, triage split
 npm run fvtt -- review:status [--md] [--wave=A1] [--state=nowe]
 npm run fvtt -- review:sync [--from=<json>] [--dry]  # Poligon verdicts -> ledger (notes stay local)
-npm run fvtt -- review:triage              # sync if the Poligon runs, collect ❌/❓/stale, split cheap vs strong tier, write the brief
+npm run fvtt -- review:triage              # sync if the Poligon runs, collect ❌/❓/stale and the Poligon's open Uwagi (Ctrl+Shift+U), split cheap vs strong tier, write the brief
 ```
 
 `review:sync` maps `ok` → ok, `bad` → do poprawy, a 💬 note → the local note only; a hub verdict from a later day is never
