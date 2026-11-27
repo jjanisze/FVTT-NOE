@@ -19,9 +19,12 @@
  *                                              rodzajach narzędzi”)
  *   „biegłość broń miotana”, „broń palna pośrednia/ciężka” — biegłość w jednej z kategorii broni
  *   „wyszkolenie w lekkim/średnim pancerzu”, „w ciężkich pancerzach” — wyszkolenie w pancerzu
- *   „brak pancerza, hełmu i tarczy”          — nic z tego noszone (stan, nie biegłość); ochraniacze to też pancerz (D4)
+ *   „brak pancerza, hełmu i tarczy”          — **warunek działania, nie wyboru** (`dzialanie: true`): Sztuczkę da się
+ *                                              wybrać w pancerzu, tylko nie działa, dopóki postać go nosi (silnik TT;
+ *                                              MG 2026-11-27). Ochraniacze to też pancerz (D4)
  *
- * Klauzule rozdziela przecinek; wszystkie muszą być spełnione.
+ * Klauzule rozdziela przecinek; wszystkie wymagania wyboru muszą być spełnione. Niespełniony warunek działania trafia
+ * do `nieDziala` (informacja), nie do `braki`.
  */
 
 import { NEURO_SKILLS } from "./skills.mjs";
@@ -124,7 +127,7 @@ export function parsujWymagania(tekst) {
   // „brak pancerza, hełmu i tarczy” ma przecinek w środku — zdejmujemy ją przed podziałem.
   const bp = /(?:^|,\s*)brak pancerza(?:,\s*hełmu i tarczy)?$/iu.exec(t);
   if (bp) {
-    warunki.push({ typ: "bezPancerza", helm: /hełmu/iu.test(bp[0]), tarcza: /tarczy/iu.test(bp[0]) });
+    warunki.push({ typ: "bezPancerza", helm: /hełmu/iu.test(bp[0]), tarcza: /tarczy/iu.test(bp[0]), dzialanie: true });
     t = t.slice(0, bp.index);
   }
   const klauzule = t ? t.split(/\s*,\s*/) : [];
@@ -219,7 +222,8 @@ function _ocenJeden(w, stan) {
       const ok = !n.pancerz && !n.ochraniacze && !(w.helm && n.helm) && !(w.tarcza && n.tarcza);
       const noszone = [n.pancerz && "pancerz", n.ochraniacze && "ochraniacze (to też pancerz)",
         w.helm && n.helm && "hełm", w.tarcza && n.tarcza && "tarcza"].filter(Boolean);
-      return { spelnia: ok, brak: ok ? "" : `${opisWarunku(w)} — teraz noszone: ${noszone.join(", ")}` };
+      const bez = _lista(["pancerza", w.helm && "hełmu", w.tarcza && "tarczy"].filter(Boolean), "i");
+      return { spelnia: ok, brak: ok ? "" : `działa tylko bez ${bez} — teraz noszone: ${noszone.join(", ")}` };
     }
     default: throw new Error(`wymagania: nieznany typ warunku „${w.typ}”`);
   }
@@ -229,13 +233,16 @@ function _ocenJeden(w, stan) {
  * Ocena wymagań na stanie postaci.
  * @param {{brak: boolean, warunki: object[]}} wymagania  wynik `parsujWymagania`
  * @param {ReturnType<typeof stanPostaci>} stan
- * @returns {{spelnia: boolean, warunki: {opis: string, spelnia: boolean, brak: string}[], braki: string[]}}
+ * @returns {{spelnia: boolean, warunki: {opis: string, dzialanie: boolean, spelnia: boolean, brak: string}[],
+ *   braki: string[], nieDziala: string[]}}  `spelnia`/`braki` — wymagania wyboru; `nieDziala` — warunki działania,
+ *   które dziś nie są spełnione (wybrać można, nie zadziała)
  */
 export function ocenWymagania(wymagania, stan) {
-  if (!wymagania || wymagania.brak) return { spelnia: true, warunki: [], braki: [] };
-  const warunki = wymagania.warunki.map(w => ({ opis: opisWarunku(w), ..._ocenJeden(w, stan) }));
-  const braki = warunki.filter(w => !w.spelnia).map(w => w.brak);
-  return { spelnia: !braki.length, warunki, braki };
+  if (!wymagania || wymagania.brak) return { spelnia: true, warunki: [], braki: [], nieDziala: [] };
+  const warunki = wymagania.warunki.map(w => ({ opis: opisWarunku(w), dzialanie: !!w.dzialanie, ..._ocenJeden(w, stan) }));
+  const braki = warunki.filter(w => !w.spelnia && !w.dzialanie).map(w => w.brak);
+  const nieDziala = warunki.filter(w => !w.spelnia && w.dzialanie).map(w => w.brak);
+  return { spelnia: !braki.length, warunki, braki, nieDziala };
 }
 
 /* -------------------------------------------- */

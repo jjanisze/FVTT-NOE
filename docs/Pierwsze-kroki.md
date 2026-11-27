@@ -61,7 +61,8 @@ domyślnych kompendiów SRD dnd5e (te reprezentują fantasy, nie post-apo).
 5. Startowa **Sztuczka** albo 50 gambli (krok 4): okno pokazuje wszystkie Sztuczki z wymaganiami sprawdzonymi na
    postaci (filtr „tylko dostępne”, szukanie po nazwie), **Szybko: Ćwiczenie czyni mistrza** i **Biorę 50 gambli** (trafią
    do budżetu sprzętu). Sztuczki, której wymagań nie spełniasz, gracz nie wybierze — MG może ją dać mimo to, a okno to
-   oznaczy. „Brak pancerza” w wymaganiach (Kuloodporność) obejmuje też ochraniacze rąk i nóg. To samo sprawdzanie działa przy awansie (Sztuczka na 4., 8. i 12. poziomie i „Zdolność z profesji /
+   oznaczy. „Brak pancerza, hełmu i tarczy” przy Kuloodporności to warunek działania, nie wymaganie: wybrać ją można
+   w pancerzu, tylko nie zadziała, dopóki go nosisz (ochraniacze rąk i nóg to też pancerz) — okno o tym mówi. To samo sprawdzanie działa przy awansie (Sztuczka na 4., 8. i 12. poziomie i „Zdolność z profesji /
    Sztuczka”: niespełnione są wyszarzone z powodem) i przy drugiej klasie: klasy, której wymagania nie spełniasz, nie da
    się upuścić na kartę (s. 59).
    **Towarzysz** — Sędzia (Partner), Łowca mutantów (Oswajanie zwierząt) i Mafiozo (Moja prawa ręka) dostają

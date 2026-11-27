@@ -2,7 +2,7 @@
  * Neuroshima 5e — wymagania Sztuczek i nowej klasy na żywej postaci (PLAN_tworzenie_postaci.md E3, E3b, D7, D20).
  *
  * Warstwa Foundry nad czystym `config/wymagania.mjs`: stan postaci z karty i z Oporządzenia (co jest noszone — pancerz,
- * ochraniacze, hełm, tarcza; Kuloodporność, s. 104) i jedna ocena dla trzech miejsc: krok Sztuczki w oknie Tworzenie postaci, krok
+ * ochraniacze, hełm, tarcza — warunek działania Kuloodporności, s. 104: wybrać można, nie zadziała) i jedna ocena dla trzech miejsc: krok Sztuczki w oknie Tworzenie postaci, krok
  * wyboru Sztuczki w oknie awansu (poziomy 4/8/12 i „Zdolność z profesji / Sztuczka”) oraz upuszczenie drugiej klasy na
  * kartę (s. 59: „musisz spełniać wymaganie wstępne dla danej klasy”).
  *
@@ -47,7 +47,7 @@ export function kluczSztuczki(item) {
 
 /**
  * Ocena wymagań Sztuczki na postaci.
- * @returns {{spelnia: boolean, warunki: object[], braki: string[]}|null}  `null` — nieznana Sztuczka
+ * @returns {{spelnia: boolean, warunki: object[], braki: string[], nieDziala: string[]}|null}  `null` — nieznana Sztuczka
  */
 export function ocenSztuczke(actor, id, stan = null) {
   const w = wymaganiaSztuczki(id);

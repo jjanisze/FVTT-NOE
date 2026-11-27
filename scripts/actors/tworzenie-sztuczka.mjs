@@ -66,6 +66,11 @@ function _asi(item) {
 /*  HTML                                         */
 /* -------------------------------------------- */
 
+/** Warunek działania niespełniony teraz (Kuloodporność w pancerzu): wybrać można, nie zadziała. */
+function _nieDziala(ocena) {
+  return ` <span class="noe-badge noe-badge--info" data-neuro-tw-nie-dziala><i class="fa-solid fa-circle-info" inert></i> ${esc(ocena.nieDziala.join("; "))}</span>`;
+}
+
 function _wiersz(app, id, ocena, img, { zablokowany, k }) {
   const s = SZTUCZKI[id];
   const ok = ocena?.spelnia !== false;
@@ -73,6 +78,7 @@ function _wiersz(app, id, ocena, img, { zablokowany, k }) {
   const stanWym = s.req === "Brak" ? `<span class="noe-badge noe-badge--ok">bez wymagań</span>`
     : ok ? `<span class="noe-badge noe-badge--ok"><i class="fa-solid fa-check" inert></i> ${esc(s.req)}</span>`
       : `<span class="noe-badge noe-badge--cond" data-neuro-tw-braki><i class="fa-solid fa-lock" inert></i> ${esc(ocena.braki.join("; "))}</span>`;
+  const nieDziala = ok && ocena?.nieDziala?.length ? _nieDziala(ocena) : "";
   const akcja = button(ok ? "Wybierz" : gm ? "Wybierz (MG)" : "Wybierz", {
     variant: ok ? "primary" : null, icon: ok ? "fa-solid fa-check" : "fa-solid fa-user-shield", action: "wybierzSztuczke",
     disabled: zablokowany || !!app.menedzer || (!ok && !gm),
@@ -84,7 +90,7 @@ function _wiersz(app, id, ocena, img, { zablokowany, k }) {
       <div class="neuro-tw-szt__tresc">
         <strong class="neuro-tw-szt__nazwa">${esc(s.label)}</strong>${id === SZTUCZKA_SZYBKA ? ` <span class="noe-badge noe-badge--info">szybko</span>` : ""}
         <span class="neuro-tw__opis">${esc(s.text)}</span>
-        <span>${stanWym}</span>
+        <span>${stanWym}${nieDziala}</span>
       </div>
       <div class="neuro-tw-szt__akcja">${akcja}</div>
     </li>`;
@@ -106,13 +112,14 @@ function _wybrane(app, k, wybor) {
   const ocena = mg ? null : ocenSztuczke(app.actor, wybor.id);
   const juzNie = ocena && !ocena.spelnia
     ? `<span class="noe-badge noe-badge--cond" data-neuro-tw-juz-nie><i class="fa-solid fa-triangle-exclamation" inert></i> Wymagania już niespełnione: ${esc(ocena.braki.join("; "))} — zmień Sztuczkę albo Cechy</span>` : "";
+  const teraz = ocena?.spelnia && ocena.nieDziala?.length ? _nieDziala(ocena) : "";
   return `<div class="neuro-tw-szt neuro-tw-szt--wybrana">
       <img class="neuro-tw-szt__ikona" src="${esc(item?.img ?? "icons/svg/upgrade.svg")}" alt="">
       <div class="neuro-tw-szt__tresc">
         <strong class="neuro-tw-szt__nazwa">${esc(s?.label ?? wybor.id)}</strong> <span class="noe-badge noe-badge--ok"><i class="fa-solid fa-check" inert></i> Wybrana</span>
         <span class="neuro-tw__opis">${esc(s?.text ?? "")}</span>
         <span class="neuro-tw__opis">Wymagania: ${esc(s?.req ?? "—")}</span>
-        ${mg}${juzNie}
+        ${mg}${juzNie}${teraz}
       </div>
     </div>
     <div class="neuro-tw__pasek">${zmien}${item ? button("Pokaż", { icon: "fa-solid fa-eye", action: "pokazSztuczke" }) : ""}</div>`;

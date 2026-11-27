@@ -519,6 +519,12 @@ Co okazało się inne niż w projekcie — decyzje MG bez zmian, poza D4.
 | W7 | Reakcja BN „Ofiara” (D13) | Pustak | w Bestiariuszu to Gangus Kapo (cecha z sekcji Zdolności → `reaction: true` w generatorze); Pustak i Wilhelm Yarborough to ręczni BN-i świata — `oznaczReakcjeBN()` |
 | W8 | Etykieta metody 10 + ZRC | „Bez pancerza” | „TT podstawowa” — po D4 postać w samych ochraniaczach ma ją jako metodę, a „bez pancerza” by kłamało |
 
+## 8b. Parking (do zrobienia, poza obecnymi wycinkami)
+
+| Pozycja | Skąd |
+|---|---|
+| **Wskaźnik „Kuloodporny”** (i innych posiadanych premii TT, które teraz nie działają) poza dymkiem TT — dziś powód widać tylko w dymku, w sekcji „nie liczy się” („nosisz ochraniacze (to też pancerz)”). Tani kierunek: plakietka przy wartości TT na karcie, gdy posiadana premia jest wygaszona | MG, przegląd tworzenia postaci E3 (2026-11-27) |
+
 ## 9. Pliki
 
 | Plik | Zmiana |

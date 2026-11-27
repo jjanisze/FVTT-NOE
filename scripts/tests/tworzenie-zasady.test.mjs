@@ -185,7 +185,7 @@ export function registerTworzenieZasadyTests(quench) {
           { typ: "umiejetnosc", klucz: "tch" }, { typ: "narzedzie", klucz: "hakera" }]);
         expect(wymaganiaSztuczki("kuloodpornosc").warunki).to.deep.equal([
           { typ: "cecha", cechy: ["dex"], min: 15 }, { typ: "cecha", cechy: ["cha", "wis", "int"], min: 15 },
-          { typ: "bezPancerza", helm: true, tarcza: true }]);
+          { typ: "bezPancerza", helm: true, tarcza: true, dzialanie: true }]);
         expect(wymaganiaSztuczki("pancerny").warunki).to.deep.include({ typ: "pancerz", klucz: "hvy" });
         expect(opisWarunku(wymaganiaSztuczki("kuloodpornosc").warunki[2])).to.equal("brak pancerza, hełmu i tarczy");
       });
@@ -223,17 +223,21 @@ export function registerTworzenieZasadyTests(quench) {
         expect(ocenWymagania(w, stan({ cechy: { int: 18 }, tools: { kowala: 1, hakera: 1, medyka: 1 } })).spelnia).to.equal(true);
       });
 
-      it("Kuloodporność: noszony pancerz, ochraniacze, hełm albo tarcza nie spełnia; nic noszonego spełnia", function () {
+      it("Kuloodporność: „brak pancerza” to warunek działania — wybrać można w pancerzu, nie zadziała (MG 2026-11-27)", function () {
         const w = wymaganiaSztuczki("kuloodpornosc");
         const cechy = { dex: 15, int: 15 };
-        expect(ocenWymagania(w, stan({ cechy })).spelnia).to.equal(true);
-        expect(ocenWymagania(w, stan({ cechy, noszone: { helm: true } })).spelnia).to.equal(false);
-        expect(ocenWymagania(w, stan({ cechy, noszone: { tarcza: true } })).spelnia).to.equal(false);
-        expect(ocenWymagania(w, stan({ cechy, noszone: { pancerz: true } })).spelnia).to.equal(false);
+        expect(ocenWymagania(w, stan({ cechy }))).to.include({ spelnia: true }).and.have.property("nieDziala").that.is.empty;
+        for (const noszone of [{ helm: true }, { tarcza: true }, { pancerz: true }, { ochraniacze: true }]) {
+          const o = ocenWymagania(w, stan({ cechy, noszone }));
+          expect(o.spelnia, JSON.stringify(noszone)).to.equal(true);
+          expect(o.braki, JSON.stringify(noszone)).to.be.empty;
+          expect(o.nieDziala, JSON.stringify(noszone)).to.have.length(1);
+        }
         // Ochraniacze to pancerz (autor systemu, 2026-10-03; D4).
-        const ochr = ocenWymagania(w, stan({ cechy, noszone: { ochraniacze: true } }));
-        expect(ochr.spelnia).to.equal(false);
-        expect(ochr.braki.join()).to.include("ochraniacze (to też pancerz)");
+        expect(ocenWymagania(w, stan({ cechy, noszone: { ochraniacze: true } })).nieDziala[0])
+          .to.equal("działa tylko bez pancerza, hełmu i tarczy — teraz noszone: ochraniacze (to też pancerz)");
+        // Wymagania wyboru dalej obowiązują.
+        expect(ocenWymagania(w, stan({ cechy: { dex: 14, int: 15 } })).spelnia).to.equal(false);
       });
 
       it("wymaganie klasy idzie przez tę samą ocenę (E3b)", function () {

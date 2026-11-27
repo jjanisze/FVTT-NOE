@@ -516,13 +516,18 @@ Otwarte dla E4+: budżet sprzętu czyta `sztuczkaWybor.rodzaj === "gamble"`. Kro
 
 Dwie odpowiedzi MG:
 
-- **Ochraniacze są pancerzem** także w wymaganiu Kuloodporności („brak pancerza, hełmu i tarczy”). Autor systemu,
+- **Ochraniacze są pancerzem** także w warunku Kuloodporności („brak pancerza, hełmu i tarczy”). Autor systemu,
   2026-10-03: „Nałokietniki i nagolenniki są pancerzem, ponieważ dają premie do TT i są w tabeli Pancerze. Goła klata
   zaś bezpośrednio zakazuje Hełmu, bo ma go w opisie.” To ta sama reguła, którą silnik TT ma od M-TT jako D4
   (`config/tt-rules.mjs`) — w E3 jej nie sprawdziłem. Teraz `noszonePostaci` podaje osobno `ochraniacze`
   (`armorId` `ochraniacze-rak` / `ochraniacze-nog`), a warunek `bezPancerza` traktuje je jak pancerz, z powodem
   „ochraniacze (to też pancerz)”. **Lekcja:** przed własną interpretacją RAW szukaj w kodzie istniejących ustaleń
   autora (`autor systemu`, `D4`, „RAI”).
+- **„Brak pancerza, hełmu i tarczy” to warunek działania, nie wyboru** (MG, ta sama runda przeglądu: „They should be
+  able to pick it, it'll just not proc”). Parser znakuje go `dzialanie: true`; `ocenWymagania` zwraca go w `nieDziala`
+  (informacja), nie w `braki` — Kuloodporność w pancerzu jest do wybrania w oknie Tworzenie i w oknie awansu, z uwagą
+  „działa tylko bez pancerza, hełmu i tarczy — teraz noszone: …” na liście i przy wybranej. Działanie liczy silnik TT
+  (powód w dymku TT). Wyraźniejszy wskaźnik „Kuloodporny” na karcie — parking w `PLAN_tt.md` §8b.
 - **Zmiana klasy po Cechach otwiera krok Cech od nowa** (MG: „preferable it reset and reopen”). Zapis Cech pamięta
   klasę (`klasaCech`); fakt `cechy` w `faktyPostaci` (Cechy pod obecną klasę) dołącza do `KROKI_Z_FAKTEM`, więc inna
   klasa cofa krok bez zapisu — jakkolwiek klasa się zmieniła ([Zmień klasę] albo karta), a powrót do pierwszej klasy
