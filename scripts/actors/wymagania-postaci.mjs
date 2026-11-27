@@ -2,7 +2,7 @@
  * Neuroshima 5e — wymagania Sztuczek i nowej klasy na żywej postaci (PLAN_tworzenie_postaci.md E3, E3b, D7, D20).
  *
  * Warstwa Foundry nad czystym `config/wymagania.mjs`: stan postaci z karty i z Oporządzenia (co jest noszone — pancerz,
- * hełm, tarcza; Kuloodporność, s. 104) i jedna ocena dla trzech miejsc: krok Sztuczki w oknie Tworzenie postaci, krok
+ * ochraniacze, hełm, tarcza; Kuloodporność, s. 104) i jedna ocena dla trzech miejsc: krok Sztuczki w oknie Tworzenie postaci, krok
  * wyboru Sztuczki w oknie awansu (poziomy 4/8/12 i „Zdolność z profesji / Sztuczka”) oraz upuszczenie drugiej klasy na
  * kartę (s. 59: „musisz spełniać wymaganie wstępne dla danej klasy”).
  *
@@ -17,13 +17,19 @@ import { armorIdOf } from "./doll-model.mjs";
 
 const MODULE_ID = "neuroshima-2026-overrides";
 const PANCERZ_NA_TULOWIU = new Set(["light", "medium", "heavy"]);
+const OCHRANIACZE = new Set(["ochraniacze-rak", "ochraniacze-nog"]);
 
-/** Co postać ma na sobie (Oporządzenie wyprowadza `system.equipped` pancerzom, hełmom i tarczy w ręce). */
+/**
+ * Co postać ma na sobie (Oporządzenie wyprowadza `system.equipped` pancerzom, hełmom i tarczy w ręce). Ochraniacze rąk
+ * i nóg osobno, ale w warunku „brak pancerza” liczą się jak pancerz — autor systemu, 2026-10-03: „Nałokietniki
+ * i nagolenniki są pancerzem, ponieważ dają premie do TT i są w tabeli Pancerze” (D4, ta sama reguła co TT).
+ */
 export function noszonePostaci(actor) {
   const eq = actor?.itemTypes?.equipment ?? [];
   const on = i => !!i.system?.equipped;
   return {
     pancerz: eq.some(i => on(i) && PANCERZ_NA_TULOWIU.has(i.system?.type?.value)),
+    ochraniacze: eq.some(i => on(i) && OCHRANIACZE.has(armorIdOf(i))),
     helm: eq.some(i => on(i) && armorIdOf(i) === "helm"),
     tarcza: eq.some(i => on(i) && i.system?.type?.value === "shield")
   };

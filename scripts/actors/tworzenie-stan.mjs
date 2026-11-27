@@ -29,12 +29,22 @@ export function wTrakcieTworzenia(actor) {
   return !!s && !s.zakonczono;
 }
 
+/** Klasa, pod którą idzie tworzenie (identyfikator pierwszej klasy postaci) albo `null`. */
+export function klasaTworzenia(actor) {
+  const klasy = actor?.itemTypes?.class ?? [];
+  const pierwsza = klasy.find(c => c.id === actor?.system?.details?.originalClass) ?? klasy[0];
+  return pierwsza?.system?.identifier ?? null;
+}
+
 /** Fakty z karty, które wygrywają z flagą (`stanKrokow`). */
 export function faktyPostaci(actor) {
-  const wybor = stanTworzenia(actor)?.sztuczkaWybor;
+  const stan = stanTworzenia(actor);
+  const wybor = stan?.sztuczkaWybor;
   const maSztuczke = id => (actor?.itemTypes?.feat ?? []).some(f => f.flags?.[MODULE_ID]?.sztuczka === id);
   return {
     klasa: (actor?.itemTypes?.class?.length ?? 0) > 0,
+    // Krok 2: Cechy zapisane pod inną klasę (zmiana klasy po Cechach) — krok od nowa. Stan sprzed `klasaCech` — bez faktu.
+    cechy: !stan?.klasaCech || stan.klasaCech === klasaTworzenia(actor),
     pochodzenie: (actor?.itemTypes?.background?.length ?? 0) > 0,
     // Krok 4: gamble — zawsze; Sztuczka — gdy jej przedmiot jest na karcie (zdjęta z karty cofa krok).
     sztuczka: wybor?.rodzaj === "gamble" || (wybor?.rodzaj === "sztuczka" && maSztuczke(wybor.id))

@@ -223,13 +223,17 @@ export function registerTworzenieZasadyTests(quench) {
         expect(ocenWymagania(w, stan({ cechy: { int: 18 }, tools: { kowala: 1, hakera: 1, medyka: 1 } })).spelnia).to.equal(true);
       });
 
-      it("Kuloodporność: noszony hełm albo tarcza nie spełnia; nic noszonego spełnia", function () {
+      it("Kuloodporność: noszony pancerz, ochraniacze, hełm albo tarcza nie spełnia; nic noszonego spełnia", function () {
         const w = wymaganiaSztuczki("kuloodpornosc");
         const cechy = { dex: 15, int: 15 };
         expect(ocenWymagania(w, stan({ cechy })).spelnia).to.equal(true);
         expect(ocenWymagania(w, stan({ cechy, noszone: { helm: true } })).spelnia).to.equal(false);
         expect(ocenWymagania(w, stan({ cechy, noszone: { tarcza: true } })).spelnia).to.equal(false);
         expect(ocenWymagania(w, stan({ cechy, noszone: { pancerz: true } })).spelnia).to.equal(false);
+        // Ochraniacze to pancerz (autor systemu, 2026-10-03; D4).
+        const ochr = ocenWymagania(w, stan({ cechy, noszone: { ochraniacze: true } }));
+        expect(ochr.spelnia).to.equal(false);
+        expect(ochr.braki.join()).to.include("ochraniacze (to też pancerz)");
       });
 
       it("wymaganie klasy idzie przez tę samą ocenę (E3b)", function () {
@@ -348,6 +352,18 @@ export function registerTworzenieZasadyTests(quench) {
         expect(stanKrokow(s, { ...f, sztuczka: true })[4].biezacy, "Sprzęt bieżący").to.equal(true);
         expect(stanKrokow(s, { ...f, sztuczka: false })[3].zrobiony).to.equal(false);
         expect(stanKrokow({ ...s, zrobione: ["cechy", "pochodzenie"] }, { ...f, sztuczka: true })[3].zrobiony).to.equal(false);
+      });
+
+      it("Cechy: wpis i fakt (zapisane pod obecną klasę) — zmiana klasy otwiera krok od nowa, późniejsze czekają", function () {
+        const s = { ...nowyStan(), zrobione: ["cechy", "pochodzenie", "sztuczka"] };
+        const f = { klasa: true, pochodzenie: true, sztuczka: true };
+        expect(stanKrokow(s, { ...f, cechy: true })[1].zrobiony).to.equal(true);
+        const k = stanKrokow(s, { ...f, cechy: false });
+        expect(k[1].zrobiony, "Cechy pod inną klasę").to.equal(false);
+        expect(k[1].biezacy, "Cechy bieżące").to.equal(true);
+        expect(k[2].zrobiony, "Pochodzenie zostaje").to.equal(true);
+        expect(k[2].dostepny, "…ale czeka na Cechy").to.equal(false);
+        expect(k[2].powod).to.equal("Najpierw: 2. Cechy");
       });
     });
 

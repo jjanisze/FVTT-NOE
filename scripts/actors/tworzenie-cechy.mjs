@@ -8,6 +8,10 @@
  * limit 18 w danych (`abilities.<k>.max`, §3.2).
  *
  * Szkic (niezapisane wartości) żyje w oknie; zapis — w jednym `actor.update` (wartości, limit i flaga).
+ *
+ * Zmiana klasy po zapisie (krok 1 [Zmień klasę]) otwiera krok od nowa: zapis pamięta klasę (`klasaCech`), fakt
+ * `cechy` w `faktyPostaci` cofa krok, a szkic rozdaje ten sam zestaw (albo gotowe) pod nową klasę. Karta trzyma stare
+ * wartości, dopóki gracz nie zapisze nowych; premie z Pochodzenia i Sztuczki zostają w księdze.
  */
 
 import { CLASSES } from "../config/classes-data.mjs";
@@ -19,7 +23,7 @@ import {
 import { sposobyCechSwiata } from "../config/settings.mjs";
 import { esc, button } from "../ui/noe.mjs";
 import {
-  stanTworzenia, rozpocznijTworzenie, faktyPostaci, zapiszStan, zmianyLimitu
+  stanTworzenia, rozpocznijTworzenie, faktyPostaci, zapiszStan, zmianyLimitu, klasaTworzenia
 } from "./tworzenie-stan.mjs";
 
 const SPOSOBY = Object.freeze({
@@ -28,7 +32,7 @@ const SPOSOBY = Object.freeze({
   gotowe: "Gotowe wg klasy"
 });
 
-const _klasa = actor => actor?.itemTypes?.class?.[0]?.system?.identifier ?? null;
+const _klasa = klasaTworzenia;
 const _mod = v => Math.floor((Number(v) - 10) / 2);
 const _znak = v => (v > 0 ? `+${v}` : v < 0 ? `−${-v}` : "0");
 
@@ -42,9 +46,14 @@ export function zakladkiCech(ustawienie = sposobyCechSwiata()) {
   return [...dozwoloneSposoby(ustawienie), "gotowe"];
 }
 
+/** Cechy zapisane pod inną klasę niż obecna — krok otwarty od nowa po zmianie klasy. */
+export function cechyPodInnaKlase(stan, klasa) {
+  return !!(stan?.baza && stan.klasaCech && klasa && stan.klasaCech !== klasa);
+}
+
 /**
  * Szkic kroku na oknie: z zapisanej bazy, jeśli jest, inaczej domyślny pod klasę. Klasa zmieniona od ostatniego
- * szkicu — szkic od nowa.
+ * szkicu albo od zapisu — szkic od nowa: ta sama zakładka i ten sam zestaw, rozdany pod nową klasę; zakup od zera.
  */
 export function szkicCech(app) {
   const actor = app.actor;
@@ -58,9 +67,13 @@ export function szkicCech(app) {
   const s = { klasa, sposob: zakladki[0], zestaw: "A", rozkladZestawu: domyslnyRozklad("A", klasa), zakup: pustyZakup() };
   const [metoda, klucz] = String(stan?.metodaCech ?? "").split(":");
   if (stan?.baza && zakladki.includes(metoda)) {
+    const odNowa = cechyPodInnaKlase(stan, klasa);
     s.sposob = metoda;
-    if (metoda === "zestaw" && ZESTAWY_CECH[klucz]) { s.zestaw = klucz; s.rozkladZestawu = rozkladCech(stan.baza); }
-    if (metoda === "zakup") s.zakup = rozkladCech(stan.baza);
+    if (metoda === "zestaw" && ZESTAWY_CECH[klucz]) {
+      s.zestaw = klucz;
+      s.rozkladZestawu = odNowa ? domyslnyRozklad(klucz, klasa) : rozkladCech(stan.baza);
+    }
+    if (metoda === "zakup" && !odNowa) s.zakup = rozkladCech(stan.baza);
   }
   app.szkicCech = s;
   return s;
@@ -86,7 +99,8 @@ export async function zapiszCechy(actor, { baza, metoda }) {
   const { wartosci } = przeliczKsiege(ksiega);
   const zmiany = { ...zmianyLimitu(actor) };
   for (const c of CECHY) zmiany[`system.abilities.${c}.value`] = wartosci[c];
-  const nowy = oznaczZrobiony({ ...stan, baza: rozkladCech(baza), metodaCech: metoda, ksiega }, "cechy", faktyPostaci(actor));
+  const nowy = oznaczZrobiony({ ...stan, baza: rozkladCech(baza), metodaCech: metoda, klasaCech: _klasa(actor), ksiega },
+    "cechy", { ...faktyPostaci(actor), cechy: true });
   await zapiszStan(actor, nowy, zmiany);
   return { ok: true, bledy: [] };
 }
@@ -186,7 +200,15 @@ export function htmlCechy(app, k) {
       </tr>`;
   }).join("");
 
-  const zapisane = stan?.baza ? `<span class="noe-badge noe-badge--ok"><i class="fa-solid fa-floppy-disk" inert></i> Zapisane: ${esc(_opisMetody(stan.metodaCech))}</span>` : "";
+  const odNowa = cechyPodInnaKlase(stan, klasa);
+  const zapisane = stan?.baza && !odNowa ? `<span class="noe-badge noe-badge--ok"><i class="fa-solid fa-floppy-disk" inert></i> Zapisane: ${esc(_opisMetody(stan.metodaCech))}</span>` : "";
+  const uwagaOdNowa = odNowa ? `<div class="noe-callout noe-callout--attention" role="note" data-neuro-tw-cechy-od-nowa>
+      <i class="fa-solid fa-rotate noe-callout__icon" inert></i>
+      <div class="noe-callout__body"><strong class="noe-callout__title">Klasa zmieniona — Cechy od nowa</strong>
+        <span class="noe-callout__text">Cechy zapisano dla klasy ${esc(CLASSES[stan.klasaCech]?.label ?? stan.klasaCech)}, teraz klasa to
+        ${esc(CLASSES[klasa]?.label ?? klasa)}: ${s.sposob === "zakup" ? "zakup zaczyna się od zera" : "ten sam sposób rozdany pod nową klasę"}.
+        Na karcie zostają stare wartości, dopóki nie zapiszesz; premie z Pochodzenia i Sztuczki zostają.${stan.sztuczkaWybor?.rodzaj === "sztuczka" ? " Potem sprawdź Sztuczkę — jej wymagania liczą się od nowa." : ""}</span></div>
+    </div>` : "";
   const bledy = ocena.poprawny ? "" : `<ul class="neuro-tw__bledy">${ocena.bledy.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`;
   const zapisz = button(k.zrobiony ? "Zapisz zmiany" : "Zapisz Cechy", {
     variant: "primary", icon: "fa-solid fa-check", action: "zapiszCechy",
@@ -199,6 +221,7 @@ export function htmlCechy(app, k) {
   return `<p class="neuro-tw__opis">Ustal Cechy Bazowe (s. 48–49): gotowy zestaw albo zakup za ${BUDZET_ZAKUPU.bg} punktów.
       ${wym ? `${esc(CLASSES[klasa]?.label ?? "")} wymaga ${esc(NAZWY_CECH[wym.cecha])} co najmniej ${wym.min}.` : ""}
       Przy tworzeniu żadna Cecha nie przekroczy ${LIMIT_CECHY.tworzenie}.</p>
+    ${uwagaOdNowa}
     ${_zakladki(s, zakladki, klasa)}
     ${_panelSposobu(s, klasa)}
     <table class="neuro-tw-cechy">

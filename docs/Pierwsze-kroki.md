@@ -51,7 +51,8 @@ domyślnych kompendiów SRD dnd5e (te reprezentują fantasy, nie post-apo).
    wartości przy Cesze zamienia ją z inną), zakup za 27 punktów (8–15) albo gotowe wartości według klasy. Okno nie
    zapisze Cech, które nie spełniają wymagania klasy (np. Brutal: SIŁ 15), i mówi dlaczego przy tej Cesze. Do
    zatwierdzenia tworzenia żadna Cecha nie przekroczy 18: premia ponad 18 przepada, a okno awansu ostrzega o tym przed
-   zatwierdzeniem kroku. Krok Cech można powtórzyć po Pochodzeniu — premia z Pochodzenia zostaje. MG może dopuścić tylko
+   zatwierdzeniem kroku. Krok Cech można powtórzyć po Pochodzeniu — premia z Pochodzenia zostaje. Zmiana klasy po Cechach
+   otwiera ten krok od nowa: ten sam zestaw rozdany pod nową klasę, do zapisania jeszcze raz. MG może dopuścić tylko
    jeden sposób (ustawienie **Tworzenie postaci: Cechy Bazowe**).
 4. **Pochodzenie** wybierasz albo losujesz (k12) w kroku 3: okno awansu doda +1/+1 do Cech i jedną z trzech zdolności
    regionu — wybraną albo wylosowaną przyciskiem **Losuj k6**. Zachowanie z Tabeli zachowań (jedno z czterech, k4 albo
@@ -60,7 +61,7 @@ domyślnych kompendiów SRD dnd5e (te reprezentują fantasy, nie post-apo).
 5. Startowa **Sztuczka** albo 50 gambli (krok 4): okno pokazuje wszystkie Sztuczki z wymaganiami sprawdzonymi na
    postaci (filtr „tylko dostępne”, szukanie po nazwie), **Szybko: Ćwiczenie czyni mistrza** i **Biorę 50 gambli** (trafią
    do budżetu sprzętu). Sztuczki, której wymagań nie spełniasz, gracz nie wybierze — MG może ją dać mimo to, a okno to
-   oznaczy. To samo sprawdzanie działa przy awansie (Sztuczka na 4., 8. i 12. poziomie i „Zdolność z profesji /
+   oznaczy. „Brak pancerza” w wymaganiach (Kuloodporność) obejmuje też ochraniacze rąk i nóg. To samo sprawdzanie działa przy awansie (Sztuczka na 4., 8. i 12. poziomie i „Zdolność z profesji /
    Sztuczka”: niespełnione są wyszarzone z powodem) i przy drugiej klasie: klasy, której wymagania nie spełniasz, nie da
    się upuścić na kartę (s. 59).
    **Towarzysz** — Sędzia (Partner), Łowca mutantów (Oswajanie zwierząt) i Mafiozo (Moja prawa ręka) dostają

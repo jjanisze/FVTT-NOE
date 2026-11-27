@@ -228,6 +228,29 @@ export function registerTworzenieOknoTests(quench) {
         expect(stanTworzenia(pc).ksiega.filter(w => w.zrodlo === "pochodzenie")).to.have.length(1);
         await waitFor(() => app.element.querySelector("[data-neuro-tw-ksiega]") || !game.user.isGM, { label: "księga w stopce MG" });
       });
+
+      it("zmiana klasy po Cechach: krok od nowa — ten sam zestaw pod nową klasę, uwaga, karta bez zmian do zapisu", async function () {
+        this.timeout(20000);
+        const { pc, app } = await naCechach("brutal", "tworzenie cechy zmiana klasy");
+        app.element.querySelector("[data-action=zapiszCechy]").click();
+        await waitFor(() => stanTworzenia(pc)?.klasaCech === "brutal", { label: "Cechy zapisane pod Brutala" });
+        expect(krokiPostaci(pc)[1].zrobiony).to.equal(true);
+        // Jak po [Zmień klasę] i nowym wyborze: inna klasa na karcie.
+        await pc.itemTypes.class[0].delete();
+        await pc.createEmbeddedDocuments("Item", [{ name: `${SCRATCH_PREFIX} klasa 2`, type: "class", system: { identifier: "spec", levels: 1 } }]);
+        const kroki = krokiPostaci(pc);
+        expect(kroki[1].zrobiony, "Cechy od nowa").to.equal(false);
+        expect(kroki[1].biezacy).to.equal(true);
+        await waitFor(() => app.element.querySelector("[data-neuro-tw-cechy-od-nowa]"), { label: "uwaga o zmianie klasy" });
+        expect(app.element.querySelector("[data-neuro-tw-cechy-od-nowa]").textContent).to.contain("Brutal").and.contain("Spec");
+        for (const c of CECHY) expect(wynik(app, c), `zestaw A pod Speca: ${c}`).to.equal(GOTOWE_CECHY.spec[c]);
+        expect(pc.system._source.abilities.str.value, "karta — stare wartości do zapisu").to.equal(GOTOWE_CECHY.brutal.str);
+        app.element.querySelector("[data-action=zapiszCechy]").click();
+        await waitFor(() => stanTworzenia(pc)?.klasaCech === "spec", { label: "Cechy zapisane pod Speca" });
+        expect(krokiPostaci(pc)[1].zrobiony).to.equal(true);
+        expect(pc.system._source.abilities.int.value).to.equal(GOTOWE_CECHY.spec.int);
+        await waitFor(() => !app.element.querySelector("[data-neuro-tw-cechy-od-nowa]"), { label: "uwaga znika po zapisie" });
+      });
     });
 
     describe("Krok Pochodzenie", function () {
@@ -396,6 +419,17 @@ export function registerTworzenieOknoTests(quench) {
         expect(krokiPostaci(pc)[3].zrobiony, "fakt z karty cofa krok").to.equal(false);
       });
 
+      it("wybrana Sztuczka, której wymagania przestały być spełnione — uwaga przy wybranej", async function () {
+        this.timeout(20000);
+        const { pc, app } = await naSztuczce("tworzenie szt juz nie");
+        await pc.createEmbeddedDocuments("Item", [{ name: `${SCRATCH_PREFIX} Nożownik`, type: "feat", flags: { [MODULE_ID]: { sztuczka: "nozownik" } } }]);
+        await pc.setFlag(MODULE_ID, FLAG_TWORZENIE, { sztuczkaWybor: { rodzaj: "sztuczka", id: "nozownik" }, zrobione: ["cechy", "pochodzenie", "sztuczka"] });
+        app.widok = "sztuczka";
+        await app.render();
+        await waitFor(() => app.element.querySelector("[data-neuro-tw-juz-nie]"), { label: "uwaga o wymaganiach" });
+        expect(app.element.querySelector("[data-neuro-tw-juz-nie]").textContent).to.contain("ZRC 17+");
+      });
+
       it("D7: MG daje Sztuczkę mimo braków — wybór oznaczony brakami", async function () {
         this.timeout(20000);
         if (!game.user.isGM) this.skip();
@@ -430,12 +464,15 @@ export function registerTworzenieOknoTests(quench) {
     });
 
     describe("Wymagania w awansie i wieloklasowość (E3b)", function () {
-      it("noszone z Oporządzenia: pancerz na tułowiu, hełm, tarcza", function () {
+      it("noszone z Oporządzenia: pancerz na tułowiu, ochraniacze, hełm, tarcza", function () {
         const it = (typ, extra = {}) => ({ system: { equipped: true, type: { value: typ } }, flags: {}, ...extra });
-        expect(WP.noszonePostaci({ itemTypes: { equipment: [] } })).to.deep.equal({ pancerz: false, helm: false, tarcza: false });
+        const nic = { pancerz: false, ochraniacze: false, helm: false, tarcza: false };
+        expect(WP.noszonePostaci({ itemTypes: { equipment: [] } })).to.deep.equal(nic);
         const n = WP.noszonePostaci({ itemTypes: { equipment: [
           it("medium"), it("shield"), it("trinket", { flags: { [MODULE_ID]: { armorId: "helm" } } })] } });
-        expect(n).to.deep.equal({ pancerz: true, helm: true, tarcza: true });
+        expect(n).to.deep.equal({ ...nic, pancerz: true, helm: true, tarcza: true });
+        const nog = WP.noszonePostaci({ itemTypes: { equipment: [it("trinket", { flags: { [MODULE_ID]: { armorId: "ochraniacze-nog" } } })] } });
+        expect(nog).to.deep.equal({ ...nic, ochraniacze: true });
         const zdjete = WP.noszonePostaci({ itemTypes: { equipment: [{ ...it("heavy"), system: { equipped: false, type: { value: "heavy" } } }] } });
         expect(zdjete.pancerz).to.equal(false);
       });

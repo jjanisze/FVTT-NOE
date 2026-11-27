@@ -482,8 +482,8 @@ Ustalenia:
 - **`fvtt reload` zostawił stary skrypt w karcie piaskownicy** (znane: pamięć „stale imports”) — zrzuty po twardym
   przeładowaniu przez CDP.
 
-Otwarte dla E3+: kroki 4–8 dalej „na karcie”. Zmiana klasy po zapisanych Cechach nie cofa kroku Cech — niespełnione
-wymaganie nowej klasy widać w kroku Cech (lista błędów), a podsumowanie (E6) ma je pokazać jako brak. Ikony Cech
+Otwarte dla E3+: kroki 4–8 dalej „na karcie”. ~~Zmiana klasy po zapisanych Cechach nie cofa kroku Cech~~ — cofa od
+przeglądu E0–E3 (niżej, „Po przeglądzie”). Ikony Cech
 (zamiast zwierzęcych dnd5e) — `dev/icons/MISSING.md`.
 
 ### E3 — 2026-11-27
@@ -507,7 +507,29 @@ Ustalenia:
   więc wybór musi w niej już być (§8 E2).
 - **Wieloklasowość sprawdzana przy upuszczeniu**, nie przy zakończeniu awansu: odmowa po przejściu całego okna awansu
   byłaby gorsza. Awans w posiadanej klasie (przycisk na karcie) nie przechodzi tędy — i nie musi (s. 58).
-- **Ochraniacze rąk i nóg nie są „pancerzem” dla Kuloodporności** — RAW mówi „brak pancerza, hełmu i tarczy”, a
-  ochraniacze to akcesoria; pancerz = lekki, średni, ciężki noszony na tułowiu. Do potwierdzenia przez MG przy przeglądzie.
+- ~~Ochraniacze rąk i nóg nie są „pancerzem” dla Kuloodporności~~ — błąd, poprawiony po przeglądzie (niżej). Reguła
+  była już w kodzie: D4 w `config/tt-rules.mjs`.
 
 Otwarte dla E4+: budżet sprzętu czyta `sztuczkaWybor.rodzaj === "gamble"`. Kroki 5–8 dalej „na karcie”.
+
+### Po przeglądzie E0–E3 — 2026-11-27
+
+Dwie odpowiedzi MG:
+
+- **Ochraniacze są pancerzem** także w wymaganiu Kuloodporności („brak pancerza, hełmu i tarczy”). Autor systemu,
+  2026-10-03: „Nałokietniki i nagolenniki są pancerzem, ponieważ dają premie do TT i są w tabeli Pancerze. Goła klata
+  zaś bezpośrednio zakazuje Hełmu, bo ma go w opisie.” To ta sama reguła, którą silnik TT ma od M-TT jako D4
+  (`config/tt-rules.mjs`) — w E3 jej nie sprawdziłem. Teraz `noszonePostaci` podaje osobno `ochraniacze`
+  (`armorId` `ochraniacze-rak` / `ochraniacze-nog`), a warunek `bezPancerza` traktuje je jak pancerz, z powodem
+  „ochraniacze (to też pancerz)”. **Lekcja:** przed własną interpretacją RAW szukaj w kodzie istniejących ustaleń
+  autora (`autor systemu`, `D4`, „RAI”).
+- **Zmiana klasy po Cechach otwiera krok Cech od nowa** (MG: „preferable it reset and reopen”). Zapis Cech pamięta
+  klasę (`klasaCech`); fakt `cechy` w `faktyPostaci` (Cechy pod obecną klasę) dołącza do `KROKI_Z_FAKTEM`, więc inna
+  klasa cofa krok bez zapisu — jakkolwiek klasa się zmieniła ([Zmień klasę] albo karta), a powrót do pierwszej klasy
+  przywraca krok. Szkic rozdaje ten sam zestaw (albo gotowe) pod nową klasę, zakup — od zera; uwaga „Klasa zmieniona —
+  Cechy od nowa”. Karta trzyma stare wartości, dopóki gracz nie zapisze nowych; premie Pochodzenia i Sztuczki zostają
+  w księdze. Późniejsze kroki zostają zrobione, ale czekają na Cechy (kolejność D9). Wybrana Sztuczka, której wymagania
+  przestały być spełnione (inne Cechy albo biegłości nowej klasy), ma w kroku 4 uwagę „Wymagania już niespełnione”;
+  podsumowanie (E6) pokaże ją jako brak.
+
+Testy: Quench `tworzenie-zasady` 54, `tworzenie-okno` 23.

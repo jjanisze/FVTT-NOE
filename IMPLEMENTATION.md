@@ -1234,6 +1234,16 @@ Mechanika mieszka osobno od tekstu (`diseases-data.mjs` cytuje podręcznik i nie
 
 ## Changelog
 
+### K11 — Tworzenie postaci: poprawki po przeglądzie E0–E3 (2026-11-27)
+
+`PLAN_tworzenie_postaci.md` §8 „Po przeglądzie E0–E3”.
+- **Ochraniacze to pancerz** w wymaganiu Kuloodporności (autor systemu, D4 — ta sama reguła co silnik TT):
+  `noszonePostaci` podaje `ochraniacze`, powód „ochraniacze (to też pancerz)”.
+- **Zmiana klasy po Cechach otwiera krok Cech od nowa**: zapis pamięta klasę (`klasaCech`), fakt `cechy` cofa krok przy
+  innej klasie, szkic rozdany pod nową klasę, uwaga w kroku. Wybrana Sztuczka z niespełnionymi już wymaganiami ma uwagę
+  w kroku 4.
+- Testy: Quench `tworzenie-zasady` 54/54, `tworzenie-okno` 23/23.
+
 ### K11 — Tworzenie postaci E3: Sztuczka albo gamble, wymagania w awansie i przy drugiej klasie (2026-11-27)
 
 `PLAN_tworzenie_postaci.md` E3 i E3b (§8).

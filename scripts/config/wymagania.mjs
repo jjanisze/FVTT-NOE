@@ -19,7 +19,7 @@
  *                                              rodzajach narzędzi”)
  *   „biegłość broń miotana”, „broń palna pośrednia/ciężka” — biegłość w jednej z kategorii broni
  *   „wyszkolenie w lekkim/średnim pancerzu”, „w ciężkich pancerzach” — wyszkolenie w pancerzu
- *   „brak pancerza, hełmu i tarczy”          — nic z tego noszone (stan, nie biegłość)
+ *   „brak pancerza, hełmu i tarczy”          — nic z tego noszone (stan, nie biegłość); ochraniacze to też pancerz (D4)
  *
  * Klauzule rozdziela przecinek; wszystkie muszą być spełnione.
  */
@@ -164,7 +164,8 @@ const _zbior = v => new Set(v instanceof Set ? v : Array.isArray(v) ? v : []);
  * Stan do oceny wymagań ze zwykłych danych aktora (bez dokumentów): `system` przygotowanego aktora albo `_source`.
  * Biegłość = `value ≥ 1` (½ z Toczenia się nie liczy).
  * @param {object} system  `actor.system`
- * @param {{pancerz?: boolean, helm?: boolean, tarcza?: boolean}} [noszone]  z lalki (warstwa Foundry)
+ * @param {{pancerz?: boolean, ochraniacze?: boolean, helm?: boolean, tarcza?: boolean}} [noszone]  z lalki (warstwa
+ *   Foundry); ochraniacze rąk i nóg to też pancerz (autor systemu, 2026-10-03 — D4 w `tt-rules.mjs`)
  */
 export function stanPostaci(system, noszone = {}) {
   const s = system ?? {};
@@ -176,7 +177,7 @@ export function stanPostaci(system, noszone = {}) {
     narzedzia: new Set(biegle(s.tools)),
     bron: _zbior(s.traits?.weaponProf?.value),
     pancerze: _zbior(s.traits?.armorProf?.value),
-    noszone: { pancerz: !!noszone.pancerz, helm: !!noszone.helm, tarcza: !!noszone.tarcza }
+    noszone: { pancerz: !!noszone.pancerz, ochraniacze: !!noszone.ochraniacze, helm: !!noszone.helm, tarcza: !!noszone.tarcza }
   };
 }
 
@@ -215,8 +216,10 @@ function _ocenJeden(w, stan) {
     }
     case "bezPancerza": {
       const n = st.noszone ?? {};
-      const ok = !n.pancerz && !(w.helm && n.helm) && !(w.tarcza && n.tarcza);
-      return { spelnia: ok, brak: ok ? "" : `${opisWarunku(w)} — teraz noszone: ${[n.pancerz && "pancerz", w.helm && n.helm && "hełm", w.tarcza && n.tarcza && "tarcza"].filter(Boolean).join(", ")}` };
+      const ok = !n.pancerz && !n.ochraniacze && !(w.helm && n.helm) && !(w.tarcza && n.tarcza);
+      const noszone = [n.pancerz && "pancerz", n.ochraniacze && "ochraniacze (to też pancerz)",
+        w.helm && n.helm && "hełm", w.tarcza && n.tarcza && "tarcza"].filter(Boolean);
+      return { spelnia: ok, brak: ok ? "" : `${opisWarunku(w)} — teraz noszone: ${noszone.join(", ")}` };
     }
     default: throw new Error(`wymagania: nieznany typ warunku „${w.typ}”`);
   }

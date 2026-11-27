@@ -102,13 +102,17 @@ function _wybrane(app, k, wybor) {
   const s = SZTUCZKI[wybor.id];
   const item = sztuczkaZKroku(app.actor, wybor.id);
   const mg = wybor.mg?.length ? `<span class="noe-badge noe-badge--warn" data-neuro-tw-mg><i class="fa-solid fa-user-shield" inert></i> MG dopuścił mimo: ${esc(wybor.mg.join("; "))}</span>` : "";
+  // Wymagania wybranej już Sztuczki mogą przestać być spełnione — np. po zmianie klasy i Cech od nowa (inne biegłości).
+  const ocena = mg ? null : ocenSztuczke(app.actor, wybor.id);
+  const juzNie = ocena && !ocena.spelnia
+    ? `<span class="noe-badge noe-badge--cond" data-neuro-tw-juz-nie><i class="fa-solid fa-triangle-exclamation" inert></i> Wymagania już niespełnione: ${esc(ocena.braki.join("; "))} — zmień Sztuczkę albo Cechy</span>` : "";
   return `<div class="neuro-tw-szt neuro-tw-szt--wybrana">
       <img class="neuro-tw-szt__ikona" src="${esc(item?.img ?? "icons/svg/upgrade.svg")}" alt="">
       <div class="neuro-tw-szt__tresc">
         <strong class="neuro-tw-szt__nazwa">${esc(s?.label ?? wybor.id)}</strong> <span class="noe-badge noe-badge--ok"><i class="fa-solid fa-check" inert></i> Wybrana</span>
         <span class="neuro-tw__opis">${esc(s?.text ?? "")}</span>
         <span class="neuro-tw__opis">Wymagania: ${esc(s?.req ?? "—")}</span>
-        ${mg}
+        ${mg}${juzNie}
       </div>
     </div>
     <div class="neuro-tw__pasek">${zmien}${item ? button("Pokaż", { icon: "fa-solid fa-eye", action: "pokazSztuczke" }) : ""}</div>`;
