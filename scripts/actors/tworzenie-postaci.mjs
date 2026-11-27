@@ -14,8 +14,8 @@
  *     fobia** (E5): osobne pliki kroków — `tworzenie-cechy.mjs`, `tworzenie-pochodzenie.mjs`, `tworzenie-sztuczka.mjs`,
  *     `tworzenie-sprzet.mjs` (sklep i zasady: `config/sklep-startowy.mjs`), `tworzenie-wyglad.mjs`,
  *     `tworzenie-choroba.mjs`; stan, księga i limit 18 — `tworzenie-stan.mjs`; wymagania na postaci (także w awansie i
- *     przy drugiej klasie) — `wymagania-postaci.mjs`. Krok 8 (Podsumowanie) przychodzi w E6; do tego czasu okno mówi,
- *     co zrobić na karcie, i pozwala oznaczyć krok jako zrobiony.
+ *     przy drugiej klasie) — `wymagania-postaci.mjs`. Krok 8 — Podsumowanie, [Zatwierdź] i start na wyższym poziomie
+ *     (E6): `tworzenie-podsumowanie.mjs`.
  *   - **Wejścia** (D8): baner czystej karty [Stwórz postać] (`baner-startowy.mjs`), pigułki kroków w nagłówku karty
  *     postaci w trakcie tworzenia, narzędzie MG „Nowa postać” w katalogu aktorów (imię, gracz, poziom startowy) —
  *     tworzy aktora z prawami gracza i otwiera mu okno przez gniazdo modułu.
@@ -38,6 +38,7 @@ import { htmlSztuczka, podepnijSztuczke, AKCJE_SZTUCZKI } from "./tworzenie-sztu
 import { htmlSprzet, podepnijSprzet, zapiszSzkicSprzetu, AKCJE_SPRZETU } from "./tworzenie-sprzet.mjs";
 import { htmlWyglad, podepnijWyglad, AKCJE_WYGLADU } from "./tworzenie-wyglad.mjs";
 import { htmlChoroba, podepnijChorobe, AKCJE_CHOROBY } from "./tworzenie-choroba.mjs";
+import { htmlPodsumowanie, AKCJE_PODSUMOWANIA } from "./tworzenie-podsumowanie.mjs";
 import { registerWymaganiaPostaci } from "./wymagania-postaci.mjs";
 
 export { FLAG_TWORZENIE, tworzenieDotyczy, stanTworzenia, faktyPostaci, krokiPostaci, rozpocznijTworzenie };
@@ -92,11 +93,6 @@ export function wierszeKlasy(id) {
 
 const _okna = new Map();
 
-/** Wskazówki do kroków, których okno jeszcze nie prowadzi (E4–E6) — co zrobić na karcie. */
-const NA_KARCIE = Object.freeze({
-  podsumowanie: "Sprawdź kartę: Fuks na start (s. 51), PW, biegłości. Potem zatwierdź tworzenie."
-});
-
 class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
   static DEFAULT_OPTIONS = {
     classes: ["noe", "neuro-tworzenie"],
@@ -107,8 +103,6 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
       wybierzKlase: TworzeniePostaci.#onWybierzKlase,
       losujKlase: TworzeniePostaci.#onLosujKlase,
       zmienKlase: TworzeniePostaci.#onZmienKlase,
-      zrobioneNaKarcie: TworzeniePostaci.#onZrobioneNaKarcie,
-      ponow: TworzeniePostaci.#onPonow,
       otworzKarte: TworzeniePostaci.#onOtworzKarte,
       przerwij: TworzeniePostaci.#onPrzerwij,
       ...AKCJE_CECH,
@@ -116,7 +110,8 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
       ...AKCJE_SZTUCZKI,
       ...AKCJE_SPRZETU,
       ...AKCJE_WYGLADU,
-      ...AKCJE_CHOROBY
+      ...AKCJE_CHOROBY,
+      ...AKCJE_PODSUMOWANIA
     }
   };
 
@@ -208,7 +203,7 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
             : k.id === "sprzet" ? htmlSprzet(this, k)
               : k.id === "wyglad" ? htmlWyglad(this, k)
                 : k.id === "choroba" ? htmlChoroba(this, k)
-                  : this._htmlNaKarcie(k);
+                  : htmlPodsumowanie(this, k);
     const mg = game.user.isGM ? this._htmlMg(stan) : "";
     return `${naglowek}<div class="neuro-tw__cialo">${tresc}</div>${mg}`;
   }
@@ -256,25 +251,6 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
         title: obecnaId ? "Postać ma już klasę" : "Rzut k6 na czacie; wylosowana klasa od razu otwiera okno awansu"
       })}${this.menedzer ? `<span class="noe-badge noe-badge--info"><i class="fa-solid fa-hourglass-half" inert></i> Okno awansu jest otwarte — dokończ je albo zamknij</span>` : ""}</div>`;
     return `${intro}<div class="neuro-tw-klasy">${karty}</div>`;
-  }
-
-  /* ---- Kroki, których okno jeszcze nie prowadzi ---- */
-
-  _htmlNaKarcie(k) {
-    const akcje = [
-      button("Otwórz kartę", { icon: "fa-solid fa-id-card", action: "otworzKarte" }),
-      k.zrobiony
-        ? button("Ponów krok", { icon: "fa-solid fa-rotate-left", action: "ponow", attrs: { "data-krok": k.id } })
-        : button("Zrobione na karcie", { variant: "primary", icon: "fa-solid fa-check", action: "zrobioneNaKarcie", disabled: !k.dostepny, title: k.powod, attrs: { "data-krok": k.id } })
-    ].join("");
-    return `<div class="noe-callout neuro-tw__na-karcie" role="note">
-        <i class="fa-solid fa-person-digging noe-callout__icon" inert></i>
-        <div class="noe-callout__body">
-          <strong class="noe-callout__title">Ten krok okno poprowadzi w kolejnej wersji</strong>
-          <span class="noe-callout__text">${esc(NA_KARCIE[k.id] ?? "")}</span>
-        </div>
-      </div>
-      <div class="neuro-tw__pasek">${akcje}</div>`;
   }
 
   /* ---- Widok MG ---- */
@@ -400,23 +376,6 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
       return this._poKlasie();
     }
     await this._czekajNaMenedzera(manager);
-  }
-
-  static async #onZrobioneNaKarcie(_event, target) {
-    if (this.menedzer) return ui.notifications.warn("Okno awansu jest otwarte — dokończ je albo zamknij.");
-    const stan = stanTworzenia(this.actor) ?? await rozpocznijTworzenie(this.actor);
-    await _zapisz(this.actor, oznaczZrobiony(stan, target.dataset.krok, faktyPostaci(this.actor)));
-    this.widok = null;
-    this.render();
-  }
-
-  static async #onPonow(_event, target) {
-    if (this.menedzer) return ui.notifications.warn("Okno awansu jest otwarte — dokończ je albo zamknij.");
-    const stan = stanTworzenia(this.actor);
-    if (!stan) return;
-    await _zapisz(this.actor, cofnijKrok(stan, target.dataset.krok));
-    this.widok = target.dataset.krok;
-    this.render();
   }
 
   static #onOtworzKarte() {
@@ -623,4 +582,4 @@ export const tworzenieApi = Object.freeze({
   KROKI
 });
 
-export const __testing = Object.freeze({ TworzeniePostaci, wierszeKlasy, pigulkiPotrzebne, NA_KARCIE });
+export const __testing = Object.freeze({ TworzeniePostaci, wierszeKlasy, pigulkiPotrzebne });

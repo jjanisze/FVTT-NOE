@@ -19,18 +19,25 @@
  * (8 at level 1 for a k8 class) to `hp.value`, so a character built from zero came out
  * at 8/16 PW (found by the clean-install check, B6, 2026-10-08). On completion the
  * advancement's gain is replaced by the PW max delta — `pwGainOnAdvancement`.
+ *
+ * Kolory Neuroshimy (s. 201–203; PLAN_tworzenie_postaci D19): przy każdym awansie Rdza −2, Rtęć −3, Stal +1, Chrom +2
+ * PW — `korektaPwKoloru(kolor, poziom)` liczy tylko awanse (bez 1. poziomu). Bez Koloru (domyślnie; kampania
+ * 2026-11-27 — bez ustawionego Koloru) nic się nie zmienia.
  */
 
 import { CLASSES } from "../config/classes-data.mjs";
+import { korektaPwKoloru } from "../config/tworzenie-rules.mjs";
+import { kolorNeuroshimy } from "../config/settings.mjs";
 
 const MODULE_ID = "neuroshima-2026-overrides";
 
 /**
  * Compute Neuroshima PW max for an actor, or null if the actor has no Neuroshima class.
  * @param {Actor5e} actor
+ * @param {{kolor?: string}} [o]  Kolor Neuroshimy (domyślnie z ustawień świata)
  * @returns {number|null}
  */
-export function computeNeuroshimaPW(actor) {
+export function computeNeuroshimaPW(actor, { kolor = kolorNeuroshimy() } = {}) {
   const classes = Object.entries(actor.classes ?? {})
     .map(([identifier, item]) => ({ identifier, levels: item.system.levels ?? 0 }))
     .filter(c => CLASSES[c.identifier] && c.levels > 0);
@@ -59,7 +66,7 @@ export function computeNeuroshimaPW(actor) {
   const overall = Number(bonuses.overall) || 0;
   const perLevelBonus = (Number(bonuses.level) || 0) * totalLevel;
 
-  return Math.max(1, base + (conMod * totalLevel) + overall + perLevelBonus);
+  return Math.max(1, base + (conMod * totalLevel) + overall + perLevelBonus + korektaPwKoloru(kolor, totalLevel));
 }
 
 /**

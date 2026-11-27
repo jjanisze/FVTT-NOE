@@ -29,13 +29,16 @@ import * as WP from "../actors/wymagania-postaci.mjs";
 import * as TE from "../actors/tworzenie-sprzet.mjs";
 import * as TW from "../actors/tworzenie-wyglad.mjs";
 import * as TH from "../actors/tworzenie-choroba.mjs";
+import * as TPS from "../actors/tworzenie-podsumowanie.mjs";
+import * as FU from "../actors/fuksy.mjs";
+import * as PW from "../actors/pw.mjs";
 import { getChoroby, getFobie } from "../actors/health-panel.mjs";
 import { SZTUCZKI } from "../config/sztuczki-data.mjs";
 import { CLASSES } from "../config/classes-data.mjs";
 import { AMMO_CALIBERS } from "../config/ammo-data.mjs";
 import { KSIAZKI } from "../config/ksiazki-data.mjs";
 import { katalogSklepu, wpisSklepu } from "../config/sklep-startowy.mjs";
-import { resztaNaAmunicje } from "../config/tworzenie-rules.mjs";
+import { resztaNaAmunicje, fuksyStartowe } from "../config/tworzenie-rules.mjs";
 import { kolorNeuroshimy, isKobaltEnabled } from "../config/settings.mjs";
 
 const okno = actor => foundry.applications.instances.get(`neuro-tworzenie-${actor.id}`);
@@ -79,7 +82,7 @@ export function registerTworzenieOknoTests(quench) {
         if (game.user.isGM) expect(el.querySelector(".neuro-tw__mg"), "stopka MG").to.exist;
       });
 
-      it("zablokowany krok da się obejrzeć: powód w nagłówku, bez [Zrobione]", async function () {
+      it("zablokowany krok da się obejrzeć: powód w nagłówku, [Zatwierdź] wyłączony", async function () {
         this.timeout(15000);
         const pc = await scratchActor({ name: `${SCRATCH_PREFIX} tworzenie podgląd` });
         await otworzTworzenie(pc, { krok: "podsumowanie" });
@@ -87,7 +90,8 @@ export function registerTworzenieOknoTests(quench) {
         otwarte.push(app);
         await waitFor(() => app?.rendered, { label: "okno narysowane" });
         expect(app.element.querySelector(".neuro-tw__powod")?.textContent).to.contain("Najpierw: 1. Klasa");
-        expect(app.element.querySelector("[data-action=zrobioneNaKarcie]")?.disabled).to.equal(true);
+        expect(app.element.querySelector("[data-action=zatwierdzTworzenie]")?.disabled).to.equal(true);
+        expect(app.element.querySelectorAll("[data-neuro-tw-brakujace] [data-action=krok]")).to.have.length(7);
       });
     });
 
@@ -148,25 +152,80 @@ export function registerTworzenieOknoTests(quench) {
         await waitFor(() => app.element.querySelector("[data-action=wybierzKlase]")?.disabled === false, { label: "wybór klasy znów dostępny" });
       });
 
-      it("„Zrobione na karcie” przesuwa krok; [Ponów] go cofa", async function () {
-        this.timeout(20000);
-        const pc = await scratchActor({ name: `${SCRATCH_PREFIX} tworzenie ręcznie` });
+    });
+
+    describe("Podsumowanie, [Zatwierdź], start na wyższym poziomie (E6)", function () {
+      /** Postać po krokach 1–7 (bez advancementu), okno na Podsumowaniu. */
+      async function naPodsumowaniu(nazwa, { klasa = "twardziel", poziom = 1, items = [] } = {}) {
+        const pc = await scratchActor({ name: `${SCRATCH_PREFIX} ${nazwa}` });
         await pc.createEmbeddedDocuments("Item", [
-          { name: `${SCRATCH_PREFIX} klasa`, type: "class", system: { identifier: "spec", levels: 1 } },
-          { name: `${SCRATCH_PREFIX} tło`, type: "background" }
+          { name: `${SCRATCH_PREFIX} klasa`, type: "class", system: { identifier: klasa, levels: 1 } },
+          { name: `${SCRATCH_PREFIX} tło`, type: "background" }, ...items
         ]);
-        await pc.setFlag(MODULE_ID, FLAG_TWORZENIE, { zrobione: ["cechy", "pochodzenie", "sztuczka", "sprzet", "wyglad", "choroba"], krok: "podsumowanie", sztuczkaWybor: { rodzaj: "gamble" } });
+        await TC.zapiszCechy(pc, { baza: GOTOWE_CECHY[klasa], metoda: "gotowe" });
+        await pc.setFlag(MODULE_ID, FLAG_TWORZENIE, { zrobione: ["cechy", "pochodzenie", "sztuczka", "sprzet", "wyglad", "choroba"], krok: "podsumowanie", sztuczkaWybor: { rodzaj: "gamble" }, poziomDocelowy: poziom });
         await otworzTworzenie(pc, { krok: "podsumowanie" });
         const app = okno(pc);
         otwarte.push(app);
-        await waitFor(() => app?.rendered, { label: "okno narysowane" });
-        app.element.querySelector("[data-action=zrobioneNaKarcie][data-krok=podsumowanie]").click();
-        await waitFor(() => stanTworzenia(pc)?.zrobione.includes("podsumowanie"), { label: "krok Podsumowanie zrobiony" });
-        expect(stanTworzenia(pc).krok).to.equal("podsumowanie");
-        app.widok = "podsumowanie";
+        await waitFor(() => app?.rendered && app.element.querySelector("[data-action=zatwierdzTworzenie]"), { label: "Podsumowanie narysowane" });
+        return { pc, app };
+      }
+
+      it("[Zatwierdź]: Fuks na start, limit 20, kroki zamknięte, pigułki znikają; MG cofa — limit 18 wraca", async function () {
+        this.timeout(30000);
+        const ulubiona = { name: `${SCRATCH_PREFIX} Ulubiona broń`, type: "feat", flags: { [MODULE_ID]: { abilityId: "ulubiona-bron-twardziel" } } };
+        const { pc, app } = await naPodsumowaniu("podsumowanie", { items: [ulubiona] });
+        expect(app.element.querySelector("[data-neuro-tw-kroki-ok]"), "kroki 1–7 zrobione").to.exist;
+        expect(app.element.querySelector("[data-neuro-tw-wybor-pozniej=ulubiona]"), "Ulubiona broń — nie ustawiono").to.exist;
+        expect(app.element.querySelector("[data-action=zatwierdzTworzenie]").disabled).to.equal(false);
+        const przed = FU.liczbaFuksow(pc);
+        const r = await TPS.zatwierdzTworzenie(pc, { bezPytania: true });
+        expect(r.ok, r.blad).to.equal(true);
+        expect(FU.liczbaFuksow(pc) - przed, "Fuks na start").to.equal(fuksyStartowe(kolorNeuroshimy()));
+        for (const c of CECHY) expect(pc.system._source.abilities[c].max ?? null, `${c}.max`).to.equal(null);
+        expect(stanTworzenia(pc)).to.include({ zakonczono: true });
+        expect(krokiPostaci(pc).every(k => !k.dostepny), "kroki zamknięte").to.equal(true);
+        expect(pigulkiPotrzebne(pc)).to.equal(false);
         await app.render();
-        app.element.querySelector("[data-action=ponow][data-krok=podsumowanie]").click();
-        await waitFor(() => !stanTworzenia(pc)?.zrobione.includes("podsumowanie"), { label: "krok Podsumowanie cofnięty" });
+        await waitFor(() => app.element.querySelector("[data-neuro-tw-zatwierdzone]"), { label: "widok zatwierdzony" });
+        if (!game.user.isGM) return;
+        expect(await TPS.cofnijZatwierdzenie(pc)).to.equal(true);
+        expect(stanTworzenia(pc).zakonczono).to.equal(false);
+        for (const c of CECHY) expect(pc.system._source.abilities[c].max, `${c}.max`).to.equal(18);
+      });
+
+      it("start na 2. poziomie: po zatwierdzeniu [Awansuj na poziom 2], potem „osiągnięty”", async function () {
+        this.timeout(30000);
+        const { pc, app } = await naPodsumowaniu("start na 2", { poziom: 2 });
+        expect((await TPS.zatwierdzTworzenie(pc, { bezPytania: true })).ok).to.equal(true);
+        await app.render();
+        await waitFor(() => app.element.querySelector("[data-action=awansujStart]"), { label: "[Awansuj na poziom 2]" });
+        app.element.querySelector("[data-action=awansujStart]").click();
+        // Okno awansu: krok PW (każda klasa dnd5e ma HitPoints) — średnia, potem dalej do końca.
+        await waitFor(() => app.menedzer?.rendered, { label: "okno awansu" });
+        const m = app.menedzer;
+        await waitFor(() => m.element?.querySelector("dnd5e-checkbox[name=useAverage]"), { label: "krok PW" });
+        const avg = m.element.querySelector("dnd5e-checkbox[name=useAverage]");
+        avg.checked = true;
+        avg.dispatchEvent(new Event("change", { bubbles: true }));
+        for (let i = 0; i < 6 && app.menedzer; i++) {
+          m.element?.querySelector("[data-action=complete], [data-action=next]")?.click();
+          await new Promise(r => setTimeout(r, 400));
+        }
+        await waitFor(() => app.menedzer === null, { label: "okno awansu zamknięte", timeout: 8000 });
+        await waitFor(() => Number(pc.itemTypes.class[0].system.levels) === 2, { label: "poziom 2" });
+        await waitFor(() => app.element.querySelector("[data-neuro-tw-poziom-ok]"), { label: "poziom osiągnięty" });
+      });
+
+      it("PW z Kolorem (D19): korekta za każdy awans ponad 1. poziom, bez Koloru — bez zmian", async function () {
+        const stubPW = levels => ({
+          classes: { twardziel: { system: { levels } } }, system: { details: { originalClass: null }, abilities: { con: { mod: 0 } }, attributes: { hp: { bonuses: {} } } }
+        });
+        const brak = PW.computeNeuroshimaPW(stubPW(3), { kolor: "brak" });
+        expect(brak).to.equal(16 + 4 * 2);
+        expect(PW.computeNeuroshimaPW(stubPW(3), { kolor: "rdza" })).to.equal(brak - 4);
+        expect(PW.computeNeuroshimaPW(stubPW(3), { kolor: "chrom" })).to.equal(brak + 4);
+        expect(PW.computeNeuroshimaPW(stubPW(1), { kolor: "rtec" }), "1. poziom bez korekty").to.equal(16);
       });
     });
 

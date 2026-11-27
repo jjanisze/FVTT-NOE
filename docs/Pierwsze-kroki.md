@@ -36,7 +36,7 @@ domyślnych kompendiów SRD dnd5e (te reprezentują fantasy, nie post-apo).
    startowa — 9 m, jak w podręczniku — jest ustawiona od razu.
 2. Czysta karta ma na górze baner „Ta postać nie ma jeszcze klasy” z przyciskiem **Stwórz postać** — otwiera okno
    Tworzenie postaci z krokami z podręcznika. Pierwszy to Klasa: sześć kart z Podsumowania klas, losowanie k6
-   i [Wybierz]; kolejne kroki okno prowadzi stopniowo, a do tego czasu mówi, co zrobić na karcie. Postać w trakcie
+   i [Wybierz]; kolejne kroki okno prowadzi po kolei, aż do Podsumowania. Postać w trakcie
    tworzenia ma w nagłówku karty pigułki kroków. Klasę można też przeciągnąć z kompendium **Neuroshima — Klasy**
    na kartę. Baner znika, gdy postać ma klasę; MG może go
    ukryć przyciskiem **Ukryj** dla postaci, która ma zostać bez klasy. Okno awansu przeprowadzi cię
@@ -83,6 +83,13 @@ domyślnych kompendiów SRD dnd5e (te reprezentują fantasy, nie post-apo).
    wylosować dobrowolnie. Dwa rzuty k8, przyjęcie jednej daje +1 do wybranej Cechy (najwyżej 18) i wpis na zakładce
    Stan zdrowia, a choroba — 3 dawki leku przypięte do wpisu (Hemofilia: lek do wyboru). Odmowa obu: −1 do Cechy,
    tylko gdy nie były obowiązkowe. Wylosowana para zostaje zapisana; **Zmień** cofa przyjęcie albo odmowę.
+   **Podsumowanie** (krok 8): czego brakuje (z przejściem do kroku), Cechy ze źródłami premii, choroba i fobia, sprzęt
+   oraz **wybory na później** — Ulubiona broń i Mój biom, jeśli zostały puste (przycisk **Ustaw**; nie blokują
+   zatwierdzenia, ale zdolność bez wyboru nie działa). **Zatwierdź tworzenie** daje Fuksa na start (Rtęć: bez), zdejmuje
+   limit 18 (od teraz 20) i zamyka kroki; MG może to cofnąć. Postać startująca wyżej (narzędzie **Nowa postać**,
+   poziom N) po zatwierdzeniu awansuje w tym samym oknie poziom po poziomie (**Awansuj na poziom …**); sprzęt dostała
+   już z budżetem +100 gb za poziom. Kolor kampanii zmienia PW przy każdym awansie (Rdza −2, Rtęć −3, Stal +1,
+   Chrom +2).
 7. Później amunicję, magazynki, materiały wybuchowe, leki, prowiant i surowce dodajesz w zakładce
    **Zasoby** — każdy panel ma na dole przycisk **DODAJ …** (cennik z podręcznika, ilość, cena
    i waga na żywo; ta sama pozycja trafia do istniejącego stosu).

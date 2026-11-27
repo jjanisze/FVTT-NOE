@@ -1,0 +1,288 @@
+/**
+ * Neuroshima 5e — krok 8 okna „Tworzenie postaci”: Podsumowanie, [Zatwierdź] i start na wyższym poziomie (NOE s. 50–51,
+ * 59; PLAN_tworzenie_postaci.md E6, D1, D12, D16, D19; Uwaga Poligonu `qy1geur4`).
+ *
+ *   - **Podsumowanie**: kroki 1–7 (czego brakuje — z przejściem do kroku), księga Cech (baza, premie ze źródłami,
+ *     przepadłe punkty, „poza księgą” — bez blokady, D16), wymaganie klasy, choroba i fobia, sprzęt, Fuks na start.
+ *   - **Wybory na później**: zdolności, których wybór może zostać pusty po tworzeniu — Ulubiona broń (lista modeli)
+ *     i Mój biom (ulubione biomy) — z przyciskiem do ich własnego okna. Pusty wybór nie blokuje [Zatwierdź].
+ *   - **[Zatwierdź]**: Fuks na start (1, Rtęć 0 — `fuksyStartowe`), limit Cech wraca do 20 (`max` → `null`),
+ *     `zakonczono`, szept do MG. MG może [Cofnij zatwierdzenie] (Fuks zostaje — zdejmuje go okno Fuksów).
+ *   - **Start na N. poziomie** (s. 59): po zatwierdzeniu okno prowadzi awanse 2…N tym samym menedżerem dnd5e, poziom po
+ *     poziomie (PW z Kolorem — `actors/pw.mjs`, D19; Sztuczki na 4/8/12 z wymaganiami — E3b).
+ */
+
+import { CLASSES } from "../config/classes-data.mjs";
+import { CECHY, NAZWY_CECH, SKROTY_CECH } from "../config/tworzenie-data.mjs";
+import { CHRONIC_DISEASES } from "../config/diseases-data.mjs";
+import { PHOBIAS } from "../config/phobias-data.mjs";
+import {
+  premieKsiegi, spelniaWymaganieKlasy, fuksyStartowe, oznaczZrobiony, ZRODLA_KSIEGI
+} from "../config/tworzenie-rules.mjs";
+import { ULUBIONA_BRON, limitUlubionych } from "../config/zdolnosci-walka.mjs";
+import { kolorNeuroshimy, KOLORY_NEUROSHIMY } from "../config/settings.mjs";
+import { fmtGb } from "../config/handel-rules.mjs";
+import { wybierzUlubiona, FLAG_ULUBIONE } from "../combat/zdolnosci-akcje.mjs";
+import { biomeSlots, getBiomy, openBiomePicker } from "./party-travel.mjs";
+import { przyznajFuksa } from "./fuksy.mjs";
+import { esc, button } from "../ui/noe.mjs";
+import {
+  MODULE_ID, FLAG_TWORZENIE, stanTworzenia, krokiPostaci, faktyPostaci, ksiegaPostaci, cechyNaKarcie, zapiszStan,
+  zmianyLimitu, klasaTworzenia
+} from "./tworzenie-stan.mjs";
+
+const DialogV2 = () => foundry.applications.api.DialogV2;
+const AdvancementManager = () => globalThis.dnd5e?.applications?.advancement?.AdvancementManager ?? null;
+const _mod = v => Math.floor((Number(v) - 10) / 2);
+const _znak = v => (v > 0 ? `+${v}` : v < 0 ? `−${-v}` : "0");
+
+/* -------------------------------------------- */
+/*  Wybory na później (Uwaga qy1geur4)            */
+/* -------------------------------------------- */
+
+/**
+ * Zdolności z wyborem, który może zostać pusty po tworzeniu.
+ * @returns {{id: string, nazwa: string, opis: string, akcja: string, itemId?: string}[]}
+ */
+export function wyboryNaPozniej(actor) {
+  const out = [];
+  const skala = foundry.utils.getProperty(actor?.getRollData?.() ?? {}, "scale.twardziel.ulubionaBron");
+  const poziomZw = Number(actor?.classes?.zwiadowca?.system?.levels) || 1;
+  for (const item of actor?.items ?? []) {
+    const id = item.flags?.[MODULE_ID]?.abilityId;
+    if (!ULUBIONA_BRON.includes(id)) continue;
+    const lista = item.flags?.[MODULE_ID]?.[FLAG_ULUBIONE] ?? [];
+    const limit = limitUlubionych(id, { skala: Number(skala?.value ?? skala) || null, poziom: poziomZw });
+    if (lista.length < limit) {
+      out.push({ id: "ulubiona", nazwa: item.name, itemId: item.id, akcja: "ustawUlubiona",
+        opis: `${lista.length}/${limit} — ustaw teraz albo przy pierwszym ataku (⭐ na karcie ataku)` });
+    }
+  }
+  const sloty = biomeSlots(actor);
+  const biomy = sloty ? getBiomy(actor).length : 0;
+  if (sloty && biomy < sloty) out.push({ id: "biom", nazwa: "Mój biom", akcja: "ustawBiomy", opis: `${biomy}/${sloty} ulubionych biomów` });
+  return out;
+}
+
+/* -------------------------------------------- */
+/*  HTML                                         */
+/* -------------------------------------------- */
+
+function _htmlKroki(kroki) {
+  const brak = kroki.filter(k => k.id !== "podsumowanie" && !k.zrobiony);
+  if (!brak.length) return `<p class="noe-badge noe-badge--ok" data-neuro-tw-kroki-ok><i class="fa-solid fa-check" inert></i> Kroki 1–7 zrobione</p>`;
+  return `<div class="neuro-tw__pasek" data-neuro-tw-brakujace>${brak.map(k => button(`${k.nr}. ${k.label}`, {
+    icon: "fa-solid fa-arrow-right", action: "krok", attrs: { "data-krok": k.id }, title: "Przejdź do kroku" })).join("")}</div>`;
+}
+
+function _htmlCechy(actor, stan) {
+  const ks = ksiegaPostaci(actor);
+  const premie = premieKsiegi(stan?.ksiega ?? []);
+  const naKarcie = cechyNaKarcie(actor);
+  const wiersze = CECHY.map(c => {
+    const p = premie[c];
+    const utr = p.zrodla.reduce((n, w) => n + (w.utracone || 0), 0);
+    const zrodla = p.zrodla.map(w => `${ZRODLA_KSIEGI[w.zrodlo] ?? w.zrodlo} ${_znak(w.delta)}`).join(", ");
+    const poza = ks.poza.find(x => x.cecha === c);
+    return `<tr data-cecha="${c}">
+        <th scope="row">${esc(NAZWY_CECH[c])} <span class="noe-subtitle">${SKROTY_CECH[c]}</span></th>
+        <td class="noe-num">${stan?.baza?.[c] ?? "—"}</td>
+        <td class="noe-num"${zrodla ? ` data-tooltip="${esc(zrodla)}"` : ""}>${p.suma ? _znak(p.suma) : "—"}</td>
+        <td><strong class="noe-num">${ks.wartosci[c]}</strong></td>
+        <td class="noe-num">${_znak(_mod(ks.wartosci[c]))}</td>
+        <td><div class="neuro-tw-cechy__uwagi">${utr ? `<span class="noe-badge noe-badge--warn">${utr} przepadło</span>` : ""}${poza ? `<span class="noe-badge noe-badge--cond" data-neuro-tw-poza>na karcie ${naKarcie[c]}</span>` : ""}</div></td>
+      </tr>`;
+  }).join("");
+  return `<table class="neuro-tw-cechy">
+      <thead><tr><th scope="col">Cecha</th><th scope="col">Baza</th><th scope="col">Inne</th><th scope="col">Wynik</th><th scope="col">Mod.</th><th scope="col" aria-label="Uwagi"></th></tr></thead>
+      <tbody>${wiersze}</tbody></table>`;
+}
+
+function _htmlReszta(actor, stan) {
+  const linie = [];
+  const klasa = klasaTworzenia(actor);
+  const wym = spelniaWymaganieKlasy(klasa, stan?.baza ?? cechyNaKarcie(actor));
+  linie.push(["Klasa", `${CLASSES[klasa]?.label ?? "—"}${wym.spelnia ? "" : ` — ${wym.opis}`}`]);
+  const ch = stan?.choroba;
+  const fo = stan?.fobia;
+  const opis = (s, tabela) => (s?.wybor ? `${tabela[s.wybor]?.label ?? s.wybor} (+1 ${SKROTY_CECH[s.cecha] ?? ""})` : s?.odmowa ? `odmowa (−1 ${SKROTY_CECH[s.cecha] ?? ""})` : "—");
+  linie.push(["Choroba", opis(ch, CHRONIC_DISEASES)]);
+  linie.push(["Fobia", opis(fo, PHOBIAS)]);
+  const sp = stan?.sprzet;
+  linie.push(["Sprzęt", sp?.dane ? `opcja (${sp.opcja}), budżet ${fmtGb(sp.budzet)}, wydane ${fmtGb(sp.wydane)}${sp.reszta?.sztuk ? `, reszta → ${sp.reszta.sztuk} naboi` : ""}` : "—"]);
+  const w = stan?.wyglad;
+  if (w) linie.push(["Wygląd", `${w.wzrost} cm, ${w.waga} kg, ${w.wiek} lat`]);
+  const kolor = kolorNeuroshimy();
+  linie.push(["Fuks na start", `${fuksyStartowe(kolor)}${kolor !== "brak" ? ` (Kolor: ${KOLORY_NEUROSHIMY[kolor] ?? kolor})` : ""}`]);
+  if ((stan?.poziomDocelowy ?? 1) > 1) linie.push(["Start", `${stan.poziomDocelowy}. poziom — po zatwierdzeniu awanse 2…${stan.poziomDocelowy} w tym oknie`]);
+  return `<dl class="noe-summary neuro-tw-klasa__dane">${linie.map(([l, v]) => `<dt>${esc(l)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
+}
+
+function _htmlWybory(actor, zablokowany) {
+  const w = wyboryNaPozniej(actor);
+  if (!w.length) return "";
+  return `<section class="neuro-tw-sprzet__sekcja" data-neuro-tw-wybory>
+      <h3 class="noe-section"><span class="noe-section__title">Wybory na później</span></h3>
+      <p class="neuro-tw__opis">Nie blokują zatwierdzenia — ale zdolność nie zadziała, dopóki wybór jest pusty.</p>
+      ${w.map(x => `<div class="neuro-tw__pasek" data-neuro-tw-wybor-pozniej="${x.id}">
+          <span class="noe-badge noe-badge--warn"><i class="fa-solid fa-circle-exclamation" inert></i> nie ustawiono</span>
+          <strong>${esc(x.nazwa)}</strong> <span class="neuro-tw__opis">${esc(x.opis)}</span>
+          ${button("Ustaw", { icon: "fa-solid fa-pen", action: x.akcja, disabled: zablokowany, attrs: x.itemId ? { "data-item": x.itemId } : {} })}
+        </div>`).join("")}
+    </section>`;
+}
+
+/** Poziom postaci (suma poziomów klas). */
+function _poziom(actor) {
+  return (actor?.itemTypes?.class ?? []).reduce((n, c) => n + (Number(c.system?.levels) || 0), 0);
+}
+
+function _htmlZatwierdzone(app, stan) {
+  const actor = app.actor;
+  const n = stan.poziomDocelowy ?? 1;
+  const teraz = _poziom(actor);
+  const awans = teraz < n
+    ? `<div class="noe-callout noe-callout--attention" role="note" data-neuro-tw-awanse>
+        <i class="fa-solid fa-angles-up noe-callout__icon" inert></i>
+        <div class="noe-callout__body"><strong class="noe-callout__title">Start na ${n}. poziomie: teraz ${teraz}.</strong>
+          <span class="noe-callout__text">Awansuj poziom po poziomie (s. 59) — okno awansu poprowadzi PW, Sztuczki i wybory klasy.</span></div>
+      </div>
+      <div class="neuro-tw__pasek">${button(`Awansuj na poziom ${teraz + 1}`, { variant: "primary", icon: "fa-solid fa-angles-up", action: "awansujStart", disabled: !!app.menedzer })}
+        ${app.menedzer ? `<span class="noe-badge noe-badge--info"><i class="fa-solid fa-hourglass-half" inert></i> Okno awansu jest otwarte</span>` : ""}</div>`
+    : (n > 1 ? `<p class="noe-badge noe-badge--ok" data-neuro-tw-poziom-ok><i class="fa-solid fa-check" inert></i> ${n}. poziom osiągnięty</p>` : "");
+  const cofnij = game.user.isGM ? button("Cofnij zatwierdzenie (MG)", { icon: "fa-solid fa-rotate-left", action: "cofnijZatwierdzenie", title: "Limit 18 i kroki wracają; Fuks zostaje (okno Fuksów)" }) : "";
+  return `<div class="noe-callout" role="note" data-neuro-tw-zatwierdzone>
+      <i class="fa-solid fa-flag-checkered noe-callout__icon" inert></i>
+      <div class="noe-callout__body"><strong class="noe-callout__title">Tworzenie zatwierdzone${stan.zatwierdzono ? ` ${esc(new Date(stan.zatwierdzono).toLocaleString("pl"))}` : ""}</strong>
+        <span class="noe-callout__text">Cechy do 20, Fuks na start na karcie. Dalej — awanse i gra.</span></div>
+    </div>
+    ${awans}
+    ${_htmlWybory(actor, false)}
+    <div class="neuro-tw__pasek">${button("Otwórz kartę", { icon: "fa-solid fa-id-card", action: "otworzKarte" })}${cofnij}</div>`;
+}
+
+/**
+ * Treść kroku Podsumowanie.
+ * @param {object} app  okno (`actor`, `menedzer`)
+ * @param {object} k    krok ze `stanKrokow`
+ */
+export function htmlPodsumowanie(app, k) {
+  const actor = app.actor;
+  const stan = stanTworzenia(actor);
+  if (stan?.zakonczono) return _htmlZatwierdzone(app, stan);
+  const kroki = krokiPostaci(actor);
+  const brak = kroki.filter(x => x.id !== "podsumowanie" && !x.zrobiony);
+  const zablokowany = !!app.menedzer;
+  const wym = spelniaWymaganieKlasy(klasaTworzenia(actor), stan?.baza ?? cechyNaKarcie(actor));
+  const zatwierdz = button("Zatwierdź tworzenie", {
+    variant: "primary", icon: "fa-solid fa-flag-checkered", action: "zatwierdzTworzenie",
+    disabled: zablokowany || !!brak.length || (!wym.spelnia && !game.user.isGM),
+    title: brak.length ? `Najpierw: ${brak.map(x => `${x.nr}. ${x.label}`).join(", ")}` : !wym.spelnia ? wym.opis : "Fuks na start, limit Cech 20, koniec tworzenia"
+  });
+  return `<p class="neuro-tw__opis">Sprawdź postać przed grą (s. 50–51). [Zatwierdź] daje Fuks na start, zdejmuje limit 18 (od teraz 20, s. 18)
+      i zamyka kroki — MG może to cofnąć.</p>
+    ${_htmlKroki(kroki)}
+    <section class="neuro-tw-sprzet__sekcja"><h3 class="noe-section"><span class="noe-section__title">Cechy</span></h3>${_htmlCechy(actor, stan)}</section>
+    <section class="neuro-tw-sprzet__sekcja"><h3 class="noe-section"><span class="noe-section__title">Postać</span></h3>${_htmlReszta(actor, stan)}</section>
+    ${_htmlWybory(actor, zablokowany)}
+    <div class="neuro-tw__pasek">${zatwierdz}</div>`;
+}
+
+/* -------------------------------------------- */
+/*  Zatwierdzenie                                */
+/* -------------------------------------------- */
+
+/**
+ * [Zatwierdź]: Fuks na start, `max` → `null`, `zakonczono`, szept do MG.
+ * @returns {Promise<{ok: boolean, blad: string|null}>}
+ */
+export async function zatwierdzTworzenie(actor, { bezPytania = false } = {}) {
+  const stan = stanTworzenia(actor);
+  if (!stan || stan.zakonczono) return { ok: false, blad: "Tworzenie nie trwa." };
+  const brak = krokiPostaci(actor).filter(x => x.id !== "podsumowanie" && !x.zrobiony);
+  if (brak.length) return { ok: false, blad: `Najpierw: ${brak.map(x => `${x.nr}. ${x.label}`).join(", ")}.` };
+  const klasa = klasaTworzenia(actor);
+  const wym = spelniaWymaganieKlasy(klasa, stan.baza ?? cechyNaKarcie(actor));
+  if (!wym.spelnia && !game.user.isGM) return { ok: false, blad: wym.opis };
+  const kolor = kolorNeuroshimy();
+  const fuksy = fuksyStartowe(kolor);
+  if (!bezPytania) {
+    const ok = await DialogV2().confirm({
+      classes: ["noe"],
+      window: { title: `Zatwierdź tworzenie — ${actor.name}` },
+      content: `<p>Postać dostanie <strong>${fuksy}</strong> ${fuksy === 1 ? "Fuksa" : "Fuksów"} na start, limit Cech wróci do 20, a kroki
+        tworzenia się zamkną (MG może to cofnąć).</p>${wym.spelnia ? "" : `<p><strong>${esc(wym.opis)}</strong> — jako MG zatwierdzasz mimo to.</p>`}`,
+      rejectClose: false
+    });
+    if (!ok) return { ok: false, blad: null };
+  }
+  for (let i = 0; i < fuksy; i++) await przyznajFuksa(actor, "start");
+  const nowy = { ...oznaczZrobiony(stan, "podsumowanie", faktyPostaci(actor)), zakonczono: true, zatwierdzono: new Date().toISOString() };
+  const limit = Object.fromEntries(CECHY.map(c => [`system.abilities.${c}.max`, null]));
+  await actor.update({ ...limit, [`flags.${MODULE_ID}.${FLAG_TWORZENIE}`]: nowy });
+  const doKogo = game.users.filter(u => u.isGM || actor.testUserPermission(u, "OWNER")).map(u => u.id);
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    whisper: doKogo,
+    content: `<p><i class="fa-solid fa-flag-checkered"></i> <strong>${esc(actor.name)}</strong> — tworzenie zatwierdzone:
+      ${esc(CLASSES[klasa]?.label ?? "—")}, ${CECHY.map(c => `${SKROTY_CECH[c]} ${actor.system._source.abilities?.[c]?.value ?? "?"}`).join(" · ")}.
+      Fuks na start: ${fuksy}.${(stan.poziomDocelowy ?? 1) > 1 ? ` Start na ${stan.poziomDocelowy}. poziomie — awanse w oknie.` : ""}</p>`
+  });
+  return { ok: true, blad: null };
+}
+
+/** MG: cofnięcie zatwierdzenia — limit 18 i kroki wracają; Fuks zostaje. */
+export async function cofnijZatwierdzenie(actor) {
+  const stan = stanTworzenia(actor);
+  if (!stan?.zakonczono || !game.user.isGM) return false;
+  await zapiszStan(actor, { ...stan, zakonczono: false, zatwierdzono: null, zrobione: stan.zrobione.filter(z => z !== "podsumowanie"), krok: "podsumowanie" },
+    zmianyLimitu(actor));
+  return true;
+}
+
+/** Awans o jeden poziom w klasie startowej (start na wyższym poziomie, s. 59). */
+async function _awansuj(app) {
+  const actor = app.actor;
+  const cls = actor.items.get(actor.system?.details?.originalClass) ?? actor.itemTypes.class[0];
+  const AM = AdvancementManager();
+  if (!cls || !AM || app.menedzer) return;
+  const manager = AM.forLevelChange(actor, cls.id, 1);
+  if (!manager?.steps?.length) {
+    await cls.update({ "system.levels": (Number(cls.system.levels) || 0) + 1 });
+    if (app.rendered) app.render();
+    return;
+  }
+  await app._czekajNaMenedzera(manager, async () => { if (app.rendered) app.render(); });
+}
+
+export const AKCJE_PODSUMOWANIA = Object.freeze({
+  async zatwierdzTworzenie() {
+    if (this.menedzer) return;
+    const r = await zatwierdzTworzenie(this.actor);
+    if (!r.ok && r.blad) ui.notifications.warn(r.blad);
+    this.widok = "podsumowanie";
+    this.render();
+  },
+  async cofnijZatwierdzenie() {
+    const ok = await DialogV2().confirm({
+      classes: ["noe"], window: { title: `Cofnij zatwierdzenie — ${this.actor.name}` },
+      content: "<p>Limit Cech wróci do 18, a kroki tworzenia otworzą się znowu. Fuks na start zostaje — zdejmiesz go w oknie Fuksów.</p>",
+      rejectClose: false
+    });
+    if (!ok) return;
+    await cofnijZatwierdzenie(this.actor);
+    this.render();
+  },
+  async awansujStart() {
+    await _awansuj(this);
+  },
+  async ustawUlubiona(_ev, target) {
+    const item = this.actor.items.get(target.dataset.item);
+    if (item) await wybierzUlubiona(this.actor, item);
+    this.render();
+  },
+  async ustawBiomy() {
+    await openBiomePicker(this.actor);
+    this.render();
+  }
+});

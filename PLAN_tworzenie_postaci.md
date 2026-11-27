@@ -1,6 +1,7 @@
 # PLAN — Tworzenie postaci zgodne z NOE (RAW)
 
-> Status: **ZATWIERDZONY; E0–E5 wykonane, E4b (plecak-paczka) i E6–E7 przed nami** (2026-11-27, §4 i §8). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
+> Status: **ZATWIERDZONY; E0–E6 wykonane (bez [Losowa postać]), E4b (plecak-paczka) i E7 przed nami** (2026-11-27,
+> §4 i §8). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
 > §7) i wagi zawartości plecaków (D27–D29).
 > **Priorytet (MG 2026-11-26):** tworzenie postaci idzie **pierwsze**, przed K1–K5 z `PLAN_beta.md` §0, a termin
 > kandydata przesuwa się o tyle, ile trzeba. Powód: tworzenie to pierwsza rzecz, z którą styka się każdy gracz.
@@ -267,7 +268,7 @@ i zrzutem w hand-offie.
 - Losowanie 2×k8 osobno dla choroby i fobii; przyjęcie daje +1 do wybranej Cechy (≤ 18), odmowa −1 (gdy dozwolona,
   D3). Ten sam wynik dwa razy to dwie karty tej samej choroby. 3 dawki leku przypięte do wpisu (`itemId`).
 
-### E6 — Podsumowanie, [Zatwierdź], losowa postać, poziom N (≈1,5)
+### E6 — Podsumowanie, [Zatwierdź], losowa postać, poziom N (≈1,5) — ✅ 2026-11-27 bez [Losowa postać] (§8)
 
 - Księga Cech (źródła, utracone punkty, „poza księgą”), wymaganie klasy, obowiązki, **wybory na później** (Ulubiona
   broń, Mój biom, Wychuchana spluwa, Mój wróg…) z przyciskami i znacznikiem „nie ustawiono” na zdolności, póki wybór
@@ -601,3 +602,31 @@ Ustalenia:
 - **Lek z kroku to `daneWyniku("chemia:…")` z ilością 3** (jedna dawka na sztukę) i `itemId` we wpisie — panel Stan
   zdrowia bierze dawkę z tego przedmiotu, jak z każdego leku.
 - `docs/Umieranie-i-zdrowie.md` (choroby i fobie przy tworzeniu) — w E7, razem z resztą dokumentacji.
+
+### E6 — 2026-11-27
+
+Kod: `actors/tworzenie-podsumowanie.mjs` (krok 8: braki z przejściem do kroku, tabela Cech z księgi ze źródłami i
+„poza księgą”, klasa, choroba, fobia, sprzęt, wygląd, Fuks na start; wybory na później — Ulubiona broń i Mój biom z
+[Ustaw] do ich własnych okien (`wybierzUlubiona`, `openBiomePicker`); [Zatwierdź] — Fuks `start` przez
+`przyznajFuksa`, `max` → `null`, `zakonczono`, szept do MG i właściciela; [Cofnij zatwierdzenie (MG)]; start na N.
+poziomie — [Awansuj na poziom k] przez `AdvancementManager.forLevelChange` w klasie startowej, poziom po poziomie).
+`actors/pw.mjs`: korekta PW Koloru (`korektaPwKoloru`, D19) w `computeNeuroshimaPW` — parametr `kolor` dla testów.
+Mechanizm „zrób na karcie” ([Zrobione na karcie], [Ponów krok], `NA_KARCIE`) usunięty: każdy krok ma własny widok.
+Testy: Quench `tworzenie-zasady` 64, `tworzenie-okno` 31. Poligon `kreator`: sondy `podsumowanie`,
+`nowa-postac-poziom`, `od-zera` poprawiona. Zrzut: `logs/tworzenie/E6/`.
+
+Ustalenia:
+
+- **Kolor kampanii nie jest ustawiony** (odczyt kopii bazy ustawień `output`, 2026-11-27: jest `kobaltEnabled`, nie ma
+  `kolorNeuroshimy` → domyślne „brak”), więc korekta PW w `computeNeuroshimaPW` nie zmienia dziś żadnej postaci
+  kampanii. Gdy MG ustawi Kolor, PW wszystkich postaci policzą się z nim wstecz (RAW mówi „przy każdym awansie” — dla
+  kampanii zaczętej bez Koloru to pytanie do MG przy zmianie ustawienia).
+- **Każda klasa dnd5e ma krok PW** (HitPoints), także klasa bez innych awansów — start na N. poziomie zawsze otwiera
+  okno awansu; test bierze średnią i przechodzi do końca.
+- **Fuks na start przez `przyznajFuksa`** z kartą na czacie (jak każdy Fuks); Rtęć — 0 (s. 202).
+- **Księga po zatwierdzeniu** nie śledzi Rozwoju Cechy z awansów (źródło „awans” w `ZRODLA_KSIEGI` czeka) — po
+  zatwierdzeniu „poza księgą” i tak nie ma już znaczenia dla tworzenia. Do zrobienia razem z [Losowa postać].
+
+Otwarte: **[Losowa postać]** (§3.6, D18 — wszystkie kroki rzutami RAW, wybory z menedżerów zostają graczowi) — po
+przeglądzie E0–E6; to łańcuch okien awansu, warto go zobaczyć razem z Areną. Znacznik „nie ustawiono” na samej
+zdolności na karcie (Uwaga `qy1geur4`) — dziś tylko w Podsumowaniu.
