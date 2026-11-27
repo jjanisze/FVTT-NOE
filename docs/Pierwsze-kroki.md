@@ -30,14 +30,18 @@ domyślnych kompendiów SRD dnd5e (te reprezentują fantasy, nie post-apo).
 
 ## 4. Postać gracza
 
-1. MG tworzy aktora typu **Bohater Gracza** i daje graczowi do niego prawa właściciela (gracze
-   domyślnie nie mogą sami tworzyć aktorów). Szybkość startowa — 9 m, jak w podręczniku — jest
-   ustawiona od razu.
+1. MG tworzy postać narzędziem **Nowa postać** w katalogu aktorów (imię, gracz, poziom startowy): gracz dostaje
+   prawa właściciela i od razu okno **Tworzenie postaci**. Można też utworzyć aktora typu **Bohater Gracza**
+   ręcznie i dać graczowi prawa właściciela (gracze domyślnie nie mogą sami tworzyć aktorów). Szybkość
+   startowa — 9 m, jak w podręczniku — jest ustawiona od razu.
 2. Nadaj cechy wg zasad z podręcznika (SIŁ/ZRC/KON/INT/MDR/CHA — moduł już przemianował cechy
    dnd5e na te nazwy).
-3. Przeciągnij klasę z kompendium **Neuroshima — Klasy** na kartę (czysta karta ma na górze baner „Ta postać
-   nie ma jeszcze klasy” z przyciskiem otwierającym to kompendium; znika sam po upuszczeniu klasy, a MG może go
-   ukryć przyciskiem **Ukryj** dla postaci, która ma zostać bez klasy). Okno awansu przeprowadzi cię
+3. Czysta karta ma na górze baner „Ta postać nie ma jeszcze klasy” z przyciskiem **Stwórz postać** — otwiera okno
+   Tworzenie postaci z krokami z podręcznika. Pierwszy to Klasa: sześć kart z Podsumowania klas, losowanie k6
+   i [Wybierz]; kolejne kroki okno prowadzi stopniowo, a do tego czasu mówi, co zrobić na karcie. Postać w trakcie
+   tworzenia ma w nagłówku karty pigułki kroków. Klasę można też przeciągnąć z kompendium **Neuroshima — Klasy**
+   na kartę. Baner znika, gdy postać ma klasę; MG może go
+   ukryć przyciskiem **Ukryj** dla postaci, która ma zostać bez klasy. Okno awansu przeprowadzi cię
    przez Punkty Wytrzymałości, wybór biegłości i zdolności klasy (np. Wyjadacz Twardziela), a Zwiadowcę także przez
    wybór ulubionych biomów (Mój biom). Jeśli w kroku czegoś nie wybierzesz, okno zapyta, zanim pójdziesz dalej.
    Postać startuje z pełnymi PW wg Neuroshimy (np. Twardziel 16 + mod. KON). Profesję wybierasz w tym

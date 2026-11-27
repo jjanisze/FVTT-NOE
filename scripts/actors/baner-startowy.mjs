@@ -6,6 +6,9 @@
  * (Kość Wytrzymałości, umiejętności, zdolności) otwiera się dopiero po upuszczeniu klasy. Opis kroków był tylko
  * w `docs/Pierwsze-kroki.md`.
  *
+ * Od PLAN_tworzenie_postaci E1 główny przycisk to [Stwórz postać] — otwiera okno „Tworzenie postaci”
+ * (`actors/tworzenie-postaci.mjs`), które prowadzi kroki z podręcznika; klasę wybiera się w jego pierwszym kroku.
+ *
  * Baner stoi nad treścią karty tak długo, jak postać nie ma żadnego przedmiotu typu `class`; zniknie sam po
  * upuszczeniu klasy (aktualizacja aktora przerysowuje kartę). Nie jest to okno jednorazowe — zamknięte raz zostawiłoby
  * zagubionego gracza z tym samym problemem. Widzi go właściciel postaci. Nie dotyczy towarzyszy i dronów (mają
@@ -18,11 +21,11 @@
  */
 
 import { jestTowarzyszem } from "./towarzysze.mjs";
+import { otworzTworzenie } from "./tworzenie-postaci.mjs";
 
 const MODULE_ID = "neuroshima-2026-overrides";
 const HIDE_FLAG = "banerStartowyUkryty";
 const MARK = "data-neuro-baner-startowy";
-const PACK_KLASY = `${MODULE_ID}.klasy`;
 
 /** Karty, które już dostały rozbłysk wejścia — kolejne przerysowania tej samej karty już nie błyskają. */
 const flashed = new WeakSet();
@@ -45,10 +48,10 @@ export function banerStartowyHtml({ gm = false } = {}) {
   return `<i class="fa-solid fa-compass noe-callout__icon" inert></i>
     <div class="noe-callout__body">
       <strong class="noe-callout__title">Ta postać nie ma jeszcze klasy</strong>
-      <span class="noe-callout__text">Tworzenie zaczyna się od klasy: przeciągnij ją z kompendium na tę kartę, a okno awansu poprowadzi cię dalej. Potem Pochodzenie i startowa Sztuczka.</span>
+      <span class="noe-callout__text">Okno Tworzenie postaci przeprowadzi cię przez kroki z podręcznika: klasa, Cechy, Pochodzenie, Sztuczka albo gamble, sprzęt, wygląd i wiek, choroba i fobia.</span>
     </div>
     <div class="noe-callout__actions">
-      <button type="button" class="noe-btn noe-btn--primary" data-baner-akcja="klasy"><i class="fa-solid fa-book-open" inert></i> Otwórz klasy</button>
+      <button type="button" class="noe-btn noe-btn--primary" data-baner-akcja="stworz"><i class="fa-solid fa-user-pen" inert></i> Stwórz postać</button>
       ${gm ? `<button type="button" class="noe-btn" data-baner-akcja="ukryj" data-tooltip="Ta postać ma być bez klasy — nie pokazuj baneru (tylko MG)">Ukryj</button>` : ""}
     </div>`;
 }
@@ -66,9 +69,7 @@ function _build(actor) {
     if (button.dataset.banerAkcja === "ukryj") {
       await actor.setFlag(MODULE_ID, HIDE_FLAG, true);
     } else {
-      const pack = game.packs.get(PACK_KLASY);
-      if (pack?.visible) pack.render(true);
-      else ui.notifications.warn("Kompendium klas jest dla ciebie niedostępne — poproś MG o dostęp.");
+      await otworzTworzenie(actor);
     }
   });
   return el;

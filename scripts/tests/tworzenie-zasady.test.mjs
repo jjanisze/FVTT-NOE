@@ -20,7 +20,7 @@ import {
   zachowanieZRzutu, SZTUCZKA_SZYBKA, mnoznikCeny, pwKoloruZaPoziom, korektaPwKoloru, pwZaPoziom, fuksyStartowe,
   sylwetkaZRzutu, wzorySylwetki, wzrostIWaga, WZOR_WIEKU, wiekZRzutu, obowiazki, chorobaZRzutu, fobiaZRzutu,
   lekiChoroby, cechyDoNagrody, rozstrzygnijChorobeFobie, budzetSprzetu, nowkaSztuka, kalibryNaReszte,
-  resztaNaAmunicje, najtanszyNaboj
+  resztaNaAmunicje, najtanszyNaboj, KROKI, WERSJA_STANU, nowyStan, normalizujStan, stanKrokow, oznaczZrobiony, cofnijKrok
 } from "../config/tworzenie-rules.mjs";
 import {
   CECHY, ZESTAWY_CECH, KOSZT_CECHY, BUDZET_ZAKUPU, LIMIT_CECHY, PODSUMOWANIE_KLAS, GOTOWE_CECHY, SYLWETKI,
@@ -358,6 +358,50 @@ export function registerTworzenieZasadyTests(quench) {
           .to.deep.equal({ cecha: "str", delta: -1, zrodlo: "odmowa", opis: "fobia" });
         expect(rozstrzygnijChorobeFobie({ rodzaj: "choroba", wybor: null, obowiazkowa: true, cecha: "str", cechy }).ok).to.equal(false);
         expect(rozstrzygnijChorobeFobie({ rodzaj: "choroba", wybor: "grypa", cecha: "dex", cechy }).ok).to.equal(false);
+      });
+    });
+
+    describe("Stan okna: kroki, wznowienie, wycofanie (warstwa 4, §3.1, D9)", function () {
+      it("osiem kroków w kolejności RAW; nowy stan zaczyna od Klasy", function () {
+        expect(KROKI.map(k => k.id)).to.deep.equal(["klasa", "cechy", "pochodzenie", "sztuczka", "sprzet", "wyglad", "choroba", "podsumowanie"]);
+        const s = nowyStan({ poziomDocelowy: 4, teraz: "t" });
+        expect(s).to.include({ wersja: WERSJA_STANU, krok: "klasa", poziomDocelowy: 4, zakonczono: false, rozpoczeto: "t" });
+        expect(nowyStan({ poziomDocelowy: 99 }).poziomDocelowy).to.equal(12);
+        expect(nowyStan({ poziomDocelowy: 0 }).poziomDocelowy).to.equal(1);
+      });
+
+      it("normalizacja flagi: brak → null, śmieci odpadają, brakujące pola z domyślnych", function () {
+        expect(normalizujStan(null)).to.equal(null);
+        const s = normalizujStan({ zrobione: ["cechy", "xyz", "cechy"], krok: "nie-ma", poziomDocelowy: "3" });
+        expect(s.zrobione).to.deep.equal(["cechy"]);
+        expect(s.krok).to.equal("klasa");
+        expect(s.poziomDocelowy).to.equal(3);
+        expect(s.ksiega).to.deep.equal([]);
+      });
+
+      it("Klasa idzie za kartą; kolejne kroki odblokowują się po kolei, z powodem", function () {
+        const bez = stanKrokow(nowyStan(), { klasa: false });
+        expect(bez.map(k => k.dostepny)).to.deep.equal([true, false, false, false, false, false, false, false]);
+        expect(bez[0].biezacy).to.equal(true);
+        expect(bez[2].powod).to.equal("Najpierw: 1. Klasa");
+        // Flaga mówi „klasa zrobiona”, karta nie ma klasy — wygrywa karta.
+        expect(stanKrokow({ ...nowyStan(), zrobione: ["klasa"] }, { klasa: false })[0].zrobiony).to.equal(false);
+        const z = stanKrokow(nowyStan(), { klasa: true });
+        expect(z[0].zrobiony && z[1].dostepny && z[1].biezacy).to.equal(true);
+        expect(z[2].powod).to.equal("Najpierw: 2. Cechy");
+      });
+
+      it("oznaczenie przesuwa bieżący krok, wycofanie go przywraca; zatwierdzone blokuje wszystko", function () {
+        let s = oznaczZrobiony(nowyStan(), "cechy", { klasa: true });
+        expect(s.zrobione).to.deep.equal(["cechy"]);
+        expect(s.krok).to.equal("pochodzenie");
+        s = cofnijKrok(s, "cechy");
+        expect(s.zrobione).to.deep.equal([]);
+        expect(s.krok).to.equal("cechy");
+        expect(() => oznaczZrobiony(nowyStan(), "nieznany")).to.throw(/nieznany krok/);
+        const zatw = stanKrokow({ ...nowyStan(), zakonczono: true }, { klasa: true });
+        expect(zatw.every(k => !k.dostepny && !k.biezacy)).to.equal(true);
+        expect(zatw[1].powod).to.equal("Tworzenie zatwierdzone");
       });
     });
 

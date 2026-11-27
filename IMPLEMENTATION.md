@@ -60,7 +60,7 @@ M# = kamień milowy w `PLAN_beta.md`.
 | | Sen (doba bez snu) | ✅ | `actors/zagrozenia.mjs` — narzędzie MG „Zagrożenia” w kontrolkach żetonów: RO na Kondycję ST 20 dla zaznaczonych, porażka — Bezsenność (M1 E7, e2e `zagrozenia`) |
 | | Doba postoju: sen, koszt utrzymania, Praca, Trening/Nauka, Budowa bazy, Rozrywka, Plotki, Hazard, Za garść gambli, szukanie towarzysza; rachunek; przeskok narracyjny | ✅ | `postoj/doba.mjs`, `doba-okno.mjs`, `zajecia.mjs`, `przeskok.mjs`, `config/postoj-rules.mjs`; gracz proponuje szkic, MG zatwierdza drużynę; WKK: sen, jakość wody, Bogate życie (M5) |
 | Tworzenie postaci | Poziomy, PD, PW/KW, wieloklasowość, karta | ✅ | `actors/pd-panel.mjs`, `pw.mjs`, `class-rules.mjs`, `sheet-shell.mjs` |
-| | Tworzenie postaci zgodne z NOE (s. 48–59): okno kroków, limit 18, Pochodzenie, Sztuczka albo gamble, sprzęt początkowy, wygląd i wiek, choroba i fobia | 🟡 | [PLAN_tworzenie_postaci.md](PLAN_tworzenie_postaci.md) (K11). E0 gotowe: zasady `config/tworzenie-rules.mjs`, wymagania Sztuczek `config/wymagania.mjs`, zestawy `config/zestawy-data.mjs`, tabele tworzenia; okna jeszcze nie ma — dziś tylko okno awansu dnd5e po upuszczeniu klasy |
+| | Tworzenie postaci zgodne z NOE (s. 48–59): okno kroków, limit 18, Pochodzenie, Sztuczka albo gamble, sprzęt początkowy, wygląd i wiek, choroba i fobia | 🟡 | [PLAN_tworzenie_postaci.md](PLAN_tworzenie_postaci.md) (K11). E0–E1 gotowe: zasady `config/tworzenie-rules.mjs`, wymagania Sztuczek `config/wymagania.mjs`, zestawy `config/zestawy-data.mjs`, tabele tworzenia; okno `actors/tworzenie-postaci.mjs` z krokiem Klasa, pigułkami i narzędziem MG „Nowa postać” — kroki 2–8 jeszcze „na karcie” |
 | | Udźwig (dwa progi), przedmioty podręczne (3 sloty) | ✅ | `config/encumbrance-config.mjs`, `actors/udzwig-*.mjs`, `handy-items.mjs`, `handy-belt.mjs` |
 | | **Lalka** (dla graczy: Oporządzenie): dwie ręce, 4 + 3 egzemplarze broni pod ręką, pas, noszone (pancerz, hełm, ochraniacze, Głowa/Twarz/Ramię/Strój); dobywanie, chwyt, koszty ruchów | ✅ | `actors/doll*.mjs`, `combat/grip.mjs`, `PLAN_paper_doll.md`. Migracja D9 zastosowana, przekaźnik sprawdzony z klientem gracza, paczki przebudowane, grafika zaakceptowana. Zostały ikony „śmieci sprzedawcy" (partia 42) |
 | Pochodzenie | 12 Pochodzeń + 36 zdolności (dane) | ✅ | paczki `pochodzenia`, `zdolnosci-pochodzenia` |
@@ -1233,6 +1233,18 @@ Mechanika mieszka osobno od tekstu (`diseases-data.mjs` cytuje podręcznik i nie
 ---
 
 ## Changelog
+
+### K11 — Tworzenie postaci E1: okno, krok Klasa, „Nowa postać” (2026-11-27)
+
+`PLAN_tworzenie_postaci.md` E1 (§8).
+- **Okno „Tworzenie postaci”** (`actors/tworzenie-postaci.mjs`, `styles/tworzenie.css`): osiem kroków w kolejności
+  podręcznika na szynie, stan we fladze `tworzenie` (zamknięte okno wraca do tego samego kroku), zablokowany krok da się
+  obejrzeć z powodem. Krok Klasa: sześć kart z Podsumowania klas, [Losuj k6] na czacie, [Wybierz] uruchamia okno awansu
+  i czeka na jego koniec, [Zmień klasę] cofa klasę na 1. poziomie. Kroki 2–8 na razie mówią, co zrobić na karcie.
+- **Wejścia:** baner czystej karty [Stwórz postać]; pigułki kroków w nagłówku postaci w trakcie tworzenia; narzędzie MG
+  **Nowa postać** w katalogu aktorów (imię, gracz, poziom startowy) — gracz dostaje postać i okno od razu.
+- Testy: Quench `tworzenie-zasady` 46/46, `tworzenie-okno` 7/7; całość 1727/1727 w piaskownicy. Poligon `kreator`:
+  sondy `okno-klasa` i `nowa-postac-mg`, trzy przepisane.
 
 ### K11 — Tworzenie postaci E0: zasady, dane, zestawy (2026-11-27)
 

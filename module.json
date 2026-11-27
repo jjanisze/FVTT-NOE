@@ -209,7 +209,8 @@
     "styles/noe/dnd5e-bridge.css",
     "styles/neuroshima.css",
     "styles/postoj.css",
-    "styles/pojazdy.css"
+    "styles/pojazdy.css",
+    "styles/tworzenie.css"
   ],
   "languages": [
     {

@@ -1,6 +1,6 @@
 # PLAN — Tworzenie postaci zgodne z NOE (RAW)
 
-> Status: **ZATWIERDZONY; E0 wykonane** (2026-11-27, §4 i §8). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
+> Status: **ZATWIERDZONY; E0 i E1 wykonane** (2026-11-27, §4 i §8). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
 > §7) i wagi zawartości plecaków (D27–D29).
 > **Priorytet (MG 2026-11-26):** tworzenie postaci idzie **pierwsze**, przed K1–K5 z `PLAN_beta.md` §0, a termin
 > kandydata przesuwa się o tyle, ile trzeba. Powód: tworzenie to pierwsza rzecz, z którą styka się każdy gracz.
@@ -233,7 +233,7 @@ i zrzutem w hand-offie.
 - RollTables w `dev/packs/tabele.mjs`: Klasy k6, Pochodzenia k12, zdolności Pochodzenia k6 ×12, Zachowania k4 ×12,
   Sylwetka k6, Choroby przewlekłe k8, Fobie k8.
 
-### E1 — Okno, stan, Klasa, narzędzie MG (≈1)
+### E1 — Okno, stan, Klasa, narzędzie MG (≈1) — ✅ 2026-11-27 (§8)
 
 - `actors/tworzenie-postaci.mjs`: okno, flaga stanu, kroki (zrobione / bieżący / zablokowany), wznowienie, widok MG.
 - Krok **Klasa**: sześć kart z tabelą *Podsumowanie klas*, [Losuj k6], wymaganie przy klasie; „Wybierz” uruchamia
@@ -423,3 +423,31 @@ Otwarte, dla kolejnych etapów:
 6. Taśma klejąca: wiersz mówi 10 m, opis 50 m — nazwa przedmiotu idzie za wierszem, zdanie o 50 m pominięte.
 7. Plecak jest dziś zwykłym `loot`; slot Plecy i rodzina `backpack` — E4b.
 8. 31 ikon zawartości plecaków — `dev/icons/MISSING.md` (do tego czasu ikona z rdzenia).
+
+### E1 — 2026-11-27
+
+Kod: `actors/tworzenie-postaci.mjs` (okno ApplicationV2 w zakresie M9, flaga `tworzenie`, krok Klasa, pigułki w nagłówku
+karty, narzędzie MG „Nowa postać” w katalogu aktorów, gniazdo `tworzenie.otworz`), `styles/tworzenie.css` (same tokeny),
+stan kroków w `config/tworzenie-rules.mjs` (`KROKI`, `nowyStan`, `normalizujStan`, `stanKrokow`, `oznaczZrobiony`,
+`cofnijKrok`). Baner czystej karty: [Stwórz postać] zamiast [Otwórz klasy]. API `game.neuroshima.tworzenie`
+(`otworz`, `nowa`, `utworz`, `stan`, `kroki`). Testy: Quench `tworzenie-zasady` (46), `tworzenie-okno` (7), całość
+1727/1727 w piaskownicy. Poligon `kreator`: sondy `od-zera`, `baner-startowy`, `awans` przepisane na okno, nowe
+`okno-klasa` i `nowa-postac-mg` (stanowiska nie zasiane ponownie). Zrzuty: `logs/tworzenie/E1/` (lokalnie, poza repo).
+
+Sprawdzone w piaskownicy: wybór klasy przez okno do końca (MG i gracz w osobnym kontekście — okno otwarte graczowi
+przez gniazdo, flagę pisze właściciel, bez błędów w konsoli gracza); zamknięcie okna awansu w połowie nie zostawia klasy
+ani zrobionego kroku; [Zmień klasę] cofa klasę z jej biegłościami i zdolnościami.
+
+Ustalenia:
+
+- **Koniec menedżera awansu ma trzy sygnały.** `forDeletedItem` klasy daje same kroki automatyczne: menedżer kończy i
+  zamyka się, zanim narysuje okno, a `ApplicationV2#close` bez elementu nie wysyła `close`. Okno czeka więc na
+  `close`, na hak `dnd5e.advancementManagerComplete` tego menedżera i na stan CLOSED po `render` — co pierwsze, raz.
+- **Zamknięcie menedżera** pyta „na pewno?” (dnd5e) — testy wołają `close({ skipConfirmation: true })`.
+- **Szyna kart** (`.noe-tabs--rail .noe-tab`, 36 px, same ikony) nie pasuje do listy kroków z nazwami; reguły okna mają
+  tę samą specyficzność i wygrywają kolejnością arkuszy.
+- **Nowy arkusz w `module.json`** trafia do piaskownicy dopiero po `fvtt sandbox:init` (kopia manifestu) i restarcie.
+
+Otwarte dla E2+: kroki 2–8 to dziś „zrób na karcie” z [Zrobione na karcie]; widok MG pokazuje tylko poziom startowy i
+[Przerwij tworzenie] — księga Cech dojdzie z E2. Postać z klasą dodaną spoza okna (przeciągnięcie) też ma krok 1
+zrobiony, bo Klasa idzie za kartą.

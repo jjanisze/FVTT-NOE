@@ -1,0 +1,184 @@
+/* =====================================================================
+ * Neuroshima 5e — okno „Tworzenie postaci” (PLAN_tworzenie_postaci.md, E1)
+ *
+ * Tylko tokeny `--noe-*` i komponenty `noe-*` (PLAN_m9_style.md §4). Okno jest w zakresie M9
+ * (`classes: ["noe", …]`, `ui/theme.mjs`); pigułki w nagłówku karty — pod `.noe` karty postaci.
+ * ===================================================================== */
+
+.neuro-tworzenie .window-content {
+  padding: 0;
+  overflow: hidden;
+}
+
+.neuro-tw {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  height: 100%;
+  min-height: 0;
+  background: var(--noe-surface);
+  color: var(--noe-text);
+  font-family: var(--noe-font-ui);
+  font-size: var(--noe-fs-13);
+}
+
+/* ---- Szyna kroków (K4) ----
+ * Szyna kart (`.noe-tabs--rail .noe-tab`) to same ikony 36 px; tu wiersze z numerem i nazwą kroku, więc reguły
+ * mają tę samą specyficzność (dwie klasy) i wygrywają kolejnością arkuszy. */
+.neuro-tw__kroki {
+  display: flex;
+  flex-direction: column;
+  gap: var(--noe-sp-1);
+  padding: var(--noe-sp-3) 0;
+  background: var(--noe-panel);
+  border-right: var(--noe-border) solid var(--noe-line);
+  overflow-y: auto;
+}
+.neuro-tw__kroki .neuro-tw__krok {
+  display: grid;
+  grid-template-columns: 24px 1fr 16px;
+  align-items: center;
+  gap: var(--noe-sp-3);
+  justify-content: stretch;
+  width: 100%;
+  margin: 0;
+  min-height: var(--noe-row-min);
+  padding: var(--noe-sp-2) var(--noe-sp-4);
+  background: none;
+  border: none;
+  border-left: var(--noe-border-select) solid transparent;
+  color: var(--noe-text-muted);
+  text-align: left;
+  cursor: pointer;
+}
+.neuro-tw__kroki .neuro-tw__krok:hover { background: var(--noe-raised); color: var(--noe-text); }
+.neuro-tw__kroki .neuro-tw__krok:focus-visible { outline: 2px solid var(--noe-focus); outline-offset: -2px; }
+.neuro-tw__kroki .neuro-tw__krok.is-active { border-left-color: var(--noe-accent); background: var(--noe-raised); color: var(--noe-text); }
+.neuro-tw__kroki .neuro-tw__krok.is-zrobiony .neuro-tw__ikona { color: var(--noe-ok); }
+.neuro-tw__kroki .neuro-tw__krok.is-zablokowany .neuro-tw__etykieta { color: var(--noe-text-muted); }
+.neuro-tw__nr {
+  font-family: var(--noe-font-num);
+  font-size: var(--noe-fs-14);
+  font-weight: 700;
+  text-align: right;
+}
+.neuro-tw__etykieta {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--noe-font-label);
+  font-size: var(--noe-fs-13);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.neuro-tw__stan {
+  font-family: var(--noe-font-num);
+  font-size: var(--noe-fs-10);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--noe-text-muted);
+}
+.neuro-tw__ikona { font-size: var(--noe-fs-12); color: var(--noe-text-muted); }
+
+/* ---- Treść kroku ---- */
+.neuro-tw__tresc {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+}
+.neuro-tw__naglowek {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--noe-sp-4);
+  padding: var(--noe-sp-4) var(--noe-sp-5);
+  border-bottom: var(--noe-border) solid var(--noe-line);
+}
+.neuro-tw__naglowek .noe-title { margin: 0; }
+.neuro-tw__powod { margin: 0; }
+.neuro-tw__cialo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--noe-sp-4);
+  padding: var(--noe-sp-4) var(--noe-sp-5);
+}
+.neuro-tw__opis { margin: 0; line-height: 1.45; color: var(--noe-text-muted); }
+.neuro-tw__pasek { display: flex; flex-wrap: wrap; align-items: center; gap: var(--noe-sp-3); }
+
+/* ---- Krok 1: karty klas ---- */
+.neuro-tw-klasy {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--noe-sp-4);
+}
+.neuro-tw-klasa {
+  display: flex;
+  flex-direction: column;
+  gap: var(--noe-sp-3);
+  padding: var(--noe-sp-4);
+  background: var(--noe-panel);
+  border: var(--noe-border) solid var(--noe-line);
+  border-radius: var(--noe-r-panel);
+}
+.neuro-tw-klasa.is-wybrana { border-color: var(--noe-ok); }
+.neuro-tw-klasa.is-wylosowana { border-color: var(--noe-info); }
+.neuro-tw-klasa__glowa {
+  display: grid;
+  grid-template-columns: var(--noe-glyph-row) 1fr auto;
+  align-items: center;
+  gap: var(--noe-sp-3);
+}
+.neuro-tw-klasa__ikona {
+  width: var(--noe-glyph-row);
+  height: var(--noe-glyph-row);
+  border: none;
+  object-fit: contain;
+}
+.neuro-tw-klasa__nazwa {
+  margin: 0;
+  font-family: var(--noe-font-label);
+  font-size: var(--noe-fs-16);
+  font-weight: 700;
+  text-transform: uppercase;
+  border: none;
+}
+.neuro-tw-klasa__dane { margin: 0; font-size: var(--noe-fs-12); }
+.neuro-tw-klasa__dane > dd { font-family: var(--noe-font-ui); }
+.neuro-tw-klasa__akcje { display: flex; justify-content: flex-end; margin-top: auto; }
+
+/* ---- Kroki „na karcie” ---- */
+.neuro-tw__na-karcie { margin: 0; }
+
+/* ---- Widok MG ---- */
+.neuro-tw__mg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--noe-sp-4);
+  margin-top: auto;
+  padding: var(--noe-sp-3) var(--noe-sp-5);
+  background: var(--noe-inset);
+  border-top: var(--noe-border) solid var(--noe-line);
+  font-size: var(--noe-fs-12);
+  color: var(--noe-text-muted);
+}
+.neuro-tw__mg .noe-btn { margin-left: auto; }
+
+/* ---- Pigułki w nagłówku karty postaci ---- */
+.neuro-tw-pigulki {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--noe-sp-1);
+  width: 100%;
+  margin-top: var(--noe-sp-2);
+}
+.neuro-tw-pigulki__otworz { margin-right: var(--noe-sp-2); }
+.neuro-tw-pigulki__krok {
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  line-height: 1;
+}
+.neuro-tw-pigulki__krok:focus-visible { outline: 2px solid var(--noe-focus); outline-offset: 2px; }

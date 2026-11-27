@@ -533,4 +533,100 @@ export function najtanszyNaboj(kalibry, { kolor = "brak" } = {}) {
   return best;
 }
 
+/* -------------------------------------------- */
+/*  Stan okna: kroki, wznowienie (§3.1, D9)      */
+/* -------------------------------------------- */
+
+/** Kroki okna w kolejności RAW (s. 48–56, §3). */
+export const KROKI = Object.freeze([
+  Object.freeze({ id: "klasa", nr: 1, label: "Klasa" }),
+  Object.freeze({ id: "cechy", nr: 2, label: "Cechy" }),
+  Object.freeze({ id: "pochodzenie", nr: 3, label: "Pochodzenie" }),
+  Object.freeze({ id: "sztuczka", nr: 4, label: "Sztuczka albo gamble" }),
+  Object.freeze({ id: "sprzet", nr: 5, label: "Sprzęt" }),
+  Object.freeze({ id: "wyglad", nr: 6, label: "Wygląd i wiek" }),
+  Object.freeze({ id: "choroba", nr: 7, label: "Choroba i fobia" }),
+  Object.freeze({ id: "podsumowanie", nr: 8, label: "Podsumowanie" })
+]);
+
+const _KLUCZE_KROKOW = KROKI.map(k => k.id);
+
+/** Wersja kształtu flagi `tworzenie`. */
+export const WERSJA_STANU = 1;
+
+/**
+ * Nowy stan tworzenia (`flags.<mod>.tworzenie`).
+ * @param {{poziomDocelowy?: number, teraz?: string}} [o]
+ */
+export function nowyStan({ poziomDocelowy = 1, teraz = null } = {}) {
+  return {
+    wersja: WERSJA_STANU,
+    krok: "klasa",
+    zrobione: [],
+    poziomDocelowy: Math.min(12, Math.max(1, _int(poziomDocelowy) || 1)),
+    metodaCech: null,
+    baza: null,
+    ksiega: [],
+    budzet: null,
+    obowiazki: null,
+    zakonczono: false,
+    rozpoczeto: teraz
+  };
+}
+
+/** Stan z flagi: brakujące pola z domyślnych, nieznane kroki odpadają; `null`, gdy flagi nie ma. */
+export function normalizujStan(flaga) {
+  if (!flaga || typeof flaga !== "object") return null;
+  const s = { ...nowyStan(), ...flaga };
+  s.zrobione = [...new Set((Array.isArray(flaga.zrobione) ? flaga.zrobione : []).filter(k => _KLUCZE_KROKOW.includes(k)))];
+  if (!_KLUCZE_KROKOW.includes(s.krok)) s.krok = "klasa";
+  s.poziomDocelowy = Math.min(12, Math.max(1, _int(s.poziomDocelowy) || 1));
+  s.ksiega = Array.isArray(s.ksiega) ? s.ksiega : [];
+  s.zakonczono = s.zakonczono === true;
+  return s;
+}
+
+/**
+ * Kroki z ich stanem. Krok jest zrobiony, gdy jest w `zrobione`; Klasa — gdy postać ma klasę (fakt z karty wygrywa z
+ * flagą w obie strony). Dostępny jest krok, którego wszystkie poprzednie są zrobione (kolejność RAW, D9); bieżący —
+ * pierwszy niezrobiony. Zrobiony krok da się ponowić aż do [Zatwierdź] (`zakonczono`).
+ * @param {object|null} stan  wynik `normalizujStan`
+ * @param {{klasa?: boolean}} [fakty]
+ * @returns {{id: string, nr: number, label: string, zrobiony: boolean, dostepny: boolean, biezacy: boolean, powod: string}[]}
+ */
+export function stanKrokow(stan, fakty = {}) {
+  const s = stan ?? nowyStan();
+  const zrobiony = id => (id === "klasa" ? !!fakty.klasa : s.zrobione.includes(id));
+  const pierwszyNiezrobiony = KROKI.find(k => !zrobiony(k.id))?.id ?? "podsumowanie";
+  let poprzednieZrobione = true;
+  let brakujacy = null;
+  return KROKI.map(k => {
+    const z = zrobiony(k.id);
+    const dostepny = poprzednieZrobione && !s.zakonczono;
+    const out = {
+      ...k, zrobiony: z, dostepny, biezacy: k.id === pierwszyNiezrobiony && !s.zakonczono,
+      powod: s.zakonczono ? "Tworzenie zatwierdzone" : dostepny ? "" : `Najpierw: ${brakujacy}`
+    };
+    if (!z && poprzednieZrobione) { poprzednieZrobione = false; brakujacy = `${k.nr}. ${k.label}`; }
+    return out;
+  });
+}
+
+/** Stan po zrobieniu kroku: krok w `zrobione`, bieżący — następny niezrobiony. */
+export function oznaczZrobiony(stan, krok, fakty = {}) {
+  const s = normalizujStan(stan) ?? nowyStan();
+  if (!_KLUCZE_KROKOW.includes(krok)) throw new Error(`tworzenie: nieznany krok „${krok}”`);
+  s.zrobione = [...new Set([...s.zrobione, krok])];
+  s.krok = stanKrokow(s, fakty).find(k => k.biezacy)?.id ?? "podsumowanie";
+  return s;
+}
+
+/** Stan po wycofaniu kroku (D9): krok znika z `zrobione`, wraca jako bieżący. Późniejsze zostają — ponowienie je sprawdzi. */
+export function cofnijKrok(stan, krok) {
+  const s = normalizujStan(stan) ?? nowyStan();
+  s.zrobione = s.zrobione.filter(k => k !== krok);
+  s.krok = krok;
+  return s;
+}
+
 export const __testing = Object.freeze({ ZRODLA_PO_TWORZENIU });

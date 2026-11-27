@@ -60,7 +60,7 @@ export function registerBanerStartowyTests(quench) {
           const banner = el.querySelector(BANER);
           // Grafika nagłówka karty (`.noe-banner::before`) bywa pozycjonowana — statyczny sąsiad wylądowałby pod nim i zblakł.
           expect(getComputedStyle(banner).position, "nad grafiką nagłówka").to.not.equal("static");
-          expect(banner.querySelector("[data-baner-akcja=klasy]"), "przycisk otwarcia klas").to.exist;
+          expect(banner.querySelector("[data-baner-akcja=stworz]"), "przycisk okna Tworzenie postaci").to.exist;
           expect(banner.textContent).to.contain("nie ma jeszcze klasy");
 
           await pc.createEmbeddedDocuments("Item", [{ name: `${SCRATCH_PREFIX} klasa`, type: "class", system: { identifier: "test-klasa" } }]);

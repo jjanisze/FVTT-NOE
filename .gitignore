@@ -21,6 +21,8 @@ logs/release/
 logs/recording-prep/
 # Local project hub job results (private paths and diagnostic details)
 logs/hub/
+# Hand-off screenshots of the creation window (PLAN_tworzenie_postaci), one folder per stage.
+logs/tworzenie/
 
 # Icon review queue (dev/icons/review): the tool, its manifest, the GM's feedback and each
 # batch's prompts are tracked; generated candidate images (~60 MB — approved ones are copied

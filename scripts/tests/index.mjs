@@ -90,6 +90,7 @@ import { registerZdolnosciEfektyTests } from "./zdolnosci-efekty.test.mjs";
 import { registerBanerStartowyTests } from "./baner-startowy.test.mjs";
 import { registerAwansOknoTests } from "./awans-okno.test.mjs";
 import { registerTworzenieZasadyTests } from "./tworzenie-zasady.test.mjs";
+import { registerTworzenieOknoTests } from "./tworzenie-okno.test.mjs";
 import { runTests, listBatches } from "./runner.mjs";
 
 export function registerQuenchTests() {
@@ -173,6 +174,8 @@ export function registerQuenchTests() {
     registerAwansOknoTests(quench);
     // PLAN_tworzenie_postaci E0: zasady i dane tworzenia postaci, wymagania Sztuczek jako struktura.
     registerTworzenieZasadyTests(quench);
+    // PLAN_tworzenie_postaci E1: okno, stan, krok Klasa, pigułki.
+    registerTworzenieOknoTests(quench);
     console.log("Neuroshima 5e | Quench batches registered");
   });
 }

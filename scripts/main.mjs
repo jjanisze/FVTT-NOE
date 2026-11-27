@@ -34,6 +34,7 @@ import { registerExhaustion } from "./config/exhaustion.mjs";
 import { registerLevelledConditions, levelledConditionsApi } from "./actors/levelled-conditions.mjs";
 import { registerStanyTooltip } from "./actors/stany-tooltip.mjs";
 import { registerBanerStartowy } from "./actors/baner-startowy.mjs";
+import { registerTworzeniePostaci, tworzenieApi } from "./actors/tworzenie-postaci.mjs";
 import { registerAwansOkno } from "./actors/awans-okno.mjs";
 import { registerRestOverrides } from "./config/rest.mjs";
 import { registerRestActivities, restActivitiesApi } from "./actors/rest-activities.mjs";
@@ -301,6 +302,8 @@ Hooks.once("init", () => {
   registerLevelledConditions();
   registerStanyTooltip();
   registerBanerStartowy();
+  // PLAN_tworzenie_postaci E1: okno „Tworzenie postaci”, pigułki kroków, narzędzie MG „Nowa postać”.
+  registerTworzeniePostaci();
   registerAwansOkno();
   registerRestOverrides();
   // Zajęcia na odpoczynku (produkcja, czyszczenie broni…) — po nadpisaniu okien odpoczynku.
@@ -681,6 +684,7 @@ Hooks.once("ready", () => {
   game.neuroshima.umieranie = umieranieApi;
   // Towarzysze i drony (PLAN_m3) — game.neuroshima.towarzysze.wlasciciel(actor), .wartosci(actor), .maStopnieZranienia(actor)
   game.neuroshima.towarzysze = { ...towarzyszeApi, ...towarzyszeWalkaApi, ...towarzyszeTworzenieApi, migruj: migrujTowarzysza };
+  game.neuroshima.tworzenie = tworzenieApi;
   game.neuroshima.drony = { ...dronyApi, ...dronySterowanieApi, ...dronyStanApi, ...dronyZdalneApi, ...dronyObrazApi, ...dronyOsdApi, ...dronyNaprawaApi, premiaAtakuDrona };
   game.neuroshima.maszyny = maszynyApi;
   // Biegłości z awansów (PLAN_m6 §5.1) — game.neuroshima.bieglosci.audyt(actor): czego brakuje względem kompendium.
