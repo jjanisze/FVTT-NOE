@@ -2,7 +2,7 @@
 
 Full Bestiary audit, 2026-10-31: **52/52 native creature tokens and 52/52 native portraits**.
 No creature graphics remain missing in this catalog. Spawacz p06/t10 is approved and delivered.
-**No outstanding file requests remained in this queue as of 2026-11-01; one was added 2026-11-26 (see "Open requests").**
+**No outstanding file requests remained in this queue as of 2026-11-01; one was added 2026-11-26 and one (31 kit icons) on 2026-11-27 (see "Open requests").**
 All seven vehicle sounds, including the optional siren, are delivered and normalized
 from six verified CC0 originals. The GM approved all seven; runtime integration is complete.
 [Sources, trims, normalization and audition](../art/m4/AUDIO.md).
@@ -55,6 +55,7 @@ M9 has zero assignment gaps and all 782 finishes are approved:
 
 | Class | Asset | Target | Brief | Source |
 |---|---|---|---|---|
+| A (white glyph) | 31 item icons for the **class backpack contents** (`sprzet` pack, folder „Zawartość plecaków” and new Różności items) | `icons/items/loot/<id>.svg` + `.webp`, then set `ikona` in `scripts/wkk/config/zawartosc-plecakow.mjs` / `icon` in `scripts/items/production-gear.mjs` (both fall back to core `icons/svg/item-bag.svg` today). Ids — WKK: saperka, scyzoryk, zestaw_do_rozpalania_ognia, palatka, stalowa_linka, butelka_smaru, flaszka_oliwy, zylka, przebranie, dzwoneczek, flaszka_oleju, grzebien, piersiowka, talia_kart, linijka, miarka, nozyczki, piornik, suwak_logarytmiczny, termometr, waga_stolowa, lina_5m, denaturat, odrdzewiacz; NOE: lina_15m, ksiazka, super_klej, tasma_klejaca, lusterko_z_klapka, kulki_stalowe, zapalniczka_plastikowa | Everyday post-apocalyptic objects in the existing loot-glyph style (see `manierka.svg`, `menazka.svg`, `kompas.svg`); each must read at 24 px in an inventory row. The two liquids (denaturat, odrdzewiacz) and the two flasks (oliwa, olej) need distinct silhouettes. | PLAN_tworzenie_postaci E0, D17 (2026-11-27) |
 | A (white glyph) | Armour proficiency row **Pancerz lekki** | `icons/armor/pancerz-lekki.svg` + `.webp`, then repoint `ARMOR_PROFICIENCY_ICONS.lgt` in `scripts/config/proficiency-icons-data.mjs` | The row currently reuses the item glyph `pancerz-skorzany.svg`, which the GM reads as a medieval, hand-sewn leather cuirass. Wanted: a light, modern/post-apocalyptic protection (a padded or studded jacket, a bike jacket with plates) that stays distinct from the medium row (`kamizelka-taktyczna`) at 24 px in the Traits list. | GM Uwaga 2026-11-25 (Kreator → Zwiadowca, Biegłości step) |
 
 ## How an item gets added here

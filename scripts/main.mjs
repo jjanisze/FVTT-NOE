@@ -155,6 +155,7 @@ import { registerZetonLuxor, zetonLuxorApi } from "./wkk/items/zeton-luxor.mjs";
 import { registerLatarka, latarkaApi } from "./items/latarka.mjs";
 import { registerFlara, flaraApi } from "./wkk/items/flara.mjs";
 import { registerPistoletNaRace } from "./wkk/items/pistolet-na-race.mjs";
+import { registerWagaPlecakow } from "./wkk/items/waga-plecakow.mjs";
 import { registerGogle, gogleApi, registerNoktowizjaVision } from "./items/gogle.mjs";
 import { registerWorldClock, worldClockApi } from "./world-clock.mjs";
 import { registerTracerVfx } from "./weapons/tracer-vfx.mjs";
@@ -306,6 +307,9 @@ Hooks.once("init", () => {
   registerRestActivities();
   registerPauseScreen();
   registerActorAbilities();
+
+  // WKK zasada 49: z Kobaltem zawartość plecaków klas waży realistycznie (dane przygotowane przedmiotu).
+  registerWagaPlecakow();
 
   // Phase 3: Class / progression layer
   registerPW();

@@ -60,6 +60,7 @@ M# = kamień milowy w `PLAN_beta.md`.
 | | Sen (doba bez snu) | ✅ | `actors/zagrozenia.mjs` — narzędzie MG „Zagrożenia” w kontrolkach żetonów: RO na Kondycję ST 20 dla zaznaczonych, porażka — Bezsenność (M1 E7, e2e `zagrozenia`) |
 | | Doba postoju: sen, koszt utrzymania, Praca, Trening/Nauka, Budowa bazy, Rozrywka, Plotki, Hazard, Za garść gambli, szukanie towarzysza; rachunek; przeskok narracyjny | ✅ | `postoj/doba.mjs`, `doba-okno.mjs`, `zajecia.mjs`, `przeskok.mjs`, `config/postoj-rules.mjs`; gracz proponuje szkic, MG zatwierdza drużynę; WKK: sen, jakość wody, Bogate życie (M5) |
 | Tworzenie postaci | Poziomy, PD, PW/KW, wieloklasowość, karta | ✅ | `actors/pd-panel.mjs`, `pw.mjs`, `class-rules.mjs`, `sheet-shell.mjs` |
+| | Tworzenie postaci zgodne z NOE (s. 48–59): okno kroków, limit 18, Pochodzenie, Sztuczka albo gamble, sprzęt początkowy, wygląd i wiek, choroba i fobia | 🟡 | [PLAN_tworzenie_postaci.md](PLAN_tworzenie_postaci.md) (K11). E0 gotowe: zasady `config/tworzenie-rules.mjs`, wymagania Sztuczek `config/wymagania.mjs`, zestawy `config/zestawy-data.mjs`, tabele tworzenia; okna jeszcze nie ma — dziś tylko okno awansu dnd5e po upuszczeniu klasy |
 | | Udźwig (dwa progi), przedmioty podręczne (3 sloty) | ✅ | `config/encumbrance-config.mjs`, `actors/udzwig-*.mjs`, `handy-items.mjs`, `handy-belt.mjs` |
 | | **Lalka** (dla graczy: Oporządzenie): dwie ręce, 4 + 3 egzemplarze broni pod ręką, pas, noszone (pancerz, hełm, ochraniacze, Głowa/Twarz/Ramię/Strój); dobywanie, chwyt, koszty ruchów | ✅ | `actors/doll*.mjs`, `combat/grip.mjs`, `PLAN_paper_doll.md`. Migracja D9 zastosowana, przekaźnik sprawdzony z klientem gracza, paczki przebudowane, grafika zaakceptowana. Zostały ikony „śmieci sprzedawcy" (partia 42) |
 | Pochodzenie | 12 Pochodzeń + 36 zdolności (dane) | ✅ | paczki `pochodzenia`, `zdolnosci-pochodzenia` |
@@ -1232,6 +1233,24 @@ Mechanika mieszka osobno od tekstu (`diseases-data.mjs` cytuje podręcznik i nie
 ---
 
 ## Changelog
+
+### K11 — Tworzenie postaci E0: zasady, dane, zestawy (2026-11-27)
+
+`PLAN_tworzenie_postaci.md` E0 — bez interfejsu; okno przychodzi w E1.
+- **Zasady** (`config/tworzenie-rules.mjs`, dane `config/tworzenie-data.mjs`): zestawy A/B/C, zakup za 27 pkt (ta sama
+  funkcja, co 24 pkt towarzysza), gotowe wartości wg klasy, wymaganie klasy i nowej klasy, limit 18/20 i księga Cech,
+  obowiązki choroby i fobii z wieku i Koloru, nagroda +1 i kara −1, budżet sprzętu, reszta → amunicja, PW i Fuks z Koloru.
+- **Wymagania Sztuczek** (`config/wymagania.mjs`): 53 teksty `req` rozbierane na strukturę ścisłym parserem; jedna ocena
+  także dla wymagania klasy. Kuloodporność: „brak pancerza, hełmu i tarczy” (NOE s. 104).
+- **Dane RAW:** Tabela zachowań (12 × k4) przy Pochodzeniach i na ich kartach, kolumny Podsumowania klas, sylwetka, wiek;
+  Fuks startowy jako źródło `start`. 30 RollTables w paczce `tabele` (folder „Tworzenie postaci”), z nimi Książki
+  naukowca (k100, lista od MG).
+- **Sprzęt początkowy** (`config/zestawy-data.mjs`, D17): każda pozycja zestawu każdej klasy to przedmiot. Dziesięć wierszy
+  Różności (lina, śpiwór, książka, super klej, taśma, zapałki, świeczka, lusterko, kulki stalowe, zapalniczka) dostało
+  przedmioty w paczce `sprzet` i odnośniki w tabeli szabrowania; 31 rzeczy bez wiersza to WKK „zawsze” (zasada 48).
+  Bez Kobaltu plecak klasy waży dokładnie tyle, co w podręczniku (`validate-packs`); z Kobaltem te rzeczy ważą
+  realistycznie (zasada 49, `wkk/items/waga-plecakow.mjs`).
+- Testy: Quench `tworzenie-zasady` 42/42; całość 1716/1716 w piaskownicy.
 
 ### v0.22.0 — Zdolności poziomów 1–3 (M7), ruch i ekonomia tury (M8), nowy wygląd w toku (M9) (2026-11-22)
 

@@ -1,6 +1,7 @@
 # PLAN — Tworzenie postaci zgodne z NOE (RAW)
 
-> Status: **ZATWIERDZONY, nic nie wykonane** (2026-11-26). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D, §7).
+> Status: **ZATWIERDZONY; E0 wykonane** (2026-11-27, §4 i §8). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
+> §7) i wagi zawartości plecaków (D27–D29).
 > **Priorytet (MG 2026-11-26):** tworzenie postaci idzie **pierwsze**, przed K1–K5 z `PLAN_beta.md` §0, a termin
 > kandydata przesuwa się o tyle, ile trzeba. Powód: tworzenie to pierwsza rzecz, z którą styka się każdy gracz.
 > Postacie będą tworzone seriami na Arenę Poligonu i co najmniej raz na każdą postać w kampanii testowej
@@ -91,6 +92,9 @@ tego planu (poprawka w E1).
 | D22 | **Plecak: wariant D, plecak-paczka** (§7). Przejście na A zmieniłoby tylko E4b. |
 | D23 | **Postacie kampanii dostają plecak migracją**, niezależnie od wariantu. |
 | D24 | **Slot Plecy to RAI**: doprecyzowanie systemu, którego podręcznik nie opisuje (zasada „wypełniania luk” lalki), bez nowej mechaniki ani zmiany balansu. **Zdjęcie, upuszczenie i podniesienie plecaka kosztuje Akcję**, np. przeciążona postać zrzuca plecak, uciekając przed Megatorem. |
+| D27 | (2026-11-27) **Wagi rzeczy bez wiersza w Sprzęcie, dwa tryby.** Bez Kobaltu: dobrane tak, żeby plecak klasy ważył dokładnie tyle, co w podręczniku, najlepiej jak się da (nawet gdy pojedyncza rzecz wychodzi za lekka albo za ciężka). Z Kolorem Kobaltu: wagi realistyczne, a suma plecaka przestaje się zgadzać z podręcznikiem — zasada WKK 49 (`docs/Kobalt.md`). |
+| D28 | (2026-11-27) **„Kilka książek” naukowca to dwie Książki.** Tytuły z listy MG (100 przedwojennych podręczników, tabela „Książki naukowca (k100)”); gracz losuje, przelosowuje albo wpisuje własny. |
+| D29 | (2026-11-27) **„Trzy przebrania” oszusta to WKK Przebranie**, lżejsze od Kostiumu z podręcznika (trzy Kostiumy ważyłyby cały plecak). |
 
 ### Domyślne agenta (MG może zmienić; `PLAN_przeglad.md` §7)
 
@@ -212,7 +216,7 @@ budowa i stare karty do „alfa”. `pregeny.js` odrzuca nielegalne `cechy` tą 
 Rozmiar to przybliżona liczba sesji agenta. Każdy etap kończy się zielonym `npm test`, a od E1 także sondą Poligonu
 i zrzutem w hand-offie.
 
-### E0 — Zasady i dane, bez interfejsu (≈1,5)
+### E0 — Zasady i dane, bez interfejsu (≈1,5) — ✅ 2026-11-27 (§8)
 
 - `config/tworzenie-rules.mjs` (czyste): zestawy, zakup z budżetem jako parametrem (27 BG, 24 towarzysz; przenosi
   `kupowanieCech`), wymagania klas i wieloklasowości, limit 18/20 i księga, obowiązki z wieku i Koloru, sylwetka,
@@ -391,3 +395,31 @@ ziemi i potwierdzenia sprzedaży zostają, a dochodzi zapis `system.container`.
   MG. Pregeni dostają plecak przy przebudowie (§3.7), persony Poligonu przy ponownym zasianiu na polecenie MG.
 - **Testy**: Quench (koszt, paczka, podniesienie przy noszonym i bez noszonego plecaka, luzem, migracja idempotentna);
   e2e: zrzucenie i podniesienie w walce, sprzedaż z zawartością; sonda Poligonu `plecak` na Arenie.
+
+---
+
+## 8. Wykonanie
+
+### E0 — 2026-11-27
+
+Kod (czysty, bez interfejsu): `config/tworzenie-data.mjs` (dane RAW), `config/tworzenie-rules.mjs` (zasady §3.1–§3.4),
+`config/wymagania.mjs` (parser i ocena wymagań Sztuczek i klas), `config/zestawy-data.mjs` (sprzęt początkowy jako
+odwołania, `bledyZestawow`, `wagaPlecaka`), `config/ksiazki-data.mjs` (D28), `wkk/config/zawartosc-plecakow.mjs` i
+`wkk/items/waga-plecakow.mjs` (zasady WKK 48–49, D27). Tabela zachowań — `ZACHOWANIA` w `pochodzenia-data.mjs`. RollTables
+`tw-*` w paczce `tabele`. Quench `tworzenie-zasady` (42). `validate-packs` sprawdza zestawy, `kobalt-doc-check` tabelę
+zasady 48.
+
+Otwarte, dla kolejnych etapów:
+
+1. **PW za poziom wg Koloru** jest tylko zasadą (`pwZaPoziom`, `korektaPwKoloru`); `actors/pw.mjs` jeszcze jej nie liczy.
+   Wpięcie zmienia PW istniejących postaci, jeśli świat ma ustawiony Kolor — przed tym sprawdzić ustawienie kampanii.
+   Najpóźniej w E6 (poziom N).
+2. **Mnożnik cen Koloru** (`mnoznikCeny`) czeka na sklep startowy (E4); reszta handlu go jeszcze nie zna (`profil` w
+   `cenaTutaj`, po becie).
+3. **Kolczatki** z opcji (B) Złodzieja nie mają dokumentu w paczce — E4 tworzy je przez `daneWyniku`, jak produkcja.
+4. **Kuloodporność** wymaga stanu z lalki (`noszone`: pancerz, hełm, tarcza) — warstwa Foundry podaje go w E3.
+5. Pięć nowych wierszy Różności (lina, śpiwór, świeczka, zapałki, super klej) RAW da się wyprodukować; do przepisu
+   w PLAN_produkcja mają `produkcja: false`. Zaślepka kowala `gear:lom` zostaje — Łom z plecaka to WKK (zasada 48).
+6. Taśma klejąca: wiersz mówi 10 m, opis 50 m — nazwa przedmiotu idzie za wierszem, zdanie o 50 m pominięte.
+7. Plecak jest dziś zwykłym `loot`; slot Plecy i rodzina `backpack` — E4b.
+8. 31 ikon zawartości plecaków — `dev/icons/MISSING.md` (do tego czasu ikona z rdzenia).

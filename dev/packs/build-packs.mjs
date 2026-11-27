@@ -48,6 +48,7 @@ import { buildKontrolerItemData } from "../../scripts/items/kontroler.mjs";
 import { KONTROLERY } from "../../scripts/config/towarzysze-data.mjs";
 import { PRODUCTION_GEAR, buildProductionGearItemData } from "../../scripts/items/production-gear.mjs";
 import { FANTY, fantItemData, ikonaFantu, idFantu } from "../../scripts/config/fanty-data.mjs";
+import { PRZEDMIOTY_PLECAKOW, przedmiotPlecakaItemData } from "../../scripts/wkk/config/zawartosc-plecakow.mjs";
 import { ARMORS, buildArmorItemData } from "../../scripts/config/armor-data.mjs";
 import { TOOLKITS, INSTRUMENTS, buildToolkitItemData, buildToolkitCheckActivity } from "../../scripts/config/toolkits-data.mjs";
 import { TOOL_DEFS } from "../../scripts/config/tools.mjs";
@@ -2130,6 +2131,15 @@ const sprzetFolders = [{
   _id: FANTY_FOLDER, name: "Fanty", type: "Item", folder: null,
   sorting: "a", sort: 0, color: null, flags: {}, description: ""
 }];
+// Zawartość plecaków klas bez wiersza w Sprzęcie (WKK „zawsze”, docs/Kobalt.md zasada 48; PLAN_tworzenie_postaci D17).
+const PLECAKI_FOLDER = idFor("sprzet-folder", "zawartosc-plecakow");
+for (const id of Object.keys(PRZEDMIOTY_PLECAKOW)) {
+  sprzetDocs.push({ ...przedmiotPlecakaItemData(id, { _id: idFor("zawartosc-plecaka", id) }), folder: PLECAKI_FOLDER, _key: null });
+}
+sprzetFolders.push({
+  _id: PLECAKI_FOLDER, name: "Zawartość plecaków", type: "Item", folder: null,
+  sorting: "a", sort: 100000, color: null, flags: {}, description: ""
+});
 const armorDocs = ARMORS.map(buildArmor);
 
 // Schematy (PLAN_produkcja §7) — jeden na przepis standardowy wymagający schematu, foldery wg kategorii.

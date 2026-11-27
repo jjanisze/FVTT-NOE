@@ -9,7 +9,8 @@
  *      or a row names a switch other than the known ones;
  *   2. a file under `scripts/wkk/` (the registry aside) is not named on the page;
  *   3. a WKK name from the code — item, ammo, armour, disease, phobia, class feature, vehicle trait, setting —
- *      does not appear on the page.
+ *      does not appear on the page;
+ *   4. rule 48's table (backpack contents) disagrees with `scripts/wkk/config/zawartosc-plecakow.mjs`.
  */
 
 import fs from "node:fs";
@@ -24,6 +25,7 @@ import { KOBALT_CLASS_FEATURES } from "../scripts/wkk/config/class-features-data
 import { POCHODNIA_VARIANTS } from "../scripts/wkk/items/pochodnia.mjs";
 import { GADZETY } from "../scripts/wkk/items/gadzety.mjs";
 import { ZETON_LUXOR_ITEM } from "../scripts/wkk/items/zeton-luxor.mjs";
+import { PRZEDMIOTY_PLECAKOW } from "../scripts/wkk/config/zawartosc-plecakow.mjs";
 import { CECHY_POJAZDOW } from "../scripts/config/vehicles-data.mjs";
 
 const MODULE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -127,14 +129,39 @@ export function wkkNames() {
   add("wkk/items/pochodnia.mjs", Object.values(POCHODNIA_VARIANTS).map(v => v.label));
   add("wkk/items/gadzety.mjs", Object.values(GADZETY).map(g => g.label));
   add("wkk/items/zeton-luxor.mjs", [ZETON_LUXOR_ITEM.label]);
+  add("wkk/config/zawartosc-plecakow.mjs", Object.values(PRZEDMIOTY_PLECAKOW).map(p => p.nazwa));
   add("config/vehicles-data.mjs (CECHY_POJAZDOW, warstwa WKK)",
     Object.values(CECHY_POJAZDOW).filter(c => c.warstwa === "WKK").map(c => c.nazwa));
   return names;
 }
 
+/**
+ * Rule 48's table repeats price and both weights of every backpack item: each data row must have a page row with the
+ * same numbers (Polish decimal comma), and the page lists nothing the data does not have.
+ */
+export function backpackTableProblems(doc, items = PRZEDMIOTY_PLECAKOW) {
+  const problems = [];
+  const liczba = s => Number(String(s).replace(/\s*(gb|kg)$/, "").replace(",", "."));
+  const rows = new Map();
+  for (const line of doc.replaceAll("\r\n", "\n").split("\n")) {
+    const c = line.split("|").slice(1, -1).map(x => x.trim());
+    if (c.length === 5 && / gb$/.test(c[1]) && / kg$/.test(c[2]) && / kg$/.test(c[3])) rows.set(c[0], c);
+  }
+  const names = new Set(Object.values(items).map(p => p.nazwa));
+  for (const p of Object.values(items)) {
+    const r = rows.get(p.nazwa);
+    if (!r) { problems.push(`rule 48 table: no row for "${p.nazwa}"`); continue; }
+    if (liczba(r[1]) !== p.cena || liczba(r[2]) !== p.waga || liczba(r[3]) !== p.wagaKobalt) {
+      problems.push(`rule 48 table: "${p.nazwa}" is ${r[1]}, ${r[2]}, ${r[3]} on the page, ${p.cena} gb, ${p.waga} kg, ${p.wagaKobalt} kg in the data`);
+    }
+  }
+  for (const n of rows.keys()) if (!names.has(n)) problems.push(`rule 48 table: "${n}" is not in scripts/wkk/config/zawartosc-plecakow.mjs`);
+  return problems;
+}
+
 /** All problems for one page text. */
 export function checkKobaltDoc(doc, { files = wkkFiles(), names = wkkNames(), settings = wkkSettingNames() } = {}) {
-  const problems = numberingProblems(doc);
+  const problems = [...numberingProblems(doc), ...backpackTableProblems(doc)];
   for (const f of files) if (!doc.includes(f)) problems.push(`${f}: not named on the page (add a <!-- kod: ${f} --> under its rule)`);
   const text = fold(doc);
   for (const { source, name } of names) {

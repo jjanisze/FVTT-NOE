@@ -448,7 +448,20 @@ const RAW_PRZEDMIOTY = [
   // Rafinacja to nie produkcja z surowców (żaden zestaw jej nie wymienia), więc bez przepisu.
   ["paliwo-dobre", "Paliwo dobre (5 l)", 75, 5, 139, "paliwo", { dostepnosc: 10, produkcja: false, schemat: false, tagi: ["paliwo"] }],
   ["paliwo-przecietne", "Paliwo przeciętne (5 l)", 35, 5, 139, "paliwo", { dostepnosc: 40, produkcja: false, schemat: false, tagi: ["paliwo"] }],
-  ["paliwo-chrzczone", "Paliwo chrzczone (5 l)", 15, 5, 139, "paliwo", { dostepnosc: 80, produkcja: false, schemat: false, tagi: ["paliwo"] }]
+  ["paliwo-chrzczone", "Paliwo chrzczone (5 l)", 15, 5, 139, "paliwo", { dostepnosc: 80, produkcja: false, schemat: false, tagi: ["paliwo"] }],
+  // Zawartość plecaków klas z wierszem w Różnościach (s. 139; PLAN_tworzenie_postaci D17) — przedmioty paczki `sprzet`
+  // (`items/production-gear.mjs`). Część z nich RAW pozwala wyprodukować (mały chemik: super klej, świeczka, zapałki),
+  // ale przepisu jeszcze nie ma — dopisze go PLAN_produkcja; do tego czasu `produkcja: false`.
+  ["lina-15m", "Lina (15 m)", 10, 7, 139, "sprzet", { dostepnosc: 70, produkcja: false, schemat: false }],
+  ["spiwor", "Śpiwór", 10, 1, 139, "sprzet", { dostepnosc: 60, produkcja: false, schemat: false }],
+  ["ksiazka", "Książka", 50, 1, 139, "sprzet", { dostepnosc: 10, produkcja: false, schemat: false }],
+  ["super-klej", "Super klej (100 g)", 10, 0.1, 139, "chemia-uzytkowa", { dostepnosc: 40, produkcja: false, schemat: false }],
+  ["tasma-klejaca", "Taśma klejąca (10 m)", 10, 1, 139, "sprzet", { dostepnosc: 50, produkcja: false, schemat: false }],
+  ["zapalki", "Zapałki (50 szt.)", 10, 0.1, 139, "sprzet", { dostepnosc: 80, produkcja: false, schemat: false }],
+  ["swieczka", "Świeczka", 1, 0.1, 139, "sprzet", { dostepnosc: 90, produkcja: false, schemat: false }],
+  ["lusterko", "Lusterko z klapką", 10, 0.1, 139, "sprzet", { dostepnosc: 30, produkcja: false, schemat: false }],
+  ["kulki-stalowe", "Kulki stalowe", 10, 0.5, 139, "sprzet", { dostepnosc: 40, produkcja: false, schemat: false }],
+  ["zapalniczka-plastikowa", "Zapalniczka plastikowa", 20, 0, 139, "sprzet", { dostepnosc: 40, produkcja: false, schemat: false }]
 ];
 
 /**

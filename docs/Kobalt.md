@@ -115,6 +115,8 @@ wyłączeniu; „—” znaczy: to samo, bo zasada działa zawsze.
 | 45 | Ruch w walce: zbieg Szybkości i grantów | grant ruchu stały i przypisany do wybranej Szybkości; zmiana Szybkości odejmuje wspólny wcześniejszy koszt; ruch w Reakcji tylko ze świeżego grantu | w takiej sytuacji licznik ruchu „rozstrzygnij ręcznie”, bez zielonego potwierdzenia | Kolor Kobaltu |
 | 46 | Skok Gladiatora: obrażenia | 1k6 za każde pełne 3 m dłuższej składowej skoku (długość albo wysokość), bez sumowania i zaokrąglania w górę | RO i Powalenie działają, liczbę kości rozstrzyga stół | Kolor Kobaltu |
 | 47 | Bieganie w Reakcji: ochrona przed ostrzałem | Utrudnienie ataków dystansowych przeciw biegnącemu do końca reakcji, w której biegł | okno ataku pokazuje uwagę „rozstrzygnij ręcznie”, bez Utrudnienia | Kolor Kobaltu |
+| 48 | Zawartość plecaków klas | każda rzecz z plecaka klasy bez wiersza w Sprzęcie (manierka, saperka, przebranie, łom…) to przedmiot z ceną i wagą domową | — | zawsze |
+| 49 | Wagi zawartości plecaków | te rzeczy ważą realistycznie; plecak klasy waży inaczej niż w podręczniku | wagi dobrane tak, żeby plecak klasy ważył dokładnie tyle, co w podręczniku | Kolor Kobaltu |
 
 ## Zasady
 
@@ -702,6 +704,69 @@ Bez Kobaltu okno ataku na takiego biegacza pokazuje uwagę „rozstrzygnij ręcz
 własnej turze biegnącego jest w druku i działa zawsze.
 
 ✅ *Zaimplementowane.*
+
+### 48. Zawartość plecaków klas
+<!-- kod: scripts/wkk/config/zawartosc-plecakow.mjs (PRZEDMIOTY_PLECAKOW), scripts/config/zestawy-data.mjs (ZESTAWY_KLAS) -->
+
+Plecaki ze *Sprzętu początkowego* klas (s. 67, 72, 78, 86, 91, 96) wymieniają rzeczy, których tabele Sprzętu nie znają.
+Każda z nich jest przedmiotem z ceną i wagą domową, w paczce Sprzęt, folder „Zawartość plecaków”. Rzeczy, które mają
+wiersz w Sprzęcie (kompas, lina 15 m, śpiwór, książka, lusterko, świeczka, zapałki, super klej, taśma klejąca, WD-Tabs,
+latarka), są przedmiotami z podręcznika. Prowiant i woda idą do Zasobów.
+
+| Przedmiot | Cena | Waga bez Kobaltu | Waga z Kobaltem | W plecaku |
+|---|---|---|---|---|
+| Plecak | 10 gb | 0,4 kg | 1,5 kg | każdym |
+| Manierka | 3 gb | 0,2 kg | 0,3 kg | każdym |
+| Menażka | 3 gb | 0,25 kg | 0,4 kg | turysty, oszusta, żołnierza, włamywacza |
+| Saperka | 5 gb | 0,25 kg | 1 kg | turysty, żołnierza |
+| Scyzoryk | 5 gb | 0,08 kg | 0,1 kg | turysty, żołnierza |
+| Zestaw do rozpalania ognia | 5 gb | 0,15 kg | 0,2 kg | turysty, żołnierza |
+| Pałatka | 10 gb | 0,22 kg | 1,2 kg | żołnierza |
+| Stalowa linka (3 m) | 5 gb | 1,4 kg | 0,3 kg | turysty |
+| Butelka smaru | 5 gb | 1,4 kg | 0,3 kg | turysty, włamywacza |
+| Flaszka oliwy | 5 gb | 2,34 kg | 0,4 kg | turysty |
+| Żyłka (20 m) | 2 gb | 0,08 kg | 0,05 kg | turysty |
+| Przebranie | 5 gb | 0,9 kg | 0,5 kg | oszusta (trzy) |
+| Dzwoneczek | 1 gb | 0,05 kg | 0,05 kg | oszusta, włamywacza |
+| Flaszka oleju | 5 gb | 0,5 kg | 0,4 kg | oszusta |
+| Grzebień | 1 gb | 0,02 kg | 0,02 kg | oszusta |
+| Notatnik | 2 gb | 0,2 kg | 0,2 kg | oszusta, naukowca |
+| Ołówek | 1 gb | 0,01 kg | 0,01 kg | oszusta |
+| Piersiówka | 5 gb | 0,12 kg | 0,2 kg | oszusta |
+| Talia kart | 2 gb | 0,1 kg | 0,1 kg | oszusta |
+| Linijka | 1 gb | 0,05 kg | 0,05 kg | naukowca |
+| Miarka | 3 gb | 0,2 kg | 0,2 kg | naukowca |
+| Nożyczki | 2 gb | 0,1 kg | 0,1 kg | naukowca |
+| Piórnik | 3 gb | 0,2 kg | 0,2 kg | naukowca |
+| Suwak logarytmiczny | 15 gb | 0,15 kg | 0,15 kg | naukowca |
+| Termometr | 5 gb | 0,05 kg | 0,05 kg | naukowca |
+| Waga stołowa | 15 gb | 0,9 kg | 2 kg | naukowca |
+| Lina (5 m) | 4 gb | 2,4 kg | 2,35 kg | włamywacza |
+| Denaturat (1 l) | 5 gb | 1 kg | 1 kg | włamywacza |
+| Odrdzewiacz (1 l) | 5 gb | 1 kg | 1 kg | włamywacza |
+| Hak | 5 gb | 0,8 kg | 0,8 kg | włamywacza |
+| Łom | 10 gb | 2,55 kg | 2,5 kg | włamywacza (opis działania z s. 141) |
+
+Przebranie to nie Kostium (s. 139: 20 gb, 2 kg) — trzy kostiumy z prowiantem i wodą ważyłyby już cały plecak oszusta.
+„Kilka książek” naukowca to dwie Książki; tytuły z tabeli „Książki naukowca (k100)”. „Rura stalowa” z opcji (B) Twardziela
+to Bejsbol/Rurka z tabeli Broni białej.
+
+✅ *Dane i przedmioty są; plecak trafia do postaci w kroku „Sprzęt” okna Tworzenie postaci (PLAN_tworzenie_postaci E4).*
+
+### 49. Wagi zawartości plecaków
+<!-- kod: scripts/wkk/items/waga-plecakow.mjs (Item#prepareBaseData), scripts/wkk/config/zawartosc-plecakow.mjs (wagaKobalt) -->
+
+Podręcznik podaje wagę całego plecaka klasy (turysty 22 kg u Brutala, 21 kg u Zwiadowcy, oszusta 10, naukowca 10, żołnierza
+15, włamywacza 15). Bez Kobaltu rzeczy z zasady 48 ważą tyle, żeby plecak ważył dokładnie tyle samo — nawet kosztem
+realizmu: w plecaku żołnierza rzeczy z wierszem w Sprzęcie (lina 7 kg, 4 l wody, prowiant, kompas, latarka, WD-Tabs) ważą
+13,45 kg, więc manierka, menażka, pałatka, saperka, scyzoryk, zestaw do ognia i sam plecak muszą się zmieścić w 1,55 kg,
+a plecak turysty, który ma te same rzeczy, oddaje różnicę linką, smarem i oliwą.
+
+Z Kobaltem te rzeczy ważą realistycznie (kolumna „Waga z Kobaltem” w zasadzie 48), a plecak klasy waży inaczej niż w
+podręczniku: turysty 20 kg u Brutala i 19 kg u Zwiadowcy, oszusta 10,13, naukowca 12,3, żołnierza 18,15, włamywacza
+15,15 kg. Waga zmieniona ręcznie na karcie przedmiotu wygrywa z obiema.
+
+✅ *Zaimplementowane — przełącznik Kobaltu zmienia wagę już wydanych przedmiotów (po przeładowaniu świata).*
 
 ## Czego Kobalt nie obejmuje
 

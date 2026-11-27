@@ -1,4 +1,7 @@
-/** Reusable compendium prototypes for former `raw:` production outputs. */
+/**
+ * Reusable compendium prototypes for `raw:` catalog rows — former production outputs and, since PLAN_tworzenie_postaci
+ * E0, the Różności rows the class backpacks contain (D17). Price and weight come from the catalog row.
+ */
 import { KATALOG } from "../config/recipes-data.mjs";
 
 const MODULE_ID = "neuroshima-2026-overrides";
@@ -100,8 +103,72 @@ export const PRODUCTION_GEAR = Object.freeze({
   "odtwarzacz-cd": Object.freeze({
     id: "odtwarzacz-cd", icon: "odtwarzacz_cd.svg",
     description: "Przenośny odtwarzacz płyt kompaktowych ze słuchawkami."
+  }),
+
+  // Zawartość plecaków klas z wierszem w Różnościach (s. 139–141; PLAN_tworzenie_postaci D17). Opisy z podręcznika.
+  // `icon: null` — grafiki jeszcze nie ma (`dev/icons/MISSING.md`), do tego czasu ikona z rdzenia.
+  "lina-15m": Object.freeze({
+    id: "lina-15m", icon: null,
+    description: "W akcji Używanie możesz zawiązać węzeł na linie, jeśli zdasz Test Zręczności (Zwinne Dłonie) o ST 10. "
+      + "Lina może zostać zerwana po udanym Teście Siły (Atletyka) o ST 20. Możesz związać liną sąsiadującą z tobą średnią "
+      + "lub dużą istotę, tylko jeśli jest Pochwycona, Nieprzytomna, Sparaliżowana lub Unieruchomiona. Jeśli istota ma "
+      + "związane nogi, jest Unieruchomiona. Wyzwolenie się z liny wymaga wykonania w akcji udanego Testu Zręczności "
+      + "(Akrobatyka) o ST 15."
+  }),
+  spiwor: Object.freeze({
+    id: "spiwor", icon: "spiwor.svg",
+    description: "Zapewnia wygodny sen jednej małej lub średniej istocie. Kiedy jesteś w śpiworze, automatycznie zdajesz "
+      + "Rzut Obronny przeciwko przemarznięciu."
+  }),
+  ksiazka: Object.freeze({
+    id: "ksiazka", icon: null,
+    description: "Przedwojenna książka zawierająca fikcję, nuty lub wiedzę specjalistyczną. Jeśli używasz książki "
+      + "specjalistycznej zgodnej tematycznie z czynnością, którą wykonujesz, otrzymujesz premię +5 do Testów Inteligencji "
+      + "(Historia, Medycyna, Przyroda lub Technika) oraz do pasującego tematycznie Testu narzędzi. Jeśli używasz książki "
+      + "zawierającej fikcję lub muzykę, zgodnie z czynnością, którą wykonujesz, otrzymujesz premię +5 do testów Charyzmy "
+      + "(Występy)."
+  }),
+  "super-klej": Object.freeze({
+    id: "super-klej", icon: null,
+    description: "Buteleczka lub tubka (100 g), która wystarczy na pokrycie powierzchni 30 cm x 30 cm. Klej schnie przez "
+      + "1 minutę, a po tym czasie dwie sklejone powierzchnie są trwale złączone. Połączenie można rozerwać Testem Siły "
+      + "(Atletyka) o ST 25, powodując uszkodzenia obu powierzchni (2k6 obrażeń ciętych) lub rozpuścić 1 litrem środków "
+      + "czyszczących."
+  }),
+  "tasma-klejaca": Object.freeze({
+    id: "tasma-klejaca", icon: null,
+    description: "Można nią skleić małe i duże przedmioty lub istoty."
+  }),
+  zapalki: Object.freeze({
+    id: "zapalki", icon: "zapalki_sztormowe.svg",
+    description: "Pudełko pięćdziesięciu zapałek."
+  }),
+  swieczka: Object.freeze({
+    id: "swieczka", icon: "swieczka.svg",
+    description: "Przez 1 godzinę rzuca jasne światło w promieniu 1,5 metra i dodatkowo słabe światło w promieniu kolejnego "
+      + "1,5 metra."
+  }),
+  lusterko: Object.freeze({
+    id: "lusterko", icon: null,
+    description: "Służy nie tylko do dbania o wygląd, ale pomoże sprawdzić, co znajduje się za rogiem lub posłuży do wysłania "
+      + "sygnału za pomocą światła odbitego."
+  }),
+  "kulki-stalowe": Object.freeze({
+    id: "kulki-stalowe", icon: null,
+    description: "W akcji Używanie możesz wysypać stalowe kulki. Pokrywają sąsiadujący z tobą płaski obszar o rozmiarze "
+      + "3 m x 3 m lub 1,5 m x 6 m (jeśli to wąski korytarz). Istota, która wejdzie w ten obszar po raz pierwszy w turze, "
+      + "musi zdać Rzut Obronny na Zręczność o ST 10, inaczej zostaje Powalona. Zebranie kulek trwa 10 minut. Kulki "
+      + "stalowe nie działają na maszyny gąsienicowe i kroczące."
+  }),
+  "zapalniczka-plastikowa": Object.freeze({
+    id: "zapalniczka-plastikowa", icon: null,
+    description: "Tańsze plastikowe wersje można uzupełnić gazem za kilka gambli. Za każdym razem, gdy jej używasz, rzuć k20. "
+      + "Naturalna 1 oznacza, że skończyło się paliwo."
   })
 });
+
+/** Ikona z rdzenia, póki przedmiot nie ma własnej (`icon: null`). */
+const IKONA_ZASTEPCZA = "icons/svg/item-bag.svg";
 
 export function productionGearRef(id) {
   const def = PRODUCTION_GEAR[id];
@@ -120,7 +187,7 @@ export function buildProductionGearItemData(id) {
   return {
     name: catalog.nazwa,
     type: "loot",
-    img: `${ICON_ROOT}/${def.icon}`,
+    img: def.icon ? `${ICON_ROOT}/${def.icon}` : IKONA_ZASTEPCZA,
     system: {
       quantity: 1,
       weight: { value: catalog.waga, units: "kg" },

@@ -217,25 +217,25 @@ export const TABELE_K100 = Object.freeze({
   }),
   roznosci: Object.freeze({
     label: "Różności", s: 139, wiersze: Object.freeze([
-      W(1, 3, "Gwizdek", null, 5, 0.1), W(4, 6, "Hamak", null, 10, 2), W(7, 8, "Kłódka", "raw:klodka"), W(9, 9, "Książka", null, 50, 1),
+      W(1, 3, "Gwizdek", null, 5, 0.1), W(4, 6, "Hamak", null, 10, 2), W(7, 8, "Kłódka", "raw:klodka"), W(9, 9, "Książka", "raw:ksiazka"),
       W(10, 10, "Kolczatki", "item:kolczatka"), W(11, 13, "Koc", null, 5, 2), W(14, 14, "Koc gaśniczy", null, 20, 15),
       W(15, 16, "Koktajl Mołotowa", "grenade:grenade-molotov"), W(17, 17, "Kompas", "raw:kompas"), W(18, 18, "Kostium", null, 20, 2),
-      W(19, 19, "Kwas (fiolka)", "item:kwas"), W(20, 20, "Kulki stalowe", null, 10, 0.5), W(21, 22, "Lampa naftowa", null, 10, 1),
-      W(23, 24, "Lina (15 m)", null, 10, 7), W(25, 25, "Latarka", "item:latarka-reczna"), W(26, 26, "Latarka dynamo", "item:latarka-dynamowa"),
-      W(27, 27, "Lornetka", null, 30, 1), W(28, 28, "Lusterko z klapką", null, 10, 0.1), W(29, 30, "Łańcuch (5 m)", null, 20, 10),
+      W(19, 19, "Kwas (fiolka)", "item:kwas"), W(20, 20, "Kulki stalowe", "raw:kulki-stalowe"), W(21, 22, "Lampa naftowa", null, 10, 1),
+      W(23, 24, "Lina (15 m)", "raw:lina-15m"), W(25, 25, "Latarka", "item:latarka-reczna"), W(26, 26, "Latarka dynamo", "item:latarka-dynamowa"),
+      W(27, 27, "Lornetka", null, 30, 1), W(28, 28, "Lusterko z klapką", "raw:lusterko"), W(29, 30, "Łańcuch (5 m)", null, 20, 10),
       W(31, 32, "Łopata", "raw:lopata"), W(33, 33, "Mapa", null, 30, 0.1), W(34, 34, "Maska przeciwgazowa", null, 20, 1),
       W(35, 35, "Megafon/mikrofon", null, 40, 1), W(36, 37, "Nafta (1 l)", null, 5, 1), W(38, 39, "Namiot", null, 20, 5),
       W(40, 40, "Narty i kijki", null, 20, 3), W(41, 43, "Paliwo chrzczone (5 l)", "raw:paliwo-chrzczone"), W(44, 45, "Paliwo dobre (5 l)", "raw:paliwo-dobre"),
       W(46, 47, "Paliwo przeciętne (5 l)", "raw:paliwo-przecietne"), W(48, 48, "Palnik", "raw:palnik"), W(49, 49, "Perfumy", null, 50, 0.1),
       W(50, 52, "Prowiant", "prowiant:prowiant"), W(53, 53, "Skafander ochronny", null, 70, 10), W(54, 55, "Sieć", null, 10, 3),
       W(56, 57, "Siodło", null, 50, 10), W(58, 58, "Sprzęt do nurkowania", null, 30, 25), W(59, 59, "Sprzęt do wspinaczki", "gear:sprzet_wspinaczkowy"),
-      W(60, 61, "Śpiwór", null, 10, 1), W(62, 62, "Środek usypiający", "raw:srodek-usypiajacy"), W(63, 64, "Środki czyszczące (1 l)", null, 10, 1),
-      W(65, 66, "Środki dezynfekujące (1 l)", "raw:srodki-dezynfekujace"), W(67, 69, "Świeczka", null, 1, 0.1), W(70, 70, "Staza", null, 10, 0.1),
-      W(71, 72, "Super klej (100 g)", null, 10, 0.1), W(73, 74, "Szkło powiększające", null, 50, 0.1), W(75, 75, "Szybkoładowarka", null, 20, 0.2),
-      W(76, 77, "Taśma klejąca (10 m)", null, 10, 1), W(78, 78, "Trucizna (prosta)", "raw:trucizna"), W(79, 80, "Ubrania podróżne", null, 20, 4),
+      W(60, 61, "Śpiwór", "raw:spiwor"), W(62, 62, "Środek usypiający", "raw:srodek-usypiajacy"), W(63, 64, "Środki czyszczące (1 l)", null, 10, 1),
+      W(65, 66, "Środki dezynfekujące (1 l)", "raw:srodki-dezynfekujace"), W(67, 69, "Świeczka", "raw:swieczka"), W(70, 70, "Staza", null, 10, 0.1),
+      W(71, 72, "Super klej (100 g)", "raw:super-klej"), W(73, 74, "Szkło powiększające", null, 50, 0.1), W(75, 75, "Szybkoładowarka", null, 20, 0.2),
+      W(76, 77, "Taśma klejąca (10 m)", "raw:tasma-klejaca"), W(78, 78, "Trucizna (prosta)", "raw:trucizna"), W(79, 80, "Ubrania podróżne", null, 20, 4),
       W(81, 81, "Ubrania porządne", null, 100, 4), W(82, 82, "Uzupełnienie m. medyka", "item:medyk-refill"),
       W(83, 84, "Woda pitna (5 l)", "prowiant:woda_pitna", null, null, 5), W(85, 90, "Wózek (dwukółka)", "gear:wozek"),
-      W(91, 92, "Zapalniczka plastikowa", null, 20, 0), W(93, 93, "Zapalniczka Zippo", null, 50, 0.1), W(94, 100, "Zapałki (50 szt.)", null, 10, 0.1)
+      W(91, 92, "Zapalniczka plastikowa", "raw:zapalniczka-plastikowa"), W(93, 93, "Zapalniczka Zippo", null, 50, 0.1), W(94, 100, "Zapałki (50 szt.)", "raw:zapalki")
     ])
   }),
   zywnosc: Object.freeze({

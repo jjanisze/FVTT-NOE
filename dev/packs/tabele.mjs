@@ -25,6 +25,7 @@ import { POCHODZENIA, ORIGIN_ABILITIES, ZACHOWANIA } from "../../scripts/config/
 import { CHRONIC_DISEASES } from "../../scripts/config/diseases-data.mjs";
 import { PHOBIAS } from "../../scripts/config/phobias-data.mjs";
 import { PODSUMOWANIE_KLAS, SYLWETKI, NAZWY_CECH } from "../../scripts/config/tworzenie-data.mjs";
+import { KSIAZKI } from "../../scripts/config/ksiazki-data.mjs";
 
 const IKONA = "icons/svg/d20-black.svg";
 const IKONA_TEKSTU = "icons/svg/book.svg";
@@ -233,6 +234,17 @@ export async function budujTabele({ idFor, MODULE_ID }) {
         + "albo żadnej (−1 do jednej Cechy).</p>",
       results: Object.values(PHOBIAS).sort((a, b) => a.roll - b.roll).map((p, i) => wynikTekst("tw-fobie", i, {
         name: p.label, od: p.roll, do_: p.roll
+      }))
+    });
+
+    tabela("tw-ksiazki", {
+      name: "Książki naukowca (k100)", formula: "1d100", folder: FOLDER, sort: s++,
+      opis: "<p>Plecak naukowca (NOE s. 78) ma dwie Książki (s. 139–140): tytuły z tej tabeli, przelosowane albo wpisane "
+        + "przez gracza.</p>",
+      results: KSIAZKI.map((k, i) => wynikTekst("tw-ksiazki", i, {
+        name: k.tytul, od: i + 1, do_: i + 1,
+        opis: `<p>${k.autorzy} (${k.jezyk === "ENG" ? "wydanie angielskie" : k.jezyk === "PL" ? "wydanie polskie" : "wydania polskie i angielskie"}). `
+          + `${k.dzial}: ${k.zastosowanie}.</p>`
       }))
     });
 

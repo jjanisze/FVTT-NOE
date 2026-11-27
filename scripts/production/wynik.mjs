@@ -28,6 +28,7 @@ import { ARMOR_MAP, buildArmorItemData } from "../config/armor-data.mjs";
 import { AMMO_CALIBER_MAP, buildAmmoItemData } from "../config/ammo-data.mjs";
 import { PRODUCTION_GEAR, buildProductionGearItemData, productionGearIdForRef, productionGearRef } from "../items/production-gear.mjs";
 import { KONTROLER_REF, buildKontrolerItemData } from "../items/kontroler.mjs";
+import { PRZEDMIOTY_PLECAKOW, PREFIKS_PLECAKA } from "../wkk/config/zawartosc-plecakow.mjs";
 
 const MODULE_ID = "neuroshima-2026-overrides";
 const ICON = `modules/${MODULE_ID}/icons/items/loot`;
@@ -135,6 +136,8 @@ export async function uuidWKompendium(ref) {
   if (src === "item" && SPRZET[id]) return `Compendium.${MODULE_ID}.sprzet.Item.${await _idFor(...SPRZET[id])}`;
   if (PRODUCTION_SPRZET[ref]) return `Compendium.${MODULE_ID}.sprzet.Item.${await _idFor(...PRODUCTION_SPRZET[ref])}`;
   if (KONTROLERY_SPRZET[ref]) return `Compendium.${MODULE_ID}.sprzet.Item.${await _idFor(...KONTROLERY_SPRZET[ref])}`;
+  // Zawartość plecaków klas (WKK, PLAN_tworzenie_postaci D17) — poza katalogiem, tylko w paczce `sprzet`.
+  if (src === PREFIKS_PLECAKA && PRZEDMIOTY_PLECAKOW[id]) return `Compendium.${MODULE_ID}.sprzet.Item.${await _idFor("zawartosc-plecaka", id)}`;
   return null;
 }
 

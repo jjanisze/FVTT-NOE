@@ -6,7 +6,9 @@
  * ustawieniu świata, każde `req` Sztuczki rozebrane na znane klucze, tabele tworzenia w paczce `tabele`.
  * Warstwa 4 (predykaty): ocena Cech z D2, wymaganie klasy i nowej klasy (s. 59), limit 18/20 i księga (D1, D16),
  * obowiązki z wieku i Koloru (D3, D4), nagroda i kara, budżet sprzętu, reszta → amunicja (D5, D6), PW i Fuks z
- * Koloru (D12, D19). Regresja kreatora towarzysza: zakup za 24 pkt dalej przez tę samą funkcję.
+ * Koloru (D12, D19). Regresja kreatora towarzysza: zakup za 24 pkt dalej przez tę samą funkcję. Sprzęt początkowy (D17):
+ * zestawy domknięte, wagi plecaków z podręcznika, każde odwołanie w paczce albo builderze, waga z Kobaltem (zasada 49),
+ * książki naukowca.
  *
  * Bez dokumentów — paczka nie dotyka świata (paczki kompendiów tylko czyta).
  */
@@ -36,7 +38,12 @@ import { SZTUCZKI } from "../config/sztuczki-data.mjs";
 import { AMMO_CALIBERS } from "../config/ammo-data.mjs";
 import { ZRODLA_FUKSOW, jestTrwaly, nowyFuks } from "../config/fuksy-rules.mjs";
 import { KOLORY_NEUROSHIMY } from "../config/settings.mjs";
-import { MODULE_ID } from "./helpers.mjs";
+import { ZESTAWY_KLAS, bledyZestawow, wagaPlecaka, wpisPozycji } from "../config/zestawy-data.mjs";
+import { PRZEDMIOTY_PLECAKOW } from "../wkk/config/zawartosc-plecakow.mjs";
+import { wagaPrzygotowana } from "../wkk/items/waga-plecakow.mjs";
+import { KSIAZKI, ksiazkaZRzutu } from "../config/ksiazki-data.mjs";
+import { uuidWKompendium, daneWyniku } from "../production/wynik.mjs";
+import { MODULE_ID, stub } from "./helpers.mjs";
 
 /** Stan z czystych danych w kształcie `actor.system`. */
 const stan = ({ cechy = {}, skills = {}, tools = {}, bron = [], pancerze = [], noszone = {} } = {}) => stanPostaci({
@@ -135,7 +142,7 @@ export function registerTworzenieZasadyTests(quench) {
         expect(pack, "paczka tabele").to.exist;
         const idx = await pack.getIndex({ fields: ["formula", `flags.${MODULE_ID}.tabela`] });
         const klucze = new Map(idx.map(e => [foundry.utils.getProperty(e, `flags.${MODULE_ID}.tabela`), e.formula]));
-        const oczekiwane = { "tw-klasy": "1d6", "tw-pochodzenia": "1d12", "tw-sylwetka": "1d6", "tw-choroby": "1d8", "tw-fobie": "1d8" };
+        const oczekiwane = { "tw-klasy": "1d6", "tw-pochodzenia": "1d12", "tw-sylwetka": "1d6", "tw-choroby": "1d8", "tw-fobie": "1d8", "tw-ksiazki": "1d100" };
         for (const id of Object.keys(POCHODZENIA)) {
           oczekiwane[`tw-zdolnosci-${id}`] = "1d6";
           oczekiwane[`tw-zachowania-${id}`] = "1d4";
@@ -416,6 +423,58 @@ export function registerTworzenieZasadyTests(quench) {
         expect(fuksyStartowe("stal")).to.equal(1);
         expect(fuksyStartowe("rtec")).to.equal(0);
         expect(SZTUCZKI[SZTUCZKA_SZYBKA]?.label).to.equal("Ćwiczenie czyni mistrza");
+      });
+
+      it("D17: każdy zestaw klasy domknięty — bez Kobaltu plecak waży tyle, co w podręczniku", function () {
+        expect(bledyZestawow()).to.deep.equal([]);
+        const ksiazkowe = { brutal: 22, cwaniak: 10, spec: 10, twardziel: 15, zlodziej: 15, zwiadowca: 21 };
+        for (const [k, kg] of Object.entries(ksiazkowe)) {
+          expect(ZESTAWY_KLAS[k].waga, k).to.equal(kg);
+          expect(wagaPlecaka(k), k).to.equal(kg);
+        }
+        expect(wagaPlecaka("twardziel", { kobalt: true }), "Kobalt: realistyczne wagi (zasada 49)").to.be.above(15);
+        expect(ZESTAWY_KLAS.spec.plecak.find(p => p.ref === "raw:ksiazka")).to.deep.include({ ilosc: 2, losuj: "tw-ksiazki" });
+        expect(ZESTAWY_KLAS.twardziel.B.map(p => p.ref), "rura stalowa = Bejsbol/Rurka").to.include("weapon:bejsbol-rurka");
+      });
+
+      it("D17: każde odwołanie zestawu trafia w dokument paczki albo w builder modułu", async function () {
+        const refy = new Set(Object.values(ZESTAWY_KLAS).flatMap(z => [...z.plecak, ...z.B, ...z.zawsze.filter(x => x.ref)].map(p => p.ref)));
+        for (const ref of refy) {
+          const uuid = await uuidWKompendium(ref);
+          if (!uuid) { expect(await daneWyniku(ref), `${ref}: ani paczka, ani builder`).to.exist; continue; }
+          const doc = await fromUuid(uuid);
+          expect(doc, `${ref} → ${uuid}`).to.exist;
+          expect(Number(doc._source.system.weight.value), `${ref}: waga w paczce`).to.equal(wpisPozycji(ref).waga);
+        }
+      });
+
+      it("zasada 49: z Kobaltem przedmiot z plecaka waży realistycznie, ręczna waga wygrywa", async function () {
+        const flagi = { zawartoscPlecaka: "saperka", wagaNoe: 0.25, wagaKobalt: 1 };
+        expect(wagaPrzygotowana({ flagi, wagaZrodla: 0.25, kobalt: true })).to.equal(1);
+        expect(wagaPrzygotowana({ flagi, wagaZrodla: 0.25, kobalt: false })).to.equal(null);
+        expect(wagaPrzygotowana({ flagi, wagaZrodla: 3, kobalt: true }), "zmieniona na karcie").to.equal(null);
+        expect(wagaPrzygotowana({ flagi: {}, wagaZrodla: 0.25, kobalt: true })).to.equal(null);
+        const doc = await fromUuid(await uuidWKompendium("zestaw:saperka"));
+        const get = game.settings.get.bind(game.settings);
+        const zKobaltem = wartosc => stub(game.settings, "get", (ns, key) => (ns === MODULE_ID && key === "kobaltEnabled") ? wartosc : get(ns, key));
+        let cofnij = zKobaltem(true);
+        try {
+          const it = new Item.implementation(doc.toObject());
+          expect(it.system.weight.value, "z Kobaltem").to.equal(PRZEDMIOTY_PLECAKOW.saperka.wagaKobalt);
+          expect(it._source.system.weight.value, "źródło bez zmian").to.equal(PRZEDMIOTY_PLECAKOW.saperka.waga);
+        } finally { cofnij(); }
+        cofnij = zKobaltem(false);
+        try {
+          expect(new Item.implementation(doc.toObject()).system.weight.value, "bez Kobaltu").to.equal(PRZEDMIOTY_PLECAKOW.saperka.waga);
+        } finally { cofnij(); }
+      });
+
+      it("książki naukowca: 100 pozycji, k100 domknięte", function () {
+        expect(KSIAZKI).to.have.length(100);
+        expect(ksiazkaZRzutu(1)?.tytul).to.be.a("string").and.not.be.empty;
+        expect(ksiazkaZRzutu(100)?.tytul).to.be.a("string").and.not.be.empty;
+        expect(ksiazkaZRzutu(101)).to.equal(null);
+        for (const k of KSIAZKI) expect(["PL", "ENG", "PL/ENG"], k.tytul).to.include(k.jezyk);
       });
 
       it("zapis zakresu kości: „3–4”, „7”, śmieci", function () {

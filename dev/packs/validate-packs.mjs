@@ -25,6 +25,8 @@ import { ORIGIN_ABILITIES, POCHODZENIA, attrBonus } from "../../scripts/config/p
 import { STATBLOKI, RODZAJE } from "../../scripts/config/towarzysze-data.mjs";
 import { TOOL_DEFS } from "../../scripts/config/tools.mjs";
 import { bledyTabel } from "./tabele.mjs";
+import { ZESTAWY_KLAS, bledyZestawow, wpisPozycji, wagaPlecaka } from "../../scripts/config/zestawy-data.mjs";
+import { uuidWKompendium } from "../../scripts/production/wynik.mjs";
 
 /** Advancement as a list — dnd5e 6.0 stores it as an object keyed by id (5.3: an array). */
 const advOf = doc => Object.values(doc?.system?.advancement ?? {});
@@ -416,6 +418,33 @@ notes.push(`advancements: ${[...klasy, ...profesje, ...origins].reduce((n, d) =>
     linki++;
   }
   notes.push(`tabele: ${tabele.length} tabel, ${wyniki.size} wyników, ${linki} odnośników`);
+}
+
+/* ---- sprzęt początkowy klas (PLAN_tworzenie_postaci D17): niezmienniki danych i przedmioty w paczkach ---- */
+{
+  for (const b of bledyZestawow()) fail(`zestawy: ${b}`);
+  const docs = new Map();
+  const dokument = async uuid => {
+    const m = /^Compendium\.([^.]+)\.([^.]+)\.Item\.([A-Za-z0-9]{16})$/.exec(uuid ?? "");
+    if (!m) return null;
+    if (!docs.has(m[2])) docs.set(m[2], new Map((await load(m[2])).map(d => [d._id, d])));
+    return docs.get(m[2]).get(m[3]) ?? null;
+  };
+  let wPaczce = 0, poza = 0;
+  const refy = new Set(Object.values(ZESTAWY_KLAS).flatMap(z => [...z.plecak, ...z.zawsze.filter(x => x.ref), ...z.B].map(p => p.ref)));
+  for (const ref of refy) {
+    const uuid = await uuidWKompendium(ref);
+    if (!uuid) { poza++; continue; } // przedmiot z buildera w module (np. Kolczatki) — `daneWyniku`
+    const d = await dokument(uuid);
+    if (!d) { fail(`zestawy: ${ref} → ${uuid} — brak dokumentu w paczce`); continue; }
+    wPaczce++;
+    const oczekiwana = wpisPozycji(ref)?.waga;
+    if (oczekiwana !== undefined && Number(d.system?.weight?.value) !== Number(oczekiwana)) {
+      fail(`zestawy: ${d.name} waży w paczce ${d.system?.weight?.value} kg, w katalogu ${oczekiwana} kg`);
+    }
+  }
+  const kobalt = Object.keys(ZESTAWY_KLAS).map(k => `${k} ${wagaPlecaka(k, { kobalt: true })}`).join(", ");
+  notes.push(`zestawy: ${Object.keys(ZESTAWY_KLAS).length} klas, ${refy.size} odwołań (${wPaczce} w paczkach, ${poza} z buildera); z Kobaltem kg: ${kobalt}`);
 }
 
 /* ---- images: only this module, dnd5e and core icons; never a world path (PLAN_human_testing §11) ---- */
