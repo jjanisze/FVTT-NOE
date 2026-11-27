@@ -667,3 +667,12 @@ Ustalenia:
   przedmiotów, a kolejność wyniku `createEmbeddedDocuments` nie jest pewna. To samo naprawiło ładownię pojazdu, która
   wiązała magazynek po pozycji.
 - Plecak to `loot` bez `equipped`: rodzina nie rządzi `system.equipped` (jak pas).
+- **Plecak z Roll20 jest przejmowany, nie dublowany.** Postacie kampanii miały „Plecak turysty/oszusta/Naukowca” jako
+  jeden `loot` z wagą całego zestawu i zawartością w opisie. Migracja kładzie go na Plecy (`dollSlot: "backpack"`,
+  znacznik `przejety`) — bez drugiego plecaka i bez dodatkowej wagi; cofnięcie oddaje go jako zwykły przedmiot.
+
+**Migracja kampanii (D23) — 2026-11-28**, za zgodą MG, po kopii zapasowej świata (`fvtt backup`, CRC OK; rejestr w
+vaulcie): 8 postaci graczy (folder postaci graczy) — 5 plecaków z Roll20 przejętych na Plecy (waga bez zmian), 3 nowe
+Plecaki (+1,5 kg z Kolorem Kobaltu). Przebieg próbny, zastosowanie, drugi przebieg: 0 zmian; bez błędów w konsoli.
+Pregeni Jazdy Próbnej (i ich oryginały „alfa”) dostaną plecak przy przebudowie (§3.7), puste postacie testowe bez
+zmian.

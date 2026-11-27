@@ -1242,7 +1242,8 @@ Mechanika mieszka osobno od tekstu (`diseases-data.mjs` cytuje podręcznik i nie
 - **Luzem** bez plecaka (lalka ostrzega), wymiana noszonego plecaka z zawartością albo bez, plecak klasy z kroku Sprzęt
   od razu na Plecach.
 - **Migracja** `api.migration.migratePlecak()`: plecak na Plecy każdej postaci, bez ruszania przedmiotów (podgląd,
-  powtórka, cofnięcie).
+  powtórka, cofnięcie); plecak z Roll20 przejęty, nie dublowany. Kampania zmigrowana 2026-11-28 po kopii zapasowej
+  (8 postaci graczy: 5 przejętych, 3 nowe).
 - Ładownia pojazdu wiąże magazynek z bronią po id, nie po kolejności wyniku.
 - Testy: Quench `plecak` 12/12; całość 1781/1781. Poligon: sonda `plecak` na Arenie.
 
