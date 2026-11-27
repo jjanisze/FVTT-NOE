@@ -166,6 +166,64 @@ export async function waitFor(probe, { timeout = 4000, interval = 50, label = "w
   }
 }
 
+/**
+ * „Gracz” dla menedżerów awansu otwieranych przez kod pod testem ([Losowa postać], awanse): każdy narysowany krok
+ * dostaje pierwsze możliwe wybory (umiejętności, przedmiot, punkty Cech, średnie PW) i [Dalej]/[Zakończ]. Ten sam
+ * przebieg co `dev/poligon/lib/advancement.mjs`, skrócony — testy nie importują z `dev/` (nie ma go w wydaniu).
+ * @returns {{kroki: string[], stop: () => Promise<void>}}
+ */
+export function prowadzMenedzery() {
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const otwarte = () => [...foundry.applications.instances.values()].filter(x => x.constructor.name === "AdvancementManager" && x.rendered);
+  const kroki = [];
+  let dziala = true;
+  const petla = (async () => {
+    while (dziala) {
+      const mgr = otwarte()[0];
+      const flow = mgr?.step?.flow;
+      if (!flow || !(flow.element?.isConnected || flow.form?.isConnected)) { await sleep(100); continue; }
+      await sleep(200);
+      const typ = flow.advancement?.constructor?.name ?? "?";
+      const el = mgr.element;
+      kroki.push(`${typ.replace("Advancement", "")}:${flow.title ?? ""}`);
+      if (typ === "TraitAdvancement") {
+        for (let k = 0; k < 12; k++) {
+          const sel = mgr.element.querySelector('select[name="added"]');
+          const opcje = sel ? [...sel.options].filter(o => o.value && !o.disabled) : [];
+          if (!opcje.length) break;
+          sel.value = opcje[0].value;
+          sel.dispatchEvent(new Event("change", { bubbles: true }));
+          await sleep(200);
+        }
+      } else if (typ === "ItemChoiceAdvancement") {
+        const ile = flow.advancement.configuration.choices?.[flow.level]?.count ?? 1;
+        let n = [...el.querySelectorAll("[data-uuid] dnd5e-checkbox")].filter(b => b.checked).length;
+        for (const box of el.querySelectorAll("[data-uuid] dnd5e-checkbox")) {
+          if (n >= ile) break;
+          if (box.checked || box.disabled) continue;
+          box.checked = true;
+          box.dispatchEvent(new Event("change", { bubbles: true }));
+          n++;
+          await sleep(150);
+        }
+      } else if (typ === "AbilityScoreImprovementAdvancement") {
+        let punkty = flow.advancement.configuration.points ?? 0;
+        for (const li of el.querySelectorAll("li[data-score]")) {
+          if (punkty <= 0) break;
+          const plus = li.querySelector('button[data-action="increase"]');
+          if (plus && !plus.disabled) { plus.click(); punkty--; await sleep(200); }
+        }
+      } else if (typ === "HitPointsAdvancement") {
+        const sr = el.querySelector('dnd5e-checkbox[name="useAverage"]');
+        if (sr && !sr.checked) { sr.checked = true; sr.dispatchEvent(new Event("change", { bubbles: true })); await sleep(200); }
+      }
+      (el.querySelector('button[data-action="complete"]') ?? el.querySelector('button[data-action="next"]'))?.click();
+      for (let i = 0; i < 80 && mgr.rendered && mgr.step?.flow === flow; i++) await sleep(100);
+    }
+  })();
+  return { kroki, stop: async () => { dziala = false; await petla; } };
+}
+
 /** Aktywności danego typu na przedmiocie (świeżo odczytanym z aktora). */
 export function activitiesOfType(item, type) {
   const live = item?.actor?.items?.get(item.id) ?? item;

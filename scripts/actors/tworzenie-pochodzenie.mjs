@@ -298,6 +298,16 @@ export const AKCJE_POCHODZENIA = Object.freeze({
 /*  Haki w menedżerze awansu                     */
 /* -------------------------------------------- */
 
+/** Postacie w [Losowa postać]: krok zdolności tła losuje k6 sam, raz na krok (`tworzenie-losowa.mjs`). */
+const _autoK6 = new Set();
+const _autoK6Zrobione = new WeakSet();
+
+/** Włącza albo wyłącza samoczynny rzut k6 zdolności Pochodzenia dla postaci. */
+export function autoZdolnoscK6(actorId, wlacz) {
+  if (wlacz) _autoK6.add(actorId);
+  else _autoK6.delete(actorId);
+}
+
 /** Krok zdolności tła: [Losuj k6] zaznacza wylosowaną zdolność (s. 50: „wybierz lub wylosuj”). */
 function _onRenderItemChoiceFlow(flow, element) {
   const item = flow.advancement?.item;
@@ -314,6 +324,11 @@ function _onRenderItemChoiceFlow(flow, element) {
     void losujZdolnosc(flow, klucz);
   });
   element.prepend(pasek);
+  const actorId = flow.advancement?.actor?.id;
+  if (actorId && _autoK6.has(actorId) && !_autoK6Zrobione.has(flow)) {
+    _autoK6Zrobione.add(flow);
+    void losujZdolnosc(flow, klucz);
+  }
 }
 
 /**

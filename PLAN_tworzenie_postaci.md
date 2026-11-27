@@ -1,6 +1,7 @@
 # PLAN — Tworzenie postaci zgodne z NOE (RAW)
 
-> Status: **ZATWIERDZONY; E0–E6 i E4b wykonane (bez [Losowa postać]), E7 przed nami** (2026-11-28, §4 i §8). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
+> Status: **ZATWIERDZONY; E0–E7 wykonane** (2026-11-28, §4 i §8) — **czeka na MG: Cechy pregenów do zatwierdzenia przed
+> ich przebudową** (§8 E7, D15) i przegląd całości. Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
 > §7) i wagi zawartości plecaków (D27–D29).
 > **Priorytet (MG 2026-11-26):** tworzenie postaci idzie **pierwsze**, przed K1–K5 z `PLAN_beta.md` §0, a termin
 > kandydata przesuwa się o tyle, ile trzeba. Powód: tworzenie to pierwsza rzecz, z którą styka się każdy gracz.
@@ -267,7 +268,7 @@ i zrzutem w hand-offie.
 - Losowanie 2×k8 osobno dla choroby i fobii; przyjęcie daje +1 do wybranej Cechy (≤ 18), odmowa −1 (gdy dozwolona,
   D3). Ten sam wynik dwa razy to dwie karty tej samej choroby. 3 dawki leku przypięte do wpisu (`itemId`).
 
-### E6 — Podsumowanie, [Zatwierdź], losowa postać, poziom N (≈1,5) — ✅ 2026-11-27 bez [Losowa postać] (§8)
+### E6 — Podsumowanie, [Zatwierdź], losowa postać, poziom N (≈1,5) — ✅ 2026-11-27; [Losowa postać] 2026-11-28 (§8 E7)
 
 - Księga Cech (źródła, utracone punkty, „poza księgą”), wymaganie klasy, obowiązki, **wybory na później** (Ulubiona
   broń, Mój biom, Wychuchana spluwa, Mój wróg…) z przyciskami i znacznikiem „nie ustawiono” na zdolności, póki wybór
@@ -275,7 +276,7 @@ i zrzutem w hand-offie.
 - [Zatwierdź]: Fuks startowy, `max` → `null`, `zakonczono`, szept do MG. Potem awanse 2…N, jeśli N > 1.
 - [Losowa postać] składa kroki E1–E5.
 
-### E7 — Testy, dokumentacja, Poligon, pregeni (≈1,5)
+### E7 — Testy, dokumentacja, Poligon, pregeni (≈1,5) — ✅ 2026-11-28 (§8); przebudowa pregenów czeka na liczby od MG
 
 - Quench `tworzenie` (kolejność, ponowienie Cech, księga, limit, utracone +1, odmowa, budżet, reszta → amunicja,
   Fuks, wycofanie klasy, poziom N z Kolorem).
@@ -676,3 +677,59 @@ vaulcie): 8 postaci graczy (folder postaci graczy) — 5 plecaków z Roll20 prze
 Plecaki (+1,5 kg z Kolorem Kobaltu). Przebieg próbny, zastosowanie, drugi przebieg: 0 zmian; bez błędów w konsoli.
 Pregeni Jazdy Próbnej (i ich oryginały „alfa”) dostaną plecak przy przebudowie (§3.7), puste postacie testowe bez
 zmian.
+
+### E7 — 2026-11-28
+
+Razem z resztą E6 ([Losowa postać], księga „awans”, „nie ustawiono” na karcie).
+
+Kod: `actors/tworzenie-losowa.mjs` — **[Losowa postać]** jako autopilot po krokach 1–7 tymi samymi funkcjami, co
+przyciski: klasa k6 (okno awansu — wybory gracza), Cechy gotowe wg klasy, Pochodzenie k12 (zdolność k6 zaznacza się sama
+w oknie awansu — `autoZdolnoscK6`), zachowanie k4, Ćwiczenie czyni mistrza, zestaw (B) z tytułami książek k100,
+sylwetka, wzrost, waga, wiek 10 + 5k10, 2 × k8 tylko obowiązkowych. Przerwa — z powodem w nagłówku i [Dalej losowo] —
+tam, gdzie RAW zostawia wybór graczowi: okna awansu, przedmiot z wyboru klasy (Spec, Cwaniak), budżet do wydania
+(start wyżej, gamble), „choroba czy fobia” przy wieku 30–49 (okno), wybór z pary. Przycisk w nagłówku kroku; pole w
+narzędziu MG „Nowa postać” (okno gracza rusza samo, przez gniazdo); API `game.neuroshima.tworzenie.losowa(actor)`.
+`actors/tworzenie-podsumowanie.mjs` — **księga po zatwierdzeniu**: każdy awans dopisuje wpis `awans` (zmiana Cech
+liczona w `preAdvancementManagerComplete`, dopisana do zapisu menedżera — osobny zapis by przepadł); **„nie
+ustawiono”** w wierszu zdolności na karcie (Ulubiona broń, Wychuchana spluwa — nowa w wyborach na później, z oknem
+wyboru broni palnej). `_czekajNaMenedzera` daje obietnicę końca (`koniecMenedzera`), na którą czeka autopilot.
+
+Testy: Quench `tworzenie-okno` 35 (losowa: same jedynki — do Podsumowania bez przerwy; Spec — przerwa na przedmiocie z
+wyboru; „nie ustawiono”; księga „awans”), `prowadzMenedzery` w `tests/helpers.mjs` (gracz dla okien awansu). e2e
+`tworzenie-postaci` w oknie gracza: Spec (zakup 27, Sztuczka z wymaganiem, wiek 35 → fobia), Brutal w Rdzy (50 gambli,
+(B) + 50 gb → amunicja, choroba bez odmowy, 3 dawki), losowa postać na 4. poziomie z narzędzia MG (jedna przerwa:
+400 gb do wydania → amunicja, [Dalej losowo], [Zatwierdź], awanse 2–4 z profesją). Regresja `postac` i
+`towarzysz-tworzenie` zielona. Poligon: `kreator` — sondy `losowa-postac`, `nie-ustawiono`; Arena — sonda serii
+`seria` (pięć losowych na 3. poziomie). Dokumentacja: `docs/Pierwsze-kroki.md` §4 (Losowa postać, „nie ustawiono”),
+`docs/Umieranie-i-zdrowie.md` (choroba i fobia z tworzenia); `docs/Kobalt.md` miał zestawy WKK od E0 (zasady 48–49).
+Zrzuty: `logs/tworzenie/E7/`.
+
+Ustalenia:
+
+- **Losowa postać przy starcie wyżej zawsze staje w kroku Sprzęt**: budżet +100 gb za poziom to zakupy albo kaliber na
+  resztę — RAW niczego tu nie losuje. To samo przy 50 gamblach zamiast Sztuczki (autopilot ich nie wybiera).
+- **Dobrowolnej choroby ani fobii autopilot nie losuje** — „jeśli chcesz” (s. 51) to decyzja gracza.
+- **Cechy losowej postaci to „Gotowe wg klasy”** — RAW nie losuje Cech, a to jego szybka ścieżka (s. 49).
+- **Testy z kośćmi stałymi**: `CONFIG.Dice.randomUniform` (ścianka = ⌈(1 − u) × ścianki⌉): u = 0,99 — same jedynki
+  (Brutal, pierwsze Pochodzenie, wiek 15), u = 0,55 — Spec (przerwa w Sprzęcie).
+
+**Pregeni (§3.7, D15) — propozycja Cech do zatwierdzenia przez MG.** Najbliższe legalne Cechy Bazowe (najmniejsza
+suma zmian względem bazy z `pregeny.js`; ta sama `ocenBaze` co okno), ta sama klasa, Pochodzenie, Sztuczka, ekwipunek
+i grafika. Wszystkie sześć dzisiejszych baz jest spoza RAW: Buźka, Dante i Góra ponad 27 punktów (30, 29, 29), Carson
+ZRC 16, Iris INT 16, Kluczyk ZRC 17 (zakup kończy się na 15); Carson nie spełnia też wymagania klasy (Zwiadowca:
+MDR 15 — ma 13), Góra też nie (Twardziel: KON 15 — ma 14).
+
+| Pregen | Klasa | Sposób | Baza dziś | Baza proponowana | Wynik dziś | Wynik po przebudowie |
+|---|---|---|---|---|---|---|
+| Buźka | Cwaniak | zakup 27 | 11 14 12 12 11 15 | **10 13** 12 12 11 15 | 11 14 12 12 12 17 | 10 13 12 12 12 17 |
+| Carson | Zwiadowca | zestaw A | 12 16 14 10 13 8 | 12 **14 13** 10 **15** 8 | 12 17 14 11 14 8 | 12 15 13 11 16 8 |
+| Dante | Brutal | zakup 27 | 15 14 15 8 8 12 | 15 **13** 15 8 8 12 | 16 14 16 8 8 12 | 16 13 16 8 8 12 |
+| Góra | Twardziel | zakup 27 | 14 15 14 11 10 9 | **13 14 15** 11 10 9 | 14 17 14 11 10 10 | 13 16 15 11 10 10 |
+| Iris | Spec | zakup 27 | 10 14 13 16 10 11 | **9** 14 13 **15** 10 11 | 10 14 14 17 10 12 | 9 14 14 16 10 12 |
+| Kluczyk | Złodziej | zakup 25 | 9 17 10 12 13 12 | 9 **15** 10 12 13 12 | 9 19 10 12 14 12 | 9 17 10 12 14 12 |
+
+Kolejność: SIŁ ZRC KON INT MDR CHA; „wynik” = baza + Pochodzenie + Rozwój Cechy ze Sztuczki (bez zmian w wyborach).
+Kluczykowi zostają 2 punkty z 27 — MG może je dać (np. MDR 13 → 14). `pregeny.js` (vault `Integracje/pregeny/`)
+odrzuca w trybie `plan` bazę spoza RAW (`ocenBaze`) i po budowie kładzie plecak na Plecy (D23). Po zatwierdzeniu
+liczb: wpisać je w `pregeny.js` (`cechy`, `oczekiwane.cechy`), kopia zapasowa świata, `buduj --przebuduj`, stare do
+„alfa” (jak w D17).

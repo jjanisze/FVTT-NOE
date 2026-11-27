@@ -10,6 +10,10 @@
  *     `zakonczono`, szept do MG. MG może [Cofnij zatwierdzenie] (Fuks zostaje — zdejmuje go okno Fuksów).
  *   - **Start na N. poziomie** (s. 59): po zatwierdzeniu okno prowadzi awanse 2…N tym samym menedżerem dnd5e, poziom po
  *     poziomie (PW z Kolorem — `actors/pw.mjs`, D19; Sztuczki na 4/8/12 z wymaganiami — E3b).
+ *   - **Księga po zatwierdzeniu** (§3.1): zmiana Cech z każdego awansu (Rozwój Cechy, Ćwiczenie czyni mistrza na 4/8/12)
+ *     dopisuje się jako wpis `awans` — w tej samej aktualizacji, którą zapisuje menedżer (`preAdvancementManagerComplete`).
+ *   - **„nie ustawiono” na karcie**: zdolność z pustym wyborem (Ulubiona broń, Wychuchana spluwa) ma znacznik w wierszu
+ *     zakładki Cechy — także po zatwierdzeniu (Uwaga `qy1geur4`).
  */
 
 import { CLASSES } from "../config/classes-data.mjs";
@@ -17,9 +21,11 @@ import { CECHY, NAZWY_CECH, SKROTY_CECH } from "../config/tworzenie-data.mjs";
 import { CHRONIC_DISEASES } from "../config/diseases-data.mjs";
 import { PHOBIAS } from "../config/phobias-data.mjs";
 import {
-  premieKsiegi, spelniaWymaganieKlasy, fuksyStartowe, oznaczZrobiony, ZRODLA_KSIEGI
+  premieKsiegi, spelniaWymaganieKlasy, fuksyStartowe, oznaczZrobiony, normalizujStan, ZRODLA_KSIEGI
 } from "../config/tworzenie-rules.mjs";
 import { ULUBIONA_BRON, limitUlubionych } from "../config/zdolnosci-walka.mjs";
+import { ABILITY_KEYS, getResolvedAbility } from "./abilities.mjs";
+import { isPamperedWeapon, setPamperedWeapon } from "../weapons/jams.mjs";
 import { kolorNeuroshimy, KOLORY_NEUROSHIMY } from "../config/settings.mjs";
 import { fmtGb } from "../config/handel-rules.mjs";
 import { wybierzUlubiona, FLAG_ULUBIONE } from "../combat/zdolnosci-akcje.mjs";
@@ -28,7 +34,7 @@ import { przyznajFuksa } from "./fuksy.mjs";
 import { esc, button } from "../ui/noe.mjs";
 import {
   MODULE_ID, FLAG_TWORZENIE, stanTworzenia, krokiPostaci, faktyPostaci, ksiegaPostaci, cechyNaKarcie, zapiszStan,
-  zmianyLimitu, klasaTworzenia
+  zmianyLimitu, klasaTworzenia, tworzenieDotyczy
 } from "./tworzenie-stan.mjs";
 
 const DialogV2 = () => foundry.applications.api.DialogV2;
@@ -61,7 +67,95 @@ export function wyboryNaPozniej(actor) {
   const sloty = biomeSlots(actor);
   const biomy = sloty ? getBiomy(actor).length : 0;
   if (sloty && biomy < sloty) out.push({ id: "biom", nazwa: "Mój biom", akcja: "ustawBiomy", opis: `${biomy}/${sloty} ulubionych biomów` });
+  // Wychuchana spluwa (Pochodzenie): jedna broń palna z dbałością — bez niej zdolność nic nie robi.
+  const spluwa = actor ? getResolvedAbility(actor, ABILITY_KEYS.WYCHUCHANA_SPLUWA) : null;
+  if (spluwa?.enabled && !(actor.items ?? []).some(i => isPamperedWeapon(i))) {
+    const z = spluwa.item;
+    out.push({ id: "spluwa", nazwa: z?.name ?? "Wychuchana spluwa", itemId: z?.id, akcja: "ustawSpluwe",
+      opis: "wybierz broń palną, o którą dbasz (poza walką)" });
+  }
   return out;
+}
+
+/** Broń palna postaci do wyboru Wychuchanej spluwy. */
+function _bronPalna(actor) {
+  return actor.itemTypes.weapon.filter(w => String(w.system?.type?.value ?? "").startsWith("palna"));
+}
+
+/** Okno wyboru Wychuchanej spluwy: broń palna postaci → `setPamperedWeapon`. */
+export async function wybierzSpluwe(actor) {
+  const bronie = _bronPalna(actor);
+  if (!bronie.length) return ui.notifications.warn(`${actor.name}: brak broni palnej — Wychuchaną spluwę wybierzesz, gdy jakąś zdobędziesz.`);
+  const wybor = await DialogV2().wait({
+    classes: ["noe"],
+    window: { title: `Wychuchana spluwa — ${actor.name}` },
+    content: "<p>Którą broń palną wychuchujesz?</p>",
+    buttons: bronie.map(w => ({ action: w.id, label: w.name })),
+    rejectClose: false
+  });
+  const bron = wybor ? actor.items.get(wybor) : null;
+  return bron ? setPamperedWeapon(bron, true) : false;
+}
+
+/* -------------------------------------------- */
+/*  Księga po zatwierdzeniu: awans               */
+/* -------------------------------------------- */
+
+/**
+ * Zmiana Cech z awansu po [Zatwierdź] jako wpisy `awans` (§3.1). Przed — źródło aktora, po — dane klona, które menedżer
+ * właśnie zapisuje; wpis idzie do tej samej aktualizacji, bo zakończenie menedżera nadpisuje aktora kopią z chwili
+ * otwarcia (osobny zapis by przepadł). Cofnięty poziom daje wpis ujemny.
+ */
+export function wpisyAwansu(przed, po, poziom) {
+  const out = [];
+  for (const c of CECHY) {
+    const d = (Number(po?.[c]?.value) || 0) - (Number(przed?.[c]?.value) || 0);
+    if (d) out.push({ cecha: c, delta: d, zrodlo: "awans", opis: `poziom ${poziom}` });
+  }
+  return out;
+}
+
+function _onPreAdvancementComplete(manager, updates) {
+  const actor = manager?.actor;
+  if (!actor || !tworzenieDotyczy(actor)) return;
+  const sciezka = `flags.${MODULE_ID}.${FLAG_TWORZENIE}`;
+  const flaga = foundry.utils.getProperty(updates, sciezka);
+  if (!flaga?.zakonczono) return;
+  const poziom = Object.values(manager.clone?.classes ?? {}).reduce((n, c) => n + (Number(c.system?.levels) || 0), 0);
+  const wpisy = wpisyAwansu(actor.system?._source?.abilities, updates.system?.abilities, poziom);
+  if (!wpisy.length) return;
+  foundry.utils.setProperty(updates, `${sciezka}.ksiega`, [...normalizujStan(flaga).ksiega, ...wpisy]);
+}
+
+/* -------------------------------------------- */
+/*  „nie ustawiono” na karcie (Uwaga qy1geur4)    */
+/* -------------------------------------------- */
+
+const MARK_NIE_USTAWIONO = "data-neuro-nie-ustawiono";
+
+function _onRenderSheet(app, html) {
+  const actor = app.document ?? app.actor;
+  if (!tworzenieDotyczy(actor)) return;
+  const root = html instanceof HTMLElement ? html : html?.[0] ?? app.element;
+  if (!root) return;
+  root.querySelectorAll(`[${MARK_NIE_USTAWIONO}]`).forEach(n => n.remove());
+  for (const w of wyboryNaPozniej(actor)) {
+    if (!w.itemId) continue;
+    const name = root.querySelector(`[data-item-id="${w.itemId}"] .item-name .name-stacked .title, [data-item-id="${w.itemId}"] .item-name .title`)
+      ?? root.querySelector(`[data-item-id="${w.itemId}"] .item-name`);
+    if (!name) continue;
+    const b = document.createElement("span");
+    b.setAttribute(MARK_NIE_USTAWIONO, w.id);
+    b.className = "noe-badge noe-badge--warn neuro-nie-ustawiono";
+    b.setAttribute("data-tooltip", `${w.nazwa}: ${w.opis}`);
+    b.innerHTML = `<i class="fa-solid fa-circle-exclamation" inert></i> nie ustawiono`;
+    name.append(b);
+  }
+}
+
+export function registerPodsumowanie() {
+  Hooks.on("dnd5e.preAdvancementManagerComplete", _onPreAdvancementComplete);
+  for (const hookName of ["renderActorSheet", "renderCharacterActorSheet"]) Hooks.on(hookName, _onRenderSheet);
 }
 
 /* -------------------------------------------- */
@@ -284,5 +378,11 @@ export const AKCJE_PODSUMOWANIA = Object.freeze({
   async ustawBiomy() {
     await openBiomePicker(this.actor);
     this.render();
+  },
+  async ustawSpluwe() {
+    await wybierzSpluwe(this.actor);
+    this.render();
   }
 });
+
+export const __testing = Object.freeze({ wpisyAwansu, onPreAdvancementComplete: _onPreAdvancementComplete, MARK_NIE_USTAWIONO });

@@ -84,12 +84,17 @@ domyślnych kompendiów SRD dnd5e (te reprezentują fantasy, nie post-apo).
    Stan zdrowia, a choroba — 3 dawki leku przypięte do wpisu (Hemofilia: lek do wyboru). Odmowa obu: −1 do Cechy,
    tylko gdy nie były obowiązkowe. Wylosowana para zostaje zapisana; **Zmień** cofa przyjęcie albo odmowę.
    **Podsumowanie** (krok 8): czego brakuje (z przejściem do kroku), Cechy ze źródłami premii, choroba i fobia, sprzęt
-   oraz **wybory na później** — Ulubiona broń i Mój biom, jeśli zostały puste (przycisk **Ustaw**; nie blokują
-   zatwierdzenia, ale zdolność bez wyboru nie działa). **Zatwierdź tworzenie** daje Fuksa na start (Rtęć: bez), zdejmuje
+   oraz **wybory na później** — Ulubiona broń, Mój biom i Wychuchana spluwa, jeśli zostały puste (przycisk **Ustaw**;
+   nie blokują zatwierdzenia, ale zdolność bez wyboru nie działa — na karcie ma żółty znacznik „nie ustawiono”). **Zatwierdź tworzenie** daje Fuksa na start (Rtęć: bez), zdejmuje
    limit 18 (od teraz 20) i zamyka kroki; MG może to cofnąć. Postać startująca wyżej (narzędzie **Nowa postać**,
    poziom N) po zatwierdzeniu awansuje w tym samym oknie poziom po poziomie (**Awansuj na poziom …**); sprzęt dostała
    już z budżetem +100 gb za poziom. Kolor kampanii zmienia PW przy każdym awansie (Rdza −2, Rtęć −3, Stal +1,
    Chrom +2).
+   **Losowa postać** (przycisk w nagłówku kroku, także pole w narzędziu **Nowa postać**) przechodzi kroki rzutami z
+   podręcznika i szybkimi ścieżkami: klasa k6, Cechy gotowe wg klasy, Pochodzenie k12 ze zdolnością k6 i zachowaniem
+   k4, Ćwiczenie czyni mistrza, zestaw (B), sylwetka, wzrost, waga i wiek. Zatrzymuje się tylko tam, gdzie wybór należy
+   do ciebie — okna awansu, przedmiot z wyboru klasy, budżet do wydania, „choroba czy fobia” przy wieku 30–49, wybór z
+   wylosowanej pary — i mówi w nagłówku, na co czeka; **Dalej losowo** wznawia. Zatwierdzasz sam.
 7. Później amunicję, magazynki, materiały wybuchowe, leki, prowiant i surowce dodajesz w zakładce
    **Zasoby** — każdy panel ma na dole przycisk **DODAJ …** (cennik z podręcznika, ilość, cena
    i waga na żywo; ta sama pozycja trafia do istniejącego stosu).

@@ -141,6 +141,15 @@ Postać ze Sztuczką **Pan Plaster** wydziela pół dawki: podając lek i biorą
 zostaje w opakowaniu — zapas pokazuje wtedy na przykład „2,5 dawki”. Pół dawki działa tylko u tego, kto wydziela:
 chory oddaje mu leki, a on je podaje.
 
+### Choroba przewlekła i fobia z tworzenia postaci
+
+Krok 7 okna **Tworzenie postaci** (s. 109–112): dwa rzuty k8 na chorobę albo fobię, z pary wybierasz jedną. Przyjęta
+choroba trafia na zakładkę **Stan zdrowia** jak każda inna (stadia, dawki, „Zachód słońca”), razem z **3 dawkami**
+jej leku przypiętymi do wpisu — Hemofilia ma dwa leki, wybierasz, który. Fobia trafia tam samo. Każde przyjęcie to
++1 do wybranej Cechy (przy tworzeniu najwyżej 18); odmowa obu to −1, ale tylko gdy nie były obowiązkowe. Obowiązkowe
+są z wieku (30–49 lat — jedna z dwóch, do wyboru; 50+ — obie) i z Koloru Neuroshimy (Rdza — choroba, Rtęć — fobia).
+Wylosowana para zostaje przy postaci: zamknięcie okna nie daje nowego rzutu.
+
 ## Zagrożenia — narzędzie MG
 
 MG zaznacza żetony i klika **Zagrożenia** (termometr w kontrolkach żetonów, obok Zachodu słońca i

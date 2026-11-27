@@ -15,7 +15,7 @@
  * Sprząta: postacie testowe (`scratchCleanup`), okna i menedżery.
  */
 
-import { MODULE_ID, SCRATCH_PREFIX, scratchActor, scratchCleanup, waitFor, stub } from "./helpers.mjs";
+import { MODULE_ID, SCRATCH_PREFIX, scratchActor, scratchCleanup, waitFor, stub, prowadzMenedzery } from "./helpers.mjs";
 import {
   otworzTworzenie, stanTworzenia, krokiPostaci, pigulkiPotrzebne, FLAG_TWORZENIE, __testing as T
 } from "../actors/tworzenie-postaci.mjs";
@@ -41,6 +41,8 @@ import { katalogSklepu, wpisSklepu } from "../config/sklep-startowy.mjs";
 import { resztaNaAmunicje, fuksyStartowe } from "../config/tworzenie-rules.mjs";
 import { kolorNeuroshimy, isKobaltEnabled } from "../config/settings.mjs";
 import { wornBackpack } from "../actors/doll.mjs";
+import * as TL from "../actors/tworzenie-losowa.mjs";
+import { POCHODZENIA as POCH } from "../config/pochodzenia-data.mjs";
 
 const okno = actor => foundry.applications.instances.get(`neuro-tworzenie-${actor.id}`);
 const ZESTAWY_KLAS_BRUTAL_PROWIANT = 3; // Plecak turysty Brutala: 3 kg prowiantu (s. 67)
@@ -218,6 +220,40 @@ export function registerTworzenieOknoTests(quench) {
         await waitFor(() => app.element.querySelector("[data-neuro-tw-poziom-ok]"), { label: "poziom osiągnięty" });
       });
 
+      it("„nie ustawiono” przy zdolności na karcie (Uwaga qy1geur4) — znika, gdy wybór jest", async function () {
+        this.timeout(20000);
+        const ulubiona = { name: `${SCRATCH_PREFIX} Ulubiona broń`, type: "feat", flags: { [MODULE_ID]: { abilityId: "ulubiona-bron-twardziel" } } };
+        const { pc } = await naPodsumowaniu("nie ustawiono", { items: [ulubiona] });
+        const item = pc.items.find(i => i.name === ulubiona.name);
+        await pc.sheet.render(true);
+        try {
+          await waitFor(() => pc.sheet.element?.querySelector(`[data-item-id="${item.id}"] [data-neuro-nie-ustawiono=ulubiona]`), { label: "znacznik w wierszu", timeout: 8000 });
+          await item.setFlag(MODULE_ID, "ulubione", ["b92"]);
+          await pc.sheet.render();
+          await waitFor(() => !pc.sheet.element?.querySelector("[data-neuro-nie-ustawiono]"), { label: "znacznik znika", timeout: 8000 });
+        } finally {
+          await pc.sheet.close();
+        }
+      });
+
+      it("księga po zatwierdzeniu: zmiana Cech z awansu jako wpis „awans” w zapisie menedżera", async function () {
+        expect(TPS.__testing.wpisyAwansu({ str: { value: 15 }, dex: { value: 12 } }, { str: { value: 17 }, dex: { value: 12 } }, 4))
+          .to.deep.equal([{ cecha: "str", delta: 2, zrodlo: "awans", opis: "poziom 4" }]);
+        const pc = await scratchActor({ name: `${SCRATCH_PREFIX} księga awans` });
+        await TC.zapiszCechy(pc, { baza: GOTOWE_CECHY.twardziel, metoda: "gotowe" });
+        const stan = { ...stanTworzenia(pc), zakonczono: true };
+        const po = foundry.utils.deepClone(pc.system._source.abilities);
+        po.con.value += 1;
+        const updates = { system: { abilities: po }, flags: { [MODULE_ID]: { [FLAG_TWORZENIE]: stan } } };
+        TPS.__testing.onPreAdvancementComplete({ actor: pc, clone: { classes: { twardziel: { system: { levels: 4 } } } } }, updates);
+        const ks = updates.flags[MODULE_ID][FLAG_TWORZENIE].ksiega;
+        expect(ks.at(-1)).to.deep.equal({ cecha: "con", delta: 1, zrodlo: "awans", opis: "poziom 4" });
+        // Przed zatwierdzeniem — nic (wpisy tworzenia mają swoje kroki).
+        const przed = { system: { abilities: po }, flags: { [MODULE_ID]: { [FLAG_TWORZENIE]: { ...stan, zakonczono: false } } } };
+        TPS.__testing.onPreAdvancementComplete({ actor: pc, clone: { classes: {} } }, przed);
+        expect(przed.flags[MODULE_ID][FLAG_TWORZENIE].ksiega).to.equal(stan.ksiega);
+      });
+
       it("PW z Kolorem (D19): korekta za każdy awans ponad 1. poziom, bez Koloru — bez zmian", async function () {
         const stubPW = levels => ({
           classes: { twardziel: { system: { levels } } }, system: { details: { originalClass: null }, abilities: { con: { mod: 0 } }, attributes: { hp: { bonuses: {} } } }
@@ -227,6 +263,56 @@ export function registerTworzenieOknoTests(quench) {
         expect(PW.computeNeuroshimaPW(stubPW(3), { kolor: "rdza" })).to.equal(brak - 4);
         expect(PW.computeNeuroshimaPW(stubPW(3), { kolor: "chrom" })).to.equal(brak + 4);
         expect(PW.computeNeuroshimaPW(stubPW(1), { kolor: "rtec" }), "1. poziom bez korekty").to.equal(16);
+      });
+    });
+
+    describe("[Losowa postać] (D18)", function () {
+      /** Kości stałe: `u` = `CONFIG.Dice.randomUniform` (ścianka = ⌈(1 − u) × ścianki⌉). */
+      async function losowo(nazwa, u) {
+        const pc = await scratchActor({ name: `${SCRATCH_PREFIX} ${nazwa}` });
+        const kosci = stub(CONFIG.Dice, "randomUniform", () => u);
+        const gracz = prowadzMenedzery();
+        try {
+          await otworzTworzenie(pc);
+          otwarte.push(okno(pc));
+          const wynik = await TL.losowaPostac(okno(pc));
+          return { pc, wynik, kroki: gracz.kroki };
+        } finally {
+          await gracz.stop();
+          kosci();
+        }
+      }
+
+      it("same jedynki: Brutal, pierwsze Pochodzenie, Ćwiczenie, zestaw (B), wiek 15 — do Podsumowania bez przerwy", async function () {
+        this.timeout(90000);
+        if (kolorNeuroshimy() !== "brak") this.skip(); // Kolor dokłada obowiązkową chorobę albo fobię — przerwa w kroku 7
+        const { pc, wynik, kroki } = await losowo("losowa jedynki", 0.99);
+        expect(wynik, kroki.join(" → ")).to.deep.include({ doKonca: true, krok: "podsumowanie" });
+        expect(pc.itemTypes.class[0]?.system?.identifier).to.equal("brutal");
+        const pierwsze = Object.keys(POCH).find(k => String(POCH[k].roll).split(/[–-]/)[0].trim() === "1") ?? Object.keys(POCH)[0];
+        expect(pc.itemTypes.background[0]?.getFlag(MODULE_ID, "originId")).to.equal(pierwsze);
+        expect(String(pc.system.details.trait ?? "")).to.not.equal("");
+        const stan = stanTworzenia(pc);
+        expect(stan.metodaCech).to.equal("gotowe");
+        expect(stan.sztuczkaWybor).to.deep.include({ rodzaj: "sztuczka", id: "cwiczenieCzyniMistrza" });
+        expect(stan.sprzet?.opcja).to.equal("B");
+        expect(wornBackpack(pc), "plecak na Plecach").to.exist;
+        expect(stan.wyglad).to.include({ wiek: 15 });
+        expect(krokiPostaci(pc).filter(k => k.id !== "podsumowanie").every(k => k.zrobiony), "kroki 1–7").to.equal(true);
+        expect(kroki.some(k => k.startsWith("ItemChoice")), "zdolność Pochodzenia w oknie awansu").to.equal(true);
+      });
+
+      it("przerwa na wyborze gracza: Spec — przedmiot z wyboru klasy w kroku Sprzęt; [Dalej losowo] w nagłówku", async function () {
+        this.timeout(90000);
+        const { pc, wynik } = await losowo("losowa spec", 0.55);
+        expect(pc.itemTypes.class[0]?.system?.identifier).to.equal("spec");
+        expect(wynik).to.include({ doKonca: false, krok: "sprzet" });
+        expect(wynik.powod).to.be.a("string").and.not.equal("");
+        const zrobione = krokiPostaci(pc).filter(k => k.zrobiony).map(k => k.id);
+        expect(zrobione).to.deep.equal(["klasa", "cechy", "pochodzenie", "sztuczka"]);
+        const app = okno(pc);
+        await waitFor(() => app.element?.querySelector("[data-neuro-tw-losowa-stop]"), { label: "powód przerwy w nagłówku" });
+        expect(app.element.querySelector("[data-neuro-tw-losowa]")?.textContent).to.match(/Dalej losowo/i);
       });
     });
 

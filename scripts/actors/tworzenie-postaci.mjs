@@ -19,6 +19,9 @@
  *   - **Wejścia** (D8): baner czystej karty [Stwórz postać] (`baner-startowy.mjs`), pigułki kroków w nagłówku karty
  *     postaci w trakcie tworzenia, narzędzie MG „Nowa postać” w katalogu aktorów (imię, gracz, poziom startowy) —
  *     tworzy aktora z prawami gracza i otwiera mu okno przez gniazdo modułu.
+ *   - **[Losowa postać]** (§3.6, D18): autopilot po krokach 1–7 rzutami RAW i szybkimi ścieżkami, z przerwą tam, gdzie
+ *     RAW zostawia wybór graczowi — `tworzenie-losowa.mjs`. Przycisk w nagłówku kroku ([Dalej losowo] wznawia), pole w
+ *     narzędziu MG „Nowa postać”.
  *   - Postacie bez flagi (kampania, persony Poligonu) nic z tego nie dostają (§3.5) — poza banerem czystej karty.
  */
 
@@ -38,7 +41,8 @@ import { htmlSztuczka, podepnijSztuczke, AKCJE_SZTUCZKI } from "./tworzenie-sztu
 import { htmlSprzet, podepnijSprzet, zapiszSzkicSprzetu, AKCJE_SPRZETU } from "./tworzenie-sprzet.mjs";
 import { htmlWyglad, podepnijWyglad, AKCJE_WYGLADU } from "./tworzenie-wyglad.mjs";
 import { htmlChoroba, podepnijChorobe, AKCJE_CHOROBY } from "./tworzenie-choroba.mjs";
-import { htmlPodsumowanie, AKCJE_PODSUMOWANIA } from "./tworzenie-podsumowanie.mjs";
+import { htmlPodsumowanie, AKCJE_PODSUMOWANIA, registerPodsumowanie } from "./tworzenie-podsumowanie.mjs";
+import { losowaPostac, losowaDostepna, AKCJE_LOSOWEJ } from "./tworzenie-losowa.mjs";
 import { registerWymaganiaPostaci } from "./wymagania-postaci.mjs";
 
 export { FLAG_TWORZENIE, tworzenieDotyczy, stanTworzenia, faktyPostaci, krokiPostaci, rozpocznijTworzenie };
@@ -111,7 +115,8 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
       ...AKCJE_SPRZETU,
       ...AKCJE_WYGLADU,
       ...AKCJE_CHOROBY,
-      ...AKCJE_PODSUMOWANIA
+      ...AKCJE_PODSUMOWANIA,
+      ...AKCJE_LOSOWEJ
     }
   };
 
@@ -139,6 +144,12 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
     this.szkicChoroby = null;
     /** Menedżer awansu w toku — okno czeka na jego zamknięcie. */
     this.menedzer = null;
+    /** Obietnica końca ostatniego menedżera (po `poKoncu`) — czeka na nią [Losowa postać]. */
+    this.koniecMenedzera = null;
+    /** [Losowa postać]: w toku, powód ostatniej przerwy, start po pierwszym narysowaniu. */
+    this.losowa = false;
+    this.losowaPowod = null;
+    this.losowaNaStart = !!options.losowa;
   }
 
   get title() {
@@ -176,6 +187,10 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
     podepnijSprzet(this, this.element);
     podepnijWyglad(this, this.element);
     podepnijChorobe(this, this.element);
+    if (this.losowaNaStart) {
+      this.losowaNaStart = false;
+      void losowaPostac(this);
+    }
   }
 
   _htmlKroki(kroki, aktywny) {
@@ -195,6 +210,7 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
     const naglowek = `<header class="neuro-tw__naglowek">
         <h2 class="noe-title">${k.nr}. ${esc(k.label)}</h2>
         ${k.powod ? `<p class="noe-badge noe-badge--cond neuro-tw__powod"><i class="fa-solid fa-lock" inert></i> ${esc(k.powod)}</p>` : ""}
+        ${this._htmlLosowa(k)}
       </header>`;
     const tresc = k.id === "klasa" ? await this._htmlKlasa(k)
       : k.id === "cechy" ? htmlCechy(this, k)
@@ -206,6 +222,22 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
                   : htmlPodsumowanie(this, k);
     const mg = game.user.isGM ? this._htmlMg(stan) : "";
     return `${naglowek}<div class="neuro-tw__cialo">${tresc}</div>${mg}`;
+  }
+
+  /* ---- [Losowa postać] ---- */
+
+  _htmlLosowa(k) {
+    if (!losowaDostepna(this.actor) && !this.losowa) return "";
+    const nic = !krokiPostaci(this.actor).some(x => x.zrobiony);
+    const przycisk = button(this.losowa ? "Losuję…" : nic ? "Losowa postać" : "Dalej losowo", {
+      icon: "fa-solid fa-dice", action: "losowaPostac", disabled: this.losowa || !!this.menedzer,
+      title: "Kroki do Podsumowania rzutami z podręcznika i szybkimi ścieżkami; zatrzymuje się tam, gdzie wybór należy do ciebie",
+      attrs: { "data-neuro-tw-losowa": true }
+    });
+    const stop = this.losowaPowod && !k.zrobiony && !this.losowa
+      ? `<div class="neuro-tw__losowa-stop"><p class="noe-badge noe-badge--info" data-neuro-tw-losowa-stop><i class="fa-solid fa-hand" inert></i> Losowa postać czeka: ${esc(this.losowaPowod)}</p></div>`
+      : "";
+    return `<span class="neuro-tw__losowa">${przycisk}</span>${stop}`;
   }
 
   /* ---- Krok 1: Klasa ---- */
@@ -325,12 +357,14 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
     this.menedzer = manager;
     let zrobione = false;
     let hak = null;
+    let rozwiaz;
+    this.koniecMenedzera = new Promise(r => { rozwiaz = r; });
     const koniec = () => {
       if (zrobione) return;
       zrobione = true;
       if (hak !== null) Hooks.off("dnd5e.advancementManagerComplete", hak);
       this.menedzer = null;
-      void poKoncu();
+      Promise.resolve().then(poKoncu).catch(e => console.error(`${MODULE_ID} | po menedżerze:`, e)).finally(rozwiaz);
     };
     manager.addEventListener("close", koniec, { once: true });
     hak = Hooks.on("dnd5e.advancementManagerComplete", m => { if (m === manager) koniec(); });
@@ -411,16 +445,24 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
  * @param {Actor} actor
  * @param {{krok?: string}} [o]  krok do pokazania
  */
-export async function otworzTworzenie(actor, { krok } = {}) {
+export async function otworzTworzenie(actor, { krok, losowa = false } = {}) {
   if (!tworzenieDotyczy(actor)) return ui.notifications.warn("Tworzenie postaci dotyczy postaci graczy (nie towarzyszy).");
   if (!actor.isOwner) return ui.notifications.warn("Tworzenie postaci otwiera właściciel postaci albo MG.");
   if (!stanTworzenia(actor)) await rozpocznijTworzenie(actor);
   let app = _okna.get(actor.id);
   if (!app) {
-    app = new TworzeniePostaci(actor, { krok });
+    app = new TworzeniePostaci(actor, { krok, losowa });
     _okna.set(actor.id, app);
-  } else if (krok) app.widok = krok;
+  } else {
+    if (krok) app.widok = krok;
+    if (losowa) app.losowaNaStart = true;
+  }
   return app.render({ force: true });
+}
+
+/** Okno tworzenia postaci (jeśli otwarte w tym kliencie). */
+export function oknoTworzenia(actor) {
+  return _okna.get(actor?.id) ?? null;
 }
 
 /* -------------------------------------------- */
@@ -473,7 +515,7 @@ function _onRenderActorSheet(app, html) {
  * @param {{nazwa: string, userId?: string|null, poziom?: number}} o
  * @returns {Promise<Actor|null>}
  */
-export async function utworzPostac({ nazwa, userId = null, poziom = 1 } = {}) {
+export async function utworzPostac({ nazwa, userId = null, poziom = 1, losowa = false } = {}) {
   if (!game.user.isGM) {
     ui.notifications.warn("Nową postać tworzy MG.");
     return null;
@@ -495,12 +537,12 @@ export async function utworzPostac({ nazwa, userId = null, poziom = 1 } = {}) {
   const doKogo = [...new Set([...(gracz && !gracz.isGM ? [gracz.id] : []), ...game.users.filter(u => u.isGM).map(u => u.id)])];
   await ChatMessage.create({
     content: `<p><i class="fa-solid fa-user-pen"></i> Nowa postać: @UUID[${actor.uuid}]{${esc(actor.name)}}`
-      + `${gracz && !gracz.isGM ? ` dla ${esc(gracz.name)}` : ""}${stan.poziomDocelowy > 1 ? `, start na ${stan.poziomDocelowy}. poziomie` : ""}. `
-      + "Okno Tworzenie postaci otworzy się samo; potem — z karty postaci.</p>",
+      + `${gracz && !gracz.isGM ? ` dla ${esc(gracz.name)}` : ""}${stan.poziomDocelowy > 1 ? `, start na ${stan.poziomDocelowy}. poziomie` : ""}`
+      + `${losowa ? ", losowa" : ""}. Okno Tworzenie postaci otworzy się samo; potem — z karty postaci.</p>`,
     whisper: doKogo
   });
-  if (gracz && !gracz.isGM && gracz.active) game.socket.emit(SOCKET_EVENT, { type: SOCKET_OTWORZ, do: gracz.id, aktor: actor.uuid });
-  else await otworzTworzenie(actor);
+  if (gracz && !gracz.isGM && gracz.active) game.socket.emit(SOCKET_EVENT, { type: SOCKET_OTWORZ, do: gracz.id, aktor: actor.uuid, losowa: !!losowa });
+  else await otworzTworzenie(actor, { losowa });
   return actor;
 }
 
@@ -517,12 +559,14 @@ export async function oknoNowejPostaci() {
     content: `<div class="form-group"><label>Imię</label><div class="form-fields"><input type="text" name="nazwa" placeholder="imię postaci" autofocus></div></div>
       <div class="form-group"><label>Gracz</label><div class="form-fields"><select name="gracz">${opcje}</select></div></div>
       <div class="form-group"><label>Poziom startowy</label><div class="form-fields"><select name="poziom">${poziomy}</select></div></div>
+      <div class="form-group"><label>Losowa postać</label><div class="form-fields"><input type="checkbox" name="losowa"></div>
+        <p class="hint">Kroki rzutami z podręcznika; gracz robi tylko wybory, których się nie losuje.</p></div>
       <p class="hint">Postać dostaje prawa gracza i okno Tworzenie postaci. Start wyżej (s. 59): tworzenie od 1. poziomu, potem
         awanse do wybranego; sprzęt +100 gb za poziom.</p>`,
     ok: {
       label: "Utwórz",
       icon: "fa-solid fa-user-plus",
-      callback: (_ev, b) => ({ nazwa: b.form.elements.nazwa.value, userId: b.form.elements.gracz.value || null, poziom: Number(b.form.elements.poziom.value) })
+      callback: (_ev, b) => ({ nazwa: b.form.elements.nazwa.value, userId: b.form.elements.gracz.value || null, poziom: Number(b.form.elements.poziom.value), losowa: b.form.elements.losowa.checked })
     },
     rejectClose: false
   });
@@ -556,6 +600,7 @@ export function registerTworzeniePostaci() {
   Hooks.on("renderActorDirectory", _onRenderActorDirectory);
   registerTworzeniePochodzenie();
   registerWymaganiaPostaci();
+  registerPodsumowanie();
   // Pigułki i otwarte okno idą za stanem postaci.
   Hooks.on("updateActor", actor => {
     const app = _okna.get(actor.id);
@@ -572,14 +617,21 @@ export function registerTworzeniePostaci() {
   Hooks.once("ready", () => game.socket.on(SOCKET_EVENT, data => {
     if (data?.type !== SOCKET_OTWORZ || data.do !== game.user.id) return;
     const actor = fromUuidSync(data.aktor);
-    if (actor) void otworzTworzenie(actor);
+    if (actor) void otworzTworzenie(actor, { losowa: !!data.losowa });
   }));
   console.log("Neuroshima 5e | Tworzenie postaci (okno, pigułki, Nowa postać) zarejestrowane");
 }
 
+/** [Losowa postać] z API (Arena, e2e): otwiera okno i prowadzi autopilota; wynik — gdzie stanął. */
+export async function losowaZApi(actor) {
+  await otworzTworzenie(actor);
+  const app = _okna.get(actor.id);
+  return app ? losowaPostac(app) : null;
+}
+
 export const tworzenieApi = Object.freeze({
   otworz: otworzTworzenie, nowa: oknoNowejPostaci, utworz: utworzPostac, stan: stanTworzenia, kroki: krokiPostaci,
-  KROKI
+  losowa: losowaZApi, okno: oknoTworzenia, KROKI
 });
 
-export const __testing = Object.freeze({ TworzeniePostaci, wierszeKlasy, pigulkiPotrzebne });
+export const __testing = Object.freeze({ TworzeniePostaci, wierszeKlasy, pigulkiPotrzebne, oknoTworzenia });

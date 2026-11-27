@@ -378,3 +378,9 @@
   line-height: 1;
 }
 .neuro-tw-pigulki__krok:focus-visible { outline: 2px solid var(--noe-focus); outline-offset: 2px; }
+
+/* [Losowa postać] w nagłówku kroku; „nie ustawiono” przy zdolności na karcie (Uwaga qy1geur4). */
+.neuro-tw__losowa { margin-inline-start: auto; }
+.neuro-tw__losowa-stop { flex-basis: 100%; }
+.neuro-tw__losowa-stop .noe-badge { margin: 0; }
+.neuro-nie-ustawiono { margin-inline-start: var(--noe-sp-1); vertical-align: middle; }
