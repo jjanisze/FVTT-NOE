@@ -233,6 +233,70 @@
 .neuro-tw-szt__nazwa { font-family: var(--noe-font-label); font-size: var(--noe-fs-14); }
 .neuro-tw-szt__tresc .neuro-tw__opis { font-size: var(--noe-fs-12); }
 
+/* ---- Krok 5: Sprzęt ---- */
+.neuro-tw-sprzet__sekcja { display: flex; flex-direction: column; gap: var(--noe-sp-2); }
+.neuro-tw-sprzet__sekcja .noe-section { margin: 0; }
+.neuro-tw-sprzet__chipy { display: flex; flex-wrap: wrap; gap: var(--noe-sp-1); }
+.neuro-tw-sprzet__wybory { display: flex; flex-direction: column; gap: var(--noe-sp-2); }
+.neuro-tw-sprzet__wybor { display: flex; flex-wrap: wrap; align-items: center; gap: var(--noe-sp-3); }
+.neuro-tw-sprzet__wybor select.noe-input { min-width: 260px; }
+.neuro-tw-sprzet__ksiazka {
+  display: grid;
+  grid-template-columns: 9ch 1fr auto;
+  align-items: center;
+  gap: var(--noe-sp-3);
+}
+.neuro-tw-sprzet__ksiazka .noe-input { width: 100%; }
+.neuro-tw-sklep__uklad {
+  display: grid;
+  grid-template-columns: minmax(300px, 3fr) minmax(220px, 2fr);
+  gap: var(--noe-sp-4);
+  align-items: start;
+}
+.neuro-tw-sklep__katalog { display: flex; flex-direction: column; gap: var(--noe-sp-2); min-width: 0; }
+.neuro-tw-sklep__lista,
+.neuro-tw-sklep__koszyk-lista {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--noe-panel);
+  border: var(--noe-border) solid var(--noe-line);
+  border-radius: var(--noe-r-panel);
+}
+.neuro-tw-sklep__lista { max-height: 360px; overflow-y: auto; }
+.neuro-tw-sklep__poz,
+.neuro-tw-sklep__w-koszyku {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  gap: var(--noe-sp-3);
+  /* Gęsto: lista ma ~300 pozycji, wiersz to przycisk i odstęp (nie 52 px wiersza karty). */
+  min-height: calc(var(--noe-control-h) + var(--noe-sp-2));
+  padding: var(--noe-sp-1) var(--noe-sp-3);
+  border-bottom: var(--noe-border) solid var(--noe-line);
+}
+.neuro-tw-sklep__w-koszyku { grid-template-columns: 1fr auto auto; }
+.neuro-tw-sklep__poz:last-child,
+.neuro-tw-sklep__w-koszyku:last-child { border-bottom: none; }
+.neuro-tw-sklep__poz[hidden] { display: none; }
+.neuro-tw-sklep__nazwa { min-width: 0; overflow-wrap: anywhere; }
+.neuro-tw-sklep__cena { min-width: 7ch; text-align: right; }
+.neuro-tw-sklep__waga { min-width: 7ch; text-align: right; color: var(--noe-text-muted); font-size: var(--noe-fs-12); }
+.neuro-tw-sklep__akcje { display: inline-flex; gap: var(--noe-sp-1); }
+.neuro-tw-sklep__koszyk { display: flex; flex-direction: column; gap: var(--noe-sp-2); }
+.neuro-tw-sklep__nowka {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--noe-sp-2);
+  padding: var(--noe-sp-2) var(--noe-sp-3);
+  background: var(--noe-inset);
+  border: var(--noe-border) solid var(--noe-line);
+  border-radius: var(--noe-r-panel);
+}
+
 /* ---- W oknie awansu (zakres `.noe` menedżera) ---- */
 .noe.advancement.manager .neuro-wymaganie-brak .item-name { opacity: 0.6; }
 .noe.advancement.manager .neuro-wymaganie-brak .name-stacked .noe-badge { align-self: flex-start; font-size: var(--noe-fs-10); }

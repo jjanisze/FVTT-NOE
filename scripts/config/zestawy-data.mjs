@@ -100,7 +100,7 @@ export const ZESTAWY_KLAS = Object.freeze({
 });
 
 /** Waga kilograma prowiantu i litra wody w Zasobach (katalog: `prowiant:prowiant`, `prowiant:woda_pitna`). */
-const ZASOBY_REF = Object.freeze({ prowiant: "prowiant:prowiant", woda_pitna: "prowiant:woda_pitna" });
+export const ZASOBY_REF = Object.freeze({ prowiant: "prowiant:prowiant", woda_pitna: "prowiant:woda_pitna" });
 
 /**
  * Wpis pozycji: przedmiot WKK albo katalogu, z nazwą, ceną i wagą sztuki; `null` — nieznane odwołanie.

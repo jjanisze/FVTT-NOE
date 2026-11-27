@@ -26,9 +26,17 @@ import * as TC from "../actors/tworzenie-cechy.mjs";
 import * as TP from "../actors/tworzenie-pochodzenie.mjs";
 import * as TS from "../actors/tworzenie-sztuczka.mjs";
 import * as WP from "../actors/wymagania-postaci.mjs";
+import * as TE from "../actors/tworzenie-sprzet.mjs";
 import { SZTUCZKI } from "../config/sztuczki-data.mjs";
+import { CLASSES } from "../config/classes-data.mjs";
+import { AMMO_CALIBERS } from "../config/ammo-data.mjs";
+import { KSIAZKI } from "../config/ksiazki-data.mjs";
+import { katalogSklepu, wpisSklepu } from "../config/sklep-startowy.mjs";
+import { resztaNaAmunicje } from "../config/tworzenie-rules.mjs";
+import { kolorNeuroshimy, isKobaltEnabled } from "../config/settings.mjs";
 
 const okno = actor => foundry.applications.instances.get(`neuro-tworzenie-${actor.id}`);
+const ZESTAWY_KLAS_BRUTAL_PROWIANT = 3; // Plecak turysty Brutala: 3 kg prowiantu (s. 67)
 
 export function registerTworzenieOknoTests(quench) {
   quench.registerBatch(`${MODULE_ID}.tworzenie-okno`, context => {
@@ -71,7 +79,7 @@ export function registerTworzenieOknoTests(quench) {
       it("zablokowany krok da się obejrzeć: powód w nagłówku, bez [Zrobione]", async function () {
         this.timeout(15000);
         const pc = await scratchActor({ name: `${SCRATCH_PREFIX} tworzenie podgląd` });
-        await otworzTworzenie(pc, { krok: "sprzet" });
+        await otworzTworzenie(pc, { krok: "wyglad" });
         const app = okno(pc);
         otwarte.push(app);
         await waitFor(() => app?.rendered, { label: "okno narysowane" });
@@ -144,18 +152,18 @@ export function registerTworzenieOknoTests(quench) {
           { name: `${SCRATCH_PREFIX} klasa`, type: "class", system: { identifier: "spec", levels: 1 } },
           { name: `${SCRATCH_PREFIX} tło`, type: "background" }
         ]);
-        await pc.setFlag(MODULE_ID, FLAG_TWORZENIE, { zrobione: ["cechy", "pochodzenie", "sztuczka"], krok: "sprzet", sztuczkaWybor: { rodzaj: "gamble" } });
-        await otworzTworzenie(pc, { krok: "sprzet" });
+        await pc.setFlag(MODULE_ID, FLAG_TWORZENIE, { zrobione: ["cechy", "pochodzenie", "sztuczka", "sprzet"], krok: "wyglad", sztuczkaWybor: { rodzaj: "gamble" } });
+        await otworzTworzenie(pc, { krok: "wyglad" });
         const app = okno(pc);
         otwarte.push(app);
         await waitFor(() => app?.rendered, { label: "okno narysowane" });
-        app.element.querySelector("[data-action=zrobioneNaKarcie][data-krok=sprzet]").click();
-        await waitFor(() => stanTworzenia(pc)?.zrobione.includes("sprzet"), { label: "krok Sprzęt zrobiony" });
-        expect(stanTworzenia(pc).krok).to.equal("wyglad");
-        app.widok = "sprzet";
+        app.element.querySelector("[data-action=zrobioneNaKarcie][data-krok=wyglad]").click();
+        await waitFor(() => stanTworzenia(pc)?.zrobione.includes("wyglad"), { label: "krok Wygląd zrobiony" });
+        expect(stanTworzenia(pc).krok).to.equal("choroba");
+        app.widok = "wyglad";
         await app.render();
-        app.element.querySelector("[data-action=ponow][data-krok=sprzet]").click();
-        await waitFor(() => !stanTworzenia(pc)?.zrobione.includes("sprzet"), { label: "krok Sprzęt cofnięty" });
+        app.element.querySelector("[data-action=ponow][data-krok=wyglad]").click();
+        await waitFor(() => !stanTworzenia(pc)?.zrobione.includes("wyglad"), { label: "krok Wygląd cofnięty" });
       });
     });
 
@@ -460,6 +468,130 @@ export function registerTworzenieOknoTests(quench) {
         expect(stanTworzenia(pc).ksiega.filter(w => w.zrodlo === "sztuczka").map(w => w.cecha).sort()).to.deep.equal(["dex", "int"]);
         expect(pc.system._source.abilities.dex.value).to.equal(GOTOWE_CECHY.spec.dex + 1);
         expect(krokiPostaci(pc)[3].zrobiony).to.equal(true);
+      });
+    });
+
+    describe("Krok Sprzęt (E4)", function () {
+      const znak = i => i.flags?.[MODULE_ID]?.tworzenieSprzet?.ref;
+      /** Postać po krokach 1–4 (klasa bez advancementu, gotowe Cechy, tło, Sztuczka albo gamble), okno na kroku 5. */
+      async function naSprzecie(klasa, nazwa, { gamble = false, items = [] } = {}) {
+        const pc = await scratchActor({ name: `${SCRATCH_PREFIX} ${nazwa}` });
+        await pc.createEmbeddedDocuments("Item", [
+          { name: `${SCRATCH_PREFIX} klasa`, type: "class", system: { identifier: klasa, levels: 1 } },
+          { name: `${SCRATCH_PREFIX} tło`, type: "background" },
+          ...(gamble ? [] : [{ name: `${SCRATCH_PREFIX} Szachista`, type: "feat", flags: { [MODULE_ID]: { sztuczka: "szachista" } } }]),
+          ...items
+        ]);
+        await TC.zapiszCechy(pc, { baza: GOTOWE_CECHY[klasa], metoda: "gotowe" });
+        await pc.setFlag(MODULE_ID, FLAG_TWORZENIE, {
+          zrobione: ["cechy", "pochodzenie", "sztuczka"], krok: "sprzet",
+          sztuczkaWybor: gamble ? { rodzaj: "gamble" } : { rodzaj: "sztuczka", id: "szachista" }
+        });
+        await otworzTworzenie(pc, { krok: "sprzet" });
+        const app = okno(pc);
+        otwarte.push(app);
+        await waitFor(() => app?.rendered && app.element.querySelector("[data-neuro-tw-plecak]"), { label: "krok Sprzęt narysowany" });
+        return { pc, app };
+      }
+      const zmien = (el, value) => { el.value = value; el.dispatchEvent(new Event("change", { bubbles: true })); };
+
+      it("(B) i plecak: przedmioty ze znacznikiem, Zasoby, krok zrobiony; [Zmień sprzęt] zabiera dokładnie je", async function () {
+        this.timeout(40000);
+        const { pc, app } = await naSprzecie("brutal", "sprzet B");
+        const przed = pc.items.size;
+        app.element.querySelector("[data-action=opcjaSprzetu][data-opcja=B]").click();
+        await waitFor(() => app.element.querySelector("[data-neuro-tw-opcja-b]"), { label: "lista (B)" });
+        expect(app.element.querySelector(".neuro-tw-sklep"), "bez budżetu — bez sklepu").to.not.exist;
+        expect(await TE.wezSprzet(app, { bezPytania: true })).to.equal(true);
+        expect(krokiPostaci(pc)[4].zrobiony).to.equal(true);
+        const dane = stanTworzenia(pc).sprzet.dane;
+        const zestaw = pc.items.filter(i => znak(i));
+        expect(pc.items.size - przed).to.equal(dane.length);
+        expect(zestaw.map(i => i.id).sort()).to.deep.equal([...dane].sort());
+        const refs = zestaw.map(znak);
+        for (const r of ["weapon:kafar", "weapon:obrzyn", "raw:kompas", "zestaw:plecak", "zestaw:manierka", "prowiant:prowiant"]) expect(refs, r).to.include(r);
+        expect(refs.filter(r => r === "weapon:oszczep"), "broń osobno").to.have.length(3);
+        const naboje = zestaw.find(i => znak(i) === "ammo:12ga_b");
+        expect(naboje.type).to.equal("consumable");
+        expect(naboje.system.type?.value, "amunicja w Zasobach").to.equal("ammo");
+        expect(naboje.system.quantity).to.equal(10);
+        // D14: broń bez naboi — Obrzyn z paczki ma 2 w lufach, ze sprzętu początkowego 0 (naboje klasy w Zasobach).
+        const obrzyn = zestaw.find(i => znak(i) === "weapon:obrzyn");
+        expect(obrzyn.flags[MODULE_ID].rounds, "Obrzyn pusty").to.deep.equal([]);
+        expect(obrzyn.flags[MODULE_ID].chamber?.caliberId ?? null).to.equal(null);
+        expect(zestaw.find(i => znak(i) === "prowiant:prowiant").system.quantity).to.equal(ZESTAWY_KLAS_BRUTAL_PROWIANT);
+        await waitFor(() => app.element.querySelector("[data-neuro-tw-sprzet-wydany]"), { label: "widok wydanego" });
+        expect(await TE.zmienSprzet(app, { bezPytania: true })).to.equal(true);
+        expect(pc.items.filter(i => znak(i))).to.have.length(0);
+        expect(pc.items.size).to.equal(przed);
+        expect(krokiPostaci(pc)[4].zrobiony).to.equal(false);
+        expect(stanTworzenia(pc).sprzetSzkic.opcja, "wybory zostają do ponowienia").to.equal("B");
+      });
+
+      it("(A): sklep w budżecie z gamble — [+] gaśnie ponad budżet, wybór i tytuły wymagane, reszta → amunicja", async function () {
+        this.timeout(40000);
+        const { pc, app } = await naSprzecie("spec", "sprzet A", { gamble: true });
+        const o = { kolor: kolorNeuroshimy(), kobalt: isKobaltEnabled() };
+        const budzet = CLASSES.spec.startingEquipment.choice.A.gb + 50;
+        expect(app.element.querySelector(".neuro-tw-sklep .noe-subtitle").textContent).to.contain(`Budżet ${budzet}`);
+        const wez = () => app.element.querySelector("[data-action=wezSprzet]");
+        expect(wez().disabled, "bez zestawu narzędzi i tytułów").to.equal(true);
+        zmien(app.element.querySelector("select[data-neuro-tw-wybor=zestawNarzedzi]"), "toolkit:mechanika");
+        await waitFor(() => app.szkicSprzetu?.wybory?.zestawNarzedzi === "toolkit:mechanika", { label: "zestaw narzędzi" });
+        app.szkicSprzetu.ksiazki = ["Własny tytuł", KSIAZKI[0].tytul];
+        await app.render();
+        const plus = ref => app.element.querySelector(`.neuro-tw-sklep__poz[data-ref="${ref}"] [data-action=kupSprzet]`);
+        plus("chemia:medpak").click();
+        await waitFor(() => app.szkicSprzetu.koszyk.some(p => p.ref === "chemia:medpak"), { label: "medpak w koszyku" });
+        const medpak = wpisSklepu("chemia:medpak", o).cena;
+        const drogi = katalogSklepu(o).find(w => w.cena > budzet - medpak);
+        await waitFor(() => plus(drogi.ref)?.disabled === true, { label: `[+] ${drogi.nazwa} gaśnie` });
+        zmien(app.element.querySelector("select[data-neuro-tw-kaliber]"), "9mm");
+        await waitFor(() => app.szkicSprzetu.kaliber === "9mm" && wez()?.disabled === false, { label: "kaliber i [Weź sprzęt]" });
+        expect(await TE.wezSprzet(app, { bezPytania: true })).to.equal(true);
+        const sp = stanTworzenia(pc).sprzet;
+        const k9 = AMMO_CALIBERS.find(c => c.id === "9mm");
+        expect(sp.wydane).to.equal(medpak);
+        expect(sp.reszta.sztuk).to.equal(resztaNaAmunicje(budzet - medpak, k9, { kolor: o.kolor }).sztuk);
+        expect(pc.items.find(i => znak(i) === "ammo:9mm").system.quantity).to.equal(sp.reszta.sztuk);
+        expect(pc.items.some(i => znak(i) === "toolkit:mechanika")).to.equal(true);
+        const ksiazki = pc.items.filter(i => znak(i) === "raw:ksiazka").map(i => i.name).sort();
+        expect(ksiazki).to.have.length(2);
+        expect(ksiazki.join("|")).to.contain("Własny tytuł").and.contain(KSIAZKI[0].tytul);
+      });
+
+      it("Nówka sztuka (Asgard): osobne miejsce do 100 gb poza budżetem — sklep także przy (B) bez gambli", async function () {
+        this.timeout(40000);
+        const nowka = { name: `${SCRATCH_PREFIX} Nówka sztuka`, type: "feat", flags: { [MODULE_ID]: { originAbilityId: "nowka-sztuka" } } };
+        const { pc, app } = await naSprzecie("twardziel", "sprzet nowka", { items: [nowka] });
+        app.element.querySelector("[data-action=opcjaSprzetu][data-opcja=B]").click();
+        await waitFor(() => app.element.querySelector("[data-neuro-tw-opcja-b]") && app.element.querySelector("[data-neuro-tw-nowka]"), { label: "(B) i miejsce na Nówkę" });
+        const o = { kolor: kolorNeuroshimy(), kobalt: isKobaltEnabled() };
+        const tani = katalogSklepu(o).find(w => w.cena <= 100 && w.cena > 20);
+        const drogi = katalogSklepu(o).find(w => w.cena > 100);
+        const btn = ref => app.element.querySelector(`.neuro-tw-sklep__poz[data-ref="${ref}"] [data-action=nowkaSprzet]`);
+        expect(btn(drogi.ref), "ponad 100 gb — bez przycisku").to.not.exist;
+        expect(app.element.querySelector("[data-action=kupSprzet]"), "bez budżetu — bez [+]").to.not.exist;
+        btn(tani.ref).click();
+        await waitFor(() => app.szkicSprzetu.nowka === tani.ref, { label: "Nówka wybrana" });
+        expect(await TE.wezSprzet(app, { bezPytania: true })).to.equal(true);
+        expect(pc.items.some(i => znak(i) === tani.ref)).to.equal(true);
+        expect(stanTworzenia(pc).sprzet).to.include({ nowka: tani.ref, wydane: 0, budzet: 0 });
+      });
+
+      it("zmiana budżetu po wydaniu (gamble zamiast Sztuczki) cofa krok z powodem; Szybko: (B) bierze od razu", async function () {
+        this.timeout(40000);
+        const { pc, app } = await naSprzecie("twardziel", "sprzet szybko");
+        app.element.querySelector("[data-action=szybkiSprzet]").click();
+        await waitFor(() => krokiPostaci(pc)[4].zrobiony, { label: "Szybko: wzięte od razu" });
+        expect(stanTworzenia(pc).sprzet.opcja).to.equal("B");
+        const stan = stanTworzenia(pc);
+        await pc.setFlag(MODULE_ID, FLAG_TWORZENIE, { ...stan, sztuczkaWybor: { rodzaj: "gamble" } });
+        expect(krokiPostaci(pc)[4].zrobiony, "budżet +50 — krok do zmiany").to.equal(false);
+        app.widok = "sprzet";
+        await app.render();
+        await waitFor(() => app.element.querySelector("[data-neuro-tw-sprzet-wydany]")?.textContent.includes("Budżet zmienił się"), { label: "powód w kroku" });
+        expect(app.element.querySelector("[data-action=zmienSprzet]")).to.exist;
       });
     });
 

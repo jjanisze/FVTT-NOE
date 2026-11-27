@@ -46,6 +46,11 @@ import { wagaPrzygotowana } from "../wkk/items/waga-plecakow.mjs";
 import { KSIAZKI, ksiazkaZRzutu } from "../config/ksiazki-data.mjs";
 import { uuidWKompendium, daneWyniku } from "../production/wynik.mjs";
 import { MODULE_ID, stub } from "./helpers.mjs";
+import {
+  katalogSklepu, wpisSklepu, cenaStartowa, kategoriaKoloru, rachunek, zmienKoszyk, wyboryKlasy, opcjeWyboru,
+  liczbaKsiazek, pozycjeSprzetu, wagaPozycji, ocenSprzet
+} from "../config/sklep-startowy.mjs";
+import { KATALOG } from "../config/recipes-data.mjs";
 
 /** Stan z czystych danych w kształcie `actor.system`. */
 const stan = ({ cechy = {}, skills = {}, tools = {}, bron = [], pancerze = [], noszone = {} } = {}) => stanPostaci({
@@ -632,6 +637,97 @@ export function registerTworzenieZasadyTests(quench) {
         expect(wZakresie("3-4", 5)).to.equal(false);
         expect(wZakresie("7", 7)).to.equal(true);
         expect(wZakresie("abc", 1)).to.equal(false);
+      });
+    });
+
+    describe("Sklep startowy i zestaw klasy (warstwa 4, E4, D5, D6, D17)", function () {
+      it("sklep: towar handlu z ceną, bez zaślepek i usług; każda pozycja ma grupę", function () {
+        const k = katalogSklepu();
+        expect(k.length).to.be.greaterThan(250);
+        for (const w of k) {
+          expect(w.cena, w.ref).to.be.greaterThan(0);
+          expect(w.grupa, w.ref).to.be.a("string");
+          expect(KATALOG.get(w.ref)?.zaslepka, w.ref).to.not.equal(true);
+        }
+        expect(k.some(w => w.ref === "weapon:kafar")).to.equal(true);
+        expect(k.some(w => w.kategoria === "uslugi" || w.kategoria === "pojazdy")).to.equal(false);
+      });
+
+      it("Kolor (D6): Rdza ×2 wszystko; Stal ×½ broń, amunicja i granaty — pancerz nie; Chrom ×½ leki", function () {
+        const k = ref => KATALOG.get(ref);
+        expect(kategoriaKoloru(k("weapon:kafar"))).to.equal("bron");
+        expect(kategoriaKoloru(k("ammo:9mm"))).to.equal("amunicja");
+        expect(kategoriaKoloru(k("armor:kurtka-cwiekowana"))).to.equal(null);
+        expect(kategoriaKoloru(k("chemia:medpak"))).to.equal("leczenie");
+        const kafar = k("weapon:kafar").cena;
+        expect(cenaStartowa(k("weapon:kafar"), { kolor: "rdza" })).to.equal(kafar * 2);
+        expect(cenaStartowa(k("weapon:kafar"), { kolor: "stal" })).to.equal(kafar / 2);
+        expect(cenaStartowa(k("armor:kurtka-cwiekowana"), { kolor: "stal" })).to.equal(k("armor:kurtka-cwiekowana").cena);
+        expect(cenaStartowa(k("chemia:medpak"), { kolor: "chrom" })).to.equal(k("chemia:medpak").cena / 2);
+        expect(wpisSklepu("weapon:kafar", { kolor: "rdza" }).cena).to.equal(kafar * 2);
+        expect(wpisSklepu("weapon:kafar", { kolor: "rdza" }).cenaPodr).to.equal(kafar);
+      });
+
+      it("rachunek i koszyk: wydane, zostaje, przekroczenie; ilości bez zera", function () {
+        let kosz = zmienKoszyk([], "chemia:medpak", 2);
+        kosz = zmienKoszyk(kosz, "weapon:kafar", 1);
+        const medpak = KATALOG.get("chemia:medpak").cena;
+        const kafar = KATALOG.get("weapon:kafar").cena;
+        expect(rachunek(150, kosz)).to.include({ wydane: 2 * medpak + kafar, zostalo: 150 - 2 * medpak - kafar, przekroczono: false });
+        expect(rachunek(10, kosz).przekroczono).to.equal(true);
+        expect(zmienKoszyk(kosz, "weapon:kafar", -1).map(p => p.ref)).to.deep.equal(["chemia:medpak"]);
+        expect(rachunek(150, [{ ref: "nie:ma", ilosc: 1 }]).nieznane).to.deep.equal(["nie:ma"]);
+      });
+
+      it("pozycje zestawu: plecak z Zasobami, stały sprzęt, wybory, (B) tylko przy (B), książki po jednej z tytułem", function () {
+        const a = pozycjeSprzetu("zlodziej");
+        expect(a.some(p => p.ref === "toolkit:slusarza" && p.zrodlo === "zawsze")).to.equal(true);
+        expect(a.find(p => p.ref === "prowiant:prowiant").ilosc).to.equal(ZESTAWY_KLAS.zlodziej.zasoby.prowiant);
+        expect(a.some(p => p.zrodlo === "B")).to.equal(false);
+        const b = pozycjeSprzetu("zlodziej", { opcja: "B" });
+        expect(b.filter(p => p.zrodlo === "B").map(p => p.ref)).to.deep.equal(ZESTAWY_KLAS.zlodziej.B.map(p => p.ref));
+        const spec = pozycjeSprzetu("spec", { wybory: { zestawNarzedzi: "toolkit:mechanika" }, ksiazki: ["A", " B "] });
+        expect(spec.filter(p => p.ksiazka != null).map(p => [p.ilosc, p.tytul])).to.deep.equal([[1, "A"], [1, "B"]]);
+        expect(spec.find(p => p.zrodlo === "wybor").ref).to.equal("toolkit:mechanika");
+        expect(liczbaKsiazek("spec")).to.equal(2);
+        expect(liczbaKsiazek("brutal")).to.equal(0);
+        // Waga plecaka z pozycji = waga z podręcznika (D27, bez Kobaltu).
+        expect(wagaPozycji(pozycjeSprzetu("brutal"))).to.equal(ZESTAWY_KLAS.brutal.waga);
+      });
+
+      it("wybory: instrument do 50 gb z Kolorem, dowolny zestaw narzędzi (bez instrumentów)", function () {
+        const instr = opcjeWyboru(wyboryKlasy("cwaniak")[0]);
+        expect(instr.length).to.be.greaterThan(1);
+        expect(instr.every(o => o.cena <= 50)).to.equal(true);
+        expect(opcjeWyboru(wyboryKlasy("cwaniak")[0], { kolor: "rdza" }).every(o => o.cena <= 50)).to.equal(true);
+        expect(opcjeWyboru(wyboryKlasy("cwaniak")[0], { kolor: "rdza" }).length).to.be.lessThan(instr.length);
+        const zest = opcjeWyboru(wyboryKlasy("spec")[0]);
+        expect(zest.map(o => o.ref)).to.include("toolkit:mechanika");
+        expect(zest.every(o => KATALOG.get(o.ref).kategoria === "zestawy")).to.equal(true);
+      });
+
+      it("ocena: braki wyborów i tytułów, budżet, Nówka sztuka tylko ze zdolnością i do 100 gb", function () {
+        const ok = { klasa: "spec", opcja: "A", wybory: { zestawNarzedzi: "toolkit:mechanika" }, ksiazki: ["A", "B"], budzet: 170 };
+        expect(ocenSprzet(ok).bledy).to.deep.equal([]);
+        expect(ocenSprzet({ ...ok, wybory: {} }).bledy[0]).to.contain("zestaw narzędzi");
+        expect(ocenSprzet({ ...ok, ksiazki: ["A", ""] }).bledy[0]).to.contain("Książka 2");
+        expect(ocenSprzet({ ...ok, koszyk: [{ ref: "weapon:kafar", ilosc: 100 }] }).bledy[0]).to.contain("przekraczają budżet");
+        const tani = katalogSklepu().find(w => w.cena <= 100);
+        const drogi = katalogSklepu().find(w => w.cena > 100);
+        expect(ocenSprzet({ ...ok, nowka: tani.ref }).bledy[0]).to.contain("nie ma tej zdolności");
+        expect(ocenSprzet({ ...ok, nowka: tani.ref, maNowke: true }).bledy).to.deep.equal([]);
+        expect(ocenSprzet({ ...ok, nowka: drogi.ref, maNowke: true }).bledy[0]).to.contain("najwyżej 100");
+        expect(ocenSprzet({ ...ok, opcja: "C" }).bledy[0]).to.contain("(A)");
+      });
+
+      it("fakt sprzętu: wydany dla innej klasy albo budżetu cofa krok, Wygląd czeka", function () {
+        const s = { ...nowyStan(), zrobione: ["cechy", "pochodzenie", "sztuczka", "sprzet"] };
+        const f = { klasa: true, cechy: true, pochodzenie: true, sztuczka: true };
+        expect(stanKrokow(s, { ...f, sprzet: true })[4].zrobiony).to.equal(true);
+        const k = stanKrokow(s, { ...f, sprzet: false });
+        expect(k[4].zrobiony).to.equal(false);
+        expect(k[4].biezacy).to.equal(true);
+        expect(k[5].dostepny).to.equal(false);
       });
     });
   });

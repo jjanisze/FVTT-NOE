@@ -60,7 +60,7 @@ M# = kamień milowy w `PLAN_beta.md`.
 | | Sen (doba bez snu) | ✅ | `actors/zagrozenia.mjs` — narzędzie MG „Zagrożenia” w kontrolkach żetonów: RO na Kondycję ST 20 dla zaznaczonych, porażka — Bezsenność (M1 E7, e2e `zagrozenia`) |
 | | Doba postoju: sen, koszt utrzymania, Praca, Trening/Nauka, Budowa bazy, Rozrywka, Plotki, Hazard, Za garść gambli, szukanie towarzysza; rachunek; przeskok narracyjny | ✅ | `postoj/doba.mjs`, `doba-okno.mjs`, `zajecia.mjs`, `przeskok.mjs`, `config/postoj-rules.mjs`; gracz proponuje szkic, MG zatwierdza drużynę; WKK: sen, jakość wody, Bogate życie (M5) |
 | Tworzenie postaci | Poziomy, PD, PW/KW, wieloklasowość, karta | ✅ | `actors/pd-panel.mjs`, `pw.mjs`, `class-rules.mjs`, `sheet-shell.mjs` |
-| | Tworzenie postaci zgodne z NOE (s. 48–59): okno kroków, limit 18, Pochodzenie, Sztuczka albo gamble, sprzęt początkowy, wygląd i wiek, choroba i fobia | 🟡 | [PLAN_tworzenie_postaci.md](PLAN_tworzenie_postaci.md) (K11). E0–E3 gotowe: zasady `config/tworzenie-rules.mjs`, wymagania Sztuczek `config/wymagania.mjs` (na postaci, w awansie i przy drugiej klasie: `actors/wymagania-postaci.mjs`), zestawy `config/zestawy-data.mjs`, tabele tworzenia; okno `actors/tworzenie-postaci.mjs` z krokami Klasa, Cechy (`tworzenie-cechy.mjs`, limit 18), Pochodzenie (`tworzenie-pochodzenie.mjs`) i Sztuczka albo gamble (`tworzenie-sztuczka.mjs`), pigułkami i narzędziem MG „Nowa postać” — kroki 5–8 jeszcze „na karcie” |
+| | Tworzenie postaci zgodne z NOE (s. 48–59): okno kroków, limit 18, Pochodzenie, Sztuczka albo gamble, sprzęt początkowy, wygląd i wiek, choroba i fobia | 🟡 | [PLAN_tworzenie_postaci.md](PLAN_tworzenie_postaci.md) (K11). E0–E4 gotowe: zasady `config/tworzenie-rules.mjs`, wymagania Sztuczek `config/wymagania.mjs` (na postaci, w awansie i przy drugiej klasie: `actors/wymagania-postaci.mjs`), zestawy `config/zestawy-data.mjs`, tabele tworzenia; okno `actors/tworzenie-postaci.mjs` z krokami Klasa, Cechy (`tworzenie-cechy.mjs`, limit 18), Pochodzenie (`tworzenie-pochodzenie.mjs`) Sztuczka albo gamble (`tworzenie-sztuczka.mjs`) i Sprzęt (`tworzenie-sprzet.mjs`, sklep `config/sklep-startowy.mjs`), pigułkami i narzędziem MG „Nowa postać” — kroki 6–8 jeszcze „na karcie”, plecak-paczka (E4b) przed nami |
 | | Udźwig (dwa progi), przedmioty podręczne (3 sloty) | ✅ | `config/encumbrance-config.mjs`, `actors/udzwig-*.mjs`, `handy-items.mjs`, `handy-belt.mjs` |
 | | **Lalka** (dla graczy: Oporządzenie): dwie ręce, 4 + 3 egzemplarze broni pod ręką, pas, noszone (pancerz, hełm, ochraniacze, Głowa/Twarz/Ramię/Strój); dobywanie, chwyt, koszty ruchów | ✅ | `actors/doll*.mjs`, `combat/grip.mjs`, `PLAN_paper_doll.md`. Migracja D9 zastosowana, przekaźnik sprawdzony z klientem gracza, paczki przebudowane, grafika zaakceptowana. Zostały ikony „śmieci sprzedawcy" (partia 42) |
 | Pochodzenie | 12 Pochodzeń + 36 zdolności (dane) | ✅ | paczki `pochodzenia`, `zdolnosci-pochodzenia` |
@@ -1233,6 +1233,19 @@ Mechanika mieszka osobno od tekstu (`diseases-data.mjs` cytuje podręcznik i nie
 ---
 
 ## Changelog
+
+### K11 — Tworzenie postaci E4: Sprzęt początkowy (2026-11-27)
+
+`PLAN_tworzenie_postaci.md` E4 (§3.4, §8).
+- **Krok Sprzęt** (`actors/tworzenie-sprzet.mjs`, zasady `config/sklep-startowy.mjs`): plecak klasy jako przedmioty (NOE
+  z paczek, WKK „zawsze”), prowiant i woda w Zasobach; wybory (instrument do 50 gb, dowolny zestaw narzędzi) i tytuły
+  książek naukowca (k100 albo własny); (A) gamble albo (B) zestaw.
+- **Sklep startowy**: cały towar handlu, ceny z Kolorem (Rdza ×2, Stal ×½ broń i amunicja, Chrom ×½ leki), budżet
+  (A + 50 za rezygnację ze Sztuczki + 100 gb × poziom przy starcie wyżej), koszyk, udźwig na żywo; Nówka sztuka
+  (Asgard) poza budżetem; reszta → amunicja wybranego kalibru (D5).
+- [Weź sprzęt] daje wszystko jednym zapisem ze znacznikiem na każdej sztuce; [Zmień sprzęt] zabiera dokładnie to.
+  Broń bez naboi (D14). Zmiana klasy albo budżetu po wydaniu cofa krok.
+- Testy: Quench `tworzenie-zasady` 61/61, `tworzenie-okno` 27/27. Poligon `kreator`: sonda `sprzet`.
 
 ### K11 — Tworzenie postaci: poprawki po przeglądzie E0–E3 (2026-11-27)
 

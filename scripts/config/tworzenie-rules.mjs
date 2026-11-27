@@ -660,7 +660,7 @@ export const KROKI = Object.freeze([
 const _KLUCZE_KROKOW = KROKI.map(k => k.id);
 
 /** Kroki, którym fakt z karty może tylko cofnąć wpis (`stanKrokow`). */
-const KROKI_Z_FAKTEM = new Set(["cechy", "pochodzenie", "sztuczka"]);
+const KROKI_Z_FAKTEM = new Set(["cechy", "pochodzenie", "sztuczka", "sprzet"]);
 
 /** Wersja kształtu flagi `tworzenie`. */
 export const WERSJA_STANU = 1;
@@ -678,6 +678,8 @@ export function nowyStan({ poziomDocelowy = 1, teraz = null } = {}) {
     metodaCech: null,
     klasaCech: null,
     baza: null,
+    sprzet: null,
+    sprzetSzkic: null,
     ksiega: [],
     budzet: null,
     obowiazki: null,
@@ -702,8 +704,8 @@ export function normalizujStan(flaga) {
  * Kroki z ich stanem. Krok jest zrobiony, gdy jest w `zrobione`; Klasa — gdy postać ma klasę (fakt z karty wygrywa z
  * flagą w obie strony). Cechy, Pochodzenie i Sztuczka potrzebują i wpisu, i faktu (`fakty.cechy`: Cechy zapisane pod
  * obecną klasę — zmiana klasy otwiera krok od nowa; `fakty.pochodzenie`: tło; `fakty.sztuczka`: wybrana Sztuczka na
- * karcie albo gamble): przedmiot zdjęty z karty cofa krok, ale sam przedmiot go nie robi — krok Pochodzenia ma jeszcze
- * zachowanie i [Dalej]. Dostępny jest krok, którego
+ * karcie albo gamble; `fakty.sprzet`: wydany sprzęt pasuje do klasy i budżetu): przedmiot zdjęty z karty cofa krok, ale
+ * sam przedmiot go nie robi — krok Pochodzenia ma jeszcze zachowanie i [Dalej]. Dostępny jest krok, którego
  * wszystkie poprzednie są zrobione (kolejność RAW, D9); bieżący — pierwszy niezrobiony. Zrobiony krok da się ponowić
  * aż do [Zatwierdź] (`zakonczono`).
  * @param {object|null} stan  wynik `normalizujStan`

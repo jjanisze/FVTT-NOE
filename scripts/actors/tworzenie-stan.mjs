@@ -7,7 +7,8 @@
  */
 
 import { CECHY, LIMIT_CECHY } from "../config/tworzenie-data.mjs";
-import { nowyStan, normalizujStan, stanKrokow, przeliczKsiege, pozaKsiega } from "../config/tworzenie-rules.mjs";
+import { nowyStan, normalizujStan, stanKrokow, przeliczKsiege, pozaKsiega, budzetSprzetu } from "../config/tworzenie-rules.mjs";
+import { CLASSES } from "../config/classes-data.mjs";
 import { jestTowarzyszem } from "./towarzysze.mjs";
 
 export const MODULE_ID = "neuroshima-2026-overrides";
@@ -36,6 +37,15 @@ export function klasaTworzenia(actor) {
   return pierwsza?.system?.identifier ?? null;
 }
 
+/** Wydany sprzęt pasuje do klasy i budżetu; bez wydanego (albo krok „na karcie”) — prawda, decyduje wpis. */
+function _sprzetAktualny(stan, klasa) {
+  const sp = stan?.sprzet;
+  if (!sp?.dane) return true;
+  if (sp.klasa !== klasa || !CLASSES[klasa]) return false;
+  const gb = budzetSprzetu({ klasa, opcja: sp.opcja, gamble: stan.sztuczkaWybor?.rodzaj === "gamble", poziom: stan.poziomDocelowy }).gb;
+  return gb === sp.budzet;
+}
+
 /** Fakty z karty, które wygrywają z flagą (`stanKrokow`). */
 export function faktyPostaci(actor) {
   const stan = stanTworzenia(actor);
@@ -45,6 +55,8 @@ export function faktyPostaci(actor) {
     klasa: (actor?.itemTypes?.class?.length ?? 0) > 0,
     // Krok 2: Cechy zapisane pod inną klasę (zmiana klasy po Cechach) — krok od nowa. Stan sprzed `klasaCech` — bez faktu.
     cechy: !stan?.klasaCech || stan.klasaCech === klasaTworzenia(actor),
+    // Krok 5: sprzęt wydany dla innej klasy albo przy innym budżecie (gamble, poziom startowy) — krok do zmiany.
+    sprzet: _sprzetAktualny(stan, klasaTworzenia(actor)),
     pochodzenie: (actor?.itemTypes?.background?.length ?? 0) > 0,
     // Krok 4: gamble — zawsze; Sztuczka — gdy jej przedmiot jest na karcie (zdjęta z karty cofa krok).
     sztuczka: wybor?.rodzaj === "gamble" || (wybor?.rodzaj === "sztuczka" && maSztuczke(wybor.id))

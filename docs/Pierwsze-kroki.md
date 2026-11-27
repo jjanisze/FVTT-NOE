@@ -69,8 +69,15 @@ domyślnych kompendiów SRD dnd5e (te reprezentują fantasy, nie post-apo).
    drugą postać: tworzy ją MG narzędziem **Nowy towarzysz** z paska towarzyszy na karcie, ludzkiego
    towarzysza gracz kończy kreatorem. Drony Haker buduje w zakładce Produkcja. Szczegóły:
    [Towarzysze i drony](Towarzysze-i-drony.md).
-6. Dobierz ekwipunek z kompendiów broni/pancerzy/narzędzi.
-7. Amunicję, magazynki, materiały wybuchowe, leki, prowiant i surowce dodajesz w zakładce
+6. **Sprzęt** (krok 5): plecak klasy dostajesz zawsze (przedmioty, prowiant i woda w Zasobach), do tego (A) gamble na
+   zakupy albo (B) gotowy zestaw z opisu klasy. Okno pyta o to, co klasa każe wybrać (instrument Cwaniaka, zestaw
+   narzędzi Speca, tytuły dwóch książek). **Sklep startowy** ma cały towar z cenami z podręcznika (Kolor je zmienia:
+   Rdza ×2, Stal ×½ broń i amunicja, Chrom ×½ leki), budżet z (A), z 50 gambli zamiast Sztuczki i ze startu na wyższym
+   poziomie (+100 gb za poziom), licznik i udźwig na żywo; Shift+klik dodaje po 10. Pochodzenie z **Nówką sztuką**
+   (Asgard) ma osobne miejsce na jeden przedmiot do 100 gb. Resztę budżetu zamieniasz na amunicję wybranego kalibru —
+   co zostanie z dzielenia, przepada. **Weź sprzęt** daje wszystko na kartę (broń bez naboi w magazynku, amunicja w
+   Zasobach); **Zmień sprzęt** zabiera dokładnie to i pozwala wybrać od nowa. Szybko: **zestaw (B)**.
+7. Później amunicję, magazynki, materiały wybuchowe, leki, prowiant i surowce dodajesz w zakładce
    **Zasoby** — każdy panel ma na dole przycisk **DODAJ …** (cennik z podręcznika, ilość, cena
    i waga na żywo; ta sama pozycja trafia do istniejącego stosu).
 8. **Fuksy** to kropki obok przycisku Przerzutu — najwyżej trzy, każdy ze swoim źródłem i terminem; MG nadaje je

@@ -1,6 +1,6 @@
 # PLAN — Tworzenie postaci zgodne z NOE (RAW)
 
-> Status: **ZATWIERDZONY; E0–E3 wykonane** (2026-11-27, §4 i §8). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
+> Status: **ZATWIERDZONY; E0–E4 wykonane, E4b (plecak-paczka) przed nami** (2026-11-27, §4 i §8). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
 > §7) i wagi zawartości plecaków (D27–D29).
 > **Priorytet (MG 2026-11-26):** tworzenie postaci idzie **pierwsze**, przed K1–K5 z `PLAN_beta.md` §0, a termin
 > kandydata przesuwa się o tyle, ile trzeba. Powód: tworzenie to pierwsza rzecz, z którą styka się każdy gracz.
@@ -255,7 +255,7 @@ i zrzutem w hand-offie.
 - **E3b**: ta sama ocena w awansie, czyli ItemChoice Sztuczki na poz. 4/8/12 i PROFESJA_LUB_SZTUCZKA, oraz wymaganie
   wieloklasowości przed upuszczeniem drugiej klasy (D20).
 
-### E4 — Sprzęt początkowy (≈1,5)
+### E4 — Sprzęt początkowy (≈1,5) — ✅ 2026-11-27 (§8; E4b otwarte)
 
 - Plecak klasy, przedmioty z wyboru, (A) albo (B); sklep z budżetem; Nówka sztuka; reszta → amunicja (§3.4).
 - **E4b — plecak-paczka** (D22–D26, §7.2) i migracja postaci kampanii (≈ 2).
@@ -538,3 +538,39 @@ Dwie odpowiedzi MG:
   podsumowanie (E6) pokaże ją jako brak.
 
 Testy: Quench `tworzenie-zasady` 54, `tworzenie-okno` 23.
+
+### E4 — 2026-11-27
+
+Kod: `config/sklep-startowy.mjs` (czyste: katalog sklepu z `towarHandlu`, ceny z Kolorem, rachunek i koszyk, pozycje
+zestawu klasy, wybory, ocena kroku), `actors/tworzenie-sprzet.mjs` (krok 5: plecak, (A)/(B), sklep, Nówka sztuka,
+reszta → amunicja, udźwig na żywo, [Weź sprzęt] / [Zmień sprzęt], [Szybko: zestaw (B)]). Fakt `sprzet` w
+`faktyPostaci` i `KROKI_Z_FAKTEM`. Stan: `sprzetSzkic` (szkic zapisany przy zamknięciu okna) i `sprzet` (wydany, z
+`dane` — ids przedmiotów). `ZASOBY_REF` z `zestawy-data.mjs` wyeksportowane. Testy: Quench `tworzenie-zasady` 61,
+`tworzenie-okno` 27. Poligon `kreator`: sonda `sprzet`, `od-zera` poprawiona. Zrzuty: `logs/tworzenie/E4/`.
+
+Sprawdzone w piaskownicy: Brutal (A) z koszykiem, Nówką sztuką i resztą na 12 Ga; Cwaniak jako Gracz 1 w osobnym
+kontekście (instrument, sklep, reszta na .38 SPL, 20 przedmiotów, bez błędów w konsoli gracza); Złodziej (B) na 3.
+poziomie z gamble (budżet 350 gb przy (B), Kolczatki z aktywnością, łuk pusty, 20 strzał w Zasobach).
+
+Ustalenia:
+
+- **Broń z paczki z wewnętrznym magazynkiem przychodzi pełna** (`buildWeaponItemData`: Obrzyn 2, Trzydziestka ósemka
+  6, Lewar 5 + komora). W sprzęcie początkowym byłoby to ponad RAW („rewolwer, 12 naboi .38 SPL” = 18 naboi), więc
+  krok rozładowuje broń (D14): naboje klasy leżą w Zasobach.
+- **Każdy zapis flagi przerysowuje okno** (`updateActor`), więc szkic sklepu (koszyk, wybory, kaliber) żyje w oknie,
+  a do flagi trafia przy zamknięciu (`sprzetSzkic`) albo przy wydaniu (`sprzet`). Pole szukania i grupa filtrują bez
+  przerysowania (jak lista Sztuczek).
+- **Cofnięcie jest dokładne, bo każda sztuka ma znacznik** `flags.<mod>.tworzenieSprzet = { ref }`, a ids są w stanie.
+  Przedmioty z paczki idą przez `daneWyniku` produkcji (te same dane co Robota), zawartość plecaków WKK — z paczki
+  `sprzet` albo `przedmiotPlecakaItemData`. Kolejność wyniku `createEmbeddedDocuments` nie jest pewna (pamięć), więc
+  dopasowanie po utworzeniu (Kolczatki → aktywność) idzie po znaczniku, nie po pozycji.
+- **Stal ×½ „broń i amunicja”** czytam jako rozdział Broń (broń biała i dystansowa, granaty, miny, ulepszenia,
+  amunicja i magazynki) bez pancerzy (osobny rozdział). Domyślne agenta — do potwierdzenia przez MG.
+- **Rtęć: „Brak natychmiastowych środków leczących (medpak, AR-23)”** — sklep startowy dziś je sprzedaje, a (B) kilku
+  klas zawiera medpak. Moduł nie ma znacznika „natychmiastowy środek leczący”. Pytanie do MG.
+- **Nówka sztuka to zdolność Asgardu** (1–2 na k6), nie zasada ogólna: miejsce w sklepie pojawia się tylko u postaci z
+  tą zdolnością (`originAbilityId`), także przy (B) bez budżetu.
+- **Gęsta lista sklepu**: 318 pozycji; wiersz to przycisk i odstęp, nie 52 px wiersza karty (`--noe-row-min`).
+
+Otwarte dla E4b+: plecak-paczka (slot Plecy, migracja kampanii za zgodą MG i po kopii zapasowej). Kroki 6–8 dalej
+„na karcie”. Zakup po kilka sztuk: Shift+klik = ×10 (amunicja po 1 gb byłaby inaczej klikaniem).

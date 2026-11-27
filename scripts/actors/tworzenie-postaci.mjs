@@ -10,10 +10,11 @@
  *     `AdvancementManager` klasy. Okno czeka na **zamknięcie** menedżera, nie na „complete” (§5: Sztuczka z Rozwojem
  *     Cechy w ItemChoice idzie dalej po „complete”). [Zmień klasę] cofa ją `forDeletedItem` (D9), tylko przed
  *     [Zatwierdź] i na 1. poziomie.
- *   - **Cechy**, **Pochodzenie** (E2) i **Sztuczka albo gamble** (E3): osobne pliki kroków — `tworzenie-cechy.mjs`,
- *     `tworzenie-pochodzenie.mjs`, `tworzenie-sztuczka.mjs`; stan, księga i limit 18 — `tworzenie-stan.mjs`; wymagania
- *     na postaci (także w awansie i przy drugiej klasie) — `wymagania-postaci.mjs`. Kroki 5–8 przychodzą w E4–E6; do
- *     tego czasu okno mówi, co zrobić na karcie, i pozwala oznaczyć krok jako zrobiony.
+ *   - **Cechy**, **Pochodzenie** (E2), **Sztuczka albo gamble** (E3) i **Sprzęt** (E4): osobne pliki kroków —
+ *     `tworzenie-cechy.mjs`, `tworzenie-pochodzenie.mjs`, `tworzenie-sztuczka.mjs`, `tworzenie-sprzet.mjs` (sklep i zasady:
+ *     `config/sklep-startowy.mjs`); stan, księga i limit 18 — `tworzenie-stan.mjs`; wymagania na postaci (także w
+ *     awansie i przy drugiej klasie) — `wymagania-postaci.mjs`. Kroki 6–8 przychodzą w E5–E6; do tego czasu okno mówi,
+ *     co zrobić na karcie, i pozwala oznaczyć krok jako zrobiony.
  *   - **Wejścia** (D8): baner czystej karty [Stwórz postać] (`baner-startowy.mjs`), pigułki kroków w nagłówku karty
  *     postaci w trakcie tworzenia, narzędzie MG „Nowa postać” w katalogu aktorów (imię, gracz, poziom startowy) —
  *     tworzy aktora z prawami gracza i otwiera mu okno przez gniazdo modułu.
@@ -33,6 +34,7 @@ import {
 import { htmlCechy, podepnijCechy, AKCJE_CECH } from "./tworzenie-cechy.mjs";
 import { htmlPochodzenie, podepnijPochodzenie, AKCJE_POCHODZENIA, registerTworzeniePochodzenie } from "./tworzenie-pochodzenie.mjs";
 import { htmlSztuczka, podepnijSztuczke, AKCJE_SZTUCZKI } from "./tworzenie-sztuczka.mjs";
+import { htmlSprzet, podepnijSprzet, zapiszSzkicSprzetu, AKCJE_SPRZETU } from "./tworzenie-sprzet.mjs";
 import { registerWymaganiaPostaci } from "./wymagania-postaci.mjs";
 
 export { FLAG_TWORZENIE, tworzenieDotyczy, stanTworzenia, faktyPostaci, krokiPostaci, rozpocznijTworzenie };
@@ -89,7 +91,6 @@ const _okna = new Map();
 
 /** Wskazówki do kroków, których okno jeszcze nie prowadzi (E4–E6) — co zrobić na karcie. */
 const NA_KARCIE = Object.freeze({
-  sprzet: "Weź sprzęt początkowy klasy z jej opisu: plecak oraz (A) gamble albo (B) zestaw przedmiotów (rozdziały klas, s. 66–101).",
   wyglad: "Wpisz wzrost, wagę i wiek w zakładce Biografia (s. 56). Wiek 30–50: choroba albo fobia; 50+: obie.",
   choroba: "Chorobę i fobię dodaje panel Zdrowia na karcie (s. 109–112): dwa rzuty k8, przyjęcie +1 do Cechy, odmowa −1.",
   podsumowanie: "Sprawdź kartę: Fuks na start (s. 51), PW, biegłości. Potem zatwierdź tworzenie."
@@ -111,7 +112,8 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
       przerwij: TworzeniePostaci.#onPrzerwij,
       ...AKCJE_CECH,
       ...AKCJE_POCHODZENIA,
-      ...AKCJE_SZTUCZKI
+      ...AKCJE_SZTUCZKI,
+      ...AKCJE_SPRZETU
     }
   };
 
@@ -129,6 +131,11 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
     this.szukajSztuczki = "";
     /** Szkic kroku Cechy (`tworzenie-cechy.mjs`) — niezapisane wartości. */
     this.szkicCech = null;
+    /** Krok Sprzęt (`tworzenie-sprzet.mjs`): szkic (koszyk, wybory) i filtry sklepu. */
+    this.szkicSprzetu = null;
+    this.szkicSprzetuZmieniony = false;
+    this.grupaSklepu = "bron";
+    this.szukajSklep = "";
     /** Menedżer awansu w toku — okno czeka na jego zamknięcie. */
     this.menedzer = null;
   }
@@ -165,6 +172,7 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
     podepnijCechy(this, this.element);
     podepnijPochodzenie(this, this.element);
     podepnijSztuczke(this, this.element);
+    podepnijSprzet(this, this.element);
   }
 
   _htmlKroki(kroki, aktywny) {
@@ -189,7 +197,8 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
       : k.id === "cechy" ? htmlCechy(this, k)
         : k.id === "pochodzenie" ? await htmlPochodzenie(this, k)
           : k.id === "sztuczka" ? await htmlSztuczka(this, k)
-            : this._htmlNaKarcie(k);
+            : k.id === "sprzet" ? htmlSprzet(this, k)
+              : this._htmlNaKarcie(k);
     const mg = game.user.isGM ? this._htmlMg(stan) : "";
     return `${naglowek}<div class="neuro-tw__cialo">${tresc}</div>${mg}`;
   }
@@ -423,6 +432,8 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
   _onClose(options) {
     super._onClose?.(options);
     _okna.delete(this.actor.id);
+    // Szkic sprzętu (koszyk, wybory) żyje w oknie — zapis przy zamknięciu, żeby wybór przetrwał.
+    void zapiszSzkicSprzetu(this);
   }
 }
 
