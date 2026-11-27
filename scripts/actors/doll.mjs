@@ -988,36 +988,60 @@ const MIGRACJA_PLECAKA_FLAG = "migracjaPlecaka";
 /**
  * Plecak na Plecy każdej postaci (D23, PLAN_tworzenie_postaci §7.2) — bez przesuwania przedmiotów: wariant D nic nie
  * zapisuje na zawartości. Postać, która nosi plecak, zostaje; taka, która ma Plecak w ekwipunku (zestaw klasy), zakłada
- * go; reszta dostaje nowy (WKK „zawsze”, cena i waga domowe). Przedmioty nazwane „Plecak” bez flagi katalogu (Roll20)
- * tylko się zgłasza — o nich decyduje MG. Postacie: `character` z lalką (BG i ludzcy towarzysze, D26).
+ * go; reszta dostaje nowy (WKK „zawsze”, cena i waga domowe). Postacie: `character` z lalką (BG i ludzcy towarzysze,
+ * D26); wywołujący może zawęzić listą `actors` (kampania: folder postaci graczy — pregeni przy przebudowie, §3.7).
+ *
+ * **Plecak z Roll20** (`loot` nazwany „Plecak …”, np. „Plecak turysty” z zawartością w opisie i wagą całego zestawu) jest
+ * przejmowany: dostaje `dollSlot: "backpack"` i idzie na Plecy — postać nie dostaje drugiego plecaka ani dodatkowej
+ * wagi. Jawna decyzja migracji z raportem, nie zgadywanie w czasie gry (klasyfikacja dalej działa tylko po flagach).
  *
  * `game.modules.get(MODULE_ID).api.migration.migratePlecak()` — podgląd; `{commit: true}` — zastosuj;
- * `{undo: true, commit: true}` — zdejmij to, co dodała migracja. Drugi przebieg: 0 zmian.
- * @returns {Promise<Array<{actor: string, zmiana: string, rzeczy: number, uwaga?: string}>>}
+ * `{undo: true, commit: true}` — cofnij (nowy plecak usunięty, przejęty wraca do zwykłego przedmiotu). Drugi przebieg:
+ * 0 zmian.
+ * @returns {Promise<Array<{actor: string, zmiana: string, rzeczy: number}>>}
  */
 export async function migratePlecak({ commit = false, actors = null, undo = false } = {}) {
   const targets = (actors ?? game.actors.contents).filter(a => a.type === "character" && isDollActor(a));
   const report = [];
+  const slotsKey = `flags.${MODULE_ID}.${SLOTS_FLAG}`;
   for (const actor of targets) {
     if (undo) {
       const ours = actor.items.filter(i => i.flags?.[MODULE_ID]?.[MIGRACJA_PLECAKA_FLAG]);
       if (!ours.length) continue;
-      report.push({ actor: actor.name, zmiana: `usunięty plecak z migracji (${ours.length})`, rzeczy: 0 });
-      if (commit) await actor.deleteEmbeddedDocuments("Item", ours.map(i => i.id), { neuroDoll: true });
+      const przejete = ours.filter(i => i.flags[MODULE_ID][MIGRACJA_PLECAKA_FLAG] === "przejety");
+      const nowe = ours.filter(i => !przejete.includes(i));
+      report.push({ actor: actor.name, zmiana: `cofnięte: ${[...nowe.map(i => `usunięty ${i.name}`), ...przejete.map(i => `${i.name} z Pleców do ekwipunku`)].join(", ")}`, rzeczy: 0 });
+      if (!commit) continue;
+      if (przejete.length) {
+        await actor.updateEmbeddedDocuments("Item", przejete.map(i => ({
+          _id: i.id, [slotsKey]: [], [`flags.${MODULE_ID}.dollSlot`]: _del, [`flags.${MODULE_ID}.${MIGRACJA_PLECAKA_FLAG}`]: _del
+        })), { neuroDoll: true });
+      }
+      if (nowe.length) await actor.deleteEmbeddedDocuments("Item", nowe.map(i => i.id), { neuroDoll: true });
       continue;
     }
     if (wornBackpack(actor)) continue;
-    const stare = actor.items.filter(i => /^\s*plecak/i.test(i.name ?? "") && familyOf(i) !== "backpack").map(i => i.name);
-    const uwaga = stare.length ? `ma też: ${stare.join(", ")} (bez flagi katalogu — decyzja MG)` : undefined;
+    const zRoll20 = actor.items.find(i => i.type === "loot" && /^\s*plecak/i.test(i.name ?? "") && familyOf(i) !== "backpack"
+      && Math.floor(Number(i.system?.quantity ?? 1)) === 1);
+    if (zRoll20 && !actor.items.some(i => familyOf(i) === "backpack")) {
+      report.push({ actor: actor.name, zmiana: `${zRoll20.name} (Roll20) → Plecy`, rzeczy: packContents(actor, { without: [zRoll20.id] }).length });
+      if (commit) {
+        await actor.updateEmbeddedDocuments("Item", [{
+          _id: zRoll20.id, [slotsKey]: [BACK_SLOT], [`flags.${MODULE_ID}.dollSlot`]: "backpack",
+          [`flags.${MODULE_ID}.${MIGRACJA_PLECAKA_FLAG}`]: "przejety"
+        }], { neuroDoll: true });
+      }
+      continue;
+    }
     const own = actor.items.find(i => familyOf(i) === "backpack");
     if (own) {
-      report.push({ actor: actor.name, zmiana: `${own.name} z ekwipunku → Plecy`, rzeczy: packContents(actor, { without: [own.id] }).length, uwaga });
+      report.push({ actor: actor.name, zmiana: `${own.name} z ekwipunku → Plecy`, rzeczy: packContents(actor, { without: [own.id] }).length });
       if (commit) {
         await actor.updateEmbeddedDocuments("Item", [{ _id: own.id, [`flags.${MODULE_ID}.${SLOTS_FLAG}`]: [BACK_SLOT] }], { neuroDoll: true });
       }
       continue;
     }
-    report.push({ actor: actor.name, zmiana: "nowy Plecak → Plecy", rzeczy: packContents(actor).length, uwaga });
+    report.push({ actor: actor.name, zmiana: "nowy Plecak → Plecy", rzeczy: packContents(actor).length });
     if (commit) {
       const data = przedmiotPlecakaItemData("plecak");
       foundry.utils.setProperty(data, `flags.${MODULE_ID}.${SLOTS_FLAG}`, [BACK_SLOT]);
