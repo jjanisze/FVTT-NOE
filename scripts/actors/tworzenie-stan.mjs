@@ -7,7 +7,8 @@
  */
 
 import { CECHY, LIMIT_CECHY } from "../config/tworzenie-data.mjs";
-import { nowyStan, normalizujStan, stanKrokow, przeliczKsiege, pozaKsiega, budzetSprzetu } from "../config/tworzenie-rules.mjs";
+import { nowyStan, normalizujStan, stanKrokow, przeliczKsiege, pozaKsiega, budzetSprzetu, stanChorobyFobii } from "../config/tworzenie-rules.mjs";
+import { kolorNeuroshimy } from "../config/settings.mjs";
 import { CLASSES } from "../config/classes-data.mjs";
 import { jestTowarzyszem } from "./towarzysze.mjs";
 
@@ -57,6 +58,8 @@ export function faktyPostaci(actor) {
     cechy: !stan?.klasaCech || stan.klasaCech === klasaTworzenia(actor),
     // Krok 5: sprzęt wydany dla innej klasy albo przy innym budżecie (gamble, poziom startowy) — krok do zmiany.
     sprzet: _sprzetAktualny(stan, klasaTworzenia(actor)),
+    // Krok 7: obowiązki z wieku i Koloru spełnione. Stan sprzed E5 (krok „na karcie”, bez wpisów) — bez faktu.
+    choroba: !(stan?.wyglad || stan?.choroba || stan?.fobia) || stanChorobyFobii(stan, { kolor: kolorNeuroshimy() }).gotowe,
     pochodzenie: (actor?.itemTypes?.background?.length ?? 0) > 0,
     // Krok 4: gamble — zawsze; Sztuczka — gdy jej przedmiot jest na karcie (zdjęta z karty cofa krok).
     sztuczka: wybor?.rodzaj === "gamble" || (wybor?.rodzaj === "sztuczka" && maSztuczke(wybor.id))

@@ -297,6 +297,36 @@
   border-radius: var(--noe-r-panel);
 }
 
+/* ---- Krok 6: Wygląd i wiek ---- */
+.neuro-tw-wyglad__pola { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--noe-sp-3); }
+.neuro-tw-wyglad__pola > label { display: flex; flex-direction: column; gap: var(--noe-sp-1); }
+.neuro-tw-wyglad__pola input[type="number"] { width: 10ch; }
+.neuro-tw-wyglad__opis { flex: 1 1 100%; }
+.neuro-tw-wyglad__opis textarea { width: 100%; resize: vertical; }
+.neuro-tw-wyglad__sylwetki {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--noe-sp-2);
+}
+.neuro-tw-wyglad__sylwetka {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--noe-sp-1) var(--noe-sp-2);
+  padding: var(--noe-sp-2) var(--noe-sp-3);
+  background: var(--noe-panel);
+  border: var(--noe-border) solid var(--noe-line);
+  border-radius: var(--noe-r-panel);
+  cursor: pointer;
+}
+.neuro-tw-wyglad__sylwetka .neuro-tw__opis { grid-column: 1 / -1; font-size: var(--noe-fs-12); }
+.neuro-tw-wyglad__sylwetka.is-wybrana { border-color: var(--noe-ok); }
+.neuro-tw-wyglad__wybor { display: flex; flex-wrap: wrap; gap: var(--noe-sp-4); margin: 0; padding: var(--noe-sp-2) var(--noe-sp-3); border: var(--noe-border) solid var(--noe-line); border-radius: var(--noe-r-panel); }
+
+/* ---- Krok 7: Choroba i fobia ---- */
+[data-neuro-tw-opcja] { cursor: pointer; }
+[data-neuro-tw-opcja] > input[type="radio"] { justify-self: center; }
+
 /* ---- W oknie awansu (zakres `.noe` menedżera) ---- */
 .noe.advancement.manager .neuro-wymaganie-brak .item-name { opacity: 0.6; }
 .noe.advancement.manager .neuro-wymaganie-brak .name-stacked .noe-badge { align-self: flex-start; font-size: var(--noe-fs-10); }

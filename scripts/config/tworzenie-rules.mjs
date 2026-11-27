@@ -581,6 +581,61 @@ export function rozstrzygnijChorobeFobie({ rodzaj, wybor = null, obowiazkowa = f
   };
 }
 
+/**
+ * Księga po rozstrzygnięciu choroby albo fobii: znika poprzedni wpis tego rodzaju (przyjęcie i odmowa), dochodzi nowy.
+ * Odmowa drugiego rodzaju zostaje (`opis` odmowy to rodzaj).
+ * @param {object[]} ksiega
+ * @param {"choroba"|"fobia"} rodzaj
+ * @param {object|null} wpis  z `rozstrzygnijChorobeFobie`; `null` — cofnięcie
+ */
+export function zamienRozstrzygniecie(ksiega, rodzaj, wpis = null) {
+  const bez = (ksiega ?? []).filter(w => w.zrodlo !== rodzaj && !(w.zrodlo === "odmowa" && w.opis === rodzaj));
+  if (!wpis) return zamienWpisy(bez, rodzaj, []);
+  return zamienWpisy(bez, wpis.zrodlo, [...bez.filter(w => w.zrodlo === wpis.zrodlo), wpis]);
+}
+
+/**
+ * Krok 7 na stanie: co jest obowiązkowe (wiek i Kolor z kroku 6 — `stan.wyglad`), co rozstrzygnięte, czy krok gotowy.
+ * Rozstrzygnięta = przyjęta albo odmówiona (odmowa tylko dobrowolnej, D3). Wylosowana, a nierozstrzygnięta — czeka.
+ * @param {object|null} stan
+ * @param {{kolor?: string}} [o]
+ * @returns {{choroba: object, fobia: object, jednaZDwoch: boolean, gotowe: boolean}}
+ */
+export function stanChorobyFobii(stan, { kolor = "brak" } = {}) {
+  const w = stan?.wyglad ?? null;
+  const ob = obowiazki({ wiek: w?.wiek ?? null, kolor, wybor: w?.wybor ?? null });
+  const jeden = rodzaj => {
+    const s = stan?.[rodzaj] ?? null;
+    const przyjeta = !!s?.wybor;
+    const odmowa = !przyjeta && !!s?.odmowa;
+    const rzuty = Array.isArray(s?.rzuty) && s.rzuty.length ? s.rzuty : null;
+    return {
+      rodzaj, ...ob[rodzaj], rzuty, przyjeta, odmowa,
+      rozstrzygnieta: przyjeta || (odmowa && !ob[rodzaj].obowiazkowa),
+      czeka: !!rzuty && !przyjeta && !odmowa
+    };
+  };
+  const choroba = jeden("choroba");
+  const fobia = jeden("fobia");
+  const ok = x => (!x.obowiazkowa || x.przyjeta) && !x.czeka;
+  return { choroba, fobia, jednaZDwoch: ob.jednaZDwoch, gotowe: !ob.jednaZDwoch && ok(choroba) && ok(fobia) };
+}
+
+/**
+ * Ocena kroku 6 (s. 56): wzrost, waga i wiek — dodatnie liczby całkowite; wiek 30–49 bez obowiązku z Koloru wymaga
+ * wyboru choroby albo fobii (D4).
+ * @returns {string[]} błędy
+ */
+export function ocenWyglad({ wzrost, waga, wiek, wybor = null, kolor = "brak" } = {}) {
+  const bledy = [];
+  const dodatnia = v => Number.isInteger(Number(v)) && Number(v) > 0 && String(v).trim() !== "";
+  if (!dodatnia(wzrost)) bledy.push("Wzrost: wylosuj albo wpisz (cm).");
+  if (!dodatnia(waga)) bledy.push("Waga: wylosuj albo wpisz (kg).");
+  if (!dodatnia(wiek)) bledy.push("Wiek: wylosuj (10 + 5k10) albo wpisz.");
+  else if (obowiazki({ wiek: Number(wiek), kolor, wybor }).jednaZDwoch) bledy.push("Wiek 30–49: wybierz chorobę albo fobię (s. 56).");
+  return bledy;
+}
+
 /* -------------------------------------------- */
 /*  Sprzęt, budżet, reszta (§3.4)                */
 /* -------------------------------------------- */
@@ -660,7 +715,7 @@ export const KROKI = Object.freeze([
 const _KLUCZE_KROKOW = KROKI.map(k => k.id);
 
 /** Kroki, którym fakt z karty może tylko cofnąć wpis (`stanKrokow`). */
-const KROKI_Z_FAKTEM = new Set(["cechy", "pochodzenie", "sztuczka", "sprzet"]);
+const KROKI_Z_FAKTEM = new Set(["cechy", "pochodzenie", "sztuczka", "sprzet", "choroba"]);
 
 /** Wersja kształtu flagi `tworzenie`. */
 export const WERSJA_STANU = 1;
@@ -683,6 +738,9 @@ export function nowyStan({ poziomDocelowy = 1, teraz = null } = {}) {
     ksiega: [],
     budzet: null,
     obowiazki: null,
+    wyglad: null,
+    choroba: null,
+    fobia: null,
     zakonczono: false,
     rozpoczeto: teraz
   };
@@ -704,7 +762,8 @@ export function normalizujStan(flaga) {
  * Kroki z ich stanem. Krok jest zrobiony, gdy jest w `zrobione`; Klasa — gdy postać ma klasę (fakt z karty wygrywa z
  * flagą w obie strony). Cechy, Pochodzenie i Sztuczka potrzebują i wpisu, i faktu (`fakty.cechy`: Cechy zapisane pod
  * obecną klasę — zmiana klasy otwiera krok od nowa; `fakty.pochodzenie`: tło; `fakty.sztuczka`: wybrana Sztuczka na
- * karcie albo gamble; `fakty.sprzet`: wydany sprzęt pasuje do klasy i budżetu): przedmiot zdjęty z karty cofa krok, ale
+ * karcie albo gamble; `fakty.sprzet`: wydany sprzęt pasuje do klasy i budżetu; `fakty.choroba`: obowiązki z wieku i
+ * Koloru spełnione — zmiana wieku albo Koloru cofa krok): przedmiot zdjęty z karty cofa krok, ale
  * sam przedmiot go nie robi — krok Pochodzenia ma jeszcze zachowanie i [Dalej]. Dostępny jest krok, którego
  * wszystkie poprzednie są zrobione (kolejność RAW, D9); bieżący — pierwszy niezrobiony. Zrobiony krok da się ponowić
  * aż do [Zatwierdź] (`zakonczono`).

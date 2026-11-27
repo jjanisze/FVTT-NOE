@@ -1,6 +1,6 @@
 # PLAN — Tworzenie postaci zgodne z NOE (RAW)
 
-> Status: **ZATWIERDZONY; E0–E4 wykonane, E4b (plecak-paczka) przed nami** (2026-11-27, §4 i §8). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
+> Status: **ZATWIERDZONY; E0–E5 wykonane, E4b (plecak-paczka) i E6–E7 przed nami** (2026-11-27, §4 i §8). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
 > §7) i wagi zawartości plecaków (D27–D29).
 > **Priorytet (MG 2026-11-26):** tworzenie postaci idzie **pierwsze**, przed K1–K5 z `PLAN_beta.md` §0, a termin
 > kandydata przesuwa się o tyle, ile trzeba. Powód: tworzenie to pierwsza rzecz, z którą styka się każdy gracz.
@@ -260,7 +260,7 @@ i zrzutem w hand-offie.
 - Plecak klasy, przedmioty z wyboru, (A) albo (B); sklep z budżetem; Nówka sztuka; reszta → amunicja (§3.4).
 - **E4b — plecak-paczka** (D22–D26, §7.2) i migracja postaci kampanii (≈ 2).
 
-### E5 — Wygląd, wiek, choroba, fobia (≈1)
+### E5 — Wygląd, wiek, choroba, fobia (≈1) — ✅ 2026-11-27 (§8)
 
 - Sylwetka, wzrost i waga (rzuty), imię, płeć i opis. Wiek wpisany albo 10+5k10, a z niego obowiązki (D4) i obowiązki
   z Koloru.
@@ -574,3 +574,30 @@ Ustalenia:
 
 Otwarte dla E4b+: plecak-paczka (slot Plecy, migracja kampanii za zgodą MG i po kopii zapasowej). Kroki 6–8 dalej
 „na karcie”. Zakup po kilka sztuk: Shift+klik = ×10 (amunicja po 1 gb byłaby inaczej klikaniem).
+
+**E4b odłożone za E5–E6** (agent, 2026-11-27): to wycinek lalki (nowy slot, paczka plecaka na Kafelku, podniesienie,
+wymiana i handlarz, stan „luzem”, migracja kampanii za zgodą MG) — osobna sesja wg pamięci „flaguj duże wycinki”. Krok
+Sprzęt działa bez niego: plecak z zestawu jest dziś zwykłym przedmiotem w ekwipunku.
+
+### E5 — 2026-11-27
+
+Kod: `actors/tworzenie-wyglad.mjs` (krok 6: imię, płeć, opis, sylwetka k6, wzrost i waga z wzorów, wiek 10 + 5k10 albo
+wpisany, obowiązki i wybór D4, [Losuj wszystko]; zapis do `system.details` i `stan.wyglad` jednym `update`),
+`actors/tworzenie-choroba.mjs` (krok 7: obowiązki, 2 × k8 zapisane w stanie, przyjęcie +1 z wpisem zdrowia i 3 dawkami
+leku przypiętymi `itemId`, Hemofilia — lek do wyboru (D21), odmowa −1 tylko dobrowolnej (D3), [Zmień]). Zasady (czyste):
+`stanChorobyFobii`, `zamienRozstrzygniecie`, `ocenWyglad`; fakt `choroba` w `faktyPostaci` i `KROKI_Z_FAKTEM` (zmiana
+wieku albo Koloru po kroku 7 cofa krok). Testy: Quench `tworzenie-zasady` 64, `tworzenie-okno` 29. Poligon `kreator`:
+sonda `wiek-choroba-fobia`, `od-zera` poprawiona. Zrzuty: `logs/tworzenie/E5/`.
+
+Sprawdzone w piaskownicy jako MG i jako Gracz 1 (osobny kontekst): [Losuj wszystko], zapis kroku 6, oba rzuty k8, dwa
+przyjęcia dobrowolne (wiek 21), [Dalej] — wpisy na zakładce Stan zdrowia, Cechy z księgi, bez błędów w konsoli gracza.
+
+Ustalenia:
+
+- **Odmowa ma `opis` = rodzaj**, więc księga trzyma dwie odmowy naraz (choroba i fobia), a przyjęcie jednego rodzaju
+  zdejmuje tylko jego odmowę (`zamienRozstrzygniecie`).
+- **Para k8 jest w stanie od rzutu**, a [Zmień] jej nie zdejmuje: zamknięcie okna ani cofnięcie nie daje nowego
+  losowania (D16: nie przeciw oszustwu, tylko przeciw pomyłce — MG może przerwać tworzenie).
+- **Lek z kroku to `daneWyniku("chemia:…")` z ilością 3** (jedna dawka na sztukę) i `itemId` we wpisie — panel Stan
+  zdrowia bierze dawkę z tego przedmiotu, jak z każdego leku.
+- `docs/Umieranie-i-zdrowie.md` (choroby i fobie przy tworzeniu) — w E7, razem z resztą dokumentacji.

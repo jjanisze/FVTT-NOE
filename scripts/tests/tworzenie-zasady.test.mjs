@@ -22,7 +22,7 @@ import {
   lekiChoroby, cechyDoNagrody, rozstrzygnijChorobeFobie, budzetSprzetu, nowkaSztuka, kalibryNaReszte,
   resztaNaAmunicje, najtanszyNaboj, KROKI, WERSJA_STANU, nowyStan, normalizujStan, stanKrokow, oznaczZrobiony, cofnijKrok,
   dozwoloneSposoby, kolejnoscPodKlase, domyslnyRozklad, zamienWartosc, pustyZakup, zmienZakup, zamienWpisy,
-  wpisyPochodzenia, premieKsiegi
+  wpisyPochodzenia, premieKsiegi, zamienRozstrzygniecie, stanChorobyFobii, ocenWyglad
 } from "../config/tworzenie-rules.mjs";
 import {
   CECHY, ZESTAWY_CECH, KOSZT_CECHY, BUDZET_ZAKUPU, LIMIT_CECHY, PODSUMOWANIE_KLAS, GOTOWE_CECHY, SYLWETKI,
@@ -718,6 +718,40 @@ export function registerTworzenieZasadyTests(quench) {
         expect(ocenSprzet({ ...ok, nowka: tani.ref, maNowke: true }).bledy).to.deep.equal([]);
         expect(ocenSprzet({ ...ok, nowka: drogi.ref, maNowke: true }).bledy[0]).to.contain("najwyżej 100");
         expect(ocenSprzet({ ...ok, opcja: "C" }).bledy[0]).to.contain("(A)");
+      });
+
+      it("choroba i fobia na stanie: obowiązki z wieku i Koloru, czekająca para, odmowa obowiązkowej się nie liczy", function () {
+        const st = (o, kolor = "brak") => stanChorobyFobii({ ...nowyStan(), ...o }, { kolor });
+        expect(st({ wyglad: { wiek: 20 } })).to.include({ gotowe: true, jednaZDwoch: false });
+        expect(st({ wyglad: { wiek: 20 } }, "rdza").choroba.obowiazkowa).to.equal(true);
+        expect(st({ wyglad: { wiek: 20 } }, "rdza").gotowe).to.equal(false);
+        expect(st({ wyglad: { wiek: 35 } }).gotowe, "30–49 bez wyboru").to.equal(false);
+        expect(st({ wyglad: { wiek: 35, wybor: "fobia" } }).fobia.obowiazkowa).to.equal(true);
+        expect(st({ wyglad: { wiek: 55 }, choroba: { wybor: "hemofilia" }, fobia: { wybor: "akrofobia" } }).gotowe).to.equal(true);
+        expect(st({ wyglad: { wiek: 20 }, fobia: { rzuty: [1, 2] } }).fobia.czeka).to.equal(true);
+        expect(st({ wyglad: { wiek: 20 }, fobia: { rzuty: [1, 2] } }).gotowe, "wylosowana czeka").to.equal(false);
+        expect(st({ wyglad: { wiek: 20 }, fobia: { rzuty: [1, 2], odmowa: true } }).gotowe).to.equal(true);
+        expect(st({ wyglad: { wiek: 55 }, choroba: { wybor: "hemofilia" }, fobia: { rzuty: [1, 2], odmowa: true } }).gotowe, "odmowa obowiązkowej").to.equal(false);
+      });
+
+      it("księga choroby i fobii: przyjęcie i odmowa jednego rodzaju wymieniają się, odmowa drugiego zostaje", function () {
+        const baza = wpisyBazy({ str: 10, dex: 10, con: 10, int: 15, wis: 10, cha: 10 });
+        let k = zamienRozstrzygniecie(baza, "fobia", { cecha: "str", delta: -1, zrodlo: "odmowa", opis: "fobia" });
+        k = zamienRozstrzygniecie(k, "choroba", { cecha: "con", delta: 1, zrodlo: "choroba", opis: "hemofilia" });
+        expect(przeliczKsiege(k).wartosci).to.include({ str: 9, con: 11 });
+        k = zamienRozstrzygniecie(k, "choroba", { cecha: "dex", delta: -1, zrodlo: "odmowa", opis: "choroba" });
+        expect(przeliczKsiege(k).wartosci).to.include({ str: 9, con: 10, dex: 9 });
+        k = zamienRozstrzygniecie(k, "fobia", null);
+        expect(przeliczKsiege(k).wartosci).to.include({ str: 10, dex: 9 });
+        expect(k.filter(w => w.zrodlo === "odmowa").map(w => w.opis)).to.deep.equal(["choroba"]);
+      });
+
+      it("wygląd: wzrost, waga i wiek dodatnie; 30–49 bez Koloru wymaga wyboru (D4)", function () {
+        expect(ocenWyglad({ wzrost: 180, waga: 80, wiek: 25 })).to.deep.equal([]);
+        expect(ocenWyglad({ wzrost: "", waga: 80, wiek: 25 })[0]).to.contain("Wzrost");
+        expect(ocenWyglad({ wzrost: 180, waga: 80, wiek: 35 })[0]).to.contain("30–49");
+        expect(ocenWyglad({ wzrost: 180, waga: 80, wiek: 35, wybor: "choroba" })).to.deep.equal([]);
+        expect(ocenWyglad({ wzrost: 180, waga: 80, wiek: 35, kolor: "rdza" }), "Rdza już daje chorobę").to.deep.equal([]);
       });
 
       it("fakt sprzętu: wydany dla innej klasy albo budżetu cofa krok, Wygląd czeka", function () {

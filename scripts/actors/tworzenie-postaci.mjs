@@ -10,10 +10,11 @@
  *     `AdvancementManager` klasy. Okno czeka na **zamknięcie** menedżera, nie na „complete” (§5: Sztuczka z Rozwojem
  *     Cechy w ItemChoice idzie dalej po „complete”). [Zmień klasę] cofa ją `forDeletedItem` (D9), tylko przed
  *     [Zatwierdź] i na 1. poziomie.
- *   - **Cechy**, **Pochodzenie** (E2), **Sztuczka albo gamble** (E3) i **Sprzęt** (E4): osobne pliki kroków —
- *     `tworzenie-cechy.mjs`, `tworzenie-pochodzenie.mjs`, `tworzenie-sztuczka.mjs`, `tworzenie-sprzet.mjs` (sklep i zasady:
- *     `config/sklep-startowy.mjs`); stan, księga i limit 18 — `tworzenie-stan.mjs`; wymagania na postaci (także w
- *     awansie i przy drugiej klasie) — `wymagania-postaci.mjs`. Kroki 6–8 przychodzą w E5–E6; do tego czasu okno mówi,
+ *   - **Cechy**, **Pochodzenie** (E2), **Sztuczka albo gamble** (E3), **Sprzęt** (E4), **Wygląd i wiek** i **Choroba i
+ *     fobia** (E5): osobne pliki kroków — `tworzenie-cechy.mjs`, `tworzenie-pochodzenie.mjs`, `tworzenie-sztuczka.mjs`,
+ *     `tworzenie-sprzet.mjs` (sklep i zasady: `config/sklep-startowy.mjs`), `tworzenie-wyglad.mjs`,
+ *     `tworzenie-choroba.mjs`; stan, księga i limit 18 — `tworzenie-stan.mjs`; wymagania na postaci (także w awansie i
+ *     przy drugiej klasie) — `wymagania-postaci.mjs`. Krok 8 (Podsumowanie) przychodzi w E6; do tego czasu okno mówi,
  *     co zrobić na karcie, i pozwala oznaczyć krok jako zrobiony.
  *   - **Wejścia** (D8): baner czystej karty [Stwórz postać] (`baner-startowy.mjs`), pigułki kroków w nagłówku karty
  *     postaci w trakcie tworzenia, narzędzie MG „Nowa postać” w katalogu aktorów (imię, gracz, poziom startowy) —
@@ -35,6 +36,8 @@ import { htmlCechy, podepnijCechy, AKCJE_CECH } from "./tworzenie-cechy.mjs";
 import { htmlPochodzenie, podepnijPochodzenie, AKCJE_POCHODZENIA, registerTworzeniePochodzenie } from "./tworzenie-pochodzenie.mjs";
 import { htmlSztuczka, podepnijSztuczke, AKCJE_SZTUCZKI } from "./tworzenie-sztuczka.mjs";
 import { htmlSprzet, podepnijSprzet, zapiszSzkicSprzetu, AKCJE_SPRZETU } from "./tworzenie-sprzet.mjs";
+import { htmlWyglad, podepnijWyglad, AKCJE_WYGLADU } from "./tworzenie-wyglad.mjs";
+import { htmlChoroba, podepnijChorobe, AKCJE_CHOROBY } from "./tworzenie-choroba.mjs";
 import { registerWymaganiaPostaci } from "./wymagania-postaci.mjs";
 
 export { FLAG_TWORZENIE, tworzenieDotyczy, stanTworzenia, faktyPostaci, krokiPostaci, rozpocznijTworzenie };
@@ -91,8 +94,6 @@ const _okna = new Map();
 
 /** Wskazówki do kroków, których okno jeszcze nie prowadzi (E4–E6) — co zrobić na karcie. */
 const NA_KARCIE = Object.freeze({
-  wyglad: "Wpisz wzrost, wagę i wiek w zakładce Biografia (s. 56). Wiek 30–50: choroba albo fobia; 50+: obie.",
-  choroba: "Chorobę i fobię dodaje panel Zdrowia na karcie (s. 109–112): dwa rzuty k8, przyjęcie +1 do Cechy, odmowa −1.",
   podsumowanie: "Sprawdź kartę: Fuks na start (s. 51), PW, biegłości. Potem zatwierdź tworzenie."
 });
 
@@ -113,7 +114,9 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
       ...AKCJE_CECH,
       ...AKCJE_POCHODZENIA,
       ...AKCJE_SZTUCZKI,
-      ...AKCJE_SPRZETU
+      ...AKCJE_SPRZETU,
+      ...AKCJE_WYGLADU,
+      ...AKCJE_CHOROBY
     }
   };
 
@@ -136,6 +139,9 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
     this.szkicSprzetuZmieniony = false;
     this.grupaSklepu = "bron";
     this.szukajSklep = "";
+    /** Kroki 6–7 (`tworzenie-wyglad.mjs`, `tworzenie-choroba.mjs`): szkice pól i wyborów. */
+    this.szkicWygladu = null;
+    this.szkicChoroby = null;
     /** Menedżer awansu w toku — okno czeka na jego zamknięcie. */
     this.menedzer = null;
   }
@@ -173,6 +179,8 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
     podepnijPochodzenie(this, this.element);
     podepnijSztuczke(this, this.element);
     podepnijSprzet(this, this.element);
+    podepnijWyglad(this, this.element);
+    podepnijChorobe(this, this.element);
   }
 
   _htmlKroki(kroki, aktywny) {
@@ -198,7 +206,9 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
         : k.id === "pochodzenie" ? await htmlPochodzenie(this, k)
           : k.id === "sztuczka" ? await htmlSztuczka(this, k)
             : k.id === "sprzet" ? htmlSprzet(this, k)
-              : this._htmlNaKarcie(k);
+              : k.id === "wyglad" ? htmlWyglad(this, k)
+                : k.id === "choroba" ? htmlChoroba(this, k)
+                  : this._htmlNaKarcie(k);
     const mg = game.user.isGM ? this._htmlMg(stan) : "";
     return `${naglowek}<div class="neuro-tw__cialo">${tresc}</div>${mg}`;
   }

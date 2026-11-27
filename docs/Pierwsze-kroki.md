@@ -77,6 +77,12 @@ domyślnych kompendiów SRD dnd5e (te reprezentują fantasy, nie post-apo).
    (Asgard) ma osobne miejsce na jeden przedmiot do 100 gb. Resztę budżetu zamieniasz na amunicję wybranego kalibru —
    co zostanie z dzielenia, przepada. **Weź sprzęt** daje wszystko na kartę (broń bez naboi w magazynku, amunicja w
    Zasobach); **Zmień sprzęt** zabiera dokładnie to i pozwala wybrać od nowa. Szybko: **zestaw (B)**.
+   **Wygląd i wiek** (krok 6): imię, płeć i opis, sylwetka (k6), wzrost i waga z jej wzorów, wiek wpisany albo
+   10 + 5k10 (**Losuj wszystko** rzuca to naraz). Wiek 30–49 to choroba albo fobia — wybierasz, co; 50+ — obie.
+   **Choroba i fobia** (krok 7): obowiązkowe z wieku i Koloru (Rdza — choroba, Rtęć — fobia), pozostałe można
+   wylosować dobrowolnie. Dwa rzuty k8, przyjęcie jednej daje +1 do wybranej Cechy (najwyżej 18) i wpis na zakładce
+   Stan zdrowia, a choroba — 3 dawki leku przypięte do wpisu (Hemofilia: lek do wyboru). Odmowa obu: −1 do Cechy,
+   tylko gdy nie były obowiązkowe. Wylosowana para zostaje zapisana; **Zmień** cofa przyjęcie albo odmowę.
 7. Później amunicję, magazynki, materiały wybuchowe, leki, prowiant i surowce dodajesz w zakładce
    **Zasoby** — każdy panel ma na dole przycisk **DODAJ …** (cennik z podręcznika, ilość, cena
    i waga na żywo; ta sama pozycja trafia do istniejącego stosu).

@@ -27,6 +27,9 @@ import * as TP from "../actors/tworzenie-pochodzenie.mjs";
 import * as TS from "../actors/tworzenie-sztuczka.mjs";
 import * as WP from "../actors/wymagania-postaci.mjs";
 import * as TE from "../actors/tworzenie-sprzet.mjs";
+import * as TW from "../actors/tworzenie-wyglad.mjs";
+import * as TH from "../actors/tworzenie-choroba.mjs";
+import { getChoroby, getFobie } from "../actors/health-panel.mjs";
 import { SZTUCZKI } from "../config/sztuczki-data.mjs";
 import { CLASSES } from "../config/classes-data.mjs";
 import { AMMO_CALIBERS } from "../config/ammo-data.mjs";
@@ -79,7 +82,7 @@ export function registerTworzenieOknoTests(quench) {
       it("zablokowany krok da się obejrzeć: powód w nagłówku, bez [Zrobione]", async function () {
         this.timeout(15000);
         const pc = await scratchActor({ name: `${SCRATCH_PREFIX} tworzenie podgląd` });
-        await otworzTworzenie(pc, { krok: "wyglad" });
+        await otworzTworzenie(pc, { krok: "podsumowanie" });
         const app = okno(pc);
         otwarte.push(app);
         await waitFor(() => app?.rendered, { label: "okno narysowane" });
@@ -152,18 +155,18 @@ export function registerTworzenieOknoTests(quench) {
           { name: `${SCRATCH_PREFIX} klasa`, type: "class", system: { identifier: "spec", levels: 1 } },
           { name: `${SCRATCH_PREFIX} tło`, type: "background" }
         ]);
-        await pc.setFlag(MODULE_ID, FLAG_TWORZENIE, { zrobione: ["cechy", "pochodzenie", "sztuczka", "sprzet"], krok: "wyglad", sztuczkaWybor: { rodzaj: "gamble" } });
-        await otworzTworzenie(pc, { krok: "wyglad" });
+        await pc.setFlag(MODULE_ID, FLAG_TWORZENIE, { zrobione: ["cechy", "pochodzenie", "sztuczka", "sprzet", "wyglad", "choroba"], krok: "podsumowanie", sztuczkaWybor: { rodzaj: "gamble" } });
+        await otworzTworzenie(pc, { krok: "podsumowanie" });
         const app = okno(pc);
         otwarte.push(app);
         await waitFor(() => app?.rendered, { label: "okno narysowane" });
-        app.element.querySelector("[data-action=zrobioneNaKarcie][data-krok=wyglad]").click();
-        await waitFor(() => stanTworzenia(pc)?.zrobione.includes("wyglad"), { label: "krok Wygląd zrobiony" });
-        expect(stanTworzenia(pc).krok).to.equal("choroba");
-        app.widok = "wyglad";
+        app.element.querySelector("[data-action=zrobioneNaKarcie][data-krok=podsumowanie]").click();
+        await waitFor(() => stanTworzenia(pc)?.zrobione.includes("podsumowanie"), { label: "krok Podsumowanie zrobiony" });
+        expect(stanTworzenia(pc).krok).to.equal("podsumowanie");
+        app.widok = "podsumowanie";
         await app.render();
-        app.element.querySelector("[data-action=ponow][data-krok=wyglad]").click();
-        await waitFor(() => !stanTworzenia(pc)?.zrobione.includes("wyglad"), { label: "krok Wygląd cofnięty" });
+        app.element.querySelector("[data-action=ponow][data-krok=podsumowanie]").click();
+        await waitFor(() => !stanTworzenia(pc)?.zrobione.includes("podsumowanie"), { label: "krok Podsumowanie cofnięty" });
       });
     });
 
@@ -592,6 +595,86 @@ export function registerTworzenieOknoTests(quench) {
         await app.render();
         await waitFor(() => app.element.querySelector("[data-neuro-tw-sprzet-wydany]")?.textContent.includes("Budżet zmienił się"), { label: "powód w kroku" });
         expect(app.element.querySelector("[data-action=zmienSprzet]")).to.exist;
+      });
+    });
+
+    describe("Krok Wygląd i wiek, krok Choroba i fobia (E5)", function () {
+      /** Postać po krokach 1–5 (gotowe Cechy Speca, tło, gamble, sprzęt na karcie), okno na `krok`. */
+      async function poSprzecie(nazwa, krok, flaga = {}) {
+        const pc = await scratchActor({ name: `${SCRATCH_PREFIX} ${nazwa}` });
+        await pc.createEmbeddedDocuments("Item", [
+          { name: `${SCRATCH_PREFIX} klasa`, type: "class", system: { identifier: "spec", levels: 1 } },
+          { name: `${SCRATCH_PREFIX} tło`, type: "background" }
+        ]);
+        await TC.zapiszCechy(pc, { baza: GOTOWE_CECHY.spec, metoda: "gotowe" });
+        await pc.setFlag(MODULE_ID, FLAG_TWORZENIE, { zrobione: ["cechy", "pochodzenie", "sztuczka", "sprzet"], krok, sztuczkaWybor: { rodzaj: "gamble" }, ...flaga });
+        await otworzTworzenie(pc, { krok });
+        const app = okno(pc);
+        otwarte.push(app);
+        await waitFor(() => app?.rendered, { label: "okno narysowane" });
+        return { pc, app };
+      }
+
+      it("Wygląd: zapis na kartę (imię, wzrost, waga, wiek) i do stanu; wiek 30–49 wymaga wyboru D4", async function () {
+        this.timeout(20000);
+        if (kolorNeuroshimy() !== "brak") this.skip(); // obowiązki z Koloru zmieniają oczekiwania
+        const { pc, app } = await poSprzecie("wyglad", "wyglad");
+        await waitFor(() => app.element.querySelector("[data-neuro-tw-wyglad=wiek]"), { label: "krok Wygląd" });
+        Object.assign(TW.szkicWygladu(app), { imie: `${SCRATCH_PREFIX} Rocky`, sylwetka: "atletyczna", wzrost: 182, waga: 84, wiek: 35 });
+        await app.render();
+        expect(app.element.querySelector("[data-action=zapiszWyglad]").disabled, "30–49 bez wyboru").to.equal(true);
+        expect(app.element.querySelectorAll("input[data-neuro-tw-wyglad=wybor]")).to.have.length(2);
+        const r0 = await TW.zapiszWyglad(pc, TW.szkicWygladu(app));
+        expect(r0.ok).to.equal(false);
+        TW.szkicWygladu(app).wybor = "fobia";
+        const r = await TW.zapiszWyglad(pc, TW.szkicWygladu(app));
+        expect(r.ok, r.bledy.join("; ")).to.equal(true);
+        expect(pc.name).to.equal(`${SCRATCH_PREFIX} Rocky`);
+        expect(pc.system.details).to.include({ height: "182 cm", weight: "84 kg", age: "35" });
+        expect(stanTworzenia(pc).wyglad).to.include({ wiek: 35, wybor: "fobia", sylwetka: "atletyczna" });
+        expect(krokiPostaci(pc)[5].zrobiony).to.equal(true);
+        expect(krokiPostaci(pc)[6].biezacy).to.equal(true);
+      });
+
+      it("Choroba: przyjęcie (+1, wpis zdrowia, 3 dawki drugiego leku Hemofilii — D21); fobia dobrowolna — odmowa −1; [Zmień] cofa", async function () {
+        this.timeout(30000);
+        if (kolorNeuroshimy() !== "brak") this.skip();
+        const { pc, app } = await poSprzecie("choroba", "choroba", {
+          zrobione: ["cechy", "pochodzenie", "sztuczka", "sprzet", "wyglad"],
+          wyglad: { sylwetka: "krepa", wzrost: 160, waga: 75, wiek: 35, plec: "", wybor: "choroba" },
+          choroba: { rzuty: [1, 6] }, fobia: { rzuty: [1, 2] }
+        });
+        await waitFor(() => app.element.querySelector("[data-neuro-tw-rodzaj=choroba] [data-neuro-tw-obowiazkowa]"), { label: "choroba obowiązkowa (wiek, D4)" });
+        expect(app.element.querySelector("[data-neuro-tw-rodzaj=choroba] [data-action=odmowChoroby]"), "obowiązkowa — bez odmowy (D3)").to.not.exist;
+        expect(app.element.querySelector("[data-neuro-tw-rodzaj=fobia] [data-action=odmowChoroby]"), "fobia dobrowolna — z odmową").to.exist;
+        const kon = pc.system._source.abilities.con.value;
+        const sil = pc.system._source.abilities.str.value;
+        expect((await TH.odmowChoroby(pc, "choroba", { cecha: "str" })).ok, "odmowa obowiązkowej").to.equal(false);
+        const r = await TH.przyjmijChorobe(pc, "choroba", { nr: 0, cecha: "con", lek: 1 });
+        expect(r.ok, r.blad).to.equal(true);
+        const wpis = getChoroby(pc).find(e => e.key === "hemofilia");
+        expect(wpis, "wpis Stan zdrowia").to.exist;
+        const lek = pc.items.get(wpis.itemId);
+        expect(lek?.name).to.contain("Preparaty krwiopochodne");
+        expect(lek.system.quantity).to.equal(3);
+        expect(pc.system._source.abilities.con.value).to.equal(kon + 1);
+        expect(stanTworzenia(pc).ksiega.some(w => w.zrodlo === "choroba" && w.cecha === "con")).to.equal(true);
+        expect((await TH.odmowChoroby(pc, "fobia", { cecha: "str" })).ok).to.equal(true);
+        expect(pc.system._source.abilities.str.value).to.equal(sil - 1);
+        expect(getFobie(pc)).to.have.length(0);
+        await app.render();
+        await waitFor(() => app.element.querySelector("[data-action=dalejChoroba]")?.disabled === false, { label: "[Dalej] gotowe" });
+        app.element.querySelector("[data-action=dalejChoroba]").click();
+        await waitFor(() => krokiPostaci(pc)[6].zrobiony, { label: "krok 7 zrobiony" });
+        // Wiek 55 po fakcie: fobia obowiązkowa, odmowa się nie liczy — krok wraca.
+        const stan = stanTworzenia(pc);
+        await pc.setFlag(MODULE_ID, FLAG_TWORZENIE, { ...stan, wyglad: { ...stan.wyglad, wiek: 55, wybor: null } });
+        expect(krokiPostaci(pc)[6].zrobiony, "wiek 55 — fobia obowiązkowa").to.equal(false);
+        expect(await TH.zmienChorobe(pc, "choroba")).to.equal(true);
+        expect(getChoroby(pc).some(e => e.key === "hemofilia"), "wpis zdjęty").to.equal(false);
+        expect(pc.items.has(wpis.itemId), "lek zdjęty").to.equal(false);
+        expect(pc.system._source.abilities.con.value).to.equal(kon);
+        expect(stanTworzenia(pc).choroba.rzuty, "para k8 zostaje").to.deep.equal([1, 6]);
       });
     });
 

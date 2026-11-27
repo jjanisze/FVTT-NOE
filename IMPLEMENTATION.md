@@ -60,7 +60,7 @@ M# = kamień milowy w `PLAN_beta.md`.
 | | Sen (doba bez snu) | ✅ | `actors/zagrozenia.mjs` — narzędzie MG „Zagrożenia” w kontrolkach żetonów: RO na Kondycję ST 20 dla zaznaczonych, porażka — Bezsenność (M1 E7, e2e `zagrozenia`) |
 | | Doba postoju: sen, koszt utrzymania, Praca, Trening/Nauka, Budowa bazy, Rozrywka, Plotki, Hazard, Za garść gambli, szukanie towarzysza; rachunek; przeskok narracyjny | ✅ | `postoj/doba.mjs`, `doba-okno.mjs`, `zajecia.mjs`, `przeskok.mjs`, `config/postoj-rules.mjs`; gracz proponuje szkic, MG zatwierdza drużynę; WKK: sen, jakość wody, Bogate życie (M5) |
 | Tworzenie postaci | Poziomy, PD, PW/KW, wieloklasowość, karta | ✅ | `actors/pd-panel.mjs`, `pw.mjs`, `class-rules.mjs`, `sheet-shell.mjs` |
-| | Tworzenie postaci zgodne z NOE (s. 48–59): okno kroków, limit 18, Pochodzenie, Sztuczka albo gamble, sprzęt początkowy, wygląd i wiek, choroba i fobia | 🟡 | [PLAN_tworzenie_postaci.md](PLAN_tworzenie_postaci.md) (K11). E0–E4 gotowe: zasady `config/tworzenie-rules.mjs`, wymagania Sztuczek `config/wymagania.mjs` (na postaci, w awansie i przy drugiej klasie: `actors/wymagania-postaci.mjs`), zestawy `config/zestawy-data.mjs`, tabele tworzenia; okno `actors/tworzenie-postaci.mjs` z krokami Klasa, Cechy (`tworzenie-cechy.mjs`, limit 18), Pochodzenie (`tworzenie-pochodzenie.mjs`) Sztuczka albo gamble (`tworzenie-sztuczka.mjs`) i Sprzęt (`tworzenie-sprzet.mjs`, sklep `config/sklep-startowy.mjs`), pigułkami i narzędziem MG „Nowa postać” — kroki 6–8 jeszcze „na karcie”, plecak-paczka (E4b) przed nami |
+| | Tworzenie postaci zgodne z NOE (s. 48–59): okno kroków, limit 18, Pochodzenie, Sztuczka albo gamble, sprzęt początkowy, wygląd i wiek, choroba i fobia | 🟡 | [PLAN_tworzenie_postaci.md](PLAN_tworzenie_postaci.md) (K11). E0–E5 gotowe: zasady `config/tworzenie-rules.mjs`, wymagania Sztuczek `config/wymagania.mjs` (na postaci, w awansie i przy drugiej klasie: `actors/wymagania-postaci.mjs`), zestawy `config/zestawy-data.mjs`, tabele tworzenia; okno `actors/tworzenie-postaci.mjs` z krokami Klasa, Cechy (`tworzenie-cechy.mjs`, limit 18), Pochodzenie (`tworzenie-pochodzenie.mjs`) Sztuczka albo gamble (`tworzenie-sztuczka.mjs`), Sprzęt (`tworzenie-sprzet.mjs`, sklep `config/sklep-startowy.mjs`), Wygląd i wiek (`tworzenie-wyglad.mjs`) i Choroba i fobia (`tworzenie-choroba.mjs`), pigułkami i narzędziem MG „Nowa postać” — Podsumowanie (E6) jeszcze „na karcie”, plecak-paczka (E4b) przed nami |
 | | Udźwig (dwa progi), przedmioty podręczne (3 sloty) | ✅ | `config/encumbrance-config.mjs`, `actors/udzwig-*.mjs`, `handy-items.mjs`, `handy-belt.mjs` |
 | | **Lalka** (dla graczy: Oporządzenie): dwie ręce, 4 + 3 egzemplarze broni pod ręką, pas, noszone (pancerz, hełm, ochraniacze, Głowa/Twarz/Ramię/Strój); dobywanie, chwyt, koszty ruchów | ✅ | `actors/doll*.mjs`, `combat/grip.mjs`, `PLAN_paper_doll.md`. Migracja D9 zastosowana, przekaźnik sprawdzony z klientem gracza, paczki przebudowane, grafika zaakceptowana. Zostały ikony „śmieci sprzedawcy" (partia 42) |
 | Pochodzenie | 12 Pochodzeń + 36 zdolności (dane) | ✅ | paczki `pochodzenia`, `zdolnosci-pochodzenia` |
@@ -1233,6 +1233,17 @@ Mechanika mieszka osobno od tekstu (`diseases-data.mjs` cytuje podręcznik i nie
 ---
 
 ## Changelog
+
+### K11 — Tworzenie postaci E5: Wygląd i wiek, Choroba i fobia (2026-11-27)
+
+`PLAN_tworzenie_postaci.md` E5 (§8).
+- **Krok 6** (`actors/tworzenie-wyglad.mjs`): imię, płeć, opis, sylwetka k6, wzrost i waga z jej wzorów, wiek wpisany
+  albo 10 + 5k10, [Losuj wszystko]; obowiązki z wieku i Koloru, przy 30–49 wybór choroba albo fobia (D4). Zapis do
+  Biografii karty.
+- **Krok 7** (`actors/tworzenie-choroba.mjs`): obowiązkowe i dobrowolne, 2 × k8 na czacie zapisane w stanie, przyjęcie
+  +1 do Cechy (≤ 18) z wpisem na zakładce Stan zdrowia i 3 dawkami leku przypiętymi do wpisu (Hemofilia — lek do
+  wyboru), odmowa obu −1 tylko dobrowolnej, [Zmień]. Zmiana wieku albo Koloru po kroku cofa go.
+- Testy: Quench `tworzenie-zasady` 64/64, `tworzenie-okno` 29/29. Poligon `kreator`: sonda `wiek-choroba-fobia`.
 
 ### K11 — Tworzenie postaci E4: Sprzęt początkowy (2026-11-27)
 
