@@ -31,9 +31,13 @@ export function wTrakcieTworzenia(actor) {
 
 /** Fakty z karty, które wygrywają z flagą (`stanKrokow`). */
 export function faktyPostaci(actor) {
+  const wybor = stanTworzenia(actor)?.sztuczkaWybor;
+  const maSztuczke = id => (actor?.itemTypes?.feat ?? []).some(f => f.flags?.[MODULE_ID]?.sztuczka === id);
   return {
     klasa: (actor?.itemTypes?.class?.length ?? 0) > 0,
-    pochodzenie: (actor?.itemTypes?.background?.length ?? 0) > 0
+    pochodzenie: (actor?.itemTypes?.background?.length ?? 0) > 0,
+    // Krok 4: gamble — zawsze; Sztuczka — gdy jej przedmiot jest na karcie (zdjęta z karty cofa krok).
+    sztuczka: wybor?.rodzaj === "gamble" || (wybor?.rodzaj === "sztuczka" && maSztuczke(wybor.id))
   };
 }
 

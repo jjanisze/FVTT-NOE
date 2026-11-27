@@ -340,6 +340,15 @@ export function registerTworzenieZasadyTests(quench) {
         expect(stanKrokow({ ...s, zrobione: ["cechy"] }, { klasa: true, pochodzenie: true })[2].zrobiony, "tylko tło").to.equal(false);
         expect(stanKrokow(s, { klasa: true })[2].zrobiony, "bez faktu — wpis").to.equal(true);
       });
+
+      it("Sztuczka: wpis i fakt (Sztuczka na karcie albo gamble); zdjęta Sztuczka cofa krok", function () {
+        const s = { ...nowyStan(), zrobione: ["cechy", "pochodzenie", "sztuczka"] };
+        const f = { klasa: true, pochodzenie: true };
+        expect(stanKrokow(s, { ...f, sztuczka: true })[3].zrobiony).to.equal(true);
+        expect(stanKrokow(s, { ...f, sztuczka: true })[4].biezacy, "Sprzęt bieżący").to.equal(true);
+        expect(stanKrokow(s, { ...f, sztuczka: false })[3].zrobiony).to.equal(false);
+        expect(stanKrokow({ ...s, zrobione: ["cechy", "pochodzenie"] }, { ...f, sztuczka: true })[3].zrobiony).to.equal(false);
+      });
     });
 
     describe("Limit 18/20 i księga (warstwa 4, D1, D16)", function () {

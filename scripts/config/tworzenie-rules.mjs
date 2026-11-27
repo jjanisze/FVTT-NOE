@@ -659,6 +659,9 @@ export const KROKI = Object.freeze([
 
 const _KLUCZE_KROKOW = KROKI.map(k => k.id);
 
+/** Kroki, którym fakt z karty może tylko cofnąć wpis (`stanKrokow`). */
+const KROKI_Z_FAKTEM = new Set(["pochodzenie", "sztuczka"]);
+
 /** Wersja kształtu flagi `tworzenie`. */
 export const WERSJA_STANU = 1;
 
@@ -696,8 +699,9 @@ export function normalizujStan(flaga) {
 
 /**
  * Kroki z ich stanem. Krok jest zrobiony, gdy jest w `zrobione`; Klasa — gdy postać ma klasę (fakt z karty wygrywa z
- * flagą w obie strony). Pochodzenie potrzebuje i wpisu, i tła na karcie (`fakty.pochodzenie`): tło zdjęte z karty
- * cofa krok, ale samo przeciągnięte tło go nie robi — krok ma jeszcze zachowanie i [Dalej]. Dostępny jest krok, którego
+ * flagą w obie strony). Pochodzenie i Sztuczka potrzebują i wpisu, i faktu z karty (`fakty.pochodzenie`: tło;
+ * `fakty.sztuczka`: wybrana Sztuczka na karcie albo gamble): przedmiot zdjęty z karty cofa krok, ale sam przedmiot go
+ * nie robi — krok Pochodzenia ma jeszcze zachowanie i [Dalej]. Dostępny jest krok, którego
  * wszystkie poprzednie są zrobione (kolejność RAW, D9); bieżący — pierwszy niezrobiony. Zrobiony krok da się ponowić
  * aż do [Zatwierdź] (`zakonczono`).
  * @param {object|null} stan  wynik `normalizujStan`
@@ -708,7 +712,7 @@ export function stanKrokow(stan, fakty = {}) {
   const s = stan ?? nowyStan();
   const zrobiony = id => {
     if (id === "klasa") return !!fakty.klasa;
-    if (id === "pochodzenie" && "pochodzenie" in fakty) return !!fakty.pochodzenie && s.zrobione.includes(id);
+    if (KROKI_Z_FAKTEM.has(id) && id in fakty) return !!fakty[id] && s.zrobione.includes(id);
     return s.zrobione.includes(id);
   };
   const pierwszyNiezrobiony = KROKI.find(k => !zrobiony(k.id))?.id ?? "podsumowanie";

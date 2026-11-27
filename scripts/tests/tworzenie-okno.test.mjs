@@ -8,11 +8,14 @@
  * E2: krok Cechy (limit 18 w danych, zestaw pod klasę z zamianą, zakup, wymaganie klasy blokuje zapis, ponowienie po
  * Pochodzeniu przelicza z księgi) i krok Pochodzenie (12 kart, tło z karty czeka na [Dalej], zachowanie do Cech
  * charakteru, menedżer tła z ostrzeżeniem o przepadającym +1 i [Losuj k6], cofnięcie zdejmuje premię i wpisy księgi).
+ * E3: krok Sztuczka albo gamble (lista z wymaganiami i filtrem, 50 gambli, Sztuczka bez awansu, D7 — MG mimo braków,
+ * Ćwiczenie czyni mistrza przez okno awansu z limitem 18) i E3b (noszone z Oporządzenia, wyszarzanie w kroku wyboru
+ * Sztuczki w awansie — gracz/MG, wymaganie drugiej klasy).
  *
  * Sprząta: postacie testowe (`scratchCleanup`), okna i menedżery.
  */
 
-import { MODULE_ID, SCRATCH_PREFIX, scratchActor, scratchCleanup, waitFor } from "./helpers.mjs";
+import { MODULE_ID, SCRATCH_PREFIX, scratchActor, scratchCleanup, waitFor, stub } from "./helpers.mjs";
 import {
   otworzTworzenie, stanTworzenia, krokiPostaci, pigulkiPotrzebne, FLAG_TWORZENIE, __testing as T
 } from "../actors/tworzenie-postaci.mjs";
@@ -21,6 +24,9 @@ import { CECHY, GOTOWE_CECHY } from "../config/tworzenie-data.mjs";
 import { POCHODZENIA, ZACHOWANIA, abilitiesOf } from "../config/pochodzenia-data.mjs";
 import * as TC from "../actors/tworzenie-cechy.mjs";
 import * as TP from "../actors/tworzenie-pochodzenie.mjs";
+import * as TS from "../actors/tworzenie-sztuczka.mjs";
+import * as WP from "../actors/wymagania-postaci.mjs";
+import { SZTUCZKI } from "../config/sztuczki-data.mjs";
 
 const okno = actor => foundry.applications.instances.get(`neuro-tworzenie-${actor.id}`);
 
@@ -138,18 +144,18 @@ export function registerTworzenieOknoTests(quench) {
           { name: `${SCRATCH_PREFIX} klasa`, type: "class", system: { identifier: "spec", levels: 1 } },
           { name: `${SCRATCH_PREFIX} tło`, type: "background" }
         ]);
-        await pc.setFlag(MODULE_ID, FLAG_TWORZENIE, { zrobione: ["cechy", "pochodzenie"], krok: "sztuczka" });
-        await otworzTworzenie(pc, { krok: "sztuczka" });
+        await pc.setFlag(MODULE_ID, FLAG_TWORZENIE, { zrobione: ["cechy", "pochodzenie", "sztuczka"], krok: "sprzet", sztuczkaWybor: { rodzaj: "gamble" } });
+        await otworzTworzenie(pc, { krok: "sprzet" });
         const app = okno(pc);
         otwarte.push(app);
         await waitFor(() => app?.rendered, { label: "okno narysowane" });
-        app.element.querySelector("[data-action=zrobioneNaKarcie][data-krok=sztuczka]").click();
-        await waitFor(() => stanTworzenia(pc)?.zrobione.includes("sztuczka"), { label: "krok Sztuczka zrobiony" });
-        expect(stanTworzenia(pc).krok).to.equal("sprzet");
-        app.widok = "sztuczka";
+        app.element.querySelector("[data-action=zrobioneNaKarcie][data-krok=sprzet]").click();
+        await waitFor(() => stanTworzenia(pc)?.zrobione.includes("sprzet"), { label: "krok Sprzęt zrobiony" });
+        expect(stanTworzenia(pc).krok).to.equal("wyglad");
+        app.widok = "sprzet";
         await app.render();
-        app.element.querySelector("[data-action=ponow][data-krok=sztuczka]").click();
-        await waitFor(() => !stanTworzenia(pc)?.zrobione.includes("sztuczka"), { label: "krok Sztuczka cofnięty" });
+        app.element.querySelector("[data-action=ponow][data-krok=sprzet]").click();
+        await waitFor(() => !stanTworzenia(pc)?.zrobione.includes("sprzet"), { label: "krok Sprzęt cofnięty" });
       });
     });
 
@@ -322,6 +328,161 @@ export function registerTworzenieOknoTests(quench) {
         expect(pc.system._source.abilities.con.value).to.equal(GOTOWE_CECHY.spec.con);
       });
     });
+    describe("Krok Sztuczka albo gamble", function () {
+      /** Postać po Cechach (Spec, gotowe) i Pochodzeniu (tło bez advancementu), okno na kroku 4. */
+      async function naSztuczce(nazwa, { baza = GOTOWE_CECHY.spec } = {}) {
+        const pc = await scratchActor({ name: `${SCRATCH_PREFIX} ${nazwa}` });
+        await pc.createEmbeddedDocuments("Item", [
+          { name: `${SCRATCH_PREFIX} klasa`, type: "class", system: { identifier: "spec", levels: 1 } },
+          { name: `${SCRATCH_PREFIX} tło`, type: "background" }
+        ]);
+        await TC.zapiszCechy(pc, { baza, metoda: "gotowe" });
+        await pc.setFlag(MODULE_ID, FLAG_TWORZENIE, { zrobione: ["cechy", "pochodzenie"], krok: "sztuczka" });
+        await otworzTworzenie(pc, { krok: "sztuczka" });
+        const app = okno(pc);
+        otwarte.push(app);
+        await waitFor(() => app?.rendered && app.element.querySelector(".neuro-tw-szt__grupy"), { label: "krok Sztuczka narysowany" });
+        return { pc, app };
+      }
+      const widoczne = app => [...app.element.querySelectorAll(".neuro-tw-szt[data-sztuczka]")].filter(li => !li.hidden).map(li => li.dataset.sztuczka);
+
+      it("lista: 53 Sztuczki z wymaganiami; „tylko dostępne” ukrywa niespełnione; szukanie po nazwie", async function () {
+        this.timeout(20000);
+        const { pc, app } = await naSztuczce("tworzenie szt lista");
+        const wszystkie = app.element.querySelectorAll(".neuro-tw-szt[data-sztuczka]");
+        expect(wszystkie).to.have.length(Object.keys(SZTUCZKI).length);
+        const stanW = WP.stanWymagan(pc);
+        const dostepne = Object.keys(SZTUCZKI).filter(id => WP.ocenSztuczke(pc, id, stanW).spelnia);
+        expect(widoczne(app).sort()).to.deep.equal([...dostepne].sort());
+        expect(widoczne(app), "Spec INT 15: Szachista").to.include("szachista");
+        expect(widoczne(app), "ZRC 14: Nożownik (ZRC 17+) ukryty").to.not.include("nozownik");
+        const nozownik = app.element.querySelector(".neuro-tw-szt[data-sztuczka=nozownik]");
+        expect(nozownik.querySelector("[data-neuro-tw-braki]")?.textContent).to.contain("ZRC 17+");
+        if (game.user.isGM) expect(nozownik.querySelector("[data-action=wybierzSztuczke]").disabled, "MG może (D7)").to.equal(false);
+        const filtr = app.element.querySelector("[data-neuro-tw-filtr]");
+        filtr.checked = false;
+        filtr.dispatchEvent(new Event("change", { bubbles: true }));
+        expect(widoczne(app)).to.have.length(Object.keys(SZTUCZKI).length);
+        const q = app.element.querySelector("[data-neuro-tw-szukaj]");
+        q.value = "nożow";
+        q.dispatchEvent(new Event("input", { bubbles: true }));
+        expect(widoczne(app)).to.deep.equal(["nozownik"]);
+      });
+
+      it("[Biorę 50 gambli]: krok zrobiony, Sprzęt bieżący; [Zmień] wraca do wyboru", async function () {
+        this.timeout(20000);
+        const { pc, app } = await naSztuczce("tworzenie szt gamble");
+        app.element.querySelector("[data-action=bioreGamble]").click();
+        await waitFor(() => stanTworzenia(pc)?.zrobione.includes("sztuczka"), { label: "krok zrobiony" });
+        expect(stanTworzenia(pc).sztuczkaWybor).to.deep.equal({ rodzaj: "gamble" });
+        expect(stanTworzenia(pc).krok).to.equal("sprzet");
+        expect(krokiPostaci(pc)[3].zrobiony).to.equal(true);
+        app.widok = "sztuczka";
+        await app.render();
+        app.element.querySelector("[data-action=zmienSztuczke]").click();
+        await waitFor(() => !stanTworzenia(pc)?.zrobione.includes("sztuczka"), { label: "krok cofnięty" });
+        expect(stanTworzenia(pc).sztuczkaWybor).to.equal(null);
+      });
+
+      it("Sztuczka bez awansu: wybór z okna robi krok; zdjęta z karty — krok wraca", async function () {
+        this.timeout(20000);
+        const { pc, app } = await naSztuczce("tworzenie szt szachista");
+        app.element.querySelector(".neuro-tw-szt[data-sztuczka=szachista] [data-action=wybierzSztuczke]").click();
+        await waitFor(() => krokiPostaci(pc)[3].zrobiony, { label: "krok zrobiony" });
+        const item = TS.sztuczkaZKroku(pc, "szachista");
+        expect(item, "Szachista na karcie").to.exist;
+        expect(stanTworzenia(pc).sztuczkaWybor).to.include({ rodzaj: "sztuczka", id: "szachista" });
+        await item.delete();
+        expect(krokiPostaci(pc)[3].zrobiony, "fakt z karty cofa krok").to.equal(false);
+      });
+
+      it("D7: MG daje Sztuczkę mimo braków — wybór oznaczony brakami", async function () {
+        this.timeout(20000);
+        if (!game.user.isGM) this.skip();
+        const { pc, app } = await naSztuczce("tworzenie szt mg");
+        expect(await TS.uruchomSztuczke(app, "nozownik", { bezPytania: true })).to.equal(true);
+        await waitFor(() => krokiPostaci(pc)[3].zrobiony, { label: "krok zrobiony" });
+        expect(stanTworzenia(pc).sztuczkaWybor.mg?.[0]).to.contain("ZRC 17+");
+        await waitFor(() => app.element.querySelector("[data-neuro-tw-mg]"), { label: "oznaczenie MG w oknie" });
+      });
+
+      it("Szybko: Ćwiczenie czyni mistrza przez okno awansu — SIŁ na 18 zablokowana z uwagą, +1/+1 w księdze", async function () {
+        this.timeout(40000);
+        const { pc, app } = await naSztuczce("tworzenie szt cwiczenie");
+        await pc.update({ "system.abilities.str.value": 18 }); // poza księgą (D16)
+        app.element.querySelector(".neuro-tw__pasek [data-action=wybierzSztuczke][data-sztuczka=cwiczenieCzyniMistrza]").click();
+        await waitFor(() => app.menedzer?.rendered && app.menedzer.step?.flow?.constructor?.name === "AbilityScoreImprovementFlow", { label: "krok ASI" });
+        const manager = app.menedzer;
+        await waitFor(() => manager.element.querySelector("[data-neuro-tw-limit]"), { label: "uwaga limitu" });
+        expect(manager.element.querySelector("[data-neuro-tw-limit]").textContent).to.contain("SIŁ ma już 18 — limit 18 przy tworzeniu");
+        expect(manager.element.querySelector("li[data-score=str] [data-action=increase]"), "SIŁ bez [+]").to.not.exist;
+        for (const c of ["dex", "int"]) {
+          manager.element.querySelector(`li[data-score=${c}] [data-action=increase]`).click();
+          await waitFor(() => (manager.step.flow.advancement.value.assignments?.[c] ?? 0) === 1, { label: `+1 ${c}` });
+        }
+        manager.element.querySelector("[data-action=complete], [data-action=next]").click();
+        await waitFor(() => app.menedzer === null, { label: "menedżer zamknięty", timeout: 8000 });
+        await waitFor(() => stanTworzenia(pc).ksiega.some(w => w.zrodlo === "sztuczka"), { label: "księga ze Sztuczką" });
+        expect(stanTworzenia(pc).ksiega.filter(w => w.zrodlo === "sztuczka").map(w => w.cecha).sort()).to.deep.equal(["dex", "int"]);
+        expect(pc.system._source.abilities.dex.value).to.equal(GOTOWE_CECHY.spec.dex + 1);
+        expect(krokiPostaci(pc)[3].zrobiony).to.equal(true);
+      });
+    });
+
+    describe("Wymagania w awansie i wieloklasowość (E3b)", function () {
+      it("noszone z Oporządzenia: pancerz na tułowiu, hełm, tarcza", function () {
+        const it = (typ, extra = {}) => ({ system: { equipped: true, type: { value: typ } }, flags: {}, ...extra });
+        expect(WP.noszonePostaci({ itemTypes: { equipment: [] } })).to.deep.equal({ pancerz: false, helm: false, tarcza: false });
+        const n = WP.noszonePostaci({ itemTypes: { equipment: [
+          it("medium"), it("shield"), it("trinket", { flags: { [MODULE_ID]: { armorId: "helm" } } })] } });
+        expect(n).to.deep.equal({ pancerz: true, helm: true, tarcza: true });
+        const zdjete = WP.noszonePostaci({ itemTypes: { equipment: [{ ...it("heavy"), system: { equipped: false, type: { value: "heavy" } } }] } });
+        expect(zdjete.pancerz).to.equal(false);
+      });
+
+      it("krok wyboru Sztuczki w oknie awansu: niespełnione z powodem; gracz — wyszarzone, MG — do wyboru", async function () {
+        this.timeout(15000);
+        const pc = await scratchActor({ name: `${SCRATCH_PREFIX} szt awans`, system: { abilities: { dex: { value: 14 }, int: { value: 15 } } } });
+        const pack = game.packs.get(`${MODULE_ID}.sztuczki`);
+        const idx = await pack.getIndex({ fields: [`flags.${MODULE_ID}.sztuczka`] });
+        const uuid = k => `Compendium.${MODULE_ID}.sztuczki.Item.${idx.find(e => e.flags?.[MODULE_ID]?.sztuczka === k)._id}`;
+        await pack.getDocuments(); // fromUuidSync potrzebuje dokumentów w pamięci
+        const html = () => {
+          const el = document.createElement("div");
+          el.innerHTML = ["nozownik", "szachista"].map(k => `<li data-uuid="${uuid(k)}"><div class="name-stacked"></div><dnd5e-checkbox name="${uuid(k)}"></dnd5e-checkbox></li>`).join("");
+          return el;
+        };
+        const flow = { advancement: { actor: pc } };
+        let el = html();
+        WP.__testing._onRenderItemChoiceFlow(flow, el);
+        const [noz, sza] = el.querySelectorAll("li");
+        expect(noz.querySelector(`[${WP.__testing.MARK}]`)?.textContent).to.contain("ZRC 17+");
+        expect(sza.querySelector(`[${WP.__testing.MARK}]`), "Szachista spełniony").to.not.exist;
+        expect(noz.querySelector("dnd5e-checkbox").disabled, "MG — do wyboru").to.not.equal(true);
+        const cofnij = stub(game.user, "isGM", false);
+        try {
+          el = html();
+          WP.__testing._onRenderItemChoiceFlow(flow, el);
+          expect(el.querySelector("li").querySelector("dnd5e-checkbox").disabled, "gracz — wyszarzone").to.equal(true);
+        } finally { cofnij(); }
+      });
+
+      it("druga klasa: wymaganie wstępne (s. 59) — gracz dostaje odmowę z powodem, kolejny poziom posiadanej bez warunku", async function () {
+        this.timeout(15000);
+        const pc = await scratchActor({ name: `${SCRATCH_PREFIX} wieloklasowosc`, system: { abilities: { str: { value: 15 }, int: { value: 12 } } } });
+        await pc.createEmbeddedDocuments("Item", [{ name: `${SCRATCH_PREFIX} klasa`, type: "class", system: { identifier: "brutal", levels: 1 } }]);
+        expect(WP.ocenNowaKlase(pc, "spec")).to.include({ spelnia: false, nowa: true });
+        expect(WP.ocenNowaKlase(pc, "brutal")).to.include({ spelnia: true, nowa: false });
+        const cofnij = stub(game.user, "isGM", false);
+        try {
+          expect(await WP.pozwolNaKlase(pc, { type: "class", system: { identifier: "spec" } })).to.equal(false);
+          expect(await WP.pozwolNaKlase(pc, { type: "class", system: { identifier: "brutal" } })).to.equal(true);
+        } finally { cofnij(); }
+        await pc.update({ "system.abilities.int.value": 15 });
+        expect(await WP.pozwolNaKlase(pc, { type: "class", system: { identifier: "spec" } })).to.equal(true);
+      });
+    });
+
     describe("Kto widzi", function () {
       it("pigułki tylko w trakcie tworzenia, z klasą; zatwierdzone albo bez flagi — nie", async function () {
         this.timeout(10000);

@@ -57,8 +57,12 @@ domyślnych kompendiów SRD dnd5e (te reprezentują fantasy, nie post-apo).
    regionu — wybraną albo wylosowaną przyciskiem **Losuj k6**. Zachowanie z Tabeli zachowań (jedno z czterech, k4 albo
    własne) trafia do Cech charakteru w Biografii. Pochodzenie przeciągnięte z **Neuroshima — Pochodzenia** też działa;
    okno poprosi wtedy tylko o zachowanie i [Dalej].
-5. Startowa **Sztuczka** (albo 50 gambli — podręcznik, *Sztuczki*): przeciągnij ją z **Neuroshima —
-   Sztuczki**. Wymagania sprawdzasz sam; są wypisane na Sztuczce.
+5. Startowa **Sztuczka** albo 50 gambli (krok 4): okno pokazuje wszystkie Sztuczki z wymaganiami sprawdzonymi na
+   postaci (filtr „tylko dostępne”, szukanie po nazwie), **Szybko: Ćwiczenie czyni mistrza** i **Biorę 50 gambli** (trafią
+   do budżetu sprzętu). Sztuczki, której wymagań nie spełniasz, gracz nie wybierze — MG może ją dać mimo to, a okno to
+   oznaczy. To samo sprawdzanie działa przy awansie (Sztuczka na 4., 8. i 12. poziomie i „Zdolność z profesji /
+   Sztuczka”: niespełnione są wyszarzone z powodem) i przy drugiej klasie: klasy, której wymagania nie spełniasz, nie da
+   się upuścić na kartę (s. 59).
    **Towarzysz** — Sędzia (Partner), Łowca mutantów (Oswajanie zwierząt) i Mafiozo (Moja prawa ręka) dostają
    drugą postać: tworzy ją MG narzędziem **Nowy towarzysz** z paska towarzyszy na karcie, ludzkiego
    towarzysza gracz kończy kreatorem. Drony Haker buduje w zakładce Produkcja. Szczegóły:

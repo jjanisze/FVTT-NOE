@@ -10,9 +10,10 @@
  *     `AdvancementManager` klasy. Okno czeka na **zamknięcie** menedżera, nie na „complete” (§5: Sztuczka z Rozwojem
  *     Cechy w ItemChoice idzie dalej po „complete”). [Zmień klasę] cofa ją `forDeletedItem` (D9), tylko przed
  *     [Zatwierdź] i na 1. poziomie.
- *   - **Cechy** i **Pochodzenie** (E2): osobne pliki kroków — `tworzenie-cechy.mjs`, `tworzenie-pochodzenie.mjs`; stan,
- *     księga i limit 18 — `tworzenie-stan.mjs`. Kroki 4–8 przychodzą w E3–E6; do tego czasu okno mówi, co zrobić na
- *     karcie, i pozwala oznaczyć krok jako zrobiony.
+ *   - **Cechy**, **Pochodzenie** (E2) i **Sztuczka albo gamble** (E3): osobne pliki kroków — `tworzenie-cechy.mjs`,
+ *     `tworzenie-pochodzenie.mjs`, `tworzenie-sztuczka.mjs`; stan, księga i limit 18 — `tworzenie-stan.mjs`; wymagania
+ *     na postaci (także w awansie i przy drugiej klasie) — `wymagania-postaci.mjs`. Kroki 5–8 przychodzą w E4–E6; do
+ *     tego czasu okno mówi, co zrobić na karcie, i pozwala oznaczyć krok jako zrobiony.
  *   - **Wejścia** (D8): baner czystej karty [Stwórz postać] (`baner-startowy.mjs`), pigułki kroków w nagłówku karty
  *     postaci w trakcie tworzenia, narzędzie MG „Nowa postać” w katalogu aktorów (imię, gracz, poziom startowy) —
  *     tworzy aktora z prawami gracza i otwiera mu okno przez gniazdo modułu.
@@ -31,6 +32,8 @@ import {
 } from "./tworzenie-stan.mjs";
 import { htmlCechy, podepnijCechy, AKCJE_CECH } from "./tworzenie-cechy.mjs";
 import { htmlPochodzenie, podepnijPochodzenie, AKCJE_POCHODZENIA, registerTworzeniePochodzenie } from "./tworzenie-pochodzenie.mjs";
+import { htmlSztuczka, podepnijSztuczke, AKCJE_SZTUCZKI } from "./tworzenie-sztuczka.mjs";
+import { registerWymaganiaPostaci } from "./wymagania-postaci.mjs";
 
 export { FLAG_TWORZENIE, tworzenieDotyczy, stanTworzenia, faktyPostaci, krokiPostaci, rozpocznijTworzenie };
 
@@ -84,9 +87,8 @@ export function wierszeKlasy(id) {
 
 const _okna = new Map();
 
-/** Wskazówki do kroków, których okno jeszcze nie prowadzi (E3–E6) — co zrobić na karcie. */
+/** Wskazówki do kroków, których okno jeszcze nie prowadzi (E4–E6) — co zrobić na karcie. */
 const NA_KARCIE = Object.freeze({
-  sztuczka: "Przeciągnij jedną Sztuczkę, której wymagania spełniasz, z kompendium Sztuczek — albo weź 50 gambli na sprzęt (s. 50).",
   sprzet: "Weź sprzęt początkowy klasy z jej opisu: plecak oraz (A) gamble albo (B) zestaw przedmiotów (rozdziały klas, s. 66–101).",
   wyglad: "Wpisz wzrost, wagę i wiek w zakładce Biografia (s. 56). Wiek 30–50: choroba albo fobia; 50+: obie.",
   choroba: "Chorobę i fobię dodaje panel Zdrowia na karcie (s. 109–112): dwa rzuty k8, przyjęcie +1 do Cechy, odmowa −1.",
@@ -108,7 +110,8 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
       otworzKarte: TworzeniePostaci.#onOtworzKarte,
       przerwij: TworzeniePostaci.#onPrzerwij,
       ...AKCJE_CECH,
-      ...AKCJE_POCHODZENIA
+      ...AKCJE_POCHODZENIA,
+      ...AKCJE_SZTUCZKI
     }
   };
 
@@ -121,6 +124,9 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
     this.wylosowana = null;
     /** Pochodzenie z ostatniego rzutu k12 — podświetlona karta. */
     this.wylosowanePochodzenie = null;
+    /** Krok Sztuczki: filtr „tylko dostępne” i szukana fraza (`tworzenie-sztuczka.mjs`). */
+    this.tylkoDostepne = true;
+    this.szukajSztuczki = "";
     /** Szkic kroku Cechy (`tworzenie-cechy.mjs`) — niezapisane wartości. */
     this.szkicCech = null;
     /** Menedżer awansu w toku — okno czeka na jego zamknięcie. */
@@ -158,6 +164,7 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
     super._onRender?.(context, options);
     podepnijCechy(this, this.element);
     podepnijPochodzenie(this, this.element);
+    podepnijSztuczke(this, this.element);
   }
 
   _htmlKroki(kroki, aktywny) {
@@ -181,7 +188,8 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
     const tresc = k.id === "klasa" ? await this._htmlKlasa(k)
       : k.id === "cechy" ? htmlCechy(this, k)
         : k.id === "pochodzenie" ? await htmlPochodzenie(this, k)
-          : this._htmlNaKarcie(k);
+          : k.id === "sztuczka" ? await htmlSztuczka(this, k)
+            : this._htmlNaKarcie(k);
     const mg = game.user.isGM ? this._htmlMg(stan) : "";
     return `${naglowek}<div class="neuro-tw__cialo">${tresc}</div>${mg}`;
   }
@@ -567,6 +575,7 @@ export function registerTworzeniePostaci() {
   for (const hookName of ["renderActorSheet", "renderCharacterActorSheet"]) Hooks.on(hookName, _onRenderActorSheet);
   Hooks.on("renderActorDirectory", _onRenderActorDirectory);
   registerTworzeniePochodzenie();
+  registerWymaganiaPostaci();
   // Pigułki i otwarte okno idą za stanem postaci.
   Hooks.on("updateActor", actor => {
     const app = _okna.get(actor.id);
@@ -574,7 +583,8 @@ export function registerTworzeniePostaci() {
   });
   for (const hook of ["createItem", "deleteItem"]) {
     Hooks.on(hook, item => {
-      if (!["class", "background"].includes(item?.type) || !(item.parent instanceof Actor)) return;
+      const istotny = ["class", "background"].includes(item?.type) || !!item?.flags?.[MODULE_ID]?.sztuczka;
+      if (!istotny || !(item.parent instanceof Actor)) return;
       const app = _okna.get(item.parent.id);
       if (app?.rendered && !app.menedzer) app.render();
     });

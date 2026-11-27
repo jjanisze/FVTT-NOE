@@ -1,6 +1,6 @@
 # PLAN — Tworzenie postaci zgodne z NOE (RAW)
 
-> Status: **ZATWIERDZONY; E0–E2 wykonane** (2026-11-27, §4 i §8). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
+> Status: **ZATWIERDZONY; E0–E3 wykonane** (2026-11-27, §4 i §8). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
 > §7) i wagi zawartości plecaków (D27–D29).
 > **Priorytet (MG 2026-11-26):** tworzenie postaci idzie **pierwsze**, przed K1–K5 z `PLAN_beta.md` §0, a termin
 > kandydata przesuwa się o tyle, ile trzeba. Powód: tworzenie to pierwsza rzecz, z którą styka się każdy gracz.
@@ -248,7 +248,7 @@ i zrzutem w hand-offie.
 - **Pochodzenie**: 12 kart, [Losuj k12], menedżer tła (ASI i ItemChoice); [Losuj k6] zaznacza zdolność w kroku;
   zachowanie z listy albo k4. Ostrzeżenie o utraconym +1 w flow ASI.
 
-### E3 — Sztuczka albo gamble (≈1)
+### E3 — Sztuczka albo gamble (≈1) — ✅ 2026-11-27 (§8)
 
 - Lista ze stanem wymagań (spełnione / czego brakuje), filtr „tylko dostępne”, Ćwiczenie czyni mistrza jako [Szybko].
   Wybór przez menedżera (Rozwój Cechy z limitem 18) albo [Biorę 50 gambli] (+50 do budżetu).
@@ -485,3 +485,29 @@ Ustalenia:
 Otwarte dla E3+: kroki 4–8 dalej „na karcie”. Zmiana klasy po zapisanych Cechach nie cofa kroku Cech — niespełnione
 wymaganie nowej klasy widać w kroku Cech (lista błędów), a podsumowanie (E6) ma je pokazać jako brak. Ikony Cech
 (zamiast zwierzęcych dnd5e) — `dev/icons/MISSING.md`.
+
+### E3 — 2026-11-27
+
+Kod: `actors/tworzenie-sztuczka.mjs` (krok 4), `actors/wymagania-postaci.mjs` (stan wymagań z karty i Oporządzenia,
+ocena Sztuczki i nowej klasy; hak `renderItemChoiceFlow` dla każdej puli ze Sztuczkami; owinięcie
+`CharacterActorSheet#_onDropSingleItem` dla drugiej klasy). Fakt z karty `sztuczka` w `faktyPostaci` i `stanKrokow`
+(jak Pochodzenie: zdjęta Sztuczka cofa krok). Stan: `sztuczkaWybor = { rodzaj, id?, mg? }`. Testy: Quench
+`tworzenie-zasady` 53, `tworzenie-okno` 21, całość 1748/1748 w piaskownicy. Poligon `kreator`: sondy
+`sztuczka-albo-gamble`, `wymagania-awans`; `od-zera` poprawiona. Zrzuty: `logs/tworzenie/E3/`.
+
+Sprawdzone w piaskownicy: lista (Spec z gotowymi Cechami: 11 z 53 dostępnych), widok MG z [Wybierz (MG)], prawdziwy
+awans Brutala 3 → 4 (krok Sztuczka: 42 z 53 z powodem, MG może zaznaczyć), Gracz 1 w osobnym kontekście (niespełniona
+wyłączona z powodem w podpowiedzi, 50 gambli zapisane przez właściciela, bez błędów w konsoli).
+
+Ustalenia:
+
+- **`update` scala obiekty flagi**: klucz pominięty w nowym stanie zostaje stary. Wyczyszczenie wyboru to
+  `sztuczkaWybor: null`, nie destrukturyzacja bez klucza (tak samo w każdym przyszłym kroku).
+- **Wybór Sztuczki zapisany przed menedżerem** (razem z limitem 18) — zakończenie menedżera odtwarza flagę z kopii,
+  więc wybór musi w niej już być (§8 E2).
+- **Wieloklasowość sprawdzana przy upuszczeniu**, nie przy zakończeniu awansu: odmowa po przejściu całego okna awansu
+  byłaby gorsza. Awans w posiadanej klasie (przycisk na karcie) nie przechodzi tędy — i nie musi (s. 58).
+- **Ochraniacze rąk i nóg nie są „pancerzem” dla Kuloodporności** — RAW mówi „brak pancerza, hełmu i tarczy”, a
+  ochraniacze to akcesoria; pancerz = lekki, średni, ciężki noszony na tułowiu. Do potwierdzenia przez MG przy przeglądzie.
+
+Otwarte dla E4+: budżet sprzętu czyta `sztuczkaWybor.rodzaj === "gamble"`. Kroki 5–8 dalej „na karcie”.

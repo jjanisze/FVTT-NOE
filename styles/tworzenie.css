@@ -209,7 +209,33 @@
 }
 .neuro-tw-poch__zach .noe-input { width: 100%; }
 
+/* ---- Krok 4: Sztuczka albo gamble ---- */
+.neuro-tw-szt__filtr { display: inline-flex; align-items: center; gap: var(--noe-sp-2); cursor: pointer; }
+.neuro-tw-szt__szukaj { flex: 1; min-width: 160px; }
+.neuro-tw-szt__grupy { display: flex; flex-direction: column; gap: var(--noe-sp-3); }
+.neuro-tw-szt__grupa .noe-section { margin: 0 0 var(--noe-sp-2); }
+.neuro-tw-szt__lista { display: flex; flex-direction: column; gap: var(--noe-sp-2); margin: 0; padding: 0; list-style: none; }
+.neuro-tw-szt {
+  display: grid;
+  grid-template-columns: var(--noe-glyph-row) 1fr auto;
+  align-items: center;
+  gap: var(--noe-sp-3);
+  padding: var(--noe-sp-2) var(--noe-sp-3);
+  background: var(--noe-panel);
+  border: var(--noe-border) solid var(--noe-line);
+  border-radius: var(--noe-r-panel);
+}
+.neuro-tw-szt[hidden] { display: none; }
+.neuro-tw-szt.is-brak { border-style: dashed; }
+.neuro-tw-szt--wybrana { border-color: var(--noe-ok); }
+.neuro-tw-szt__ikona { width: var(--noe-glyph-row); height: var(--noe-glyph-row); border: none; object-fit: contain; }
+.neuro-tw-szt__tresc { display: flex; flex-direction: column; gap: var(--noe-sp-1); min-width: 0; }
+.neuro-tw-szt__nazwa { font-family: var(--noe-font-label); font-size: var(--noe-fs-14); }
+.neuro-tw-szt__tresc .neuro-tw__opis { font-size: var(--noe-fs-12); }
+
 /* ---- W oknie awansu (zakres `.noe` menedżera) ---- */
+.noe.advancement.manager .neuro-wymaganie-brak .item-name { opacity: 0.6; }
+.noe.advancement.manager .neuro-wymaganie-brak .name-stacked .noe-badge { align-self: flex-start; font-size: var(--noe-fs-10); }
 .noe.advancement.manager .neuro-tw-k6 {
   display: flex;
   flex-wrap: wrap;
