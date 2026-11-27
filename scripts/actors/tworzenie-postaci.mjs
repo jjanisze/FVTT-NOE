@@ -10,7 +10,9 @@
  *     `AdvancementManager` klasy. Okno czeka na **zamknięcie** menedżera, nie na „complete” (§5: Sztuczka z Rozwojem
  *     Cechy w ItemChoice idzie dalej po „complete”). [Zmień klasę] cofa ją `forDeletedItem` (D9), tylko przed
  *     [Zatwierdź] i na 1. poziomie.
- *   - Kroki 2–8 przychodzą w E2–E6; do tego czasu okno mówi, co zrobić na karcie, i pozwala oznaczyć krok jako zrobiony.
+ *   - **Cechy** i **Pochodzenie** (E2): osobne pliki kroków — `tworzenie-cechy.mjs`, `tworzenie-pochodzenie.mjs`; stan,
+ *     księga i limit 18 — `tworzenie-stan.mjs`. Kroki 4–8 przychodzą w E3–E6; do tego czasu okno mówi, co zrobić na
+ *     karcie, i pozwala oznaczyć krok jako zrobiony.
  *   - **Wejścia** (D8): baner czystej karty [Stwórz postać] (`baner-startowy.mjs`), pigułki kroków w nagłówku karty
  *     postaci w trakcie tworzenia, narzędzie MG „Nowa postać” w katalogu aktorów (imię, gracz, poziom startowy) —
  *     tworzy aktora z prawami gracza i otwiera mu okno przez gniazdo modułu.
@@ -18,15 +20,20 @@
  */
 
 import { CLASSES, CLASS_IDS } from "../config/classes-data.mjs";
-import { PODSUMOWANIE_KLAS, NAZWY_CECH, SKROTY_CECH } from "../config/tworzenie-data.mjs";
+import { PODSUMOWANIE_KLAS, NAZWY_CECH, SKROTY_CECH, CECHY, LIMIT_CECHY } from "../config/tworzenie-data.mjs";
 import {
-  KROKI, nowyStan, normalizujStan, stanKrokow, oznaczZrobiony, cofnijKrok, klasaZRzutu
+  KROKI, nowyStan, stanKrokow, oznaczZrobiony, cofnijKrok, klasaZRzutu, ZRODLA_KSIEGI
 } from "../config/tworzenie-rules.mjs";
 import { esc, button, chip } from "../ui/noe.mjs";
-import { jestTowarzyszem } from "./towarzysze.mjs";
+import {
+  MODULE_ID, FLAG_TWORZENIE, tworzenieDotyczy, stanTworzenia, faktyPostaci, krokiPostaci, zapiszStan,
+  rozpocznijTworzenie, ksiegaPostaci
+} from "./tworzenie-stan.mjs";
+import { htmlCechy, podepnijCechy, AKCJE_CECH } from "./tworzenie-cechy.mjs";
+import { htmlPochodzenie, podepnijPochodzenie, AKCJE_POCHODZENIA, registerTworzeniePochodzenie } from "./tworzenie-pochodzenie.mjs";
 
-const MODULE_ID = "neuroshima-2026-overrides";
-export const FLAG_TWORZENIE = "tworzenie";
+export { FLAG_TWORZENIE, tworzenieDotyczy, stanTworzenia, faktyPostaci, krokiPostaci, rozpocznijTworzenie };
+
 const SOCKET_EVENT = `module.${MODULE_ID}`;
 const SOCKET_OTWORZ = "tworzenie.otworz";
 const PACK_KLASY = `${MODULE_ID}.klasy`;
@@ -35,42 +42,7 @@ const MARK_PIGULKI = "data-neuro-tworzenie-pigulki";
 const DialogV2 = () => foundry.applications.api.DialogV2;
 const AdvancementManager = () => globalThis.dnd5e?.applications?.advancement?.AdvancementManager ?? null;
 
-/* -------------------------------------------- */
-/*  Stan                                         */
-/* -------------------------------------------- */
-
-/** Czy postać w ogóle dotyczy tworzenie: postać gracza, nie towarzysz. */
-export function tworzenieDotyczy(actor) {
-  return actor?.type === "character" && !jestTowarzyszem(actor);
-}
-
-/** Stan tworzenia z flagi albo `null` (postać spoza okna). */
-export function stanTworzenia(actor) {
-  return normalizujStan(actor?.getFlag(MODULE_ID, FLAG_TWORZENIE));
-}
-
-/** Fakty z karty, które wygrywają z flagą. */
-export function faktyPostaci(actor) {
-  return { klasa: (actor?.itemTypes?.class?.length ?? 0) > 0 };
-}
-
-/** Kroki z ich stanem dla tej postaci. */
-export function krokiPostaci(actor) {
-  return stanKrokow(stanTworzenia(actor) ?? nowyStan(), faktyPostaci(actor));
-}
-
-async function _zapisz(actor, stan) {
-  await actor.update({ [`flags.${MODULE_ID}.${FLAG_TWORZENIE}`]: stan });
-}
-
-/** Rozpoczyna tworzenie (flaga), jeśli jeszcze go nie ma. Zwraca stan. */
-export async function rozpocznijTworzenie(actor, { poziomDocelowy = 1 } = {}) {
-  const jest = stanTworzenia(actor);
-  if (jest) return jest;
-  const stan = nowyStan({ poziomDocelowy, teraz: new Date().toISOString() });
-  await _zapisz(actor, stan);
-  return stan;
-}
+const _zapisz = (actor, stan) => zapiszStan(actor, stan);
 
 /* -------------------------------------------- */
 /*  Klasy z paczki                               */
@@ -112,10 +84,8 @@ export function wierszeKlasy(id) {
 
 const _okna = new Map();
 
-/** Wskazówki do kroków, których okno jeszcze nie prowadzi (E2–E6) — co zrobić na karcie. */
+/** Wskazówki do kroków, których okno jeszcze nie prowadzi (E3–E6) — co zrobić na karcie. */
 const NA_KARCIE = Object.freeze({
-  cechy: "Wpisz Cechy Bazowe na karcie: zestaw A (15, 14, 13, 12, 10, 8), B (15, 15, 15, 8, 8, 8) albo C (15, 12, 12, 12, 12, 10) albo zakup za 27 punktów (8–15). Pamiętaj o wymaganiu klasy (s. 48–49).",
-  pochodzenie: "Przeciągnij Pochodzenie z kompendium Pochodzenia na kartę — okno awansu doda +1/+1 i zdolność (s. 50, 60–65).",
   sztuczka: "Przeciągnij jedną Sztuczkę, której wymagania spełniasz, z kompendium Sztuczek — albo weź 50 gambli na sprzęt (s. 50).",
   sprzet: "Weź sprzęt początkowy klasy z jej opisu: plecak oraz (A) gamble albo (B) zestaw przedmiotów (rozdziały klas, s. 66–101).",
   wyglad: "Wpisz wzrost, wagę i wiek w zakładce Biografia (s. 56). Wiek 30–50: choroba albo fobia; 50+: obie.",
@@ -136,7 +106,9 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
       zrobioneNaKarcie: TworzeniePostaci.#onZrobioneNaKarcie,
       ponow: TworzeniePostaci.#onPonow,
       otworzKarte: TworzeniePostaci.#onOtworzKarte,
-      przerwij: TworzeniePostaci.#onPrzerwij
+      przerwij: TworzeniePostaci.#onPrzerwij,
+      ...AKCJE_CECH,
+      ...AKCJE_POCHODZENIA
     }
   };
 
@@ -147,6 +119,10 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
     this.widok = options.krok ?? null;
     /** Klasa z ostatniego rzutu k6 — podświetlona karta. */
     this.wylosowana = null;
+    /** Pochodzenie z ostatniego rzutu k12 — podświetlona karta. */
+    this.wylosowanePochodzenie = null;
+    /** Szkic kroku Cechy (`tworzenie-cechy.mjs`) — niezapisane wartości. */
+    this.szkicCech = null;
     /** Menedżer awansu w toku — okno czeka na jego zamknięcie. */
     this.menedzer = null;
   }
@@ -178,6 +154,12 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
     content.replaceChildren(result);
   }
 
+  _onRender(context, options) {
+    super._onRender?.(context, options);
+    podepnijCechy(this, this.element);
+    podepnijPochodzenie(this, this.element);
+  }
+
   _htmlKroki(kroki, aktywny) {
     const ikona = k => k.zrobiony ? "fa-solid fa-check" : k.dostepny ? "fa-regular fa-circle-dot" : "fa-solid fa-lock";
     const stanSlowo = k => k.zrobiony ? "zrobione" : k.biezacy ? "teraz" : k.dostepny ? "dostępne" : "później";
@@ -196,7 +178,10 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
         <h2 class="noe-title">${k.nr}. ${esc(k.label)}</h2>
         ${k.powod ? `<p class="noe-badge noe-badge--cond neuro-tw__powod"><i class="fa-solid fa-lock" inert></i> ${esc(k.powod)}</p>` : ""}
       </header>`;
-    const tresc = k.id === "klasa" ? await this._htmlKlasa(k) : this._htmlNaKarcie(k);
+    const tresc = k.id === "klasa" ? await this._htmlKlasa(k)
+      : k.id === "cechy" ? htmlCechy(this, k)
+        : k.id === "pochodzenie" ? await htmlPochodzenie(this, k)
+          : this._htmlNaKarcie(k);
     const mg = game.user.isGM ? this._htmlMg(stan) : "";
     return `${naglowek}<div class="neuro-tw__cialo">${tresc}</div>${mg}`;
   }
@@ -268,10 +253,17 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
   /* ---- Widok MG ---- */
 
   _htmlMg(stan) {
+    const ks = ksiegaPostaci(this.actor);
+    const ksiega = ks.maBaze
+      ? `<span data-neuro-tw-ksiega>Księga: ${CECHY.map(c => `${SKROTY_CECH[c]} <strong class="noe-num">${ks.wartosci[c]}</strong>`).join(" · ")}</span>`
+        + (ks.utracone.length ? ` <span class="noe-badge noe-badge--warn">Przepadło: ${esc(ks.utracone.map(w => `${SKROTY_CECH[w.cecha]} ${w.utracone} (${ZRODLA_KSIEGI[w.zrodlo] ?? w.zrodlo})`).join(", "))}</span>` : "")
+        + (ks.poza.length ? ` <span class="noe-badge noe-badge--cond" data-neuro-tw-poza>Poza księgą: ${esc(ks.poza.map(p => p.opis).join(", "))}</span>` : "")
+      : "";
     return `<footer class="neuro-tw__mg">
         <span class="noe-label">Widok MG</span>
         <span>Poziom startowy: <strong class="noe-num">${stan.poziomDocelowy}</strong></span>
         <span>Rozpoczęto: ${esc(stan.rozpoczeto ? new Date(stan.rozpoczeto).toLocaleString("pl") : "—")}</span>
+        ${ksiega}
         ${button("Przerwij tworzenie", { variant: "danger", icon: "fa-solid fa-xmark", action: "przerwij", title: "Zdejmuje stan tworzenia z postaci; karta zostaje bez zmian" })}
       </footer>`;
   }
@@ -326,7 +318,7 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
    * menedżer z samymi krokami automatycznymi (cofnięcie klasy) kończy i zamyka się, zanim narysuje okno, a wtedy rdzeń
    * nie wysyła `close` (`ApplicationV2#close` bez elementu). „Complete” w trakcie nie wystarcza (§5) — liczy się koniec.
    */
-  async _czekajNaMenedzera(manager) {
+  async _czekajNaMenedzera(manager, poKoncu = () => this._poKlasie()) {
     this.menedzer = manager;
     let zrobione = false;
     let hak = null;
@@ -335,7 +327,7 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
       zrobione = true;
       if (hak !== null) Hooks.off("dnd5e.advancementManagerComplete", hak);
       this.menedzer = null;
-      void this._poKlasie();
+      void poKoncu();
     };
     manager.addEventListener("close", koniec, { once: true });
     hak = Hooks.on("dnd5e.advancementManagerComplete", m => { if (m === manager) koniec(); });
@@ -384,6 +376,7 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
   }
 
   static async #onZrobioneNaKarcie(_event, target) {
+    if (this.menedzer) return ui.notifications.warn("Okno awansu jest otwarte — dokończ je albo zamknij.");
     const stan = stanTworzenia(this.actor) ?? await rozpocznijTworzenie(this.actor);
     await _zapisz(this.actor, oznaczZrobiony(stan, target.dataset.krok, faktyPostaci(this.actor)));
     this.widok = null;
@@ -391,6 +384,7 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
   }
 
   static async #onPonow(_event, target) {
+    if (this.menedzer) return ui.notifications.warn("Okno awansu jest otwarte — dokończ je albo zamknij.");
     const stan = stanTworzenia(this.actor);
     if (!stan) return;
     await _zapisz(this.actor, cofnijKrok(stan, target.dataset.krok));
@@ -403,15 +397,18 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
   }
 
   static async #onPrzerwij() {
+    if (this.menedzer) return ui.notifications.warn("Okno awansu jest otwarte — dokończ je albo zamknij.");
     if (!game.user.isGM) return;
     const ok = await DialogV2().confirm({
       classes: ["noe"],
       window: { title: `Przerwij tworzenie — ${this.actor.name}` },
-      content: "<p>Stan tworzenia zniknie z postaci (kroki, poziom startowy). Karta, klasa i przedmioty zostają bez zmian.</p>",
+      content: "<p>Stan tworzenia zniknie z postaci (kroki, księga Cech, poziom startowy), a limit Cech wróci do 20. Karta, "
+        + "Cechy, klasa i przedmioty zostają bez zmian.</p>",
       rejectClose: false
     });
     if (!ok) return;
-    await this.actor.unsetFlag(MODULE_ID, FLAG_TWORZENIE);
+    const limit = Object.fromEntries(CECHY.map(c => [`system.abilities.${c}.max`, null]));
+    await this.actor.update({ ...limit, [`flags.${MODULE_ID}.${FLAG_TWORZENIE}`]: _del });
     this.close();
   }
 
@@ -500,6 +497,8 @@ export async function utworzPostac({ nazwa, userId = null, poziom = 1 } = {}) {
   const stan = nowyStan({ poziomDocelowy: poziom, teraz: new Date().toISOString() });
   const actor = await Actor.implementation.create({
     name, type: "character", ownership,
+    // Limit 18 przy tworzeniu (D1, §3.2) — od pierwszej chwili, jak przy `rozpocznijTworzenie`.
+    system: { abilities: Object.fromEntries(CECHY.map(c => [c, { max: LIMIT_CECHY.tworzenie }])) },
     prototypeToken: { name, actorLink: true, disposition: CONST.TOKEN_DISPOSITIONS.FRIENDLY, sight: { enabled: true } },
     flags: { [MODULE_ID]: { [FLAG_TWORZENIE]: stan } }
   });
@@ -567,6 +566,7 @@ function _onRenderActorDirectory(_app, html) {
 export function registerTworzeniePostaci() {
   for (const hookName of ["renderActorSheet", "renderCharacterActorSheet"]) Hooks.on(hookName, _onRenderActorSheet);
   Hooks.on("renderActorDirectory", _onRenderActorDirectory);
+  registerTworzeniePochodzenie();
   // Pigułki i otwarte okno idą za stanem postaci.
   Hooks.on("updateActor", actor => {
     const app = _okna.get(actor.id);
@@ -574,7 +574,7 @@ export function registerTworzeniePostaci() {
   });
   for (const hook of ["createItem", "deleteItem"]) {
     Hooks.on(hook, item => {
-      if (item?.type !== "class" || !(item.parent instanceof Actor)) return;
+      if (!["class", "background"].includes(item?.type) || !(item.parent instanceof Actor)) return;
       const app = _okna.get(item.parent.id);
       if (app?.rendered && !app.menedzer) app.render();
     });

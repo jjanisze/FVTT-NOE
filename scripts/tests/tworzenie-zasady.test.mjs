@@ -20,7 +20,9 @@ import {
   zachowanieZRzutu, SZTUCZKA_SZYBKA, mnoznikCeny, pwKoloruZaPoziom, korektaPwKoloru, pwZaPoziom, fuksyStartowe,
   sylwetkaZRzutu, wzorySylwetki, wzrostIWaga, WZOR_WIEKU, wiekZRzutu, obowiazki, chorobaZRzutu, fobiaZRzutu,
   lekiChoroby, cechyDoNagrody, rozstrzygnijChorobeFobie, budzetSprzetu, nowkaSztuka, kalibryNaReszte,
-  resztaNaAmunicje, najtanszyNaboj, KROKI, WERSJA_STANU, nowyStan, normalizujStan, stanKrokow, oznaczZrobiony, cofnijKrok
+  resztaNaAmunicje, najtanszyNaboj, KROKI, WERSJA_STANU, nowyStan, normalizujStan, stanKrokow, oznaczZrobiony, cofnijKrok,
+  dozwoloneSposoby, kolejnoscPodKlase, domyslnyRozklad, zamienWartosc, pustyZakup, zmienZakup, zamienWpisy,
+  wpisyPochodzenia, premieKsiegi
 } from "../config/tworzenie-rules.mjs";
 import {
   CECHY, ZESTAWY_CECH, KOSZT_CECHY, BUDZET_ZAKUPU, LIMIT_CECHY, PODSUMOWANIE_KLAS, GOTOWE_CECHY, SYLWETKI,
@@ -37,7 +39,7 @@ import { PHOBIAS } from "../config/phobias-data.mjs";
 import { SZTUCZKI } from "../config/sztuczki-data.mjs";
 import { AMMO_CALIBERS } from "../config/ammo-data.mjs";
 import { ZRODLA_FUKSOW, jestTrwaly, nowyFuks } from "../config/fuksy-rules.mjs";
-import { KOLORY_NEUROSHIMY } from "../config/settings.mjs";
+import { KOLORY_NEUROSHIMY, SPOSOBY_CECH_SWIATA } from "../config/settings.mjs";
 import { ZESTAWY_KLAS, bledyZestawow, wagaPlecaka, wpisPozycji } from "../config/zestawy-data.mjs";
 import { PRZEDMIOTY_PLECAKOW } from "../wkk/config/zawartosc-plecakow.mjs";
 import { wagaPrzygotowana } from "../wkk/items/waga-plecakow.mjs";
@@ -262,6 +264,81 @@ export function registerTworzenieZasadyTests(quench) {
         expect(kupowanieTowarzysza([15, 15, 15, 8, 8, 8]).poprawny, "27 > 24").to.equal(false);
         expect(kupowanieCech([15, 15, 15, 8, 8, 8], BUDZET_ZAKUPU.bg).poprawny).to.equal(true);
         expect(kupowanieCech([15, 15, 15, 8, 8, 8], BUDZET_ZAKUPU.towarzysz).poprawny).to.equal(false);
+      });
+
+      it("D2: ustawienie świata → sposoby; nieznane = oba", function () {
+        expect(dozwoloneSposoby("oba")).to.deep.equal(["zestaw", "zakup"]);
+        expect(dozwoloneSposoby("zestaw")).to.deep.equal(["zestaw"]);
+        expect(dozwoloneSposoby("zakup")).to.deep.equal(["zakup"]);
+        expect(dozwoloneSposoby(undefined)).to.deep.equal(["zestaw", "zakup"]);
+        expect(Object.keys(SPOSOBY_CECH_SWIATA)).to.deep.equal(["oba", "zestaw", "zakup"]);
+      });
+
+      it("zestaw rozdany pod klasę: A = gotowe wartości; B i C spełniają wymaganie każdej klasy", function () {
+        for (const k of CLASS_IDS) {
+          expect(domyslnyRozklad("A", k), k).to.deep.equal({ ...GOTOWE_CECHY[k] });
+          for (const z of ["B", "C"]) {
+            const r = domyslnyRozklad(z, k);
+            expect(ktoryZestaw(r), `${k} ${z}`).to.equal(z);
+            expect(spelniaWymaganieKlasy(k, r).spelnia, `${k} ${z}`).to.equal(true);
+          }
+        }
+        expect(kolejnoscPodKlase(null)).to.deep.equal(CECHY);
+        expect(domyslnyRozklad("X", "brutal")).to.equal(null);
+      });
+
+      it("wybór wartości zestawu zamienia się z Cechą, która ją miała — rozkład zostaje zestawem", function () {
+        const a = domyslnyRozklad("A", "brutal"); // str 15, con 14, dex 13, cha 12, wis 10, int 8
+        const r = zamienWartosc(a, "int", 15);
+        expect(r.int).to.equal(15);
+        expect(r.str).to.equal(8);
+        expect(ktoryZestaw(r)).to.equal("A");
+        expect(zamienWartosc(a, "int", 16), "spoza zestawu").to.deep.equal(a);
+        const b = zamienWartosc(domyslnyRozklad("B", "brutal"), "int", 15); // B: dwa razy 15 i 8 — zamiana z pierwszą
+        expect(ktoryZestaw(b)).to.equal("B");
+        expect(b.int).to.equal(15);
+      });
+
+      it("zakup: ±1 w granicach 8–15 i budżetu, z powodem", function () {
+        let r = zmienZakup(pustyZakup(), "str", 1);
+        expect(r).to.include({ zmieniono: true, wydane: 1, zostalo: 26 });
+        expect(zmienZakup(pustyZakup(), "str", -1)).to.include({ zmieniono: false, powod: "najmniej 8 przy zakupie" });
+        expect(zmienZakup({ ...pustyZakup(), str: 15 }, "str", 1)).to.include({ zmieniono: false, powod: "najwyżej 15 przy zakupie" });
+        // 15, 15, 15 = 27 pkt: kolejny punkt się nie mieści.
+        const pelny = { ...pustyZakup(), str: 15, dex: 15, con: 15 };
+        r = zmienZakup(pelny, "int", 1);
+        expect(r.zmieniono).to.equal(false);
+        expect(r.powod).to.equal("brak punktów: INT 9 kosztuje 1, zostało 0");
+        expect(zmienZakup(pelny, "str", -1)).to.include({ zmieniono: true, wydane: 25 });
+      });
+    });
+
+    describe("Księga z Pochodzeniem (warstwa 4, §3.1)", function () {
+      it("wpisy Pochodzenia z premii tła; podmiana źródła trzyma kolejność RAW", function () {
+        const wp = wpisyPochodzenia("asgard", { con: 1, int: 1, str: 0 });
+        expect(wp).to.deep.equal([
+          { cecha: "con", delta: 1, zrodlo: "pochodzenie", opis: "asgard" },
+          { cecha: "int", delta: 1, zrodlo: "pochodzenie", opis: "asgard" }]);
+        const baza = wpisyBazy([15, 14, 13, 12, 10, 8]);
+        const ksiega = [...baza, { cecha: "dex", delta: 2, zrodlo: "sztuczka" }];
+        const z = zamienWpisy(ksiega, "pochodzenie", wp);
+        expect(z.map(w => w.zrodlo)).to.deep.equal([...baza.map(() => "baza"), "pochodzenie", "pochodzenie", "sztuczka"]);
+        expect(zamienWpisy(z, "pochodzenie", []).some(w => w.zrodlo === "pochodzenie")).to.equal(false);
+        // Ponowienie bazy po Pochodzeniu: premia zostaje i liczy się od nowej bazy.
+        const r = przeliczKsiege(zmienBaze(z, [8, 14, 13, 12, 10, 15]));
+        expect(r.wartosci).to.include({ str: 8, con: 14, int: 13, cha: 15 });
+        const p = premieKsiegi(z);
+        expect(p.con.suma).to.equal(1);
+        expect(p.dex.suma).to.equal(2);
+        expect(p.str.zrodla).to.deep.equal([]);
+      });
+
+      it("Pochodzenie: wpis z tłem na karcie; samo tło kroku nie robi, zdjęte — cofa", function () {
+        const s = { ...nowyStan(), zrobione: ["cechy", "pochodzenie"] };
+        expect(stanKrokow(s, { klasa: true, pochodzenie: true })[2].zrobiony).to.equal(true);
+        expect(stanKrokow(s, { klasa: true, pochodzenie: false })[2].zrobiony, "tło zdjęte").to.equal(false);
+        expect(stanKrokow({ ...s, zrobione: ["cechy"] }, { klasa: true, pochodzenie: true })[2].zrobiony, "tylko tło").to.equal(false);
+        expect(stanKrokow(s, { klasa: true })[2].zrobiony, "bez faktu — wpis").to.equal(true);
       });
     });
 

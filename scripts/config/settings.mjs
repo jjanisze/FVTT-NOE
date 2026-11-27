@@ -48,6 +48,19 @@ export function kolorNeuroshimy() {
   return game.settings.get(MODULE_ID, "kolorNeuroshimy") ?? "brak";
 }
 
+/** Sposoby ustalania Cech w świecie (D2, s. 48). */
+export const SPOSOBY_CECH_SWIATA = Object.freeze({
+  oba: "Oba: gotowy zestaw albo zakup za 27 punktów",
+  zestaw: "Tylko gotowe zestawy A, B, C",
+  zakup: "Tylko zakup za 27 punktów"
+});
+
+/** Ustawienie D2: klucz `SPOSOBY_CECH_SWIATA`. */
+export function sposobyCechSwiata() {
+  if (typeof game === "undefined") return "oba";
+  return game.settings.get(MODULE_ID, "tworzenieSposobyCech") ?? "oba";
+}
+
 export function registerSettings() {
   game.settings.register(MODULE_ID, SETTING_SWAY, {
     name: "Animacja pojazdów na planszy pościgu",
@@ -81,6 +94,12 @@ export function registerSettings() {
     hint: "Zasady opcjonalne z Teczki MG (s. 201–203). Na razie działa z nich tylko krwawienie przy każdym Stopniu "
       + "Zranienia (Rdza, Rtęć, Stal) — reszta Koloru zostaje przy stole.",
     scope: "world", config: true, type: String, choices: KOLORY_NEUROSHIMY, default: "brak"
+  });
+  game.settings.register(MODULE_ID, "tworzenieSposobyCech", {
+    name: "Tworzenie postaci: Cechy Bazowe",
+    hint: "Którymi sposobami gracze ustalają Cechy w oknie Tworzenie postaci (s. 48: MG może dopuścić tylko jeden). "
+      + "Gotowe wartości według klas są zawsze dostępne — to zestaw A, który kosztuje dokładnie 27 punktów.",
+    scope: "world", config: true, type: String, choices: SPOSOBY_CECH_SWIATA, default: "oba"
   });
 
   game.settings.register(MODULE_ID, "weaponSoundVolume", {

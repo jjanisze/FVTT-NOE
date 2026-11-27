@@ -136,6 +136,75 @@ export function ocenBaze({ baza, klasa = null, dozwolone = Object.keys(SPOSOBY_C
   return { poprawny: !bledy.length, bledy, zestaw, zakup, gotowe, wymaganie };
 }
 
+/**
+ * Sposoby ustalania Cech dozwolone w świecie (D2): ustawienie `oba` | `zestaw` | `zakup` → klucze `SPOSOBY_CECH`.
+ * Nieznana wartość = oba (bezpieczny domyślny wg s. 48).
+ */
+export function dozwoloneSposoby(ustawienie) {
+  if (ustawienie === "zestaw" || ustawienie === "zakup") return [ustawienie];
+  return Object.keys(SPOSOBY_CECH);
+}
+
+/**
+ * Kolejność Cech pod klasę: od najwyższej w *Gotowych wartościach* (s. 49), remisy w kolejności karty. Bez klasy —
+ * kolejność karty.
+ */
+export function kolejnoscPodKlase(klasa) {
+  const g = GOTOWE_CECHY[klasa];
+  if (!g) return [...CECHY];
+  return [...CECHY].sort((a, b) => (g[b] - g[a]) || (CECHY.indexOf(a) - CECHY.indexOf(b)));
+}
+
+/**
+ * Zestaw (s. 48) rozdany pod klasę: najwyższa wartość do Cechy, którą klasa ceni najwyżej. Dla zestawu A daje dokładnie
+ * Gotowe wartości klasy; dla B i C — ten sam porządek, więc wymaganie klasy jest od razu spełnione.
+ * @returns {Record<string, number>|null}
+ */
+export function domyslnyRozklad(zestaw, klasa = null) {
+  const z = ZESTAWY_CECH[zestaw];
+  if (!z) return null;
+  const kolejnosc = kolejnoscPodKlase(klasa);
+  return Object.fromEntries(CECHY.map(c => [c, z[kolejnosc.indexOf(c)]]));
+}
+
+/**
+ * Przypisanie wartości zestawu do Cechy z zamianą: Cecha, która tę wartość miała, dostaje dotychczasową wartość
+ * wskazanej. Rozkład zostaje permutacją zestawu. Wartość spoza rozkładu — bez zmian.
+ */
+export function zamienWartosc(rozklad, cecha, wartosc) {
+  const r = rozkladCech(rozklad);
+  const v = _int(wartosc);
+  if (!CECHY.includes(cecha) || _int(r[cecha]) === v) return r;
+  const inna = CECHY.find(c => c !== cecha && _int(r[c]) === v);
+  if (!inna) return r;
+  return { ...r, [inna]: _int(r[cecha]), [cecha]: v };
+}
+
+/** Rozkład zakupu na start: wszystkie Cechy po 8 (0 pkt). */
+export function pustyZakup() {
+  return Object.fromEntries(CECHY.map(c => [c, 8]));
+}
+
+/**
+ * Zakup (s. 48): Cecha o `krok` (±1) w granicach 8–15 i budżetu.
+ * @returns {{rozklad: Record<string, number>, zmieniono: boolean, powod: string, wydane: number, zostalo: number}}
+ */
+export function zmienZakup(rozklad, cecha, krok, budzet = BUDZET_ZAKUPU.bg) {
+  const r = rozkladCech(rozklad);
+  const wydane = kupowanieCech(r, budzet).wydane;
+  const wynik = (nowy, zmieniono, powod = "") => {
+    const w = kupowanieCech(nowy, budzet).wydane;
+    return { rozklad: nowy, zmieniono, powod, wydane: w, zostalo: budzet - w };
+  };
+  if (!CECHY.includes(cecha)) return wynik(r, false, `nieznana Cecha „${cecha}”`);
+  const v = _int(r[cecha]) + Math.sign(_int(krok));
+  if (KOSZT_CECHY[v] === undefined) return wynik(r, false, v > 15 ? "najwyżej 15 przy zakupie" : "najmniej 8 przy zakupie");
+  const nowy = { ...r, [cecha]: v };
+  const koszt = kupowanieCech(nowy, budzet).wydane;
+  if (koszt > budzet) return wynik(r, false, `brak punktów: ${SKROTY_CECH[cecha]} ${v} kosztuje ${KOSZT_CECHY[v] - KOSZT_CECHY[_int(r[cecha])]}, zostało ${budzet - wydane}`);
+  return wynik(nowy, true);
+}
+
 /* -------------------------------------------- */
 /*  Limit 18 / 20 i księga (§3.1, §3.2, D1)      */
 /* -------------------------------------------- */
@@ -205,6 +274,45 @@ export function przeliczKsiege(ksiega = []) {
 /** Księga z nową bazą: wpisy bazy podmienione, reszta zostaje w kolejności (ponowienie kroku Cech). */
 export function zmienBaze(ksiega, baza) {
   return [...wpisyBazy(baza), ...(ksiega ?? []).filter(w => w.zrodlo !== "baza")];
+}
+
+/** Kolejność źródeł w księdze: kolejność kroków RAW, potem awans i MG. */
+const _RANGA_ZRODLA = Object.fromEntries(Object.keys(ZRODLA_KSIEGI).map((z, i) => [z, i]));
+
+/**
+ * Księga z podmienionymi wpisami jednego źródła (Pochodzenie po menedżerze tła, po jego cofnięciu — pusta lista).
+ * Wpisy idą na miejsce swojego źródła, nie na koniec, bo limit liczy się po kolei: baza, Pochodzenie, Sztuczka…
+ */
+export function zamienWpisy(ksiega, zrodlo, wpisy = []) {
+  const reszta = (ksiega ?? []).filter(w => w.zrodlo !== zrodlo);
+  const nowe = (wpisy ?? []).map(w => ({ ...w, zrodlo }));
+  const ranga = w => _RANGA_ZRODLA[w.zrodlo] ?? Number.MAX_SAFE_INTEGER;
+  return [...reszta, ...nowe]
+    .map((w, i) => ({ w, i }))
+    .sort((a, b) => (ranga(a.w) - ranga(b.w)) || (a.i - b.i))
+    .map(x => x.w);
+}
+
+/**
+ * Wpisy Pochodzenia do księgi z premii tła (`AbilityScoreImprovement.configuration.fixed`). Żądana delta to premia
+ * z podręcznika; ile weszło, liczy `przeliczKsiege` (limit 18).
+ */
+export function wpisyPochodzenia(pochodzenie, fixed = {}) {
+  return CECHY
+    .filter(c => _int(fixed?.[c]) > 0)
+    .map(c => ({ cecha: c, delta: _int(fixed[c]), zrodlo: "pochodzenie", opis: pochodzenie }));
+}
+
+/** Suma tego, co weszło z wpisów spoza bazy, na Cechę — kolumna „inne źródła” w kroku Cech. */
+export function premieKsiegi(ksiega = []) {
+  const { wpisy } = przeliczKsiege(ksiega);
+  const out = Object.fromEntries(CECHY.map(c => [c, { suma: 0, zrodla: [] }]));
+  for (const w of wpisy) {
+    if (w.zrodlo === "baza") continue;
+    out[w.cecha].suma += w.zastosowano;
+    out[w.cecha].zrodla.push(w);
+  }
+  return out;
 }
 
 /**
@@ -588,15 +696,21 @@ export function normalizujStan(flaga) {
 
 /**
  * Kroki z ich stanem. Krok jest zrobiony, gdy jest w `zrobione`; Klasa — gdy postać ma klasę (fakt z karty wygrywa z
- * flagą w obie strony). Dostępny jest krok, którego wszystkie poprzednie są zrobione (kolejność RAW, D9); bieżący —
- * pierwszy niezrobiony. Zrobiony krok da się ponowić aż do [Zatwierdź] (`zakonczono`).
+ * flagą w obie strony). Pochodzenie potrzebuje i wpisu, i tła na karcie (`fakty.pochodzenie`): tło zdjęte z karty
+ * cofa krok, ale samo przeciągnięte tło go nie robi — krok ma jeszcze zachowanie i [Dalej]. Dostępny jest krok, którego
+ * wszystkie poprzednie są zrobione (kolejność RAW, D9); bieżący — pierwszy niezrobiony. Zrobiony krok da się ponowić
+ * aż do [Zatwierdź] (`zakonczono`).
  * @param {object|null} stan  wynik `normalizujStan`
- * @param {{klasa?: boolean}} [fakty]
+ * @param {{klasa?: boolean, pochodzenie?: boolean}} [fakty]  brak klucza `pochodzenie` = bez faktu (tylko wpis)
  * @returns {{id: string, nr: number, label: string, zrobiony: boolean, dostepny: boolean, biezacy: boolean, powod: string}[]}
  */
 export function stanKrokow(stan, fakty = {}) {
   const s = stan ?? nowyStan();
-  const zrobiony = id => (id === "klasa" ? !!fakty.klasa : s.zrobione.includes(id));
+  const zrobiony = id => {
+    if (id === "klasa") return !!fakty.klasa;
+    if (id === "pochodzenie" && "pochodzenie" in fakty) return !!fakty.pochodzenie && s.zrobione.includes(id);
+    return s.zrobione.includes(id);
+  };
   const pierwszyNiezrobiony = KROKI.find(k => !zrobiony(k.id))?.id ?? "podsumowanie";
   let poprzednieZrobione = true;
   let brakujacy = null;

@@ -60,7 +60,7 @@ M# = kamień milowy w `PLAN_beta.md`.
 | | Sen (doba bez snu) | ✅ | `actors/zagrozenia.mjs` — narzędzie MG „Zagrożenia” w kontrolkach żetonów: RO na Kondycję ST 20 dla zaznaczonych, porażka — Bezsenność (M1 E7, e2e `zagrozenia`) |
 | | Doba postoju: sen, koszt utrzymania, Praca, Trening/Nauka, Budowa bazy, Rozrywka, Plotki, Hazard, Za garść gambli, szukanie towarzysza; rachunek; przeskok narracyjny | ✅ | `postoj/doba.mjs`, `doba-okno.mjs`, `zajecia.mjs`, `przeskok.mjs`, `config/postoj-rules.mjs`; gracz proponuje szkic, MG zatwierdza drużynę; WKK: sen, jakość wody, Bogate życie (M5) |
 | Tworzenie postaci | Poziomy, PD, PW/KW, wieloklasowość, karta | ✅ | `actors/pd-panel.mjs`, `pw.mjs`, `class-rules.mjs`, `sheet-shell.mjs` |
-| | Tworzenie postaci zgodne z NOE (s. 48–59): okno kroków, limit 18, Pochodzenie, Sztuczka albo gamble, sprzęt początkowy, wygląd i wiek, choroba i fobia | 🟡 | [PLAN_tworzenie_postaci.md](PLAN_tworzenie_postaci.md) (K11). E0–E1 gotowe: zasady `config/tworzenie-rules.mjs`, wymagania Sztuczek `config/wymagania.mjs`, zestawy `config/zestawy-data.mjs`, tabele tworzenia; okno `actors/tworzenie-postaci.mjs` z krokiem Klasa, pigułkami i narzędziem MG „Nowa postać” — kroki 2–8 jeszcze „na karcie” |
+| | Tworzenie postaci zgodne z NOE (s. 48–59): okno kroków, limit 18, Pochodzenie, Sztuczka albo gamble, sprzęt początkowy, wygląd i wiek, choroba i fobia | 🟡 | [PLAN_tworzenie_postaci.md](PLAN_tworzenie_postaci.md) (K11). E0–E2 gotowe: zasady `config/tworzenie-rules.mjs`, wymagania Sztuczek `config/wymagania.mjs`, zestawy `config/zestawy-data.mjs`, tabele tworzenia; okno `actors/tworzenie-postaci.mjs` z krokami Klasa, Cechy (`tworzenie-cechy.mjs`, limit 18) i Pochodzenie (`tworzenie-pochodzenie.mjs`), pigułkami i narzędziem MG „Nowa postać” — kroki 4–8 jeszcze „na karcie” |
 | | Udźwig (dwa progi), przedmioty podręczne (3 sloty) | ✅ | `config/encumbrance-config.mjs`, `actors/udzwig-*.mjs`, `handy-items.mjs`, `handy-belt.mjs` |
 | | **Lalka** (dla graczy: Oporządzenie): dwie ręce, 4 + 3 egzemplarze broni pod ręką, pas, noszone (pancerz, hełm, ochraniacze, Głowa/Twarz/Ramię/Strój); dobywanie, chwyt, koszty ruchów | ✅ | `actors/doll*.mjs`, `combat/grip.mjs`, `PLAN_paper_doll.md`. Migracja D9 zastosowana, przekaźnik sprawdzony z klientem gracza, paczki przebudowane, grafika zaakceptowana. Zostały ikony „śmieci sprzedawcy" (partia 42) |
 | Pochodzenie | 12 Pochodzeń + 36 zdolności (dane) | ✅ | paczki `pochodzenia`, `zdolnosci-pochodzenia` |
@@ -1233,6 +1233,23 @@ Mechanika mieszka osobno od tekstu (`diseases-data.mjs` cytuje podręcznik i nie
 ---
 
 ## Changelog
+
+### K11 — Tworzenie postaci E2: Cechy i Pochodzenie w oknie (2026-11-27)
+
+`PLAN_tworzenie_postaci.md` E2 (§8).
+- **Krok Cechy** (`actors/tworzenie-cechy.mjs`): zakładki Zestaw A/B/C (rozdany pod klasę, zmiana przy Cesze zamienia
+  wartości), Zakup za 27 pkt (licznik, ±1 z powodem) i Gotowe wg klasy. Wymaganie klasy blokuje zapis z powodem przy
+  Cesze. Zapis do księgi: baza podmieniona, wynik liczony od nowa — powtórzenie kroku po Pochodzeniu zostawia premię.
+  Ustawienie świata **Tworzenie postaci: Cechy Bazowe** (D2: oba sposoby, tylko zestaw, tylko zakup).
+- **Limit 18 w danych** (D1, §3.2): `abilities.<k>.max = 18` od rozpoczęcia tworzenia (także „Nowa postać”);
+  [Przerwij tworzenie] przywraca 20. Okno awansu ostrzega „+1 KON przepada — limit 18 przy tworzeniu” przed
+  zatwierdzeniem kroku premii; stopka MG pokazuje księgę, to, co przepadło, i „poza księgą” (D16).
+- **Krok Pochodzenie** (`actors/tworzenie-pochodzenie.mjs`): 12 kart (k12, +1/+1, trzy zdolności z k6), [Losuj k12],
+  okno awansu tła z przyciskiem **Losuj k6** w kroku zdolności; zachowanie z tabeli, k4 albo własne → Cechy charakteru
+  (D11); [Zmień Pochodzenie] cofa premię, zdolność i wpisy księgi. Tło przeciągnięte spoza okna czeka na [Dalej].
+- Stan i księga w `actors/tworzenie-stan.mjs` (wspólne dla okna i kroków).
+- Testy: Quench `tworzenie-zasady` 52/52, `tworzenie-okno` 13/13; całość 1739/1739 w piaskownicy. Poligon `kreator`:
+  sondy `cechy`, `limit-18`, `pochodzenie`; `od-zera` przepisana.
 
 ### K11 — Tworzenie postaci E1: okno, krok Klasa, „Nowa postać” (2026-11-27)
 

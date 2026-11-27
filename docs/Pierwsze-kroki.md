@@ -34,9 +34,7 @@ domyślnych kompendiów SRD dnd5e (te reprezentują fantasy, nie post-apo).
    prawa właściciela i od razu okno **Tworzenie postaci**. Można też utworzyć aktora typu **Bohater Gracza**
    ręcznie i dać graczowi prawa właściciela (gracze domyślnie nie mogą sami tworzyć aktorów). Szybkość
    startowa — 9 m, jak w podręczniku — jest ustawiona od razu.
-2. Nadaj cechy wg zasad z podręcznika (SIŁ/ZRC/KON/INT/MDR/CHA — moduł już przemianował cechy
-   dnd5e na te nazwy).
-3. Czysta karta ma na górze baner „Ta postać nie ma jeszcze klasy” z przyciskiem **Stwórz postać** — otwiera okno
+2. Czysta karta ma na górze baner „Ta postać nie ma jeszcze klasy” z przyciskiem **Stwórz postać** — otwiera okno
    Tworzenie postaci z krokami z podręcznika. Pierwszy to Klasa: sześć kart z Podsumowania klas, losowanie k6
    i [Wybierz]; kolejne kroki okno prowadzi stopniowo, a do tego czasu mówi, co zrobić na karcie. Postać w trakcie
    tworzenia ma w nagłówku karty pigułki kroków. Klasę można też przeciągnąć z kompendium **Neuroshima — Klasy**
@@ -49,8 +47,16 @@ domyślnych kompendiów SRD dnd5e (te reprezentują fantasy, nie post-apo).
    (umiejętności, zestawy narzędzi, instrumenty, kategorie broni) okno nadaje samo — stałe i do wyboru;
    jeśli któraś nic nie dodała (już ją miałeś), gracz i MG dostają szept z listą. Druga klasa daje tylko
    to, co podręcznik przewiduje przy wieloklasowości.
-4. Przeciągnij **Pochodzenie** z **Neuroshima — Pochodzenia**: +1/+1 do cech i jedna z trzech
-   zdolności regionu.
+3. **Cechy** (SIŁ/ZRC/KON/INT/MDR/CHA) ustalasz w kroku 2 okna: gotowy zestaw A, B albo C (rozdany pod klasę — zmiana
+   wartości przy Cesze zamienia ją z inną), zakup za 27 punktów (8–15) albo gotowe wartości według klasy. Okno nie
+   zapisze Cech, które nie spełniają wymagania klasy (np. Brutal: SIŁ 15), i mówi dlaczego przy tej Cesze. Do
+   zatwierdzenia tworzenia żadna Cecha nie przekroczy 18: premia ponad 18 przepada, a okno awansu ostrzega o tym przed
+   zatwierdzeniem kroku. Krok Cech można powtórzyć po Pochodzeniu — premia z Pochodzenia zostaje. MG może dopuścić tylko
+   jeden sposób (ustawienie **Tworzenie postaci: Cechy Bazowe**).
+4. **Pochodzenie** wybierasz albo losujesz (k12) w kroku 3: okno awansu doda +1/+1 do Cech i jedną z trzech zdolności
+   regionu — wybraną albo wylosowaną przyciskiem **Losuj k6**. Zachowanie z Tabeli zachowań (jedno z czterech, k4 albo
+   własne) trafia do Cech charakteru w Biografii. Pochodzenie przeciągnięte z **Neuroshima — Pochodzenia** też działa;
+   okno poprosi wtedy tylko o zachowanie i [Dalej].
 5. Startowa **Sztuczka** (albo 50 gambli — podręcznik, *Sztuczki*): przeciągnij ją z **Neuroshima —
    Sztuczki**. Wymagania sprawdzasz sam; są wypisane na Sztuczce.
    **Towarzysz** — Sędzia (Partner), Łowca mutantów (Oswajanie zwierząt) i Mafiozo (Moja prawa ręka) dostają

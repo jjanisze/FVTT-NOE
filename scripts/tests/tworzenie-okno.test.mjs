@@ -5,6 +5,9 @@
  * z powodem blokady, krok Klasa — sześć kart z Podsumowania klas; menedżer awansu klasy otwiera się z okna, a jego
  * zamknięcie bez zakończenia nie zostawia klasy ani zrobionego kroku; klasa dodana na karcie robi krok i pokazuje
  * pigułki w nagłówku; „Zrobione na karcie” przesuwa krok; MG widzi stopkę z poziomem startowym.
+ * E2: krok Cechy (limit 18 w danych, zestaw pod klasę z zamianą, zakup, wymaganie klasy blokuje zapis, ponowienie po
+ * Pochodzeniu przelicza z księgi) i krok Pochodzenie (12 kart, tło z karty czeka na [Dalej], zachowanie do Cech
+ * charakteru, menedżer tła z ostrzeżeniem o przepadającym +1 i [Losuj k6], cofnięcie zdejmuje premię i wpisy księgi).
  *
  * Sprząta: postacie testowe (`scratchCleanup`), okna i menedżery.
  */
@@ -14,6 +17,10 @@ import {
   otworzTworzenie, stanTworzenia, krokiPostaci, pigulkiPotrzebne, FLAG_TWORZENIE, __testing as T
 } from "../actors/tworzenie-postaci.mjs";
 import { CLASS_IDS } from "../config/classes-data.mjs";
+import { CECHY, GOTOWE_CECHY } from "../config/tworzenie-data.mjs";
+import { POCHODZENIA, ZACHOWANIA, abilitiesOf } from "../config/pochodzenia-data.mjs";
+import * as TC from "../actors/tworzenie-cechy.mjs";
+import * as TP from "../actors/tworzenie-pochodzenie.mjs";
 
 const okno = actor => foundry.applications.instances.get(`neuro-tworzenie-${actor.id}`);
 
@@ -127,21 +134,194 @@ export function registerTworzenieOknoTests(quench) {
       it("„Zrobione na karcie” przesuwa krok; [Ponów] go cofa", async function () {
         this.timeout(20000);
         const pc = await scratchActor({ name: `${SCRATCH_PREFIX} tworzenie ręcznie` });
-        await pc.createEmbeddedDocuments("Item", [{ name: `${SCRATCH_PREFIX} klasa`, type: "class", system: { identifier: "spec", levels: 1 } }]);
-        await otworzTworzenie(pc, { krok: "cechy" });
+        await pc.createEmbeddedDocuments("Item", [
+          { name: `${SCRATCH_PREFIX} klasa`, type: "class", system: { identifier: "spec", levels: 1 } },
+          { name: `${SCRATCH_PREFIX} tło`, type: "background" }
+        ]);
+        await pc.setFlag(MODULE_ID, FLAG_TWORZENIE, { zrobione: ["cechy", "pochodzenie"], krok: "sztuczka" });
+        await otworzTworzenie(pc, { krok: "sztuczka" });
         const app = okno(pc);
         otwarte.push(app);
         await waitFor(() => app?.rendered, { label: "okno narysowane" });
-        app.element.querySelector("[data-action=zrobioneNaKarcie][data-krok=cechy]").click();
-        await waitFor(() => stanTworzenia(pc)?.zrobione.includes("cechy"), { label: "krok Cechy zrobiony" });
-        expect(stanTworzenia(pc).krok).to.equal("pochodzenie");
-        app.widok = "cechy";
+        app.element.querySelector("[data-action=zrobioneNaKarcie][data-krok=sztuczka]").click();
+        await waitFor(() => stanTworzenia(pc)?.zrobione.includes("sztuczka"), { label: "krok Sztuczka zrobiony" });
+        expect(stanTworzenia(pc).krok).to.equal("sprzet");
+        app.widok = "sztuczka";
         await app.render();
-        app.element.querySelector("[data-action=ponow][data-krok=cechy]").click();
-        await waitFor(() => !stanTworzenia(pc)?.zrobione.includes("cechy"), { label: "krok Cechy cofnięty" });
+        app.element.querySelector("[data-action=ponow][data-krok=sztuczka]").click();
+        await waitFor(() => !stanTworzenia(pc)?.zrobione.includes("sztuczka"), { label: "krok Sztuczka cofnięty" });
       });
     });
 
+    describe("Krok Cechy", function () {
+      /** Postać z klasą (bez advancementu) i oknem na kroku Cechy. */
+      async function naCechach(klasa, nazwa) {
+        const pc = await scratchActor({ name: `${SCRATCH_PREFIX} ${nazwa}` });
+        await pc.createEmbeddedDocuments("Item", [{ name: `${SCRATCH_PREFIX} klasa`, type: "class", system: { identifier: klasa, levels: 1 } }]);
+        await otworzTworzenie(pc, { krok: "cechy" });
+        const app = okno(pc);
+        otwarte.push(app);
+        await waitFor(() => app?.rendered && app.element.querySelector(".neuro-tw-cechy"), { label: "krok Cechy narysowany" });
+        return { pc, app };
+      }
+      const wynik = (app, c) => Number(app.element.querySelector(`tr[data-cecha=${c}] .neuro-tw-cechy__wynik`)?.textContent);
+
+      it("start: limit 18 w danych od otwarcia; zestaw A pod klasę; zapis — karta, księga, krok", async function () {
+        this.timeout(20000);
+        const { pc, app } = await naCechach("spec", "tworzenie cechy zapis");
+        for (const c of CECHY) expect(pc.system._source.abilities[c].max, `${c}.max`).to.equal(18);
+        expect(app.element.querySelectorAll(".neuro-tw-cechy__sposoby .noe-tab").length, "zakładki wg D2").to.be.at.least(2);
+        for (const c of CECHY) expect(wynik(app, c), c).to.equal(GOTOWE_CECHY.spec[c]);
+        app.element.querySelector("[data-action=zapiszCechy]").click();
+        await waitFor(() => stanTworzenia(pc)?.zrobione.includes("cechy"), { label: "krok Cechy zrobiony" });
+        const stan = stanTworzenia(pc);
+        expect(stan.metodaCech).to.equal("zestaw:A");
+        expect(stan.baza).to.deep.equal({ ...GOTOWE_CECHY.spec });
+        expect(stan.ksiega.filter(w => w.zrodlo === "baza")).to.have.length(6);
+        expect(stan.krok).to.equal("pochodzenie");
+        for (const c of CECHY) expect(pc.system._source.abilities[c].value, c).to.equal(GOTOWE_CECHY.spec[c]);
+      });
+
+      it("zestaw: wybór przy Cesze zamienia wartości; zakup: wymaganie klasy blokuje zapis z powodem przy Cesze", async function () {
+        this.timeout(20000);
+        const { pc, app } = await naCechach("brutal", "tworzenie cechy wymaganie");
+        const sel = app.element.querySelector("select[data-cecha-zestaw=int]");
+        sel.value = "15";
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+        await waitFor(() => wynik(app, "int") === 15, { label: "INT 15 po zamianie" });
+        expect(wynik(app, "str"), "SIŁ dostała 8").to.equal(8);
+        const zapisz = () => app.element.querySelector("[data-action=zapiszCechy]");
+        expect(zapisz().disabled, "Brutal bez SIŁ 15").to.equal(true);
+        expect(app.element.querySelector("tr[data-cecha=str] [data-neuro-wymaganie]")?.textContent).to.contain("Brutal wymaga SIŁ 15 (jest 8)");
+        // Zakup od zera: wszystko po 8, wymaganie niespełnione; +1 do SIŁ siedem razy → 15.
+        app.element.querySelector("[data-action=sposobCech][data-sposob=zakup]")?.click();
+        await waitFor(() => app.element.querySelector("[data-action=zakupCechy]"), { label: "zakładka Zakup" });
+        for (let i = 0; i < 7; i++) {
+          app.element.querySelector("[data-action=zakupCechy][data-cecha=str][data-krok='1']").click();
+          await waitFor(() => wynik(app, "str") === 9 + i, { label: `SIŁ ${9 + i}` });
+        }
+        expect(zapisz().disabled, "SIŁ 15 z zakupu").to.equal(false);
+        zapisz().click();
+        await waitFor(() => stanTworzenia(pc)?.metodaCech === "zakup", { label: "zakup zapisany" });
+        expect(pc.system._source.abilities.str.value).to.equal(15);
+        expect(pc.system._source.abilities.dex.value).to.equal(8);
+      });
+
+      it("ponowienie po Pochodzeniu przelicza: premia zostaje, liczy się od nowej bazy", async function () {
+        this.timeout(20000);
+        const { pc, app } = await naCechach("spec", "tworzenie cechy ponowienie");
+        await TC.zapiszCechy(pc, { baza: GOTOWE_CECHY.spec, metoda: "gotowe" });
+        const stan = stanTworzenia(pc);
+        await pc.setFlag(MODULE_ID, FLAG_TWORZENIE, { ...stan, ksiega: [...stan.ksiega, { cecha: "int", delta: 1, zrodlo: "pochodzenie", opis: "asgard" }] });
+        const nowa = { ...GOTOWE_CECHY.spec, int: 14, dex: 15 };
+        const r = await TC.zapiszCechy(pc, { baza: nowa, metoda: "zakup" });
+        expect(r.ok, r.bledy.join("; ")).to.equal(false); // Spec wymaga INT 15 — baza 14 odpada, nawet z +1 Pochodzenia
+        const ok = await TC.zapiszCechy(pc, { baza: { ...GOTOWE_CECHY.spec, int: 15, dex: 13, con: 14 }, metoda: "zakup" });
+        expect(ok.ok).to.equal(true);
+        expect(pc.system._source.abilities.int.value, "15 + 1 z Pochodzenia").to.equal(16);
+        expect(stanTworzenia(pc).ksiega.filter(w => w.zrodlo === "pochodzenie")).to.have.length(1);
+        await waitFor(() => app.element.querySelector("[data-neuro-tw-ksiega]") || !game.user.isGM, { label: "księga w stopce MG" });
+      });
+    });
+
+    describe("Krok Pochodzenie", function () {
+      async function poCechach(nazwa, { baza = GOTOWE_CECHY.spec } = {}) {
+        const pc = await scratchActor({ name: `${SCRATCH_PREFIX} ${nazwa}` });
+        await pc.createEmbeddedDocuments("Item", [{ name: `${SCRATCH_PREFIX} klasa`, type: "class", system: { identifier: "spec", levels: 1 } }]);
+        await TC.zapiszCechy(pc, { baza, metoda: "gotowe" });
+        await otworzTworzenie(pc, { krok: "pochodzenie" });
+        const app = okno(pc);
+        otwarte.push(app);
+        await waitFor(() => app?.rendered && app.element.querySelector(".neuro-tw-poch"), { label: "krok Pochodzenie narysowany" });
+        return { pc, app };
+      }
+      const tloZPaczki = async klucz => {
+        const pack = game.packs.get(`${MODULE_ID}.pochodzenia`);
+        const wpis = (await pack.getIndex({ fields: [`flags.${MODULE_ID}.originId`] })).find(e => e.flags?.[MODULE_ID]?.originId === klucz);
+        return game.items.fromCompendium(await pack.getDocument(wpis._id));
+      };
+
+      it("12 kart z k12, premią i trzema zdolnościami; [Losuj k12] i [Wybierz] aktywne", async function () {
+        this.timeout(20000);
+        const { app } = await poCechach("tworzenie poch karty");
+        const karty = app.element.querySelectorAll(".neuro-tw-poch");
+        expect([...karty].map(k => k.dataset.pochodzenie)).to.deep.equal(Object.keys(POCHODZENIA));
+        for (const k of karty) {
+          expect(k.querySelectorAll(".neuro-tw-poch__zdolnosci dd"), k.dataset.pochodzenie).to.have.length(4); // nagłówek + 3
+          expect(k.querySelector("[data-action=wybierzPochodzenie]")?.disabled, k.dataset.pochodzenie).to.equal(false);
+        }
+        expect(app.element.querySelector("[data-action=losujPochodzenie]")?.disabled).to.equal(false);
+      });
+
+      it("tło przeciągnięte na kartę: krok czeka na [Dalej]; zachowanie → Cechy charakteru; [Dalej] dopisuje księgę", async function () {
+        this.timeout(20000);
+        const { pc, app } = await poCechach("tworzenie poch przeciagniete");
+        await pc.createEmbeddedDocuments("Item", [await tloZPaczki("asgard")]);
+        await waitFor(() => app.element.querySelector(".neuro-tw-poch.is-wybrana[data-pochodzenie=asgard]"), { label: "karta wybranego" });
+        expect(krokiPostaci(pc)[2].zrobiony, "samo tło kroku nie robi").to.equal(false);
+        const r = app.element.querySelector("input[data-zachowanie-nr='1']");
+        r.checked = true;
+        r.dispatchEvent(new Event("change", { bubbles: true }));
+        await waitFor(() => pc.system.details.trait === ZACHOWANIA.asgard[1], { label: "zachowanie zapisane" });
+        app.element.querySelector("[data-action=dalejPochodzenie]").click();
+        await waitFor(() => stanTworzenia(pc)?.zrobione.includes("pochodzenie"), { label: "krok zrobiony" });
+        const wp = stanTworzenia(pc).ksiega.filter(w => w.zrodlo === "pochodzenie");
+        expect(wp.map(w => w.cecha).sort()).to.deep.equal(["con", "int"]);
+        expect(stanTworzenia(pc).krok).to.equal("sztuczka");
+      });
+
+      it("menedżer tła: ostrzeżenie o przepadającym +1, [Losuj k6] zaznacza zdolność, koniec → księga; cofnięcie zdejmuje", async function () {
+        this.timeout(40000);
+        const { pc, app } = await poCechach("tworzenie poch menedzer");
+        await pc.update({ "system.abilities.int.value": 18 }); // poza księgą (D16) — Asgard daje +1 INT
+        await TP.uruchomPochodzenie(app, "asgard");
+        await waitFor(() => app.menedzer?.rendered, { label: "menedżer tła otwarty" });
+        const manager = app.menedzer;
+        const typKroku = () => manager.step?.flow?.constructor?.name;
+        await waitFor(() => typKroku() === "AbilityScoreImprovementFlow" || typKroku() === "ItemChoiceFlow", { label: "pierwszy krok" });
+        const dalej = async () => {
+          const b = manager.element.querySelector("[data-action=next], [data-action=complete]");
+          b.click();
+          await waitFor(() => !b.isConnected || !b.disabled, { label: "krok przetworzony", timeout: 8000 });
+        };
+        let widzialOstrzezenie = false;
+        let wylosowana = null;
+        for (let i = 0; i < 6 && app.menedzer; i++) {
+          if (typKroku() === "AbilityScoreImprovementFlow") {
+            await waitFor(() => manager.element.querySelector("[data-neuro-tw-limit]"), { label: "ostrzeżenie limitu" });
+            expect(manager.element.querySelector("[data-neuro-tw-limit]").textContent).to.contain("+1 INT przepada — limit 18 przy tworzeniu");
+            widzialOstrzezenie = true;
+          } else if (typKroku() === "ItemChoiceFlow" && !wylosowana) {
+            await waitFor(() => manager.element.querySelector("[data-neuro-tw-k6] button"), { label: "[Losuj k6]" });
+            const flow = manager.step.flow;
+            wylosowana = await TP.losujZdolnosc(flow, "asgard");
+            expect(flow.selected.size, "jedna zaznaczona").to.equal(1);
+            // Do końca testu — zdolność bez własnych wyborów, żeby nie zależeć od rzutu.
+            const nowka = flow.pool.find(it => it.getFlag(MODULE_ID, "originAbilityId") === "nowka-sztuka");
+            for (const u of [...flow.selected.keys()]) await flow.advancement.reverse(flow.level, { uuid: u });
+            await flow.advancement.apply(flow.level, { selected: [nowka.uuid] });
+            await flow.render();
+          }
+          await dalej();
+          await waitFor(() => !app.menedzer || manager.step?.flow?.rendered, { label: "następny krok albo koniec", timeout: 8000 });
+        }
+        await waitFor(() => app.menedzer === null, { label: "menedżer zamknięty", timeout: 8000 });
+        expect(widzialOstrzezenie, "krok ASI z ostrzeżeniem").to.equal(true);
+        expect(abilitiesOf("asgard").map(a => a.id), "k6 wylosował zdolność Asgardu").to.include(wylosowana);
+        expect(pc.itemTypes.background).to.have.length(1);
+        expect(pc.system._source.abilities.int.value, "INT na 18 — +1 przepadł").to.equal(18);
+        expect(pc.system._source.abilities.con.value).to.equal(GOTOWE_CECHY.spec.con + 1);
+        // Okno zapisuje księgę po zamknięciu menedżera (asynchronicznie, po `menedzer = null`).
+        await waitFor(() => stanTworzenia(pc).ksiega.some(w => w.zrodlo === "pochodzenie"), { label: "księga z Pochodzeniem" });
+        const stan = stanTworzenia(pc);
+        expect(stan.ksiega.filter(w => w.zrodlo === "pochodzenie").map(w => w.cecha).sort()).to.deep.equal(["con", "int"]);
+        // Cofnięcie: automatyczny menedżer zdejmuje premię i zdolność, księga bez Pochodzenia.
+        await TP.__testing.cofnijPochodzenie(app);
+        await waitFor(() => pc.itemTypes.background.length === 0 && app.menedzer === null, { label: "tło cofnięte" });
+        await waitFor(() => !stanTworzenia(pc).ksiega.some(w => w.zrodlo === "pochodzenie"), { label: "księga bez Pochodzenia" });
+        expect(pc.system._source.abilities.con.value).to.equal(GOTOWE_CECHY.spec.con);
+      });
+    });
     describe("Kto widzi", function () {
       it("pigułki tylko w trakcie tworzenia, z klasą; zatwierdzone albo bez flagi — nie", async function () {
         this.timeout(10000);

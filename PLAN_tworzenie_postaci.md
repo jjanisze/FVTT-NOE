@@ -1,6 +1,6 @@
 # PLAN — Tworzenie postaci zgodne z NOE (RAW)
 
-> Status: **ZATWIERDZONY; E0 i E1 wykonane** (2026-11-27, §4 i §8). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
+> Status: **ZATWIERDZONY; E0–E2 wykonane** (2026-11-27, §4 i §8). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
 > §7) i wagi zawartości plecaków (D27–D29).
 > **Priorytet (MG 2026-11-26):** tworzenie postaci idzie **pierwsze**, przed K1–K5 z `PLAN_beta.md` §0, a termin
 > kandydata przesuwa się o tyle, ile trzeba. Powód: tworzenie to pierwsza rzecz, z którą styka się każdy gracz.
@@ -241,7 +241,7 @@ i zrzutem w hand-offie.
 - Baner [Stwórz postać], pigułki; narzędzie MG „Nowa postać” (imię, właściciel, poziom N).
 - IMPLEMENTATION.md: wiersz „Tworzenie postaci” → 🟡 z odsyłaczem tutaj.
 
-### E2 — Cechy i Pochodzenie (≈1,5)
+### E2 — Cechy i Pochodzenie (≈1,5) — ✅ 2026-11-27 (§8)
 
 - **Cechy**: zakładki Zestaw A/B/C, Zakup 27 pkt, Gotowe wg klasy (wg D2). Wymaganie klasy blokuje [Dalej] z powodem
   przy Cesze. Zapis do księgi; limit 18 włączony (§3.2).
@@ -451,3 +451,37 @@ Ustalenia:
 Otwarte dla E2+: kroki 2–8 to dziś „zrób na karcie” z [Zrobione na karcie]; widok MG pokazuje tylko poziom startowy i
 [Przerwij tworzenie] — księga Cech dojdzie z E2. Postać z klasą dodaną spoza okna (przeciągnięcie) też ma krok 1
 zrobiony, bo Klasa idzie za kartą.
+
+### E2 — 2026-11-27
+
+Kod: `actors/tworzenie-stan.mjs` (flaga, fakty z karty, limit 18 w danych, księga względem karty — wspólne dla okna i
+kroków, bez cyklu importów), `actors/tworzenie-cechy.mjs` (krok 2), `actors/tworzenie-pochodzenie.mjs` (krok 3 i dwa haki
+w oknie awansu: [Losuj k6] w `renderItemChoiceFlow` tła, ostrzeżenie limitu w `renderAbilityScoreImprovementFlow`).
+Zasady (czyste): `dozwoloneSposoby`, `kolejnoscPodKlase`, `domyslnyRozklad`, `zamienWartosc`, `pustyZakup`,
+`zmienZakup`, `zamienWpisy`, `wpisyPochodzenia`, `premieKsiegi`; `stanKrokow` zna fakt `pochodzenie`. Ustawienie świata
+`tworzenieSposobyCech` (D2). Testy: Quench `tworzenie-zasady` 52, `tworzenie-okno` 13, całość 1739/1739 w piaskownicy.
+Poligon `kreator`: sondy `cechy`, `limit-18`, `pochodzenie`, `od-zera` przepisana (stanowiska nie zasiane ponownie).
+Zrzuty: `logs/tworzenie/E2/`.
+
+Sprawdzone w piaskownicy jako MG i jako Gracz 1 (osobny kontekst): Cechy z gotowych wartości, Pochodzenie Detroit przez
+okno awansu z [Losuj k6], k4 zachowania, [Dalej] — flaga, Cechy, tło i zdolność pisze właściciel, bez błędów w konsoli
+gracza. Asgard przy KON 18 poza księgą: ostrzeżenie w kroku premii, KON zostaje 18, stopka MG „Poza księgą”.
+
+Ustalenia:
+
+- **Zakończenie menedżera nadpisuje aktora kopią** (`performBulkUpdate` z `recursive: false`): flagi i Cechy z chwili
+  otwarcia menedżera. Okno nic nie pisze, dopóki menedżer jest otwarty ([Wybierz], [Zapisz Cechy], [Dalej] zablokowane;
+  [Zrobione na karcie], [Ponów] i [Przerwij] odmawiają z komunikatem), a limit 18 zapisuje **przed** utworzeniem
+  menedżera. Każdy przyszły krok z menedżerem (Sztuczka, E3) musi trzymać tę samą zasadę.
+- **Kolejność:** hak `dnd5e.advancementManagerComplete` przychodzi po zapisie aktora, a księga okna — po nim,
+  asynchronicznie; testy czekają na księgę, nie na `menedzer = null`.
+- **Pochodzenie z karty nie robi kroku**, tylko je cofa: krok ma zachowanie i [Dalej], więc fakt `pochodzenie` w
+  `stanKrokow` działa w jedną stronę (Klasa — w obie).
+- **Ostrzeżenie limitu na karcie Pochodzenia w oknie** liczy się z księgi, nie z karty — przy legalnej bazie (≤ 15) nie
+  pojawia się nigdy; widać je dopiero w oknie awansu, które czyta kartę.
+- **`fvtt reload` zostawił stary skrypt w karcie piaskownicy** (znane: pamięć „stale imports”) — zrzuty po twardym
+  przeładowaniu przez CDP.
+
+Otwarte dla E3+: kroki 4–8 dalej „na karcie”. Zmiana klasy po zapisanych Cechach nie cofa kroku Cech — niespełnione
+wymaganie nowej klasy widać w kroku Cech (lista błędów), a podsumowanie (E6) ma je pokazać jako brak. Ikony Cech
+(zamiast zwierzęcych dnd5e) — `dev/icons/MISSING.md`.

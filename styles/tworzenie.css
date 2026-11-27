@@ -146,6 +146,82 @@
 .neuro-tw-klasa__dane > dd { font-family: var(--noe-font-ui); }
 .neuro-tw-klasa__akcje { display: flex; justify-content: flex-end; margin-top: auto; }
 
+/* ---- Błędy kroku (lista powodów przy zablokowanym [Zapisz]) ---- */
+.neuro-tw__bledy {
+  margin: 0;
+  padding-left: var(--noe-sp-5);
+  color: var(--noe-text-muted);
+  font-size: var(--noe-fs-12);
+}
+
+/* ---- Krok 2: Cechy ---- */
+.neuro-tw-cechy__sposoby { margin-bottom: 0; }
+.neuro-tw-cechy {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--noe-panel);
+  border: var(--noe-border) solid var(--noe-line);
+  border-radius: var(--noe-r-panel);
+}
+.neuro-tw-cechy th,
+.neuro-tw-cechy td {
+  padding: var(--noe-sp-2) var(--noe-sp-3);
+  border-bottom: var(--noe-border) solid var(--noe-line);
+  text-align: left;
+  vertical-align: middle;
+}
+.neuro-tw-cechy thead th {
+  font-family: var(--noe-font-num);
+  font-size: var(--noe-fs-10);
+  font-weight: 400;
+  letter-spacing: var(--noe-track);
+  text-transform: uppercase;
+  color: var(--noe-text-muted);
+}
+.neuro-tw-cechy tbody tr:last-child > * { border-bottom: none; }
+.neuro-tw-cechy tr.is-brak > th { border-left: var(--noe-border-select) solid var(--noe-warn); }
+.neuro-tw-cechy__nazwa { font-family: var(--noe-font-label); font-weight: 700; }
+.neuro-tw-cechy select.noe-input { width: 64px; }
+.neuro-tw-cechy__zakup { display: inline-flex; align-items: center; gap: var(--noe-sp-2); }
+.neuro-tw-cechy__wartosc { display: inline-block; min-width: 2ch; text-align: right; font-size: var(--noe-fs-14); }
+.neuro-tw-cechy__wynik { font-size: var(--noe-fs-16); }
+.neuro-tw-cechy__uwagi { display: flex; flex-wrap: wrap; gap: var(--noe-sp-2); }
+.neuro-tw-cechy__zestawy > .noe-btn { gap: var(--noe-sp-3); white-space: nowrap; }
+
+/* ---- Krok 3: Pochodzenie ---- */
+.neuro-tw-poch__opis { font-size: var(--noe-fs-12); }
+.neuro-tw-klasa__dane.neuro-tw-poch__zdolnosci { grid-template-columns: 4ch 1fr; column-gap: var(--noe-sp-3); }
+.neuro-tw-klasa__dane.neuro-tw-poch__zdolnosci > dt { text-align: right; }
+.neuro-tw-klasa__dane.neuro-tw-poch__zdolnosci > dd { text-align: left; font-family: var(--noe-font-ui); }
+.neuro-tw-poch__wybrane {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(260px, 1fr);
+  gap: var(--noe-sp-4);
+  align-items: start;
+}
+.neuro-tw-poch__zachowania { display: flex; flex-direction: column; gap: var(--noe-sp-2); }
+.neuro-tw-poch__zach {
+  display: grid;
+  grid-template-columns: auto 2ch 1fr;
+  align-items: center;
+  gap: var(--noe-sp-2);
+  cursor: pointer;
+}
+.neuro-tw-poch__zach .noe-input { width: 100%; }
+
+/* ---- W oknie awansu (zakres `.noe` menedżera) ---- */
+.noe.advancement.manager .neuro-tw-k6 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--noe-sp-3);
+  margin-bottom: var(--noe-sp-3);
+  font-size: var(--noe-fs-12);
+  color: var(--noe-text-muted);
+}
+.noe.advancement.manager .neuro-tw-limit { margin-bottom: var(--noe-sp-3); }
+.noe.advancement.manager .neuro-tw-limit ul { margin: 0; padding-left: var(--noe-sp-5); }
+
 /* ---- Kroki „na karcie” ---- */
 .neuro-tw__na-karcie { margin: 0; }
 
