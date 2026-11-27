@@ -91,6 +91,7 @@ import { registerBanerStartowyTests } from "./baner-startowy.test.mjs";
 import { registerAwansOknoTests } from "./awans-okno.test.mjs";
 import { registerTworzenieZasadyTests } from "./tworzenie-zasady.test.mjs";
 import { registerTworzenieOknoTests } from "./tworzenie-okno.test.mjs";
+import { registerPlecakTests } from "./plecak.test.mjs";
 import { runTests, listBatches } from "./runner.mjs";
 
 export function registerQuenchTests() {
@@ -176,6 +177,7 @@ export function registerQuenchTests() {
     registerTworzenieZasadyTests(quench);
     // PLAN_tworzenie_postaci E1: okno, stan, krok Klasa, pigułki.
     registerTworzenieOknoTests(quench);
+    registerPlecakTests(quench);
     console.log("Neuroshima 5e | Quench batches registered");
   });
 }

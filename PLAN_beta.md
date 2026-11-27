@@ -703,7 +703,7 @@ przegród z encji CDDA, M6 P5); tu zostaje krótka lista bez projektu.
 
 | Pozycja | Dlaczego później |
 |---|---|
-| Kolory Neuroshimy (Rdza, Rtęć, Stal, Chrom — s. 201) jako profile świata | Opcjonalne w RAW; framework powinien uogólnić przełącznik WKK, co jest osobnym projektem. Brać wersję z października: krwawienie tamuje Pomaganie + INT (Medycyna) ST 10 |
+| Kolory Neuroshimy (Rdza, Rtęć, Stal, Chrom — s. 201) jako profile świata — zakres i trzy pytania z tworzenia postaci: [PLAN_1_0.md](PLAN_1_0.md) §3 | Opcjonalne w RAW; framework powinien uogólnić przełącznik WKK, co jest osobnym projektem. Brać wersję z października: krwawienie tamuje Pomaganie + INT (Medycyna) ST 10. Do bety tylko wycinki z tworzenia postaci (MG, 2026-11-28) |
 | Pełna automatyka reszty — bez automatyki zostaje 30 zdolności klasowych i 1 zdolność Pochodzenia; częściowe do pełnych (55 klasowych, 19 Sztuczek, 14 Pochodzeń); 260 zdolności Bestiariusza | Długi ogon; beta wymaga tylko plakietek (B5) |
 | Kalibracja skali żetonów, pozostałe ikony poza M9 | Grafika, nie mechanika |
 | Screen shake DS/MS, iskry i krew trafienia | Oprawa |

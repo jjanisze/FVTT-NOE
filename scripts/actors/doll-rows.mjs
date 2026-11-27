@@ -65,7 +65,7 @@ function _menu(actor, item) {
   if (family === "belt") items.push(go("belt", "Pas", "fa-sack"));
   for (const g of fam.groups.filter(g => !["hand", "melee", "ranged", "belt"].includes(g))) {
     const label = { shoulder: "Ramię", headGear: "Głowa", faceGear: "Twarz", outfit: "Strój", body: "Pancerz",
-      head: "Hełm", arms: "Ochraniacze rąk", legs: "Ochraniacze nóg" }[g] ?? g;
+      head: "Hełm", arms: "Ochraniacze rąk", legs: "Ochraniacze nóg", back: "Plecy" }[g] ?? g;
     items.push(go(g, label, "fa-person"));
   }
   if (family !== "belt") items.push({ name: "Upuść", icon: '<i class="fas fa-arrow-down-to-line"></i>', callback: () => drop(actor, item) });
@@ -123,7 +123,23 @@ function _rootOf(html) {
     : null;
 }
 
+/**
+ * Plecak to `loot` — dnd5e nie daje mu przełącznika „założony”, więc wskaźnika w wierszu nie ma. Menu kontekstowe
+ * wiersza: Załóż na plecy / Zrzuć plecak (wariant D, PLAN_tworzenie_postaci §7.2).
+ */
+function _onItemContext(item, options) {
+  const actor = item?.actor;
+  if (!isDollActor(actor) || familyOf(item) !== "backpack") return;
+  const worn = locationOf(item)?.kind === "worn";
+  options.push(worn
+    ? { name: "Zrzuć plecak (z zawartością)", icon: '<i class="fas fa-arrow-down-to-line"></i>', condition: () => actor.isOwner,
+      callback: () => drop(actor, item, { from: "back.0" }) }
+    : { name: "Załóż na plecy", icon: '<i class="fas fa-backpack"></i>', condition: () => actor.isOwner,
+      callback: () => place(actor, item, "back") });
+}
+
 export function registerDollRows() {
+  Hooks.on("dnd5e.getItemContextOptions", _onItemContext);
   Hooks.on("renderCharacterActorSheet", (app, html) => {
     const root = _rootOf(html) ?? app.element;
     if (!root) return;

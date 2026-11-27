@@ -35,9 +35,10 @@
  */
 
 import {
-  isDollActor, familyOf, registerGroundHandler, slotsOf, SLOTS_FLAG, dollState, playEquipSound
+  isDollActor, familyOf, registerGroundHandler, slotsOf, SLOTS_FLAG, dollState, playEquipSound,
+  packContents, wornBackpack, BACK_SLOT
 } from "./doll.mjs";
-import { slotId } from "./doll-model.mjs";
+import { slotId, groupOf } from "./doll-model.mjs";
 import { registerGroundList, registerGroundPick, refreshAllDolls } from "./doll-panel.mjs";
 import { isKobaltEnabled } from "../config/settings.mjs";
 import { WEAPON_MAP, buildWeaponItemData, magwellOf, hasChamber, REMOVABLE_SOURCES } from "../config/weapons-data.mjs";
@@ -114,22 +115,31 @@ export function isGroundTile(tile) {
 /*  Paczka                                       */
 /* -------------------------------------------- */
 
-/** Dane przedmiotu do Kafelka: jedna sztuka, bez slotów lalki, niezałożony. */
-function _pieceData(item) {
+/**
+ * Dane przedmiotu do Kafelka: `count` sztuk (domyślnie jedna), bez slotów lalki, niezałożony, poza pojemnikiem dnd5e
+ * (paczka jest płaska — jak każde nasze przenoszenie, `PLAN_tworzenie_postaci` §7).
+ */
+function _pieceData(item, count = 1) {
   const data = item.toObject();
   delete data._id;
-  data.system.quantity = 1;
+  data.system.quantity = count;
   if ("equipped" in (data.system ?? {})) data.system.equipped = false;
+  if (data.system?.container) data.system.container = null;
   const f = data.flags?.[MODULE_ID];
   if (f) { delete f[SLOTS_FLAG]; delete f.atHand; }
   return data;
 }
 
 /**
- * Paczka do upuszczenia: przedmiot (jedna sztuka) i — dla broni — wpięty magazynek.
- * @returns {{items: Array<{ref: string, id: string, data: object}>, links: Array<object>}}
+ * Paczka do upuszczenia: przedmiot (jedna sztuka) i — dla broni — wpięty magazynek. Plecak zdjęty z Pleców
+ * (`from` = Plecy) to cała zawartość plecaka (`_backpackBundle`).
+ * @param {Item} item
+ * @param {object} [options]
+ * @param {string} [options.from]  slot, z którego przedmiot schodzi
+ * @returns {{items: Array<{ref: string, id: string, count?: number, data: object}>, links: Array<object>, kind?: string}}
  */
-export function buildBundle(item) {
+export function buildBundle(item, { from = null } = {}) {
+  if (groupOf(from) === "back" && familyOf(item) === "backpack" && isDollActor(item.actor)) return _backpackBundle(item);
   const items = [{ ref: "main", id: item.id, data: _pieceData(item) }];
   const links = [];
   const magId = item.getFlag?.(MODULE_ID, "loadedMag");
@@ -141,9 +151,36 @@ export function buildBundle(item) {
   return { items, links };
 }
 
-/** Nazwa paczki do list i czatu („B 92 + magazynek"). */
+/**
+ * Plecak z zawartością (wariant D): plecak i każda sztuka spoza lalki (`packContents`), z przepięciem magazynków
+ * w broniach z plecaka. Z postacią zostaje to, co na lalce.
+ */
+function _backpackBundle(backpack) {
+  const actor = backpack.actor;
+  const items = [{ ref: "main", id: backpack.id, count: 1, data: _pieceData(backpack) }];
+  const refOf = new Map([[backpack.id, "main"]]);
+  for (const [n, { item, count }] of packContents(actor, { without: [backpack.id] }).entries()) {
+    const ref = `p${n}`;
+    refOf.set(item.id, ref);
+    items.push({ ref, id: item.id, count, data: _pieceData(item, count) });
+  }
+  const links = [];
+  for (const piece of items) {
+    const mag = actor.items.get(piece.id)?.getFlag?.(MODULE_ID, "loadedMag");
+    if (mag && refOf.has(mag)) links.push({ ref: piece.ref, flag: "loadedMag", to: refOf.get(mag) });
+  }
+  return { kind: "plecak", items, links };
+}
+
+/** Paczka-plecak: zrzucony plecak z zawartością. */
+export function isBackpackBundle(flag) {
+  return flag?.kind === "plecak";
+}
+
+/** Nazwa paczki do list i czatu („B 92 + magazynek", „Plecak (23 przedm.)"). */
 function _bundleName(flag) {
   const names = (flag?.items ?? []).map(i => i.data?.name).filter(Boolean);
+  if (isBackpackBundle(flag)) return names.length > 1 ? `${names[0]} (${names.length - 1} przedm.)` : `${names[0] ?? "Plecak"} (pusty)`;
   if (names.length <= 1) return names[0] ?? "przedmiot";
   return `${names[0]} + ${names.length - 1 === 1 ? "magazynek" : `${names.length - 1} przedm.`}`;
 }
@@ -195,6 +232,7 @@ function _landingSpot(token) {
 
 /** Rozmiar kafelka w polach siatki: długa broń większa. */
 function _tileScale(data) {
+  if (data.flags?.[MODULE_ID]?.zawartoscPlecaka === "plecak") return 0.8;
   const sub = data.system?.type?.value;
   if (["palnaDluga", "palnaCiezka", "specjalna"].includes(sub)) return 1.0;
   if (data.type === "weapon" && (data.system?.properties ?? []).includes("two")) return 1.0;
@@ -266,11 +304,13 @@ async function _freeDropDamage(actor, item) {
  * @param {boolean} [options.involuntary]
  * @param {string} [options.reason]
  */
-async function _drop(actor, item, { at = null, involuntary = false, reason = "" } = {}) {
+async function _drop(actor, item, { at = null, involuntary = false, reason = "", from = null } = {}) {
   if (!canDrop(actor, { at })) return false;
-  if (!involuntary && isDollActor(actor)) await _freeDropDamage(actor, item);
   const live = actor.items.get(item.id) ?? item;
-  const anchor = at?.center ? at : (at?.object ?? _tokenOf(actor));
+  const bundle = buildBundle(live, { from });
+  if (!involuntary && isDollActor(actor) && !isBackpackBundle(bundle)) await _freeDropDamage(actor, item);
+  // Żeton albo jego dokument (scena nieoglądana — testy, Poligon), inaczej żeton aktora na oglądanej scenie.
+  const anchor = at?.center ? at : (at?.object ?? (at?.documentName === "Token" ? at : null) ?? _tokenOf(actor));
   const anchorDoc = _tokenDoc(anchor);
   const request = {
     kind: "drop",
@@ -279,12 +319,11 @@ async function _drop(actor, item, { at = null, involuntary = false, reason = "" 
     sceneId: anchorDoc?.parent?.id ?? canvas.scene?.id,
     spot: _landingSpot(anchor),
     level: anchorDoc?.level ?? null,
-    bundle: buildBundle(live),
-    removals: [],
+    bundle,
+    removals: bundle.items.map(i => ({ id: i.id, count: i.count ?? 1 })),
     from: { actorUuid: actor.uuid, actorName: actor.name },
-    reason
+    reason, involuntary: !!involuntary
   };
-  request.removals = request.bundle.items.map(i => ({ id: i.id, count: 1 }));
   return _send(actor, request);
 }
 
@@ -313,27 +352,34 @@ export function groundNearby(actor) {
     if (token.document.level && tile.levels?.size && !tile.levels.has(token.document.level)) continue;
     const dist = _distance(token.center, { x: tile.x, y: tile.y });
     if (dist > _reach(token)) continue;
+    const plecak = isBackpackBundle(flag);
     out.push({
       id: tile.id,
       name: _bundleName(flag),
       img: flag.items?.[0]?.data?.img ?? tile.texture.src,
       distance: `${String(Math.round(dist * 10) / 10).replace(".", ",")} m`,
+      plecak, koszt: plecak ? "Akcja" : "[I]",
       tooltip: `${_bundleName(flag)}${flag.from?.actorName ? ` — upuścił(a): ${flag.from.actorName}` : ""}`
+        + (plecak ? ". Podniesienie plecaka — Akcja; bez noszonego plecaka trafia na Plecy, z noszonym — zawartość do niego." : "")
     });
   }
   return out;
 }
 
-/** Podnieś (Darmowa Interakcja — RAW liczy podniesienie z ziemi jako dobycie). */
-export async function pickUp(actor, tileId) {
+/**
+ * Podnieś (Darmowa Interakcja — RAW liczy podniesienie z ziemi jako dobycie; plecak — Akcja, D24).
+ * @param {object} [o]
+ * @param {Scene} [o.scene]  scena Kafelka (domyślnie oglądana; MG może podnosić z dowolnej — D34)
+ */
+export async function pickUp(actor, tileId, { scene = canvas.scene } = {}) {
   if (!actor?.isOwner) return false;
   if (!_activeGM()) {
     ui.notifications.warn("Podnoszenie wymaga MG na sesji. Przedmiot zostaje na ziemi.");
     return false;
   }
-  const tile = canvas.scene?.tiles.get(tileId);
+  const tile = scene?.tiles.get(tileId);
   if (!tile?.getFlag(MODULE_ID, GROUND_FLAG)) return false;
-  const ok = await _send(actor, { kind: "pick", nonce: foundry.utils.randomID(), userId: game.user.id, sceneId: canvas.scene.id, tileId });
+  const ok = await _send(actor, { kind: "pick", nonce: foundry.utils.randomID(), userId: game.user.id, sceneId: scene.id, tileId });
   if (ok) playEquipSound(actor);
   return ok;
 }
@@ -374,15 +420,34 @@ export function zarejestrujLadownieUpuszczenia(fn) {
   _ladowniaUpuszczenia = fn;
 }
 
+/**
+ * Tworzy paczkę u aktora **jedną partią**: identyfikatory nadane z góry (`keepId`), więc powiązania (`loadedMag`) są
+ * wpisane przed zapisem. Kolejność wyniku `createEmbeddedDocuments` nie jest pewna — dopasowanie po pozycji wiązało
+ * magazynek z niewłaściwą bronią (pamięć projektu).
+ * @param {Actor} target
+ * @param {Array<{ref: string, data: object}>} items
+ * @param {Array<{ref: string, flag: string, to: string}>} links
+ * @param {object} [o]
+ * @param {Object<string, object>} [o.patch]  `ref → {ścieżka: wartość}` (slot przy podniesieniu)
+ * @param {object} [o.options]               opcje `createEmbeddedDocuments`
+ */
+async function _createBundle(target, items, links, { patch = {}, options = {} } = {}) {
+  const ids = new Map(items.map(i => [i.ref, foundry.utils.randomID()]));
+  const datas = items.map(i => {
+    const data = foundry.utils.deepClone(i.data);
+    data._id = ids.get(i.ref);
+    for (const l of links ?? []) {
+      if (l.ref === i.ref && ids.has(l.to)) foundry.utils.setProperty(data, `flags.${MODULE_ID}.${l.flag}`, ids.get(l.to));
+    }
+    for (const [k, v] of Object.entries(patch[i.ref] ?? {})) foundry.utils.setProperty(data, k, v);
+    return data;
+  });
+  return target.createEmbeddedDocuments("Item", datas, { ...options, keepId: true });
+}
+
 /** Paczka do ekwipunku innego aktora (ładownia pojazdu): te same powiązania co przy podniesieniu z ziemi. */
 async function _doLadowni(cel, request) {
-  const dane = request.bundle.items.map(i => i.data);
-  const nowe = await cel.createEmbeddedDocuments("Item", dane);
-  const idPo = Object.fromEntries(request.bundle.items.map((i, n) => [i.ref, nowe[n]?.id]));
-  for (const l of request.bundle.links ?? []) {
-    const z = cel.items.get(idPo[l.ref]);
-    if (z && idPo[l.to]) await z.setFlag(MODULE_ID, l.flag, idPo[l.to]);
-  }
+  const nowe = await _createBundle(cel, request.bundle.items, request.bundle.links);
   return nowe.length > 0;
 }
 
@@ -416,6 +481,7 @@ async function _performDrop(actor, request) {
         [GROUND_FLAG]: {
           items: request.bundle.items.map(i => ({ ref: i.ref, data: i.data })),
           links: request.bundle.links,
+          ...(request.bundle.kind ? { kind: request.bundle.kind } : {}),
           from: request.from,
           droppedAt: game.time.worldTime
         }
@@ -426,6 +492,17 @@ async function _performDrop(actor, request) {
   const [tile] = await scene.createEmbeddedDocuments("Tile", [tileData]);
   if (!tile) return false;
   await _usunZPostaci(actor, request);
+  if (isBackpackBundle(request.bundle)) {
+    const n = request.bundle.items.length - 1;
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      content: `<div class="neuro-doll-moves">${request.reason ? `<p class="neuro-doll-reason">${_esc(request.reason)}</p>` : ""}<ul><li class="neuro-doll-move">
+          <img src="${_esc(main.img)}" alt="" inert>
+          <span class="neuro-doll-move-what"><strong>${_esc(request.from?.actorName ?? actor.name)}</strong> zrzuca plecak${n ? ` — w środku ${n} przedm.` : " (pusty)"}</span>
+          <span class="neuro-doll-move-cost" data-tooltip="${request.involuntary ? "mimowolnie — to nie akcja postaci" : "plecak: zdjęcie, zrzucenie (D24)"}">${request.involuntary ? "bez kosztu" : "Akcja"}</span>
+        </li></ul></div>`
+    });
+  }
   return true;
 }
 
@@ -461,45 +538,44 @@ async function _performPick(actor, request) {
     }
   }
 
-  // Do wolnej ręki, jeśli przedmiot w ogóle trzyma się w ręce — inaczej do plecaka.
-  const datas = flag.items.map(i => foundry.utils.deepClone(i.data));
-  const mainData = datas[0];
-  const family = familyOf(mainData);
-  let hand = null;
-  if (isDollActor(actor) && family && ["meleeWeapon", "rangedWeapon", "handOnly", "light", "headLight", "device"].includes(family)) {
-    const { layout, occupants } = dollState(actor);
-    hand = [0, 1].map(i => slotId("hand", i)).find(s => !layout.slots.has(s) && !occupants[s]) ?? null;
-  }
-  if (hand) {
-    foundry.utils.setProperty(mainData, `flags.${MODULE_ID}.${SLOTS_FLAG}`, [hand]);
-    // `equipped` = aktywny (lalka) — także gdy dane z katalogu w ogóle nie niosą tego klucza.
-    if (family !== "belt") foundry.utils.setProperty(mainData, "system.equipped", true);
-  }
-
-  // Najpierw zależności (magazynek), potem broń z przepiętym `loadedMag`.
-  const refs = flag.items.map(i => i.ref);
-  const linkedTargets = new Set((flag.links ?? []).map(l => l.to));
-  const order = refs.map((ref, n) => ({ ref, n })).sort((a, b) => (linkedTargets.has(b.ref) ? 1 : 0) - (linkedTargets.has(a.ref) ? 1 : 0));
-  const created = new Map();
-  for (const { ref, n } of order) {
-    const data = datas[n];
-    for (const link of (flag.links ?? []).filter(l => l.ref === ref)) {
-      const target = created.get(link.to);
-      if (target) foundry.utils.setProperty(data, `flags.${MODULE_ID}.${link.flag}`, target.id);
+  const mainRef = flag.items[0]?.ref;
+  const mainData = flag.items[0]?.data;
+  if (!mainData) return false;
+  const plecak = isBackpackBundle(flag);
+  const doll = isDollActor(actor);
+  const patch = {};
+  let hand = null, onBack = false;
+  if (plecak) {
+    // Plecak (wariant D): bez noszonego — na Plecy; z noszonym — wszystko do niego, podniesiony staje się zwykłym
+    // przedmiotem w środku (§7.2).
+    onBack = doll && !wornBackpack(actor);
+    if (onBack) patch[mainRef] = { [`flags.${MODULE_ID}.${SLOTS_FLAG}`]: [BACK_SLOT] };
+  } else {
+    // Do wolnej ręki, jeśli przedmiot w ogóle trzyma się w ręce — inaczej do plecaka.
+    const family = familyOf(mainData);
+    if (doll && family && ["meleeWeapon", "rangedWeapon", "handOnly", "light", "headLight", "device"].includes(family)) {
+      const { layout, occupants } = dollState(actor);
+      hand = [0, 1].map(i => slotId("hand", i)).find(s => !layout.slots.has(s) && !occupants[s]) ?? null;
     }
-    const [doc] = await actor.createEmbeddedDocuments("Item", [data], { neuroDoll: true });
-    if (doc) created.set(ref, doc);
+    // `equipped` = aktywny (lalka) — także gdy dane z katalogu w ogóle nie niosą tego klucza.
+    if (hand) patch[mainRef] = { [`flags.${MODULE_ID}.${SLOTS_FLAG}`]: [hand], ...(family !== "belt" ? { "system.equipped": true } : {}) };
   }
+  const created = await _createBundle(actor, flag.items, flag.links, { patch, options: { neuroDoll: true } });
+  if (!created.length) return false;
   await tile.delete();
 
   const name = _bundleName(flag);
-  const where = hand ? (hand === "hand.0" ? "do prawej ręki" : "do lewej ręki") : "do plecaka";
+  const where = plecak
+    ? (onBack ? "na plecy" : doll ? "do swojego plecaka" : "do ekwipunku")
+    : hand ? (hand === "hand.0" ? "do prawej ręki" : "do lewej ręki") : "do plecaka";
+  const koszt = plecak ? "Akcja" : hand ? "[I]" : "[I] + Akcja";
+  const why = plecak ? "plecak: podniesienie (D24)" : "podniesienie (RAW: jak dobycie)";
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
     content: `<div class="neuro-doll-moves"><ul><li class="neuro-doll-move">
         <img src="${_esc(mainData.img)}" alt="" inert>
         <span class="neuro-doll-move-what"><strong>${_esc(actor.name)}</strong> podnosi ${_esc(name)} — ${where}</span>
-        <span class="neuro-doll-move-cost" data-tooltip="podniesienie (RAW: jak dobycie)">${hand ? "[I]" : "[I] + Akcja"}</span>
+        <span class="neuro-doll-move-cost" data-tooltip="${why}">${koszt}</span>
       </li></ul></div>`
   });
   return true;
@@ -698,6 +774,6 @@ export function registerGroundItems() {
 }
 
 /** API: `game.neuroshima.ziemia`. */
-export const groundApi = { sweep, pickUp, nearby: groundNearby, canDrop, catalogBundle, npcDroppables, dropsAsOf };
+export const groundApi = { sweep, pickUp, nearby: groundNearby, canDrop, catalogBundle, npcDroppables, dropsAsOf, isBackpackBundle };
 
-export const __testing = Object.freeze({ droppedRounds, catalogBundle, buildBundle, npcDroppables, dropsAsOf, _tileScale });
+export const __testing = Object.freeze({ droppedRounds, catalogBundle, buildBundle, npcDroppables, dropsAsOf, _tileScale, isBackpackBundle });

@@ -40,6 +40,7 @@ import { KSIAZKI } from "../config/ksiazki-data.mjs";
 import { katalogSklepu, wpisSklepu } from "../config/sklep-startowy.mjs";
 import { resztaNaAmunicje, fuksyStartowe } from "../config/tworzenie-rules.mjs";
 import { kolorNeuroshimy, isKobaltEnabled } from "../config/settings.mjs";
+import { wornBackpack } from "../actors/doll.mjs";
 
 const okno = actor => foundry.applications.instances.get(`neuro-tworzenie-${actor.id}`);
 const ZESTAWY_KLAS_BRUTAL_PROWIANT = 3; // Plecak turysty Brutala: 3 kg prowiantu (s. 67)
@@ -582,6 +583,8 @@ export function registerTworzenieOknoTests(quench) {
         expect(obrzyn.flags[MODULE_ID].rounds, "Obrzyn pusty").to.deep.equal([]);
         expect(obrzyn.flags[MODULE_ID].chamber?.caliberId ?? null).to.equal(null);
         expect(zestaw.find(i => znak(i) === "prowiant:prowiant").system.quantity).to.equal(ZESTAWY_KLAS_BRUTAL_PROWIANT);
+        // E4b (D22): plecak klasy od razu na Plecach.
+        await waitFor(() => wornBackpack(pc)?.id === zestaw.find(i => znak(i) === "zestaw:plecak").id, { label: "plecak na Plecach" });
         await waitFor(() => app.element.querySelector("[data-neuro-tw-sprzet-wydany]"), { label: "widok wydanego" });
         expect(await TE.zmienSprzet(app, { bezPytania: true })).to.equal(true);
         expect(pc.items.filter(i => znak(i))).to.have.length(0);

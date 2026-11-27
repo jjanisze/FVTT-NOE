@@ -4504,6 +4504,9 @@ body.theme-dark .neuro-doll-panel,
 .neuro-doll-rack-title { color: var(--color-text-secondary, #999); font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase; }
 .neuro-doll-rack-count { font-size: 12px; font-weight: bold; }
 .neuro-doll-rack-slots { display: flex; flex-wrap: wrap; gap: 5px; padding: 2px; border: 1px solid transparent; border-radius: 5px; }
+/* Plecy (wariant D): plecak i ostrzeżenie „luzem” obok kafelka. */
+.neuro-doll-rack.is-back .neuro-doll-rack-slots { align-items: center; }
+.neuro-doll-luzem { display: inline-flex; align-items: center; gap: var(--noe-sp-1); color: var(--noe-warn); font-size: var(--noe-fs-11); cursor: help; }
 
 /* Na ziemi obok (§9). */
 .neuro-doll-ground { padding: 0.8rem 0.5rem 0.4rem; }

@@ -55,7 +55,7 @@ export function registerLalkaTests(quench) {
         const base = Object.fromEntries(Object.entries(SLOT_GROUPS).map(([g, d]) => [g, d.base]));
         expect(base).to.deep.equal({
           hand: 2, belt: 3, melee: 4, ranged: 3, body: 1, outfit: 1, head: 1, headGear: 1,
-          faceGear: 1, shoulder: 1, arms: 1, legs: 1
+          faceGear: 1, shoulder: 1, arms: 1, legs: 1, back: 1
         });
       });
 

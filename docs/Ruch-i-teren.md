@@ -38,11 +38,18 @@ pomocą, nie sędzią.
   — bez drugiej R. **Reaguj → Uzbrój** kieruje następną akcję w Reakcję także w twojej turze; **Reaguj → słownie**
   zapisuje reakcję zagraną bez kliknięć.
 - **Oporządzenie w walce** liczy się samo: dobycie albo schowanie broni, podniesienie — Darmowa interakcja [I]; druga
-  taka czynność w turze — Używanie [A] (pokrywa je też Szybkie ręce); wyjęcie z plecaka — Akcja; pancerz — tyle Akcji,
+  taka czynność w turze — Używanie [A] (pokrywa je też Szybkie ręce); wyjęcie z plecaka — Akcja; **plecak** (zdjęcie,
+  zrzucenie, podniesienie, założenie) — Akcja; pancerz — tyle Akcji,
   ile trwa zakładanie. Wytrącenie i inne mimowolne przenosiny nic nie kosztują. Kliknięcie broni w kaburze albo
   pochwie dobywa ją i na tym kończy (bez okna ataku). Wyjątki ze zdolności: **Pakowanie** (Mam pod ręką) — wyjęcie z
   plecaka to [I], nie Akcja; **Siekierezada** — dwie siekierki w jednej [I] (trzecia znowu kosztuje); **Samuraj**,
   **Rewolwerowiec/Pistolero** — dobycie i schowanie swojej broni bez [I].
+- **Plecak na Plecach** niesie wszystko, czego nie ma w Oporządzeniu. Zdjęty albo zrzucony (× na Plecach albo PPM w
+  Ekwipunku: „Zrzuć plecak”) leży obok jako jedna paczka — przy postaci zostaje to, co w rękach, na pasie, w kaburach
+  i na sobie, a udźwig spada sam. Kto ją podniesie, ma plecak z zawartością: bez własnego zakłada go na Plecy, z
+  własnym wkłada zawartość do niego. Bez plecaka rzeczy są **luzem** — dalej przy postaci i w udźwigu, tylko nie ma ich
+  czym zrzucić (Oporządzenie pokazuje „Luzem — brak plecaka”). Przy wymianie noszony plecak pyta: razem z zawartością czy
+  najpierw wyjąć (zawartość zostaje luzem).
 - **Karta użycia** przedmiotu albo zdolności z kosztem (medpak, [B] zdolności) ma plakietkę z tym, co zapłacono:
   „Akcja [A]”, „Używanie [A]” (z dopiskiem Szybkich rąk, gdy z ich puli), „Akcja Bonusowa [B]”, „Reakcja [R]” albo „w
   trwającej Reakcji”. Ataki mają swoją plakietkę „Sposób ataku”.

@@ -69,7 +69,7 @@ domyślnych kompendiów SRD dnd5e (te reprezentują fantasy, nie post-apo).
    drugą postać: tworzy ją MG narzędziem **Nowy towarzysz** z paska towarzyszy na karcie, ludzkiego
    towarzysza gracz kończy kreatorem. Drony Haker buduje w zakładce Produkcja. Szczegóły:
    [Towarzysze i drony](Towarzysze-i-drony.md).
-6. **Sprzęt** (krok 5): plecak klasy dostajesz zawsze (przedmioty, prowiant i woda w Zasobach), do tego (A) gamble na
+6. **Sprzęt** (krok 5): plecak klasy dostajesz zawsze — od razu na Plecach (przedmioty, prowiant i woda w Zasobach), do tego (A) gamble na
    zakupy albo (B) gotowy zestaw z opisu klasy. Okno pyta o to, co klasa każe wybrać (instrument Cwaniaka, zestaw
    narzędzi Speca, tytuły dwóch książek). **Sklep startowy** ma cały towar z cenami z podręcznika (Kolor je zmienia:
    Rdza ×2, Stal ×½ broń i amunicja, Chrom ×½ leki), budżet z (A), z 50 gambli zamiast Sztuczki i ze startu na wyższym

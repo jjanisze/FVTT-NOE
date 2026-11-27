@@ -19,6 +19,7 @@ import {
   wymiana, otworzWymiane, dodajDaje, dodajDostaje, ustawIlosc, usunPozycje, przelaczStan, ustawZgode, ustawWarunki,
   wycenWymiane, zatwierdzWymiane, odrzucWymiane, dodajPrzerobke, wpisPrzedmiotu, kontekstWymiany, cenaPrzerobki
 } from "./wymiana.mjs";
+import { isWornBackpack, packContents } from "../actors/doll.mjs";
 
 const MODULE_ID = "neuroshima-2026-overrides";
 const TPL = `modules/${MODULE_ID}/templates/postoj`;
@@ -207,7 +208,21 @@ export class StolWymiany extends HandlebarsApplicationMixin(ApplicationV2) {
     if (data?.type !== "Item" || !wymiana(this.actor)) return;
     const item = await fromUuid(data.uuid);
     if (!item) return;
-    if (item.parent === this.actor) return dodajDaje(this.actor, item);
+    if (item.parent === this.actor) {
+      if (!isWornBackpack(item)) return dodajDaje(this.actor, item);
+      const n = packContents(this.actor, { without: [item.id] }).length;
+      const wybor = await foundry.applications.api.DialogV2.wait({
+        window: { title: `${item.name} z zawartością?` },
+        content: `<p>Noszony plecak niesie <strong>${n} przedm.</strong> — wszystko spoza Oporządzenia.</p>`,
+        buttons: [
+          { action: "razem", label: `Razem z zawartością (${n})`, icon: "fas fa-backpack", default: true },
+          { action: "sam", label: "Najpierw wyjmij — zawartość zostaje luzem", icon: "fas fa-box-open" }
+        ],
+        rejectClose: false
+      });
+      if (!wybor) return;
+      return dodajDaje(this.actor, item, null, { zPlecakiem: wybor === "razem" });
+    }
     if (item.parent && item.parent === this.handlarz) {
       return dodajDostaje(this.actor, { typ: "towar", uuid: item.uuid, nazwa: item.name, ilosc: 1, max: item.system?.quantity ?? 1 });
     }

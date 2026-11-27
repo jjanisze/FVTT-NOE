@@ -43,3 +43,26 @@ pamięć zniszczeń, przycisk „Zniszczenia”. P5 zmienia tylko źródło wart
 
 **Czego nie robimy nawet tu.** Automatycznego niszczenia terenu przez efekty obszarowe bez „Ufizycznij” — wymagałoby
 fizyczności każdego kafla (odrzucone w M6 D5).
+
+---
+
+## 3. Kolory Neuroshimy jako profile świata (z `PLAN_tworzenie_postaci.md` E4–E6)
+
+**Skąd.** Kolory (Rdza, Rtęć, Stal, Chrom — s. 201–202) są w RAW opcjonalne. Do bety moduł zna je tylko wycinkowo:
+ustawienie świata `kolorNeuroshimy`, mnożnik cen w sklepie startowym (`config/sklep-startowy.mjs`), Fuks na start (Rtęć
+0), obowiązkowa choroba albo fobia przy tworzeniu i korekta PW za awans (`actors/pw.mjs`). MG (2026-11-28): Kolory
+po becie; poniższe pytania wracają razem z nimi.
+
+**Otwarte pytania do MG** (z przeglądu E4–E6, agent):
+
+1. **Rtęć: „brak natychmiastowych środków leczących (medpak, AR-23)”.** Sklep startowy je sprzedaje, a zestawy (B)
+   kilku klas mają medpak. Ukryć w sklepie, zdjąć z (B), czy zostawić MG? Moduł nie ma dziś znacznika
+   „natychmiastowy środek leczący” — trzeba go dodać w katalogu.
+2. **Stal: ×½ „broń i amunicja”.** Dziś cały rozdział Broń (biała, dystansowa, granaty, miny, ulepszenia, amunicja,
+   magazynki), bez pancerzy (`KATEGORIE_KOLORU`). Czy tak?
+3. **PW z Kolorem.** Korekta liczy się za każdy awans ponad 1. poziom, więc ustawienie Koloru w trakcie kampanii
+   przelicza PW wszystkich postaci wstecz. Czy tak, czy tylko awanse po ustawieniu (wtedy trzeba zapisywać Kolor przy
+   awansie)? Kampania nie ma dziś ustawionego Koloru.
+
+**Reszta zakresu:** mnożnik cen poza sklepem startowym (`profil` w `cenaTutaj` handlu), dostępność, krwawienie
+(wersja z października: Pomaganie + INT (Medycyna) ST 10), uogólnienie przełącznika WKK (`PLAN_beta.md` §4).

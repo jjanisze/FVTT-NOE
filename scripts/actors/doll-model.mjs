@@ -47,7 +47,10 @@ export const SLOT_GROUPS = Object.freeze({
   faceGear: { label: "Twarz", plural: "Twarz", base: 1, tier: "worn" },
   shoulder: { label: "Ramię", plural: "Ramię", base: 1, tier: "worn" },
   arms:     { label: "Ochraniacze rąk", plural: "Ochraniacze rąk", base: 1, tier: "worn" },
-  legs:     { label: "Ochraniacze nóg", plural: "Ochraniacze nóg", base: 1, tier: "worn" }
+  legs:     { label: "Ochraniacze nóg", plural: "Ochraniacze nóg", base: 1, tier: "worn" },
+  // Plecy (RAI, D24 PLAN_tworzenie_postaci §7.2): noszony plecak „zawiera” wszystko spoza lalki (wariant D —
+  // `packContentsOf`). Jeden naraz; drugi plecak to zwykły przedmiot w środku.
+  back:     { label: "Plecy", plural: "Plecy", base: 1, tier: "worn" }
 });
 
 /**
@@ -59,7 +62,7 @@ export const HAND_SHORT = Object.freeze(["P", "L"]);
 
 /** Kolejność „najbardziej pod ręką" — z niej liczy się lokalizacja stosu i zużycie (§4). */
 const ACCESS_ORDER = ["hand", "belt", "melee", "ranged", "shoulder", "headGear", "faceGear",
-  "head", "outfit", "arms", "legs", "body"];
+  "head", "outfit", "arms", "legs", "body", "back"];
 
 export function slotId(group, index) {
   return `${group}.${index}`;
@@ -122,6 +125,8 @@ export const DOLL_FAMILIES = Object.freeze({
   face:         { label: "maska", groups: ["faceGear"], auto: ["faceGear"] },
   armGuards:    { label: "ochraniacze rąk", groups: ["arms"], auto: ["arms"] },
   legGuards:    { label: "ochraniacze nóg", groups: ["legs"], auto: ["legs"] },
+  // Plecak (D22, wariant D): na Plecach niesie całą resztę ekwipunku; zdjęty albo zrzucony — paczka na ziemi.
+  backpack:     { label: "plecak", groups: ["back"], auto: ["back"], backpack: true },
   // Przedmiot podręczny można też wziąć do ręki (PLAN_m6 §5.2: „bije medpakiem”); „Załóż” dalej kładzie go na pas.
   belt:         { label: "przedmiot podręczny", groups: ["belt", "hand"], auto: ["belt"] },
   // Każdy inny przedmiot fizyczny do ręki — jako broń improwizowana (PLAN_m6 D6). Jawna rodzina: o tym, co do niej
@@ -129,8 +134,11 @@ export const DOLL_FAMILIES = Object.freeze({
   wRece:        { label: "przedmiot w ręce", groups: ["hand"], auto: ["hand"] }
 });
 
-/** Rodziny, którym lalka nie wyprowadza `system.equipped` (patrz `governsEquipped`). */
-const NIE_RZADZI_EQUIPPED = new Set(["belt", "wRece"]);
+/**
+ * Rodziny, którym lalka nie wyprowadza `system.equipped` (patrz `governsEquipped`). Plecak to `loot` — dnd5e nie ma
+ * dla niego pola `equipped`; „założony” znaczy tu tylko: na Plecach.
+ */
+const NIE_RZADZI_EQUIPPED = new Set(["belt", "wRece", "backpack"]);
 
 /**
  * Rodziny, którym lalka **wyprowadza** `system.equipped`. Pas ma własną semantykę (przedmioty
@@ -203,6 +211,9 @@ export function classifyItem(item, { handyFamily = null, wRece = null } = {}) {
   if (f.dollSlot && DOLL_FAMILIES[f.dollSlot]) return f.dollSlot;
 
   if (handyFamily?.(item)) return "belt";
+
+  // Plecak z zawartości plecaków klas (WKK „zawsze”, `wkk/config/zawartosc-plecakow.mjs`) — po fladze, nie po nazwie.
+  if (f.zawartoscPlecaka === "plecak") return "backpack";
 
   const sub = item.system?.type?.value;
   if (item.type === "weapon") {
@@ -348,6 +359,67 @@ export function layoutOf(items, { occupants = {} } = {}) {
 /** Sztuki stosu w plecaku. */
 export function packCount(it) {
   return Math.max(0, (it.quantity ?? 0) - (it.slots?.length ?? 0));
+}
+
+/* -------------------------------------------- */
+/*  Plecak — wariant D (PLAN_tworzenie_postaci §7.2) */
+/* -------------------------------------------- */
+
+/** Typy dnd5e, które są rzeczami w ekwipunku (reszta: klasy, cechy, czary — nie leżą w plecaku). */
+const PHYSICAL_TYPES = new Set(["weapon", "equipment", "consumable", "tool", "loot", "container"]);
+
+/**
+ * Czy przedmiot jest rzeczą, którą można nosić w plecaku. Nie są: atak bez broni i broń naturalna, pancerz naturalny
+ * i wyposażenie pojazdu, przedmioty z `dollSlot: "none"` (bliźniak broni improwizowanej, uchwyt drona — wirtualne
+ * albo przypięte do innego dokumentu) i broń zamontowana na stanowisku pojazdu.
+ */
+export function isPackable(item) {
+  if (!item || !PHYSICAL_TYPES.has(item.type)) return false;
+  const f = _flags(item);
+  if (f.dollSlot === "none" || f.zamontowana) return false;
+  const sub = item.system?.type?.value;
+  if (item.type === "weapon" && (sub === "natural" || UNARMED.test(item.name ?? ""))) return false;
+  if (item.type === "equipment" && (sub === "natural" || sub === "vehicle")) return false;
+  return true;
+}
+
+/**
+ * Co jest „w plecaku” (wariant D): każda sztuka rzeczy, która nie leży na lalce — czyli wszystko poza slotami. Wpięty
+ * magazynek idzie z bronią: zostaje przy broni na lalce, wyjeżdża z bronią z plecaka (`loadedMag`).
+ *
+ * @param {object[]} items   przedmioty aktora (dokumenty albo dane), w kolejności aktora
+ * @param {DollItem[]} doll  `dollItems` tego aktora (sloty)
+ * @param {object} [options]
+ * @param {(item: object) => boolean} [options.exclude]  dodatkowe wykluczenia warstwy Foundry (Robota)
+ * @returns {Array<{id: string, count: number}>}
+ */
+export function packContentsOf(items, doll, { exclude = null } = {}) {
+  const byId = new Map(doll.map(d => [d.id, d]));
+  const id = i => i.id ?? i._id;
+  const qty = i => Math.max(0, Math.floor(Number(i.system?.quantity ?? 1)) || 0);
+  const count = i => {
+    const d = byId.get(id(i));
+    return d ? packCount(d) : qty(i);
+  };
+  const list = (items ?? []).filter(i => isPackable(i) && !exclude?.(i));
+  const mags = new Map();
+  for (const i of list) {
+    const mag = _flags(i).loadedMag;
+    if (mag) mags.set(mag, i);
+  }
+  const out = [];
+  for (const i of list) {
+    const holder = mags.get(id(i));
+    // Magazynek w broni dzieli los broni: broń w plecaku — on też; broń w ręce albo w kaburze — zostaje.
+    const n = holder && count(holder) <= 0 ? Math.max(0, count(i) - 1) : count(i);
+    if (n > 0) out.push({ id: id(i), count: n });
+  }
+  return out;
+}
+
+/** Noszony plecak: id przedmiotu na Plecach albo `null`. */
+export function wornBackpackOf(doll) {
+  return doll.find(d => d.family === "backpack" && d.slots.some(s => groupOf(s) === "back"))?.id ?? null;
 }
 
 /**
@@ -779,6 +851,7 @@ export function slotsAfterSpend(slots, oldQty, newQty, hint = null) {
  * | pancerz | 1 / 2 / 4 Akcje | Pancerze |
  * | Hełm, Ochraniacze, Tarcza | 1 Akcja | Pancerze, Akcesoria |
  * | Głowa, Twarz, Ramię, Strój | 1 Akcja | RAI — jak akcesoria |
+ * | plecak: założenie, zdjęcie, zrzucenie, podniesienie | Akcja | RAI, D24 PLAN_tworzenie_postaci |
  * | ręka ↔ ręka, zmiana chwytu, przestawienie w obrębie pasa/kabur | darmo | — |
  * | mimowolne (Wytrącenie, „Poddaj się!") | brak | to nie akcja postaci |
  *
@@ -808,6 +881,8 @@ export function moveCost(move, ctx = {}) {
   const fg = groupOf(from), tg = groupOf(to);
   const ft = tierOf(from), tt = tierOf(to);
   const fam = DOLL_FAMILIES[ctx.family] ?? {};
+  // Plecak (D24): założenie, zdjęcie, zrzucenie i podniesienie — Akcja, skądkolwiek i dokądkolwiek.
+  if (fam.backpack || fg === "back" || tg === "back") return res("action", 1, "plecak: założenie, zdjęcie, zrzucenie, podniesienie (D24)");
   const wornAction = group => {
     if (group === "body") {
       return res("action", Math.max(1, Math.floor(Number(ctx.donTime) || 1)), "zakładanie i zdejmowanie pancerza");
@@ -854,5 +929,5 @@ export function moveCost(move, ctx = {}) {
 export const __testing = Object.freeze({
   resolve, applyMoves, layoutOf, capacityOf, classifyItem, blocksOf, locationOf, gripOf,
   slotsAfterSpend, moveCost, normalizeMoves, readSlots, parseSlot, pickSource: _pickSource,
-  SLOT_GROUPS, DOLL_FAMILIES
+  packContentsOf, isPackable, wornBackpackOf, SLOT_GROUPS, DOLL_FAMILIES
 });

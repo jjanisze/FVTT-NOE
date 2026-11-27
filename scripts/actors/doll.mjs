@@ -38,8 +38,10 @@
 import {
   SLOT_GROUPS, DOLL_FAMILIES, HAND_LABELS, slotId, parseSlot, groupOf, tierOf, isActiveSlot, slotLabel,
   classifyItem, blocksOf, capacityBonusOf, readSlots, layoutOf, locationOf as modelLocationOf,
-  gripOf, resolve, applyMoves, normalizeMoves, slotsAfterSpend, moveCost, governsEquipped, packCount
+  gripOf, resolve, applyMoves, normalizeMoves, slotsAfterSpend, moveCost, governsEquipped, packCount,
+  packContentsOf, wornBackpackOf
 } from "./doll-model.mjs";
+import { przedmiotPlecakaItemData } from "../wkk/config/zawartosc-plecakow.mjs";
 import { handyFamilyOf } from "./handy-items.mjs";
 import { interakcja, akcja } from "./actions.mjs";
 import { isKobaltEnabled } from "../config/settings.mjs";
@@ -279,6 +281,47 @@ export function gripFor(item) {
 }
 
 /* -------------------------------------------- */
+/*  Plecak — wariant D (PLAN_tworzenie_postaci §7.2, D22–D26) */
+/* -------------------------------------------- */
+
+/** Slot Plecy (jeden). */
+export const BACK_SLOT = slotId("back", 0);
+
+/** Plecak na Plecach postaci albo `null` (bez lalki — zawsze `null`: BN-y nie mają plecaka, D26). */
+export function wornBackpack(actor) {
+  if (!isDollActor(actor)) return null;
+  const id = wornBackpackOf(dollItems(actor));
+  return id ? actor.items.get(id) ?? null : null;
+}
+
+/** Czy to ten przedmiot jest noszonym plecakiem. */
+export function isWornBackpack(item) {
+  return !!item?.actor && wornBackpack(item.actor)?.id === item.id;
+}
+
+/**
+ * Co jest „w plecaku” (wariant D): każda sztuka rzeczy spoza lalki, `[{item, count}]`. Robota (produkcja) nie jest
+ * rzeczą w plecaku — ma własną drogę przenoszenia (`production/przenoszenie.mjs`, D21 Produkcji). Bez noszonego plecaka
+ * ta sama lista to rzeczy „luzem” (D25).
+ * @param {Actor} actor
+ * @param {object} [options]
+ * @param {string[]} [options.without]  id przedmiotów pominiętych (zdejmowany plecak sam siebie nie zawiera)
+ */
+export function packContents(actor, { without = [] } = {}) {
+  if (!isDollActor(actor)) return [];
+  const skip = new Set(without);
+  return packContentsOf([...actor.items], dollItems(actor), {
+    exclude: i => skip.has(i.id) || !!i.flags?.[MODULE_ID]?.robota
+  }).map(({ id, count }) => ({ item: actor.items.get(id), count })).filter(e => e.item);
+}
+
+/** Rzeczy luzem (D25): są, a plecaka na Plecach brak. Pusta lista, gdy plecak jest albo nie ma czego nosić. */
+export function looseItems(actor) {
+  if (!isDollActor(actor) || wornBackpack(actor)) return [];
+  return packContents(actor);
+}
+
+/* -------------------------------------------- */
 /*  Pytania do gracza                            */
 /* -------------------------------------------- */
 
@@ -464,7 +507,7 @@ async function _commit(actor, moves, options = {}) {
   if (!moves?.length) return true;
   const state = dollState(actor);
   const grounds = moves.filter(m => m.to === "ground");
-  if (grounds.length && !_ground?.canDrop?.(actor, { quiet: options.quiet })) return false;
+  if (grounds.length && !_ground?.canDrop?.(actor, { quiet: options.quiet, at: options.at })) return false;
 
   // Na ziemię sztuka schodzi z lalki tutaj, a z ekwipunku — w `ground-items.mjs` (MG).
   const slotMoves = moves.map(m => (m.to === "ground" ? { ...m, to: "pack" } : m));
@@ -535,6 +578,17 @@ function _ostrzezZamontowana(item) {
 async function _place(actor, item, to, options = {}) {
   // BN-y nie mają lalki, ale pas mają (był przed lalką) — on idzie przez model dalej.
   if (!isDollActor(actor) && familyOf(item) !== "belt") return _placeNpc(actor, item, to, options);
+  // Plecak z Pleców nie idzie „do plecaka”: zdjęty albo zrzucony leży na ziemi razem z zawartością (D22, wariant D).
+  if ((to === "pack" || to === "ground") && isWornBackpack(item) && (!options.from || options.from === BACK_SLOT)) {
+    if (!_ground?.canDrop?.(actor, { quiet: true, at: options.at })) {
+      if (!options.quiet) {
+        ui.notifications.warn(`${item.name}: zdjęty plecak ląduje na ziemi razem z zawartością — potrzebny MG na sesji `
+          + "i żeton postaci na oglądanej scenie.");
+      }
+      return false;
+    }
+    return _commit(actor, [{ itemId: item.id, from: BACK_SLOT, to: "ground" }], options);
+  }
   let answers = options.answers ?? {};
   for (let round = 0; round < 6; round++) {
     const state = dollState(actor);
@@ -928,6 +982,54 @@ export async function migrateDoll({ commit = false, actors = null } = {}) {
   return report;
 }
 
+/** Znacznik przedmiotu dodanego migracją plecaka — po nim `migratePlecak({undo: true})` sprząta. */
+const MIGRACJA_PLECAKA_FLAG = "migracjaPlecaka";
+
+/**
+ * Plecak na Plecy każdej postaci (D23, PLAN_tworzenie_postaci §7.2) — bez przesuwania przedmiotów: wariant D nic nie
+ * zapisuje na zawartości. Postać, która nosi plecak, zostaje; taka, która ma Plecak w ekwipunku (zestaw klasy), zakłada
+ * go; reszta dostaje nowy (WKK „zawsze”, cena i waga domowe). Przedmioty nazwane „Plecak” bez flagi katalogu (Roll20)
+ * tylko się zgłasza — o nich decyduje MG. Postacie: `character` z lalką (BG i ludzcy towarzysze, D26).
+ *
+ * `game.modules.get(MODULE_ID).api.migration.migratePlecak()` — podgląd; `{commit: true}` — zastosuj;
+ * `{undo: true, commit: true}` — zdejmij to, co dodała migracja. Drugi przebieg: 0 zmian.
+ * @returns {Promise<Array<{actor: string, zmiana: string, rzeczy: number, uwaga?: string}>>}
+ */
+export async function migratePlecak({ commit = false, actors = null, undo = false } = {}) {
+  const targets = (actors ?? game.actors.contents).filter(a => a.type === "character" && isDollActor(a));
+  const report = [];
+  for (const actor of targets) {
+    if (undo) {
+      const ours = actor.items.filter(i => i.flags?.[MODULE_ID]?.[MIGRACJA_PLECAKA_FLAG]);
+      if (!ours.length) continue;
+      report.push({ actor: actor.name, zmiana: `usunięty plecak z migracji (${ours.length})`, rzeczy: 0 });
+      if (commit) await actor.deleteEmbeddedDocuments("Item", ours.map(i => i.id), { neuroDoll: true });
+      continue;
+    }
+    if (wornBackpack(actor)) continue;
+    const stare = actor.items.filter(i => /^\s*plecak/i.test(i.name ?? "") && familyOf(i) !== "backpack").map(i => i.name);
+    const uwaga = stare.length ? `ma też: ${stare.join(", ")} (bez flagi katalogu — decyzja MG)` : undefined;
+    const own = actor.items.find(i => familyOf(i) === "backpack");
+    if (own) {
+      report.push({ actor: actor.name, zmiana: `${own.name} z ekwipunku → Plecy`, rzeczy: packContents(actor, { without: [own.id] }).length, uwaga });
+      if (commit) {
+        await actor.updateEmbeddedDocuments("Item", [{ _id: own.id, [`flags.${MODULE_ID}.${SLOTS_FLAG}`]: [BACK_SLOT] }], { neuroDoll: true });
+      }
+      continue;
+    }
+    report.push({ actor: actor.name, zmiana: "nowy Plecak → Plecy", rzeczy: packContents(actor).length, uwaga });
+    if (commit) {
+      const data = przedmiotPlecakaItemData("plecak");
+      foundry.utils.setProperty(data, `flags.${MODULE_ID}.${SLOTS_FLAG}`, [BACK_SLOT]);
+      foundry.utils.setProperty(data, `flags.${MODULE_ID}.${MIGRACJA_PLECAKA_FLAG}`, true);
+      await actor.createEmbeddedDocuments("Item", [data], { neuroDoll: true });
+    }
+  }
+  console.table?.(report);
+  ui.notifications.info(`Plecak: ${report.length} postaci${commit ? " — zastosowano." : " — podgląd ({commit: true}, żeby zastosować)."}`);
+  return report;
+}
+
 /* -------------------------------------------- */
 /*  Rejestracja                                  */
 /* -------------------------------------------- */
@@ -956,6 +1058,7 @@ export function registerDoll() {
     mod.api ??= {};
     mod.api.migration ??= {};
     mod.api.migration.migrateDoll = migrateDoll;
+    mod.api.migration.migratePlecak = migratePlecak;
   });
   console.log("Neuroshima 5e | Paper doll registered");
 }
@@ -965,5 +1068,6 @@ export const dollApi = {
   place, takeOff, drop, equip, draw, commitMoves, releaseHand,
   locationOf, inHand, heldItems, freeHands, isStowed, handOf, gripFor, slotsOf,
   dollState, dollItems, familyOf, isGoverned, isDollActor, useGate, migrate: migrateDoll,
+  wornBackpack, isWornBackpack, packContents, looseItems, migratePlecak, BACK_SLOT,
   SLOT_GROUPS, DOLL_FAMILIES
 };

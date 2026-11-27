@@ -30,7 +30,7 @@
  */
 
 import {
-  dollState, place, takeOff, drop, draw, familyOf, isDollActor, releaseHand, slotsOf
+  dollState, place, takeOff, drop, draw, familyOf, isDollActor, releaseHand, slotsOf, packContents, wornBackpack, BACK_SLOT
 } from "./doll.mjs";
 import {
   SLOT_GROUPS, DOLL_FAMILIES, HAND_LABELS, HAND_SHORT, slotId, parseSlot, groupOf, tierOf, slotLabel, accepts
@@ -67,7 +67,7 @@ const SHORT_LABELS = { arms: "Ochr. rąk", legs: "Ochr. nóg" };
 const SLOT_ICONS = {
   hand: "fa-hand", belt: "fa-sack", melee: "fa-dagger", ranged: "fa-gun", body: "fa-vest",
   outfit: "fa-shirt", head: "fa-helmet-battle", headGear: "fa-glasses", faceGear: "fa-mask-face",
-  shoulder: "fa-flashlight", arms: "fa-hand-back-fist", legs: "fa-socks"
+  shoulder: "fa-flashlight", arms: "fa-hand-back-fist", legs: "fa-socks", back: "fa-backpack"
 };
 
 /** Na żywo otwarte panele: `sheet.id → DollPanel`. */
@@ -146,7 +146,25 @@ function _viewModel(actor) {
     left: LEFT.map(s => _tile(actor, state, s)),
     right: RIGHT.map(s => _tile(actor, state, s)),
     racks,
+    back: _backView(actor, state),
     ground: _groundList?.(actor) ?? null
+  };
+}
+
+/**
+ * Plecy (wariant D, PLAN_tworzenie_postaci §7.2): kafelek plecaka, licznik i waga zawartości; bez plecaka — rzeczy
+ * „luzem” (D25): zostają na postaci i liczą się do udźwigu, tylko nie ma ich czym zrzucić.
+ */
+function _backView(actor, state) {
+  const contents = packContents(actor, { without: [wornBackpack(actor)?.id].filter(Boolean) });
+  const kg = contents.reduce((s, e) => s + (Number(e.item.system?.weight?.value) || 0) * e.count, 0);
+  const worn = !!wornBackpack(actor);
+  return {
+    tile: _tile(actor, state, BACK_SLOT),
+    count: contents.length,
+    kg: Math.round(kg * 10) / 10,
+    worn,
+    luzem: !worn && contents.length > 0
   };
 }
 
@@ -181,7 +199,7 @@ function _tileHtml(t, editable, { side = null } = {}) {
         ${stack ? `<span class="neuro-doll-stack" inert><i class="fas fa-backpack" inert></i>${t.item.reserve}</span>` : ""}
         ${t.item.caption ? `<span class="neuro-doll-caption" inert>${_esc(t.item.caption)}</span>` : ""}
         ${t.group === "hand" ? `<span class="neuro-doll-hand" inert>${HAND_SHORT[parseSlot(t.slot).index]}</span>` : ""}
-        ${editable ? `<span class="neuro-doll-remove" data-tooltip="Zdejmij"><i class="fas fa-xmark" inert></i></span>` : ""}
+        ${editable ? `<span class="neuro-doll-remove" data-tooltip="${t.group === "back" ? "Zdejmij — na ziemię, z zawartością (Akcja)" : "Zdejmij"}"><i class="fas fa-xmark" inert></i></span>` : ""}
       </div>`;
   }
   if (t.occupant) {
@@ -222,7 +240,7 @@ function _groundHtml(list, editable) {
         <img src="${_esc(g.img)}" alt="" inert>
         <span class="neuro-doll-ground-name">${_esc(g.name)}</span>
         <span class="neuro-doll-ground-dist">${_esc(g.distance)}</span>
-        ${editable ? `<button type="button" class="neuro-doll-pick" data-ground-id="${_esc(g.id)}">Podnieś [I]</button>` : ""}
+        ${editable ? `<button type="button" class="neuro-doll-pick" data-ground-id="${_esc(g.id)}">Podnieś ${_esc(g.koszt ?? "[I]")}</button>` : ""}
       </li>`).join("")
     : `<li class="neuro-doll-ground-none">Nic w zasięgu 1,5 m.</li>`;
   return `<section class="neuro-doll-ground">
@@ -238,6 +256,19 @@ function _html(vm) {
       </div>
       <div class="neuro-doll-rack-slots">${r.slots.map(t => _tileHtml(t, vm.editable)).join("")}</div>
     </div>`).join("");
+  const b = vm.back;
+  const kg = String(b.kg).replace(".", ",");
+  const backTip = b.worn
+    ? `Plecak: ${b.count} przedm., ${kg} kg — wszystko spoza Oporządzenia. Zdjęcie albo zrzucenie (Akcja) kładzie go na ziemi razem z zawartością.`
+    : `Bez plecaka: ${b.count} przedm. luzem (${kg} kg) — liczą się do udźwigu. Załóż plecak, a trafią do niego same.`;
+  const back = `<div class="neuro-doll-rack is-back" data-group="back" data-neuro-plecy>
+      <div class="neuro-doll-rack-label" data-tooltip="${_esc(backTip)}">
+        <span class="neuro-doll-rack-title">Plecy</span><span class="neuro-doll-rack-count">${b.count}</span>
+      </div>
+      <div class="neuro-doll-rack-slots">${_tileHtml(b.tile, vm.editable)}${b.luzem
+        ? `<span class="neuro-doll-luzem" data-neuro-luzem data-tooltip="${_esc(backTip)}"><i class="fas fa-triangle-exclamation" inert></i>Luzem — brak plecaka</span>`
+        : ""}</div>
+    </div>`;
   return `<div class="neuro-doll${vm.editable ? "" : " is-readonly"}">
     <section class="neuro-doll-body">
       <h3 class="neuro-doll-legend"><i class="fas fa-person" inert></i><span>Oporządzenie</span></h3>
@@ -246,7 +277,7 @@ function _html(vm) {
       <div class="neuro-doll-figure"><div class="neuro-doll-mannequin" style="--neuro-doll-mask: url('${foundry.utils.getRoute(MANNEQUIN_SRC)}')"></div></div>
       <div class="neuro-doll-col is-right">${_columnHtml(vm.right, "right", vm.editable)}</div>
     </section>
-    <section class="neuro-doll-racks">${racks}</section>
+    <section class="neuro-doll-racks">${racks}${back}</section>
     ${_groundHtml(vm.ground, vm.editable)}
   </div>`;
 }
@@ -681,7 +712,11 @@ function _bindPanel(panel) {
       ui.notifications.warn(`${item.name}: najpierw przenieś przedmiot do ekwipunku ${actor().name}, dopiero potem tutaj.`);
       return;
     }
-    const to = zone.dataset.slot ?? zone.dataset.group;
+    let to = zone.dataset.slot ?? zone.dataset.group;
+    // Plecy przyjmują plecak; cokolwiek innego upuszczone na Plecy idzie do plecaka.
+    if (groupOf(to) === "back" || to === "back") {
+      if (familyOf(item) !== "backpack") to = "pack";
+    }
     const sameDoll = data.neuroshima?.actorUuid === actor().uuid;
     const from = sameDoll ? (data.neuroshima.fromSlot ?? (data.neuroshima.beltFrom != null ? slotId("belt", data.neuroshima.beltFrom) : undefined)) : undefined;
     if (from && from === to) return;
@@ -749,9 +784,12 @@ function _menuItems(panel) {
     { name: "Na Ramię", icon: '<i class="fas fa-flashlight"></i>', condition: canGo("shoulder"), callback: to("shoulder") },
     { name: "Na Głowę", icon: '<i class="fas fa-glasses"></i>', condition: canGo("headGear"), callback: to("headGear") },
     { name: "Upuść", icon: '<i class="fas fa-arrow-down-to-line"></i>',
-      condition: el => isDollActor(actor()) && ctx(el).family !== "belt",
+      condition: el => isDollActor(actor()) && ctx(el).family !== "belt" && groupOf(ctx(el).slot) !== "back",
       callback: el => { const { item, slot } = ctx(el); if (item) drop(actor(), item, { from: slot }); } },
-    { name: "Do plecaka", icon: '<i class="fas fa-boxes-packing"></i>', callback: to("pack") },
+    { name: "Zrzuć plecak (z zawartością)", icon: '<i class="fas fa-arrow-down-to-line"></i>',
+      condition: el => groupOf(ctx(el).slot) === "back",
+      callback: el => { const { item, slot } = ctx(el); if (item) drop(actor(), item, { from: slot }); } },
+    { name: "Do plecaka", icon: '<i class="fas fa-boxes-packing"></i>', condition: el => groupOf(ctx(el).slot) !== "back", callback: to("pack") },
     ...[..._slotMenus].flatMap(fn => fn({ actor, ctx }) ?? []),
     { name: "Otwórz kartę", icon: '<i class="fas fa-file-lines"></i>', callback: el => ctx(el).item?.sheet.render(true) }
   ];

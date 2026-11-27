@@ -34,6 +34,7 @@ import { kolorNeuroshimy, isKobaltEnabled } from "../config/settings.mjs";
 import { daneWyniku, uuidWKompendium } from "../production/wynik.mjs";
 import { PREFIKS_PLECAKA, przedmiotPlecakaItemData } from "../wkk/config/zawartosc-plecakow.mjs";
 import { udzwigStatus } from "./encumbrance-breakdown.mjs";
+import { familyOf, place, wornBackpack } from "./doll.mjs";
 import { esc, button, chip } from "../ui/noe.mjs";
 import { MODULE_ID, stanTworzenia, rozpocznijTworzenie, faktyPostaci, zapiszStan, klasaTworzenia } from "./tworzenie-stan.mjs";
 
@@ -479,6 +480,9 @@ export async function wezSprzet(app, { bezPytania = false } = {}) {
   if (braki.length) console.warn(`${MODULE_ID} | sprzęt początkowy: bez przedmiotu dla ${braki.join(", ")}`);
   const created = await actor.createEmbeddedDocuments("Item", out);
   for (const c of created) await poUtworzeniu.get(c.flags?.[MODULE_ID]?.[ZNACZNIK]?.ref)?.(c);
+  // Plecak klasy od razu na Plecy (D22, §7.2); kto już nosi plecak, dostaje ten jako zwykły przedmiot w środku.
+  const plecak = created.find(c => familyOf(c) === "backpack");
+  if (plecak && !wornBackpack(actor)) await place(actor, plecak, "back", { quiet: true, sound: false });
   const stan = stanTworzenia(actor) ?? await rozpocznijTworzenie(actor);
   const sprzet = {
     ..._pelnySzkic(s), budzet: w.kx.budzet.gb, wydane: w.r.wydane,

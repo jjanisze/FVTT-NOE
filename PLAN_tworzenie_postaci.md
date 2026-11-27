@@ -1,7 +1,6 @@
 # PLAN — Tworzenie postaci zgodne z NOE (RAW)
 
-> Status: **ZATWIERDZONY; E0–E6 wykonane (bez [Losowa postać]), E4b (plecak-paczka) i E7 przed nami** (2026-11-27,
-> §4 i §8). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
+> Status: **ZATWIERDZONY; E0–E6 i E4b wykonane (bez [Losowa postać]), E7 przed nami** (2026-11-28, §4 i §8). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
 > §7) i wagi zawartości plecaków (D27–D29).
 > **Priorytet (MG 2026-11-26):** tworzenie postaci idzie **pierwsze**, przed K1–K5 z `PLAN_beta.md` §0, a termin
 > kandydata przesuwa się o tyle, ile trzeba. Powód: tworzenie to pierwsza rzecz, z którą styka się każdy gracz.
@@ -259,7 +258,7 @@ i zrzutem w hand-offie.
 ### E4 — Sprzęt początkowy (≈1,5) — ✅ 2026-11-27 (§8; E4b otwarte)
 
 - Plecak klasy, przedmioty z wyboru, (A) albo (B); sklep z budżetem; Nówka sztuka; reszta → amunicja (§3.4).
-- **E4b — plecak-paczka** (D22–D26, §7.2) i migracja postaci kampanii (≈ 2).
+- **E4b — plecak-paczka** (D22–D26, §7.2) i migracja postaci kampanii (≈ 2). — ✅ 2026-11-28 (§8)
 
 ### E5 — Wygląd, wiek, choroba, fobia (≈1) — ✅ 2026-11-27 (§8)
 
@@ -422,7 +421,7 @@ Otwarte, dla kolejnych etapów:
 5. Pięć nowych wierszy Różności (lina, śpiwór, świeczka, zapałki, super klej) RAW da się wyprodukować; do przepisu
    w PLAN_produkcja mają `produkcja: false`. Zaślepka kowala `gear:lom` zostaje — Łom z plecaka to WKK (zasada 48).
 6. Taśma klejąca: wiersz mówi 10 m, opis 50 m — nazwa przedmiotu idzie za wierszem, zdanie o 50 m pominięte.
-7. Plecak jest dziś zwykłym `loot`; slot Plecy i rodzina `backpack` — E4b.
+7. Plecak jest dziś zwykłym `loot`; slot Plecy i rodzina `backpack` — E4b (✅ 2026-11-28).
 8. 31 ikon zawartości plecaków — `dev/icons/MISSING.md` (do tego czasu ikona z rdzenia).
 
 ### E1 — 2026-11-27
@@ -566,9 +565,11 @@ Ustalenia:
   `sprzet` albo `przedmiotPlecakaItemData`. Kolejność wyniku `createEmbeddedDocuments` nie jest pewna (pamięć), więc
   dopasowanie po utworzeniu (Kolczatki → aktywność) idzie po znaczniku, nie po pozycji.
 - **Stal ×½ „broń i amunicja”** czytam jako rozdział Broń (broń biała i dystansowa, granaty, miny, ulepszenia,
-  amunicja i magazynki) bez pancerzy (osobny rozdział). Domyślne agenta — do potwierdzenia przez MG.
+  amunicja i magazynki) bez pancerzy (osobny rozdział). Domyślne agenta; MG (2026-11-28): Kolory po becie —
+  pytanie w `PLAN_1_0.md` §3.
 - **Rtęć: „Brak natychmiastowych środków leczących (medpak, AR-23)”** — sklep startowy dziś je sprzedaje, a (B) kilku
-  klas zawiera medpak. Moduł nie ma znacznika „natychmiastowy środek leczący”. Pytanie do MG.
+  klas zawiera medpak. Moduł nie ma znacznika „natychmiastowy środek leczący”. MG (2026-11-28): po becie,
+  `PLAN_1_0.md` §3.
 - **Nówka sztuka to zdolność Asgardu** (1–2 na k6), nie zasada ogólna: miejsce w sklepie pojawia się tylko u postaci z
   tą zdolnością (`originAbilityId`), także przy (B) bez budżetu.
 - **Gęsta lista sklepu**: 318 pozycji; wiersz to przycisk i odstęp, nie 52 px wiersza karty (`--noe-row-min`).
@@ -620,7 +621,8 @@ Ustalenia:
 - **Kolor kampanii nie jest ustawiony** (odczyt kopii bazy ustawień `output`, 2026-11-27: jest `kobaltEnabled`, nie ma
   `kolorNeuroshimy` → domyślne „brak”), więc korekta PW w `computeNeuroshimaPW` nie zmienia dziś żadnej postaci
   kampanii. Gdy MG ustawi Kolor, PW wszystkich postaci policzą się z nim wstecz (RAW mówi „przy każdym awansie” — dla
-  kampanii zaczętej bez Koloru to pytanie do MG przy zmianie ustawienia).
+  kampanii zaczętej bez Koloru to pytanie do MG przy zmianie ustawienia). MG (2026-11-28): Kolory po becie —
+  pytanie w `PLAN_1_0.md` §3.
 - **Każda klasa dnd5e ma krok PW** (HitPoints), także klasa bez innych awansów — start na N. poziomie zawsze otwiera
   okno awansu; test bierze średnią i przechodzi do końca.
 - **Fuks na start przez `przyznajFuksa`** z kartą na czacie (jak każdy Fuks); Rtęć — 0 (s. 202).
@@ -630,3 +632,38 @@ Ustalenia:
 Otwarte: **[Losowa postać]** (§3.6, D18 — wszystkie kroki rzutami RAW, wybory z menedżerów zostają graczowi) — po
 przeglądzie E0–E6; to łańcuch okien awansu, warto go zobaczyć razem z Areną. Znacznik „nie ustawiono” na samej
 zdolności na karcie (Uwaga `qy1geur4`) — dziś tylko w Podsumowaniu.
+
+### E4b — 2026-11-28
+
+Kod: `actors/doll-model.mjs` (slot `back` — Plecy, rodzina `backpack` po fladze `zawartoscPlecaka: "plecak"` albo
+`dollSlot`, koszt Akcji za zdjęcie, zrzucenie, podniesienie i założenie — D24, czyste `packContentsOf` / `isPackable` /
+`wornBackpackOf`), `actors/doll.mjs` (`wornBackpack`, `packContents`, `looseItems`; zdjęcie albo zrzucenie noszonego
+plecaka zawsze idzie na ziemię; migracja `migratePlecak` z podglądem, powtórką i cofnięciem), `actors/ground-items.mjs`
+(paczka-plecak `kind: "plecak"` z zawartością i przepięciem magazynków, wiadomość „zrzuca plecak”, podniesienie na
+Plecy albo do noszonego plecaka; paczka tworzona jedną partią z nadanymi z góry id — także ładownia pojazdu),
+`actors/doll-panel.mjs` (rząd Plecy z licznikiem i wagą, „Luzem — brak plecaka”, upuszczenie czegokolwiek na Plecy =
+do plecaka), `actors/doll-rows.mjs` (PPM w Ekwipunku: Załóż na plecy / Zrzuć plecak), `postoj/wymiana.mjs` i
+`postoj/stol-wymiany.mjs` (noszony plecak na stole: Razem z zawartością / Najpierw wyjmij), `actors/tworzenie-sprzet.mjs`
+(plecak klasy od razu na Plecach). Testy: Quench `plecak` 12, `lalka` i `tworzenie-okno` poprawione; całość 1781/1781 w
+piaskownicy. Poligon: sonda `plecak` na Arenie (persony dostają plecak przy zasianiu), `sprzet` w `kreator`. Zrzuty:
+`logs/tworzenie/E4b/`.
+
+Ustalenia:
+
+- **Co jest w plecaku**: każda sztuka rzeczy spoza lalki (typy fizyczne dnd5e), czyli także stos częściowo na pasie
+  (reszta stosu). Nie są w plecaku: atak bez broni i broń naturalna, pancerz naturalny, wyposażenie pojazdu, przedmioty
+  `dollSlot: "none"` (bliźniak broni improwizowanej, uchwyt drona), broń zamontowana i Robota (ma własną drogę
+  przenoszenia). Wpięty magazynek dzieli los broni.
+- **Zdjęcie = zrzucenie.** W wariancie D zdjęty plecak nie ma dokąd pójść poza ziemią; bez MG albo bez żetonu na
+  oglądanej scenie odmowa z komunikatem (plecak zostaje). Mimowolna utrata — bez kosztu, jak dotąd.
+- **Drugi plecak** założony na Plecy zamienia pierwszy, a stary jedzie do środka nowego (z zawartością, bo ta nie ma
+  struktury). Podniesiony przy noszonym plecaku — zwykły przedmiot w środku, stosy osobno (bez scalania).
+- **„Najpierw wyjmij” przy wymianie zostawia zawartość luzem**, nie na ziemi (§7.2 mówił „na ziemię”): handel w postoju
+  nie ma żetonu ani MG przy ziemi, a luzem to stan D25, który i tak istnieje. „Razem” dokłada każdą rzecz osobną
+  pozycją — MG ją wycenia; sztuki z plecaka schodzą bez ruszania pasa (`zdejmij` z `neuroDoll`).
+- **Przeciągnięcie plecaka na kartę innej postaci** to natywna kopia dnd5e (sam plecak, jak każdy przedmiot) — nie
+  „oddanie”. Oddanie z zawartością: zrzucić i dać podnieść albo wymiana.
+- **Paczka tworzona jedną partią z nadanymi id** (`keepId`) zamiast przedmiot po przedmiocie: plecak to kilkadziesiąt
+  przedmiotów, a kolejność wyniku `createEmbeddedDocuments` nie jest pewna. To samo naprawiło ładownię pojazdu, która
+  wiązała magazynek po pozycji.
+- Plecak to `loot` bez `equipped`: rodzina nie rządzi `system.equipped` (jak pas).

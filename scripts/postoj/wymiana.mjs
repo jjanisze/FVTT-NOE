@@ -26,6 +26,7 @@ import { kartaPostoju, wyslijKarte } from "./karty.mjs";
 import { miejsceAktora } from "./miejsce.mjs";
 import { walutaLokalna } from "./portfel.mjs";
 import { daneHandlarza, notujWizyte, FLAGA_TOWARU } from "./handlarz.mjs";
+import { isWornBackpack, packContents } from "../actors/doll.mjs";
 
 const MODULE_ID = "neuroshima-2026-overrides";
 export const FLAGA_WYMIANY = "wymiana";
@@ -125,14 +126,23 @@ export async function zamknijWymiane(actor) {
   await actor.update({ [`flags.${MODULE_ID}.${FLAGA_WYMIANY}`]: _del });
 }
 
-/** „Daję”: przedmiot gracza z ilością (scala z tym samym przedmiotem). */
-export async function dodajDaje(actor, item, ilosc = null) {
+/**
+ * „Daję”: przedmiot gracza z ilością (scala z tym samym przedmiotem). Noszony plecak (wariant D,
+ * PLAN_tworzenie_postaci §7.2): `zPlecakiem` dokłada całą jego zawartość — każda rzecz osobną pozycją, żeby MG ją
+ * wycenił; bez tego idzie sam plecak, a zawartość zostaje przy postaci luzem (D25).
+ */
+export async function dodajDaje(actor, item, ilosc = null, { zPlecakiem = false } = {}) {
   if (item.parent !== actor) throw new Error("Wykładać można tylko własne przedmioty.");
-  const max = Number(item.system?.quantity ?? 1) || 1;
+  const dodaj = (w, it, ile, extra = {}) => {
+    const max = Number(it.system?.quantity ?? 1) || 1;
+    const jest = w.daje.find(d => d.uuid === it.uuid);
+    if (jest) jest.ilosc = Math.min(max, (jest.ilosc ?? 1) + (ile ?? 1));
+    else w.daje.push({ uuid: it.uuid, ilosc: Math.min(max, ile ?? max), stan: "sprawny", ...extra });
+  };
+  const zawartosc = zPlecakiem && isWornBackpack(item) ? packContents(actor, { without: [item.id] }) : [];
   return _zmien(actor, w => {
-    const jest = w.daje.find(d => d.uuid === item.uuid);
-    if (jest) jest.ilosc = Math.min(max, (jest.ilosc ?? 1) + (ilosc ?? 1));
-    else w.daje.push({ uuid: item.uuid, ilosc: Math.min(max, ilosc ?? max), stan: "sprawny" });
+    dodaj(w, item, ilosc);
+    for (const { item: it, count } of zawartosc) dodaj(w, it, count, { zPlecaka: true });
   });
 }
 
@@ -291,11 +301,14 @@ export async function dodajDoEkwipunku(actor, data, ilosc) {
   }));
 }
 
-/** Zdejmuje `ilosc` z przedmiotu (usuwa przy zerze). */
-export async function zdejmij(item, ilosc) {
+/**
+ * Zdejmuje `ilosc` z przedmiotu (usuwa przy zerze). `zPlecaka` — sztuki z plecaka: sloty lalki zostają (bez tego
+ * spadek ilości zdejmuje sztuki najpierw z ręki i pasa — `slotsAfterSpend`).
+ */
+export async function zdejmij(item, ilosc, { zPlecaka = false } = {}) {
   const q = Number(item.system?.quantity ?? 1) || 1;
   if (ilosc >= q) return item.delete();
-  return item.update({ "system.quantity": q - ilosc });
+  return item.update({ "system.quantity": q - ilosc }, zPlecaka ? { neuroDoll: true } : {});
 }
 
 /* -------------------------------------------- */
@@ -346,7 +359,7 @@ export async function zatwierdzWymiane(actor) {
     const ile = Math.min(d.ilosc ?? 1, Number(item.system?.quantity ?? 1) || 1);
     if (handlarz) await dodajDoEkwipunku(handlarz, item.toObject(), ile);
     oddal.push(`${item.name}${ile > 1 ? ` ×${ile}` : ""}`);
-    await zdejmij(item, ile);
+    await zdejmij(item, ile, { zPlecaka: !!d.zPlecaka });
   }
 
   // 3. Towar handlarza schodzi dopiero teraz (gracz już go ma).
