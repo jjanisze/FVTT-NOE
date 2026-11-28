@@ -36,12 +36,12 @@ import { PREFIKS_PLECAKA, przedmiotPlecakaItemData } from "../wkk/config/zawarto
 import { udzwigStatus } from "./encumbrance-breakdown.mjs";
 import { familyOf, place, wornBackpack } from "./doll.mjs";
 import { esc, button, chip } from "../ui/noe.mjs";
+import { potwierdzWOknie } from "./tworzenie-pytanie.mjs";
 import { MODULE_ID, stanTworzenia, rozpocznijTworzenie, faktyPostaci, zapiszStan, klasaTworzenia } from "./tworzenie-stan.mjs";
 
 const EPS = 1e-9;
 const NOWKA = "nowka-sztuka";
 const ZNACZNIK = "tworzenieSprzet";
-const DialogV2 = () => foundry.applications.api.DialogV2;
 const _kg = v => `${String(Math.round((Number(v) || 0) * 100) / 100).replace(".", ",")} kg`;
 
 /** Czy postać ma zdolność Pochodzenia Nówka sztuka (Asgard, s. 60). */
@@ -331,7 +331,7 @@ export function htmlSprzet(app, k) {
     ${_htmlReszta(s, w, zablokowany)}
     ${_htmlUdzwig(w)}
     ${bledy}
-    <div class="neuro-tw__pasek">${wez}${szybko}</div>`;
+    <div class="neuro-tw__pasek" data-neuro-tw-stopka>${szybko}${wez}</div>`;
 }
 
 /** Filtry sklepu bez przerysowania; wybory, tytuły i kaliber — do szkicu. */
@@ -460,13 +460,10 @@ export async function wezSprzet(app, { bezPytania = false } = {}) {
   if (w.ocena.bledy.length) { ui.notifications.warn(w.ocena.bledy[0]); return false; }
   const mozna = w.najtanszy && w.zostalo + EPS >= w.najtanszy.cena;
   if (!bezPytania && !w.kal && mozna && w.zostalo > EPS) {
-    const ok = await DialogV2().confirm({
-      classes: ["noe"],
-      window: { title: `Reszta przepadnie — ${actor.name}` },
-      content: `<p>Zostaje <strong>${esc(fmtGb(w.zostalo))}</strong>. Bez wybranego kalibru reszta przepadnie (D5).</p><p>Wziąć sprzęt mimo to?</p>`,
-      yes: { label: "Weź, reszta przepada" },
-      no: { label: "Wybiorę kaliber", default: true },
-      rejectClose: false
+    const ok = await potwierdzWOknie(app, {
+      tytul: `Reszta przepadnie — ${actor.name}`, ikona: "fa-solid fa-coins",
+      tresc: `<p>Zostaje <strong>${esc(fmtGb(w.zostalo))}</strong>. Bez wybranego kalibru reszta przepadnie (D5).</p><p>Wziąć sprzęt mimo to?</p>`,
+      tak: "Weź, reszta przepada", nie: "Wybiorę kaliber", domyslnie: "nie"
     });
     if (!ok) return false;
   }
@@ -508,12 +505,11 @@ export async function zmienSprzet(app, { bezPytania = false } = {}) {
   if (!sp) return false;
   const ids = (sp.dane ?? []).filter(id => actor.items.has(id));
   if (!bezPytania) {
-    const ok = await DialogV2().confirm({
-      classes: ["noe"],
-      window: { title: `Zmień sprzęt — ${actor.name}` },
-      content: `<p>Z postaci zniknie <strong>${ids.length}</strong> przedmiotów ze sprzętu początkowego (także to, co dołożono do ich stosów).
+    const ok = await potwierdzWOknie(app, {
+      tytul: `Zmień sprzęt — ${actor.name}`, ikona: "fa-solid fa-rotate-left",
+      tresc: `<p>Z postaci zniknie <strong>${ids.length}</strong> przedmiotów ze sprzętu początkowego (także to, co dołożono do ich stosów).
         Potem wybierzesz sprzęt od nowa — poprzednie wybory zostaną w oknie.</p>`,
-      rejectClose: false
+      tak: "Zmień sprzęt", nie: "Zostaw", domyslnie: "nie"
     });
     if (!ok) return false;
   }

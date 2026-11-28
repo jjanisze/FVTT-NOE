@@ -229,7 +229,7 @@ export function htmlCechy(app, k) {
       <tbody>${wiersze}</tbody>
     </table>
     ${bledy}
-    <div class="neuro-tw__pasek">${zapisz}${zapisane}</div>`;
+    <div class="neuro-tw__pasek" data-neuro-tw-stopka>${zapisane}${zapisz}</div>`;
 }
 
 function _opisMetody(metoda) {

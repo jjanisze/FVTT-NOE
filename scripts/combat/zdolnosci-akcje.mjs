@@ -139,8 +139,9 @@ function _modeleAktora(actor) {
  * Okno wyboru: dodanie modelu (wolne miejsce) albo zamiana jednego (po Długim odpoczynku; MG zawsze).
  * @param {Actor} actor
  * @param {Item} item   przedmiot zdolności Ulubiona broń
+ * @param {{pytaj?: Function}} [o]  okno tworzenia postaci pyta w swojej treści (`pytajWOknie`, D31); bez — DialogV2
  */
-export async function wybierzUlubiona(actor, item) {
+export async function wybierzUlubiona(actor, item, { pytaj = null } = {}) {
   const lista = _lista(item);
   const limit = _limit(item);
   const zlodziej = item.getFlag(MODULE_ID, "abilityId") === "ulubiona-bron-zlodziej";
@@ -156,14 +157,24 @@ export async function wybierzUlubiona(actor, item) {
   const opcje = modele.map(m => `<option value="${esc(m.model)}">${esc(m.nazwa)}</option>`).join("");
   const stare = zamiana ? `<div class="form-group"><label>Zamiast</label><select name="stara">${
     lista.map(u => `<option value="${esc(u.model)}">${esc(u.nazwa)}</option>`).join("")}</select></div>` : "";
-  const wynik = await foundry.applications.api.DialogV2.prompt({
-    window: { title: `${item.name} — ${actor.name}` },
-    content: `<p>Obecnie: ${obecne} (${lista.length}/${limit}).</p>${stare}`
-      + `<div class="form-group"><label>${zamiana ? "Nowa" : "Dodaj"}</label><select name="nowa">${opcje}</select></div>`
-      + (zlodziej ? "<p style=\"font-size: 0.9em; opacity: 0.8;\">Złodziej: tylko modele, w których masz biegłość.</p>" : ""),
-    ok: { label: zamiana ? "Zamień" : "Dodaj", callback: (_e, button) => new foundry.applications.ux.FormDataExtended(button.form).object },
-    rejectClose: false
-  });
+  const content = `<p>Obecnie: ${obecne} (${lista.length}/${limit}).</p>${stare}`
+    + `<div class="form-group"><label>${zamiana ? "Nowa" : "Dodaj"}</label><select name="nowa">${opcje}</select></div>`
+    + (zlodziej ? "<p style=\"font-size: 0.9em; opacity: 0.8;\">Złodziej: tylko modele, w których masz biegłość.</p>" : "");
+  const wynik = pytaj
+    ? await pytaj({
+      tytul: `${item.name} — ${actor.name}`, ikona: "fa-solid fa-star", tresc: content,
+      przyciski: [
+        { id: "ok", label: zamiana ? "Zamień" : "Dodaj", icon: "fa-solid fa-check", domyslny: true,
+          wynik: el => ({ nowa: el.querySelector("select[name=nowa]")?.value, stara: el.querySelector("select[name=stara]")?.value }) },
+        { id: "anuluj", label: "Anuluj" }
+      ]
+    })
+    : await foundry.applications.api.DialogV2.prompt({
+      window: { title: `${item.name} — ${actor.name}` },
+      content,
+      ok: { label: zamiana ? "Zamień" : "Dodaj", callback: (_e, button) => new foundry.applications.ux.FormDataExtended(button.form).object },
+      rejectClose: false
+    });
   if (!wynik?.nowa) return null;
   const nowa = modele.find(m => m.model === wynik.nowa);
   const nastepna = zamiana ? lista.filter(u => u.model !== wynik.stara) : [...lista];

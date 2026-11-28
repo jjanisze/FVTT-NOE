@@ -32,12 +32,12 @@ import { wybierzUlubiona, FLAG_ULUBIONE } from "../combat/zdolnosci-akcje.mjs";
 import { biomeSlots, getBiomy, openBiomePicker } from "./party-travel.mjs";
 import { przyznajFuksa } from "./fuksy.mjs";
 import { esc, button } from "../ui/noe.mjs";
+import { potwierdzWOknie, pytajWOknie } from "./tworzenie-pytanie.mjs";
 import {
   MODULE_ID, FLAG_TWORZENIE, stanTworzenia, krokiPostaci, faktyPostaci, ksiegaPostaci, cechyNaKarcie, zapiszStan,
   zmianyLimitu, klasaTworzenia, tworzenieDotyczy
 } from "./tworzenie-stan.mjs";
 
-const DialogV2 = () => foundry.applications.api.DialogV2;
 const AdvancementManager = () => globalThis.dnd5e?.applications?.advancement?.AdvancementManager ?? null;
 const _mod = v => Math.floor((Number(v) - 10) / 2);
 const _znak = v => (v > 0 ? `+${v}` : v < 0 ? `−${-v}` : "0");
@@ -82,16 +82,18 @@ function _bronPalna(actor) {
   return actor.itemTypes.weapon.filter(w => String(w.system?.type?.value ?? "").startsWith("palna"));
 }
 
-/** Okno wyboru Wychuchanej spluwy: broń palna postaci → `setPamperedWeapon`. */
-export async function wybierzSpluwe(actor) {
+/**
+ * Wybór Wychuchanej spluwy: broń palna postaci → `setPamperedWeapon`. Z oknem tworzenia — pytanie w jego treści (D31).
+ * @param {Actor} actor
+ * @param {{app?: object}} [o]
+ */
+export async function wybierzSpluwe(actor, { app = null } = {}) {
   const bronie = _bronPalna(actor);
   if (!bronie.length) return ui.notifications.warn(`${actor.name}: brak broni palnej — Wychuchaną spluwę wybierzesz, gdy jakąś zdobędziesz.`);
-  const wybor = await DialogV2().wait({
-    classes: ["noe"],
-    window: { title: `Wychuchana spluwa — ${actor.name}` },
-    content: "<p>Którą broń palną wychuchujesz?</p>",
-    buttons: bronie.map(w => ({ action: w.id, label: w.name })),
-    rejectClose: false
+  const wybor = await pytajWOknie(app, {
+    tytul: `Wychuchana spluwa — ${actor.name}`, ikona: "fa-solid fa-gun",
+    tresc: "<p>Którą broń palną wychuchujesz?</p>",
+    przyciski: [...bronie.map(w => ({ id: w.id, label: w.name, icon: "fa-solid fa-crosshairs" })), { id: "pozniej", label: "Później", icon: "fa-solid fa-xmark" }]
   });
   const bron = wybor ? actor.items.get(wybor) : null;
   return bron ? setPamperedWeapon(bron, true) : false;
@@ -239,10 +241,10 @@ function _htmlZatwierdzone(app, stan) {
     ? `<div class="noe-callout noe-callout--attention" role="note" data-neuro-tw-awanse>
         <i class="fa-solid fa-angles-up noe-callout__icon" inert></i>
         <div class="noe-callout__body"><strong class="noe-callout__title">Start na ${n}. poziomie: teraz ${teraz}.</strong>
-          <span class="noe-callout__text">Awansuj poziom po poziomie (s. 59) — okno awansu poprowadzi PW, Sztuczki i wybory klasy.</span></div>
+          <span class="noe-callout__text">Awansuj poziom po poziomie (s. 59) — tu, w tym oknie, przez PW, Sztuczki i wybory klasy.</span></div>
       </div>
-      <div class="neuro-tw__pasek">${button(`Awansuj na poziom ${teraz + 1}`, { variant: "primary", icon: "fa-solid fa-angles-up", action: "awansujStart", disabled: !!app.menedzer })}
-        ${app.menedzer ? `<span class="noe-badge noe-badge--info"><i class="fa-solid fa-hourglass-half" inert></i> Okno awansu jest otwarte</span>` : ""}</div>`
+      <div class="neuro-tw__pasek" data-neuro-tw-stopka>${app.menedzer ? `<span class="noe-badge noe-badge--info"><i class="fa-solid fa-hourglass-half" inert></i> Okno awansu jest otwarte</span>` : ""}
+        ${button(`Awansuj na poziom ${teraz + 1}`, { variant: "primary", icon: "fa-solid fa-angles-up", action: "awansujStart", disabled: !!app.menedzer })}</div>`
     : (n > 1 ? `<p class="noe-badge noe-badge--ok" data-neuro-tw-poziom-ok><i class="fa-solid fa-check" inert></i> ${n}. poziom osiągnięty</p>` : "");
   const cofnij = game.user.isGM ? button("Cofnij zatwierdzenie (MG)", { icon: "fa-solid fa-rotate-left", action: "cofnijZatwierdzenie", title: "Limit 18 i kroki wracają; Fuks zostaje (okno Fuksów)" }) : "";
   return `<div class="noe-callout" role="note" data-neuro-tw-zatwierdzone>
@@ -279,7 +281,7 @@ export function htmlPodsumowanie(app, k) {
     <section class="neuro-tw-sprzet__sekcja"><h3 class="noe-section"><span class="noe-section__title">Cechy</span></h3>${_htmlCechy(actor, stan)}</section>
     <section class="neuro-tw-sprzet__sekcja"><h3 class="noe-section"><span class="noe-section__title">Postać</span></h3>${_htmlReszta(actor, stan)}</section>
     ${_htmlWybory(actor, zablokowany)}
-    <div class="neuro-tw__pasek">${zatwierdz}</div>`;
+    <div class="neuro-tw__pasek" data-neuro-tw-stopka>${zatwierdz}</div>`;
 }
 
 /* -------------------------------------------- */
@@ -290,7 +292,7 @@ export function htmlPodsumowanie(app, k) {
  * [Zatwierdź]: Fuks na start, `max` → `null`, `zakonczono`, szept do MG.
  * @returns {Promise<{ok: boolean, blad: string|null}>}
  */
-export async function zatwierdzTworzenie(actor, { bezPytania = false } = {}) {
+export async function zatwierdzTworzenie(actor, { bezPytania = false, app = null } = {}) {
   const stan = stanTworzenia(actor);
   if (!stan || stan.zakonczono) return { ok: false, blad: "Tworzenie nie trwa." };
   const brak = krokiPostaci(actor).filter(x => x.id !== "podsumowanie" && !x.zrobiony);
@@ -301,12 +303,11 @@ export async function zatwierdzTworzenie(actor, { bezPytania = false } = {}) {
   const kolor = kolorNeuroshimy();
   const fuksy = fuksyStartowe(kolor);
   if (!bezPytania) {
-    const ok = await DialogV2().confirm({
-      classes: ["noe"],
-      window: { title: `Zatwierdź tworzenie — ${actor.name}` },
-      content: `<p>Postać dostanie <strong>${fuksy}</strong> ${fuksy === 1 ? "Fuksa" : "Fuksów"} na start, limit Cech wróci do 20, a kroki
+    const ok = await potwierdzWOknie(app, {
+      tytul: `Zatwierdź tworzenie — ${actor.name}`, ikona: "fa-solid fa-flag-checkered",
+      tresc: `<p>Postać dostanie <strong>${fuksy}</strong> ${fuksy === 1 ? "Fuksa" : "Fuksów"} na start, limit Cech wróci do 20, a kroki
         tworzenia się zamkną (MG może to cofnąć).</p>${wym.spelnia ? "" : `<p><strong>${esc(wym.opis)}</strong> — jako MG zatwierdzasz mimo to.</p>`}`,
-      rejectClose: false
+      tak: "Zatwierdź", nie: "Jeszcze nie"
     });
     if (!ok) return { ok: false, blad: null };
   }
@@ -340,28 +341,29 @@ async function _awansuj(app) {
   const cls = actor.items.get(actor.system?.details?.originalClass) ?? actor.itemTypes.class[0];
   const AM = AdvancementManager();
   if (!cls || !AM || app.menedzer) return;
-  const manager = AM.forLevelChange(actor, cls.id, 1);
+  const manager = AM.forLevelChange(actor, cls.id, 1, app.opcjeMenedzera?.() ?? {});
   if (!manager?.steps?.length) {
     await cls.update({ "system.levels": (Number(cls.system.levels) || 0) + 1 });
     if (app.rendered) app.render();
     return;
   }
-  await app._czekajNaMenedzera(manager, async () => { if (app.rendered) app.render(); });
+  await app._czekajNaMenedzera(manager, async () => { if (app.rendered) app.render(); },
+    { krok: "podsumowanie", opis: `Awans na poziom ${_poziom(actor) + 1}` });
 }
 
 export const AKCJE_PODSUMOWANIA = Object.freeze({
   async zatwierdzTworzenie() {
     if (this.menedzer) return;
-    const r = await zatwierdzTworzenie(this.actor);
+    const r = await zatwierdzTworzenie(this.actor, { app: this });
     if (!r.ok && r.blad) ui.notifications.warn(r.blad);
     this.widok = "podsumowanie";
     this.render();
   },
   async cofnijZatwierdzenie() {
-    const ok = await DialogV2().confirm({
-      classes: ["noe"], window: { title: `Cofnij zatwierdzenie — ${this.actor.name}` },
-      content: "<p>Limit Cech wróci do 18, a kroki tworzenia otworzą się znowu. Fuks na start zostaje — zdejmiesz go w oknie Fuksów.</p>",
-      rejectClose: false
+    const ok = await potwierdzWOknie(this, {
+      tytul: `Cofnij zatwierdzenie — ${this.actor.name}`, ikona: "fa-solid fa-rotate-left",
+      tresc: "<p>Limit Cech wróci do 18, a kroki tworzenia otworzą się znowu. Fuks na start zostaje — zdejmiesz go w oknie Fuksów.</p>",
+      tak: "Cofnij zatwierdzenie", nie: "Zostaw", domyslnie: "nie"
     });
     if (!ok) return;
     await cofnijZatwierdzenie(this.actor);
@@ -372,15 +374,15 @@ export const AKCJE_PODSUMOWANIA = Object.freeze({
   },
   async ustawUlubiona(_ev, target) {
     const item = this.actor.items.get(target.dataset.item);
-    if (item) await wybierzUlubiona(this.actor, item);
+    if (item) await wybierzUlubiona(this.actor, item, { pytaj: o => pytajWOknie(this, o) });
     this.render();
   },
   async ustawBiomy() {
-    await openBiomePicker(this.actor);
+    await openBiomePicker(this.actor, { pytaj: o => pytajWOknie(this, o) });
     this.render();
   },
   async ustawSpluwe() {
-    await wybierzSpluwe(this.actor);
+    await wybierzSpluwe(this.actor, { app: this });
     this.render();
   }
 });

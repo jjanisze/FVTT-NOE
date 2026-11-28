@@ -2,9 +2,10 @@
  * Suite — Tworzenie postaci (PLAN_tworzenie_postaci.md E7). GM and Gracz 1; every step in the player's own window.
  *
  *  - Spec: GM [Nowa postać] for Gracz 1 → the window opens on the player's client by socket. Class card → dnd5e's
- *    AdvancementManager; Cechy by the 27-point buy (INT 15 for the class); first Pochodzenie; a Sztuczka with a
- *    requirement the Spec meets; Sprzęt (B) with the class's toolkit pick and a rolled book; age 35 → phobia (D4);
- *    the phobia rolled and accepted (+1); [Zatwierdź] → Fuks, limit 20.
+ *    AdvancementManager, drawn inside the creation window (D31: frameless, in the step, never a second window);
+ *    Cechy by the 27-point buy (INT 15 for the class); first Pochodzenie; a Sztuczka with a requirement the Spec meets;
+ *    Sprzęt (B) with the class's toolkit pick and a rolled book; age 35 → phobia (D4); the phobia rolled and accepted
+ *    (+1); [Zatwierdź] in the footer, confirmed in the window → Fuks, limit 20.
  *  - Brutal in Kolor Rdza: 50 gambli instead of a Sztuczka, kit (B) plus the 50 gb → leftover to ammunition (D5,
  *    prices ×2); the illness is obligatory — no refusal button (D3).
  *  - [Losowa postać] at level 4 from the GM tool, the player's dice fixed to ones: the autopilot stops only at Sprzęt —
@@ -39,7 +40,7 @@ async function nowa({ nazwa, gracz, poziom = 1, losowa = false }) {
 async function startGracz() {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const otwarte = () => [...foundry.applications.instances.values()].filter(x => x.constructor.name === "AdvancementManager" && x.rendered);
-  const g = { kroki: [], dziala: true };
+  const g = { kroki: [], dziala: true, poza: [] };
   g.petla = (async () => {
     while (g.dziala) {
       const mgr = otwarte()[0];
@@ -49,6 +50,8 @@ async function startGracz() {
       const typ = flow.advancement?.constructor?.name ?? "?";
       const el = mgr.element;
       g.kroki.push(`${typ.replace("Advancement", "")}:${flow.title ?? ""}`);
+      // D31: a manager the creation window starts is drawn inside it — record any that is not.
+      if (mgr.hasFrame || !el.closest(".neuro-tworzenie")) g.poza.push(`${typ}:${mgr.hasFrame ? "frame" : "outside"}`);
       if (typ === "TraitAdvancement") {
         for (let k = 0; k < 12; k++) {
           const sel = mgr.element.querySelector('select[name="added"]');
@@ -96,6 +99,7 @@ async function startGracz() {
       for (let i = 0; i < 100 && mgr.rendered && mgr.step?.flow === flow; i++) {
         const ask = [...foundry.applications.instances.values()].find(a => a.constructor.name === "DialogV2" && a.rendered && a.title === "Niedokończony wybór");
         if (ask && !ask.__tw) { ask.__tw = true; ask.element.querySelector("button[data-action=yes]")?.click(); }
+        document.querySelector('[data-neuro-tw-pytanie="Niedokończony wybór"] [data-neuro-tw-odpowiedz="tak"]')?.click();
         await sleep(120);
       }
     }
@@ -104,14 +108,14 @@ async function startGracz() {
   return true;
 }
 
-/** Player: stop the walker; the steps it saw. */
+/** Player: stop the walker; the steps it saw and the managers drawn outside the creation window (D31: none). */
 async function stopGracz() {
   const g = window.__twGracz;
-  if (!g) return [];
+  if (!g) return { kroki: [], poza: [] };
   g.dziala = false;
   await g.petla;
   delete window.__twGracz;
-  return g.kroki;
+  return { kroki: g.kroki, poza: g.poza };
 }
 
 /** Player: the window of a character (opened by the GM's socket), on a given step. */
@@ -258,17 +262,19 @@ async function choroba({ nazwa, rodzaj, cecha }) {
   return { odmowa, wybor: s?.wybor, cecha: s?.cecha, wpisy, lek: s?.lek ?? null, dawki: s?.itemId ? a.items.get(s.itemId)?.system?.quantity : null };
 }
 
-/** Player: [Zatwierdź tworzenie] and its confirmation. */
+/** Player: [Zatwierdź tworzenie] in the window's footer and its confirmation — in the window, not a dialog (D31). */
 async function zatwierdz({ nazwa }) {
   const a = game.actors.getName(nazwa);
   const app = game.neuroshima.tworzenie.okno(a);
   app.widok = "podsumowanie";
   await app.render();
-  (await __e2e.until(() => app.element.querySelector('[data-action="zatwierdzTworzenie"]:not([disabled])'), { message: "[Zatwierdź]" })).click();
-  const dlg = await __e2e.until(() => [...foundry.applications.instances.values()].find(x => x.rendered && x.title?.startsWith("Zatwierdź tworzenie")), { message: "the confirmation" });
-  dlg.element.querySelector('button[data-action="yes"]').click();
+  (await __e2e.until(() => app.element.querySelector('.neuro-tw__stopka [data-action="zatwierdzTworzenie"]:not([disabled])'), { message: "[Zatwierdź] in the footer" })).click();
+  const tak = await __e2e.until(() => app.element.querySelector('[data-neuro-tw-pytanie^="Zatwierdź tworzenie"] [data-neuro-tw-odpowiedz="tak"]'), { message: "the confirmation in the window" });
+  const dialogi = [...foundry.applications.instances.values()].filter(x => x.rendered && x.constructor.name === "DialogV2").length;
+  tak.click();
   await __e2e.until(() => game.neuroshima.tworzenie.stan(a)?.zakonczono, { message: "approved" });
   return {
+    dialogi,
     fuksy: Number(a.getFlag("neuroshima-2026-overrides", "fuksy")?.length ?? a.getFlag("neuroshima-2026-overrides", "fuksy") ?? 0),
     max: Object.values(a.system._source.abilities).map(x => x.max ?? null),
     cechy: Object.fromEntries(Object.entries(a.system.abilities).map(([k, v]) => [k, v.value]))
@@ -400,6 +406,7 @@ export default {
 
     await t.step("Spec: [Zatwierdź] — limit 20, Fuks", async () => {
       const r = await p1.eval(zatwierdz, { nazwa: SPEC });
+      t.equal(r.dialogi, 0, "confirmation in the window, no dialog (D31)");
       t.assert(r.max.every(m => m === null), "limit back to 20", r);
       t.assert(r.cechy.int >= 15, "INT at least the bought 15", r);
       await t.screenshot("Gracz 1", "Spec — zatwierdzony");
@@ -464,7 +471,11 @@ export default {
       await t.screenshot("Gracz 1", "Losowa — poziom 4");
     });
 
-    const kroki = await p1.eval(stopGracz);
-    t.log(`managers walked: ${kroki.length}`);
+    await t.step("D31: every advancement step drawn inside the creation window", async () => {
+      const g = await p1.eval(stopGracz);
+      t.log(`manager steps walked: ${g.kroki.length}`);
+      t.assert(g.kroki.length > 0, "the walker saw manager steps", g);
+      t.equal(g.poza.length, 0, "no manager in a window of its own", g.poza);
+    });
   }
 };

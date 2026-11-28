@@ -76,8 +76,10 @@ function hasCichyKrok(actor) {
 /**
  * Dialog wyboru biomów. Zaznaczenie ponad limit jest blokowane w locie — spadek limitu
  * (np. po cofnięciu poziomu) tylko ostrzega i przycina przy zapisie.
+ * @param {Actor} actor
+ * @param {{pytaj?: Function}} [o]  okno tworzenia postaci pyta w swojej treści (`pytajWOknie`, D31); bez — DialogV2
  */
-export async function openBiomePicker(actor) {
+export async function openBiomePicker(actor, { pytaj = null } = {}) {
   const slots = biomeSlots(actor);
   if (!slots) {
     ui.notifications.warn(`${actor.name} nie ma zdolności „Mój biom”.`);
@@ -97,29 +99,33 @@ export async function openBiomePicker(actor) {
     <div class="neuro-biom-grid">${rows}</div>
     <ul class="neuro-biom-korzysci">${BIOM_KORZYSCI.map(k => `<li>${k}</li>`).join("")}</ul>`;
 
-  const result = await foundry.applications.api.DialogV2.prompt({
-    window: { title: `Mój biom — ${actor.name}` },
-    classes: ["neuro-biom-picker"],
-    position: { width: 460 },
-    content,
-    ok: {
-      label: "Zapisz",
-      callback: (_ev, _btn, dialog) => [...dialog.element.querySelectorAll("input[name=biom]:checked")]
-        .map(i => i.value)
-    },
-    render: (_ev, dialog) => {
-      const boxes = [...dialog.element.querySelectorAll("input[name=biom]")];
-      const sync = () => {
-        const picked = boxes.filter(b => b.checked).length;
-        boxes.forEach(b => { b.disabled = !b.checked && picked >= slots; });
-      };
-      boxes.forEach(b => b.addEventListener("change", sync));
-      sync();
-    },
-    rejectClose: false
-  });
+  const zaznaczone = root => [...root.querySelectorAll("input[name=biom]:checked")].map(i => i.value);
+  const podepnij = root => {
+    const boxes = [...root.querySelectorAll("input[name=biom]")];
+    const sync = () => {
+      const picked = boxes.filter(b => b.checked).length;
+      boxes.forEach(b => { b.disabled = !b.checked && picked >= slots; });
+    };
+    boxes.forEach(b => b.addEventListener("change", sync));
+    sync();
+  };
+  const result = pytaj
+    ? await pytaj({
+      tytul: `Mój biom — ${actor.name}`, ikona: "fa-solid fa-mountain-sun", tresc: `<div class="neuro-biom-picker">${content}</div>`,
+      przyciski: [{ id: "zapisz", label: "Zapisz", icon: "fa-solid fa-check", domyslny: true, wynik: zaznaczone }, { id: "anuluj", label: "Anuluj" }],
+      render: podepnij
+    })
+    : await foundry.applications.api.DialogV2.prompt({
+      window: { title: `Mój biom — ${actor.name}` },
+      classes: ["neuro-biom-picker"],
+      position: { width: 460 },
+      content,
+      ok: { label: "Zapisz", callback: (_ev, _btn, dialog) => zaznaczone(dialog.element) },
+      render: (_ev, dialog) => podepnij(dialog.element),
+      rejectClose: false
+    });
 
-  if (result) await setBiomy(actor, result);
+  if (Array.isArray(result)) await setBiomy(actor, result);
 }
 
 /* -------------------------------------------- */

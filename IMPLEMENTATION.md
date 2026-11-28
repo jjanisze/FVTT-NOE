@@ -60,7 +60,7 @@ M# = kamień milowy w `PLAN_beta.md`.
 | | Sen (doba bez snu) | ✅ | `actors/zagrozenia.mjs` — narzędzie MG „Zagrożenia” w kontrolkach żetonów: RO na Kondycję ST 20 dla zaznaczonych, porażka — Bezsenność (M1 E7, e2e `zagrozenia`) |
 | | Doba postoju: sen, koszt utrzymania, Praca, Trening/Nauka, Budowa bazy, Rozrywka, Plotki, Hazard, Za garść gambli, szukanie towarzysza; rachunek; przeskok narracyjny | ✅ | `postoj/doba.mjs`, `doba-okno.mjs`, `zajecia.mjs`, `przeskok.mjs`, `config/postoj-rules.mjs`; gracz proponuje szkic, MG zatwierdza drużynę; WKK: sen, jakość wody, Bogate życie (M5) |
 | Tworzenie postaci | Poziomy, PD, PW/KW, wieloklasowość, karta | ✅ | `actors/pd-panel.mjs`, `pw.mjs`, `class-rules.mjs`, `sheet-shell.mjs` |
-| | Tworzenie postaci zgodne z NOE (s. 48–59): okno kroków, limit 18, Pochodzenie, Sztuczka albo gamble, sprzęt początkowy, wygląd i wiek, choroba i fobia | 🟡 | [PLAN_tworzenie_postaci.md](PLAN_tworzenie_postaci.md) (K11). E0–E7 gotowe, pregeni przebudowani: zasady `config/tworzenie-rules.mjs`, wymagania Sztuczek `config/wymagania.mjs` (na postaci, w awansie i przy drugiej klasie: `actors/wymagania-postaci.mjs`), zestawy `config/zestawy-data.mjs`, tabele tworzenia; okno `actors/tworzenie-postaci.mjs` z krokami Klasa, Cechy (`tworzenie-cechy.mjs`, limit 18), Pochodzenie (`tworzenie-pochodzenie.mjs`) Sztuczka albo gamble (`tworzenie-sztuczka.mjs`), Sprzęt (`tworzenie-sprzet.mjs`, sklep `config/sklep-startowy.mjs`), Wygląd i wiek (`tworzenie-wyglad.mjs`), Choroba i fobia (`tworzenie-choroba.mjs`) i Podsumowanie z [Zatwierdź] i startem na wyższym poziomie (`tworzenie-podsumowanie.mjs`), pigułkami i narzędziem MG „Nowa postać”; PW z Kolorem; plecak-paczka na Plecach (E4b); [Losowa postać] (`tworzenie-losowa.mjs`); pregeni do RAW — czeka na przegląd MG |
+| | Tworzenie postaci zgodne z NOE (s. 48–59): okno kroków, limit 18, Pochodzenie, Sztuczka albo gamble, sprzęt początkowy, wygląd i wiek, choroba i fobia | 🟡 | [PLAN_tworzenie_postaci.md](PLAN_tworzenie_postaci.md) (K11). E0–E8 gotowe, pregeni przebudowani, jedno okno od początku do końca (D31): zasady `config/tworzenie-rules.mjs`, wymagania Sztuczek `config/wymagania.mjs` (na postaci, w awansie i przy drugiej klasie: `actors/wymagania-postaci.mjs`), zestawy `config/zestawy-data.mjs`, tabele tworzenia; okno `actors/tworzenie-postaci.mjs` z krokami Klasa, Cechy (`tworzenie-cechy.mjs`, limit 18), Pochodzenie (`tworzenie-pochodzenie.mjs`) Sztuczka albo gamble (`tworzenie-sztuczka.mjs`), Sprzęt (`tworzenie-sprzet.mjs`, sklep `config/sklep-startowy.mjs`), Wygląd i wiek (`tworzenie-wyglad.mjs`), Choroba i fobia (`tworzenie-choroba.mjs`) i Podsumowanie z [Zatwierdź] i startem na wyższym poziomie (`tworzenie-podsumowanie.mjs`), pigułkami i narzędziem MG „Nowa postać”; PW z Kolorem; plecak-paczka na Plecach (E4b); [Losowa postać] (`tworzenie-losowa.mjs`); wybory dnd5e w treści kroku, stopka [Wstecz]/[Dalej], pytania w oknie (`tworzenie-pytanie.mjs`); pregeni do RAW — czeka na przegląd MG |
 | | Udźwig (dwa progi), przedmioty podręczne (3 sloty) | ✅ | `config/encumbrance-config.mjs`, `actors/udzwig-*.mjs`, `handy-items.mjs`, `handy-belt.mjs` |
 | | **Lalka** (dla graczy: Oporządzenie): dwie ręce, 4 + 3 egzemplarze broni pod ręką, pas, noszone (pancerz, hełm, ochraniacze, Głowa/Twarz/Ramię/Strój); dobywanie, chwyt, koszty ruchów | ✅ | `actors/doll*.mjs`, `combat/grip.mjs`, `PLAN_paper_doll.md`. Migracja D9 zastosowana, przekaźnik sprawdzony z klientem gracza, paczki przebudowane, grafika zaakceptowana. Zostały ikony „śmieci sprzedawcy" (partia 42) |
 | Pochodzenie | 12 Pochodzeń + 36 zdolności (dane) | ✅ | paczki `pochodzenia`, `zdolnosci-pochodzenia` |
@@ -1233,6 +1233,17 @@ Mechanika mieszka osobno od tekstu (`diseases-data.mjs` cytuje podręcznik i nie
 ---
 
 ## Changelog
+
+### K11 — Tworzenie postaci E8: jedno okno od początku do końca (2026-11-28)
+
+`PLAN_tworzenie_postaci.md` E8, D31 (§8).
+- **Wybory dnd5e w oknie tworzenia**: menedżer awansu (klasa, Pochodzenie, Sztuczka, awanse do poziomu startowego)
+  rysuje się w treści kroku bez ramki; jego [Wstecz]/[Dalej]/[Zakończ] i [Przerwij] to stopka okna, po [Zakończ] okno
+  idzie dalej. Okno odłączone — zwykłe okno awansu, to przygaszone.
+- **Stopka każdego kroku**: [Wstecz], „Krok n z 8”, przyciski kroku i [Dalej].
+- **Pytania kartą w oknie** (`actors/tworzenie-pytanie.mjs`): Zatwierdź, Zmień…, Przerwać wybory?, Niedokończony wybór,
+  wiek 30–49, Ulubiona broń, Mój biom, Wychuchana spluwa. Z karty postaci — jak przedtem.
+- Quench `tworzenie-okno` 42/42, e2e `tworzenie-postaci` (34 kroki menedżerów — wszystkie w oknie).
 
 ### K11 — Tworzenie postaci E7: Losowa postać, testy, dokumentacja (2026-11-28)
 

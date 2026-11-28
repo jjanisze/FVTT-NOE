@@ -21,6 +21,7 @@ import {
   przeliczKsiege, oznaczZrobiony, cofnijKrok
 } from "../config/tworzenie-rules.mjs";
 import { esc, button } from "../ui/noe.mjs";
+import { potwierdzWOknie } from "./tworzenie-pytanie.mjs";
 import {
   MODULE_ID, stanTworzenia, rozpocznijTworzenie, wTrakcieTworzenia, faktyPostaci, zapiszStan, zmianyLimitu,
   cechyNaKarcie
@@ -142,14 +143,16 @@ export async function htmlPochodzenie(app, k) {
     const karta = klucz
       ? _karta(app, klucz, { img: paczka[klucz]?.img ?? bg.img, wybrana: true, akcja })
       : `<article class="neuro-tw-klasa is-wybrana"><h3 class="neuro-tw-klasa__nazwa">${esc(bg.name)}</h3><p class="neuro-tw__opis">Tło spoza kompendium Pochodzenia.</p><div class="neuro-tw-klasa__akcje">${akcja}</div></article>`;
-    const dalej = button(k.zrobiony ? "Zrobione" : "Dalej", {
+    // Zrobiony krok: dalej prowadzi stopka okna ([Dalej: Sztuczka]).
+    const dalej = k.zrobiony ? "" : button("Dalej", {
       variant: "primary", icon: "fa-solid fa-check", action: "dalejPochodzenie",
-      disabled: zablokowany || !!app.menedzer || k.zrobiony, title: zablokowany ? k.powod : ""
+      disabled: zablokowany || !!app.menedzer, title: zablokowany ? k.powod : "Zachowanie zapisane — Pochodzenie gotowe"
     });
     return `<p class="neuro-tw__opis">Pochodzenie (s. 50, 60–65): +1 do dwóch Cech i jedna zdolność regionu.
         ${zdolnosc ? `Zdolność: <strong>${esc(zdolnosc.name)}</strong>.` : `<span class="noe-badge noe-badge--warn">Bez zdolności Pochodzenia — wybierz ją ponownie przez [Zmień Pochodzenie]</span>`}</p>
       <div class="neuro-tw-poch__wybrane">${karta}${klucz ? _zachowanie(app, klucz) : ""}</div>
-      <div class="neuro-tw__pasek">${dalej}${czeka}</div>`;
+      ${czeka ? `<div class="neuro-tw__pasek">${czeka}</div>` : ""}
+      ${dalej ? `<div class="neuro-tw__pasek" data-neuro-tw-stopka>${dalej}</div>` : ""}`;
   }
 
   const karty = Object.keys(POCHODZENIA).map(id => _karta(app, id, {
@@ -207,12 +210,13 @@ export async function uruchomPochodzenie(app, klucz) {
   if (Object.keys(limit).length) await zapiszStan(app.actor, stan, limit);
   const dane = game.items.fromCompendium(doc);
   const AM = AdvancementManager();
-  const manager = AM ? AM.forNewItem(app.actor, dane) : null;
+  const manager = AM ? AM.forNewItem(app.actor, dane, app.opcjeMenedzera?.() ?? {}) : null;
   if (!manager?.steps?.length) {
     await app.actor.createEmbeddedDocuments("Item", [dane]);
     return poPochodzeniu(app);
   }
-  await app._czekajNaMenedzera(manager, () => poPochodzeniu(app));
+  await app._czekajNaMenedzera(manager, () => poPochodzeniu(app),
+    { krok: "pochodzenie", opis: "Wybory Pochodzenia" });
 }
 
 /** Po menedżerze tła (dodanie albo cofnięcie): księga z tła na karcie; bez tła — krok cofnięty. */
@@ -233,12 +237,12 @@ async function _cofnijPochodzenie(app) {
   const bg = app.actor.itemTypes.background[0];
   if (!bg || app.menedzer) return;
   const AM = AdvancementManager();
-  const manager = AM ? AM.forDeletedItem(app.actor, bg.id) : null;
+  const manager = AM ? AM.forDeletedItem(app.actor, bg.id, app.opcjeMenedzera?.() ?? {}) : null;
   if (!manager?.steps?.length) {
     await bg.delete();
     return poPochodzeniu(app);
   }
-  await app._czekajNaMenedzera(manager, () => poPochodzeniu(app));
+  await app._czekajNaMenedzera(manager, () => poPochodzeniu(app), { krok: "pochodzenie", opis: "Cofanie Pochodzenia" });
 }
 
 /* -------------------------------------------- */
@@ -263,11 +267,10 @@ export const AKCJE_POCHODZENIA = Object.freeze({
   async zmienPochodzenie() {
     const bg = this.actor.itemTypes.background[0];
     if (!bg || this.menedzer) return;
-    const ok = await foundry.applications.api.DialogV2.confirm({
-      classes: ["noe"],
-      window: { title: `Zmień Pochodzenie — ${this.actor.name}` },
-      content: `<p>Pochodzenie <strong>${esc(bg.name)}</strong> zniknie z postaci razem z premią do Cech i zdolnością. Potem wybierzesz je od nowa.</p>`,
-      rejectClose: false
+    const ok = await potwierdzWOknie(this, {
+      tytul: `Zmień Pochodzenie — ${this.actor.name}`, ikona: "fa-solid fa-rotate-left",
+      tresc: `<p>Pochodzenie <strong>${esc(bg.name)}</strong> zniknie z postaci razem z premią do Cech i zdolnością. Potem wybierzesz je od nowa.</p>`,
+      tak: "Zmień Pochodzenie", nie: "Zostaw", domyslnie: "nie"
     });
     if (ok) await _cofnijPochodzenie(this);
   },

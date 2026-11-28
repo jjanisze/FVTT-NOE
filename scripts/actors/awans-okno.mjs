@@ -21,6 +21,7 @@ import { BIOMY } from "../config/podroz-data.mjs";
 import { toolProficiencyIcon } from "../config/proficiency-icons-data.mjs";
 import { podpowiedzBieglosci, liczbyPW, opisPW } from "../config/awans-teksty.mjs";
 import { biomeSlots, getBiomy, setBiomy } from "./party-travel.mjs";
+import { potwierdzWOknie } from "./tworzenie-pytanie.mjs";
 
 const MODULE_ID = "neuroshima-2026-overrides";
 const BIOM_ADVANCEMENT = "mojBiom";
@@ -143,17 +144,18 @@ export async function niewybrane(manager) {
   return [];
 }
 
-/** Pyta, czy iść dalej mimo niewybranych rzeczy. `true` — idziemy. */
+/**
+ * Pyta, czy iść dalej mimo niewybranych rzeczy. `true` — idziemy. Menedżer w oknie tworzenia postaci (`neuroOkno`,
+ * D31) pyta w treści tego okna; samodzielny — oknem dialogu.
+ */
 async function potwierdzNiepelne(manager) {
   const braki = await niewybrane(manager);
   if (!braki.length) return true;
-  return foundry.applications.api.DialogV2.confirm({
-    window: { title: "Niedokończony wybór", icon: "fa-solid fa-triangle-exclamation" },
-    content: `<p>Nie wybrano wszystkiego w tym kroku:</p><ul>${braki.map(b => `<li>${b}</li>`).join("")}</ul>`
+  return potwierdzWOknie(manager.neuroOkno ?? null, {
+    tytul: "Niedokończony wybór", ikona: "fa-solid fa-triangle-exclamation",
+    tresc: `<p>Nie wybrano wszystkiego w tym kroku:</p><ul>${braki.map(b => `<li>${b}</li>`).join("")}</ul>`
       + "<p>Jeśli pójdziesz dalej, to, czego nie wybrałeś, nie zostanie nadane postaci.</p>",
-    yes: { label: "Dalej bez wyboru" },
-    no: { label: "Wróć i wybierz", default: true },
-    rejectClose: false
+    tak: "Dalej bez wyboru", nie: "Wróć i wybierz", domyslnie: "nie"
   });
 }
 

@@ -11,6 +11,8 @@
  * E3: krok Sztuczka albo gamble (lista z wymaganiami i filtrem, 50 gambli, Sztuczka bez awansu, D7 — MG mimo braków,
  * Ćwiczenie czyni mistrza przez okno awansu z limitem 18) i E3b (noszone z Oporządzenia, wyszarzanie w kroku wyboru
  * Sztuczki w awansie — gracz/MG, wymaganie drugiej klasy).
+ * E8 (D31): menedżer awansu w treści kroku (bez ramki, przeżywa przerysowanie okna), stopka [Wstecz]/[Dalej] z
+ * przyciskami kroku, pytania kartą w oknie ([Przerwij], krok z szyny, [X], „Niedokończony wybór”, [Zatwierdź]).
  *
  * Sprząta: postacie testowe (`scratchCleanup`), okna i menedżery.
  */
@@ -30,6 +32,7 @@ import * as TE from "../actors/tworzenie-sprzet.mjs";
 import * as TW from "../actors/tworzenie-wyglad.mjs";
 import * as TH from "../actors/tworzenie-choroba.mjs";
 import * as TPS from "../actors/tworzenie-podsumowanie.mjs";
+import * as PY from "../actors/tworzenie-pytanie.mjs";
 import * as FU from "../actors/fuksy.mjs";
 import * as PW from "../actors/pw.mjs";
 import { getChoroby, getFobie } from "../actors/health-panel.mjs";
@@ -51,10 +54,22 @@ export function registerTworzenieOknoTests(quench) {
   quench.registerBatch(`${MODULE_ID}.tworzenie-okno`, context => {
     const { describe, it, after, afterEach, expect } = context;
     const otwarte = [];
-    afterEach(async () => {
+    afterEach(async function () {
+      // Rdzeń czeka na koniec animacji zamknięcia do 1 s na okno (bez animacji — pełną sekundę).
+      this.timeout(10000);
       while (otwarte.length) await otwarte.pop()?.close?.();
     });
     after(scratchCleanup);
+
+    /** Pytanie w oknie tworzenia (D31) i odpowiedź na nie przyciskiem `odp`. */
+    const pytanie = app => app.element?.querySelector("[data-neuro-tw-pytanie]") ?? null;
+    async function odpowiedz(app, odp, tytul = null) {
+      await waitFor(() => pytanie(app) && (!tytul || pytanie(app).dataset.neuroTwPytanie.startsWith(tytul)), { label: `pytanie w oknie ${tytul ?? ""}` });
+      pytanie(app).querySelector(`[data-neuro-tw-odpowiedz="${odp}"]`).click();
+      await waitFor(() => !pytanie(app), { label: "pytanie zamknięte" });
+    }
+    /** Okno dialogu o tym tytule (inne partie potrafią zostawić swoje — liczy się tylko to pytanie). */
+    const dialogV2Otwarty = tytul => [...foundry.applications.instances.values()].some(a => a.rendered && a.constructor.name === "DialogV2" && String(a.title).startsWith(tytul));
 
     describe("Okno i stan", function () {
       it("czysta postać: okno zakłada stan, osiem kroków, Klasa bieżąca, reszta z powodem", async function () {
@@ -109,7 +124,8 @@ export function registerTworzenieOknoTests(quench) {
         await app._uruchomKlase("brutal");
         await waitFor(() => app.menedzer?.rendered, { label: "menedżer awansu otwarty" });
         const manager = app.menedzer;
-        await waitFor(() => app.element.querySelector("[data-action=wybierzKlase]")?.disabled === true, { label: "przyciski zablokowane w trakcie" });
+        // D31: w trakcie wyborów krok pokazuje menedżera zamiast kart — żadnej drogi do drugiej klasy.
+        expect(app.element.querySelector("[data-action=wybierzKlase]"), "karty klas schowane w trakcie").to.not.exist;
         await manager.close({ skipConfirmation: true }); // dnd5e pyta „na pewno?” bez tej opcji
         await waitFor(() => app.menedzer === null, { label: "okno wie o zamknięciu" });
         expect(pc.itemTypes.class).to.have.length(0);
@@ -157,6 +173,132 @@ export function registerTworzenieOknoTests(quench) {
 
     });
 
+    describe("Jedno okno: wybory dnd5e w treści kroku, stopka, pytania w oknie (D31)", function () {
+      /** Okno z menedżerem klasy w toku (narysowany pierwszy krok). */
+      async function zMenedzerem(nazwa, klasa = "twardziel") {
+        const pc = await scratchActor({ name: `${SCRATCH_PREFIX} ${nazwa}` });
+        await otworzTworzenie(pc);
+        const app = okno(pc);
+        otwarte.push(app);
+        await waitFor(() => app?.rendered, { label: "okno narysowane" });
+        void app._uruchomKlase(klasa);
+        await waitFor(() => app.menedzer?.rendered && app.menedzer.step?.flow?.element?.isConnected, { label: "menedżer narysowany", timeout: 8000 });
+        return { pc, app, m: app.menedzer };
+      }
+      const widok = app => app.element.querySelector(".neuro-tw__tresc")?.dataset.widok;
+
+      it("menedżer klasy w treści kroku: bez ramki, nie w <body>, opis, przyciski M9 i [Przerwij]; przerysowanie go nie gubi", async function () {
+        this.timeout(20000);
+        const { app, m } = await zMenedzerem("d31 w oknie");
+        expect(m.hasFrame, "bez ramki").to.equal(false);
+        expect(app.element.querySelector(".neuro-tw__awans")?.contains(m.element), "w treści kroku").to.equal(true);
+        expect(m.element.parentElement, "nie w <body>").to.not.equal(document.body);
+        expect(widok(app)).to.equal("awans:klasa");
+        expect(app.element.querySelector("[data-neuro-tw-awans-opis]").textContent).to.match(/^Wybory klasy — Twardziel/);
+        expect(m.element.querySelector("[data-neuro-tw-przerwij-awans]"), "[Przerwij]").to.exist;
+        expect(m.element.querySelector("nav [data-action=next]").classList.contains("noe-btn--primary"), "[Dalej] jak w oknie").to.equal(true);
+        expect(app.element.querySelector(".neuro-tw__stopka"), "stopka okna to nawigacja menedżera").to.not.exist;
+        const flow = m.step.flow;
+        await app.render();
+        expect(app.element.contains(m.element), "po przerysowaniu okna").to.equal(true);
+        expect(flow.element.isConnected, "krok dnd5e żywy").to.equal(true);
+        expect(app.opcjeMenedzera().window).to.deep.equal({ frame: false, positioned: false });
+      });
+
+      it("„Niedokończony wybór”, [Przerwij] i inny krok pytają w oknie; „Przerwij” — bez klasy, okno na wybranym kroku", async function () {
+        this.timeout(30000);
+        const { pc, app, m } = await zMenedzerem("d31 przerwij");
+        m.element.querySelector("nav [data-action=next]").click();
+        await waitFor(() => m.step?.flow?.constructor?.name === "TraitFlow" && m.step.flow.element?.isConnected, { label: "krok biegłości" });
+        m.element.querySelector("nav [data-action=next]").click();
+        await odpowiedz(app, "nie", "Niedokończony wybór");
+        expect(m.step.flow.constructor.name, "„Wróć i wybierz” zostaje na kroku").to.equal("TraitFlow");
+        expect(dialogV2Otwarty("Niedokończony wybór"), "bez okna dialogu").to.equal(false);
+        m.element.querySelector("[data-neuro-tw-przerwij-awans]").click();
+        await odpowiedz(app, "nie", "Przerwać wybory?");
+        expect(app.menedzer, "„Wróć do wyborów”").to.equal(m);
+        app.element.querySelector(".neuro-tw__krok[data-krok=cechy]").click();
+        await odpowiedz(app, "tak", "Przerwać wybory?");
+        await waitFor(() => app.menedzer === null && widok(app) === "krok:cechy", { label: "przerwane, widok Cechy" });
+        expect(pc.itemTypes.class).to.have.length(0);
+        expect(m.rendered).to.equal(false);
+      });
+
+      it("zamknięcie okna w trakcie: [X] pyta w oknie; `close()` z kodu przerywa bez pytania — menedżer nie zostaje bez okna", async function () {
+        this.timeout(20000);
+        const { pc, app, m } = await zMenedzerem("d31 zamkniecie");
+        app.window.close.click();
+        await odpowiedz(app, "nie", "Przerwać wybory?");
+        expect(app.rendered, "okno zostaje").to.equal(true);
+        expect(app.menedzer).to.equal(m);
+        await app.close();
+        expect(app.rendered).to.equal(false);
+        expect(m.rendered, "menedżer zamknięty z oknem").to.equal(false);
+        expect([...foundry.applications.instances.values()].some(a => a.constructor.name === "AdvancementManager" && a.actor === pc)).to.equal(false);
+        expect(pc.itemTypes.class).to.have.length(0);
+      });
+
+      it("Zakończ w oknie: klasa na karcie, okno samo na kroku Cechy", async function () {
+        this.timeout(30000);
+        const gracz = prowadzMenedzery();
+        try {
+          const { pc, app } = await zMenedzerem("d31 zakoncz", "brutal");
+          await waitFor(() => app.menedzer === null && krokiPostaci(pc)[0].zrobiony, { label: "klasa zrobiona", timeout: 20000 });
+          await waitFor(() => widok(app) === "krok:cechy", { label: "okno na Cechach" });
+          expect(pc.itemTypes.class[0]?.system.identifier).to.equal("brutal");
+        } finally {
+          await gracz.stop();
+        }
+      });
+
+      it("stopka: [Wstecz] i [Dalej] po kolei, przyciski kroku w stopce; [Dalej] czeka na zrobiony krok", async function () {
+        this.timeout(20000);
+        const pc = await scratchActor({ name: `${SCRATCH_PREFIX} d31 stopka` });
+        await otworzTworzenie(pc);
+        const app = okno(pc);
+        otwarte.push(app);
+        await waitFor(() => app?.rendered, { label: "okno narysowane" });
+        const stopka = () => app.element.querySelector(".neuro-tw__stopka");
+        expect(stopka().querySelector("[data-neuro-tw-wstecz]"), "krok 1 bez [Wstecz]").to.not.exist;
+        expect(stopka().querySelector("[data-neuro-tw-dalej]").disabled, "[Dalej] czeka na klasę").to.equal(true);
+        expect(stopka().textContent).to.contain("Krok 1 z 8");
+        await pc.createEmbeddedDocuments("Item", [{ name: `${SCRATCH_PREFIX} klasa`, type: "class", system: { identifier: "brutal", levels: 1 } }]);
+        await waitFor(() => krokiPostaci(pc)[0].zrobiony, { label: "klasa zrobiona" });
+        app.widok = "klasa";
+        await app.render();
+        const dalej = stopka().querySelector("[data-neuro-tw-dalej]");
+        expect(dalej.disabled).to.equal(false);
+        expect(dalej.dataset.krok).to.equal("cechy");
+        dalej.click();
+        await waitFor(() => widok(app) === "krok:cechy", { label: "[Dalej] → Cechy" });
+        expect(stopka().querySelector("[data-action=zapiszCechy]"), "[Zapisz Cechy] w stopce").to.exist;
+        expect(app.element.querySelector(".neuro-tw__cialo [data-action=zapiszCechy]"), "nie w treści").to.not.exist;
+        expect(stopka().querySelector("[data-neuro-tw-dalej]"), "niezrobiony krok — dalej prowadzi [Zapisz]").to.not.exist;
+        stopka().querySelector("[data-neuro-tw-wstecz]").click();
+        await waitFor(() => widok(app) === "krok:klasa", { label: "[Wstecz] → Klasa" });
+      });
+
+      it("pytanie w oknie: przerysowanie go nie gubi, Esc to brak odpowiedzi; bez okna — zwykły dialog", async function () {
+        this.timeout(20000);
+        const pc = await scratchActor({ name: `${SCRATCH_PREFIX} d31 pytanie` });
+        await otworzTworzenie(pc);
+        const app = okno(pc);
+        otwarte.push(app);
+        await waitFor(() => app?.rendered, { label: "okno narysowane" });
+        const p = PY.pytajWOknie(app, { tytul: "Test D31", tresc: "<p>?</p>", przyciski: [{ id: "a", label: "A", domyslny: true }, { id: "b", label: "B" }] });
+        await waitFor(() => pytanie(app), { label: "pytanie" });
+        await app.render();
+        expect(pytanie(app), "po przerysowaniu").to.exist;
+        expect(PY.pytanieOkna(app)).to.equal(pytanie(app));
+        pytanie(app).dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+        expect(await p).to.equal(null);
+        const q = PY.potwierdzWOknie(null, { tytul: "Test D31 bez okna", tresc: "<p>?</p>" });
+        const dlg = await waitFor(() => [...foundry.applications.instances.values()].find(a => a.rendered && a.constructor.name === "DialogV2" && a.title === "Test D31 bez okna"), { label: "DialogV2" });
+        dlg.element.querySelector("[data-action=yes]").click();
+        expect(await q).to.equal(true);
+      });
+    });
+
     describe("Podsumowanie, [Zatwierdź], start na wyższym poziomie (E6)", function () {
       /** Postać po krokach 1–7 (bez advancementu), okno na Podsumowaniu. */
       async function naPodsumowaniu(nazwa, { klasa = "twardziel", poziom = 1, items = [] } = {}) {
@@ -197,6 +339,20 @@ export function registerTworzenieOknoTests(quench) {
         for (const c of CECHY) expect(pc.system._source.abilities[c].max, `${c}.max`).to.equal(18);
       });
 
+      it("[Zatwierdź] w stopce pyta w oknie (D31): „Jeszcze nie” nic nie zmienia, „Zatwierdź” kończy tworzenie", async function () {
+        this.timeout(30000);
+        const { pc, app } = await naPodsumowaniu("d31 zatwierdz");
+        const b = () => app.element.querySelector(".neuro-tw__stopka [data-action=zatwierdzTworzenie]");
+        expect(b(), "[Zatwierdź] w stopce").to.exist;
+        b().click();
+        await odpowiedz(app, "nie", "Zatwierdź tworzenie");
+        expect(stanTworzenia(pc).zakonczono).to.equal(false);
+        b().click();
+        await odpowiedz(app, "tak", "Zatwierdź tworzenie");
+        await waitFor(() => stanTworzenia(pc)?.zakonczono === true, { label: "zatwierdzone" });
+        expect(dialogV2Otwarty("Zatwierdź tworzenie"), "bez okna dialogu").to.equal(false);
+      });
+
       it("start na 2. poziomie: po zatwierdzeniu [Awansuj na poziom 2], potem „osiągnięty”", async function () {
         this.timeout(30000);
         const { pc, app } = await naPodsumowaniu("start na 2", { poziom: 2 });
@@ -208,6 +364,10 @@ export function registerTworzenieOknoTests(quench) {
         await waitFor(() => app.menedzer?.rendered, { label: "okno awansu" });
         const m = app.menedzer;
         await waitFor(() => m.element?.querySelector("dnd5e-checkbox[name=useAverage]"), { label: "krok PW" });
+        // D31: awans w treści Podsumowania, nie w osobnym oknie.
+        expect(app.element.contains(m.element), "awans w oknie tworzenia").to.equal(true);
+        expect(app.element.querySelector(".neuro-tw__tresc").dataset.widok).to.equal("awans:podsumowanie");
+        expect(app.element.querySelector("[data-neuro-tw-awans-opis]").textContent).to.contain("Awans na poziom 2");
         const avg = m.element.querySelector("dnd5e-checkbox[name=useAverage]");
         avg.checked = true;
         avg.dispatchEvent(new Event("change", { bubbles: true }));

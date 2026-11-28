@@ -12,7 +12,7 @@
  * | 3. Pochodzenie | k12, zdolność k6 w oknie awansu, zachowanie k4 (s. 50) | zatwierdzenie okna awansu tła |
  * | 4. Sztuczka | Ćwiczenie czyni mistrza (s. 50 — „szybko”) | rozdział +2 w oknie awansu |
  * | 5. Sprzęt | zestaw (B), tytuły książek k100 | przedmiot z wyboru klasy, budżet do wydania (start wyżej) |
- * | 6. Wygląd i wiek | sylwetka k6, wzrost, waga, wiek 10 + 5k10 (s. 56) | choroba czy fobia przy wieku 30–49 (D4) — okno |
+ * | 6. Wygląd i wiek | sylwetka k6, wzrost, waga, wiek 10 + 5k10 (s. 56) | choroba czy fobia przy wieku 30–49 (D4) — pytanie w oknie |
  * | 7. Choroba i fobia | 2 × k8 tylko obowiązkowych | która z dwóch i Cecha +1 |
  * | 8. Podsumowanie | — | [Zatwierdź], awanse 2…N |
  *
@@ -35,6 +35,7 @@ import { uruchomSztuczke } from "./tworzenie-sztuczka.mjs";
 import { szkicSprzetu, wyliczSprzet, wezSprzet } from "./tworzenie-sprzet.mjs";
 import { szkicWygladu, losujWyglad, zapiszWyglad } from "./tworzenie-wyglad.mjs";
 import { losujChorobe, AKCJE_CHOROBY } from "./tworzenie-choroba.mjs";
+import { pytajWOknie } from "./tworzenie-pytanie.mjs";
 
 const EPS = 1e-6;
 const _czat = (actor, tekst) => ChatMessage.create({
@@ -140,15 +141,13 @@ const KROKI = {
     else if (!s.wiek) await losujWyglad(app, "wiek");
     const ob = obowiazki({ wiek: s.wiek, kolor: kolorNeuroshimy(), wybor: null });
     if (ob.jednaZDwoch && !s.wybor) {
-      const wybor = await foundry.applications.api.DialogV2.wait({
-        classes: ["noe"],
-        window: { title: `Wiek ${s.wiek} — ${actor.name}` },
-        content: `<p>W wieku ${s.wiek} lat postać z pewnością cierpi na chorobę przewlekłą albo ma fobię (s. 56). Co wybierasz?</p>`,
-        buttons: [
-          { action: "choroba", label: "Choroba przewlekła", icon: "fa-solid fa-virus", default: true },
-          { action: "fobia", label: "Fobia", icon: "fa-solid fa-ghost" }
-        ],
-        rejectClose: false
+      const wybor = await pytajWOknie(app, {
+        tytul: `Wiek ${s.wiek} — ${actor.name}`, ikona: "fa-solid fa-hourglass-half",
+        tresc: `<p>W wieku ${s.wiek} lat postać z pewnością cierpi na chorobę przewlekłą albo ma fobię (s. 56). Co wybierasz?</p>`,
+        przyciski: [
+          { id: "choroba", label: "Choroba przewlekła", icon: "fa-solid fa-virus", domyslny: true },
+          { id: "fobia", label: "Fobia", icon: "fa-solid fa-ghost" }
+        ]
       });
       if (!wybor) return "wybierz: choroba czy fobia (wiek 30–49)";
       s.wybor = wybor;

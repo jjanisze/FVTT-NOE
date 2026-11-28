@@ -124,7 +124,7 @@ export function htmlWyglad(app, k) {
       ${_htmlObowiazki(s, kolor, zablokowany)}
     </section>
     ${bledy.length ? `<ul class="neuro-tw__bledy">${bledy.map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
-    <div class="neuro-tw__pasek">${zapisz}</div>`;
+    <div class="neuro-tw__pasek" data-neuro-tw-stopka>${zapisz}</div>`;
 }
 
 /** Pola do szkicu: tekst bez przerysowania, liczby, sylwetka i wybór — z przerysowaniem (ocena, obowiązki). */

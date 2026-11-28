@@ -36,12 +36,15 @@ domyślnych kompendiów SRD dnd5e (te reprezentują fantasy, nie post-apo).
    startowa — 9 m, jak w podręczniku — jest ustawiona od razu.
 2. Czysta karta ma na górze baner „Ta postać nie ma jeszcze klasy” z przyciskiem **Stwórz postać** — otwiera okno
    Tworzenie postaci z krokami z podręcznika. Pierwszy to Klasa: sześć kart z Podsumowania klas, losowanie k6
-   i [Wybierz]; kolejne kroki okno prowadzi po kolei, aż do Podsumowania. Postać w trakcie
-   tworzenia ma w nagłówku karty pigułki kroków. Klasę można też przeciągnąć z kompendium **Neuroshima — Klasy**
-   na kartę. Baner znika, gdy postać ma klasę; MG może go
-   ukryć przyciskiem **Ukryj** dla postaci, która ma zostać bez klasy. Okno awansu przeprowadzi cię
-   przez Punkty Wytrzymałości, wybór biegłości i zdolności klasy (np. Wyjadacz Twardziela), a Zwiadowcę także przez
-   wybór ulubionych biomów (Mój biom). Jeśli w kroku czegoś nie wybierzesz, okno zapyta, zanim pójdziesz dalej.
+   i [Wybierz]; kolejne kroki okno prowadzi po kolei, aż do Podsumowania — wszystko w tym jednym oknie. Na dole
+   każdego kroku jest stopka: **Wstecz**, „Krok n z 8”, przycisk kroku (np. **Zapisz Cechy**) i **Dalej**, aktywny,
+   gdy krok jest zrobiony. Postać w trakcie tworzenia ma w nagłówku karty pigułki kroków. Klasę można też przeciągnąć
+   z kompendium **Neuroshima — Klasy** na kartę. Baner znika, gdy postać ma klasę; MG może go
+   ukryć przyciskiem **Ukryj** dla postaci, która ma zostać bez klasy. Po [Wybierz] krok Klasa prowadzi cię
+   przez wybory klasy — Punkty Wytrzymałości, biegłości i zdolności (np. Wyjadacz Twardziela), a Zwiadowcę także
+   ulubione biomy (Mój biom) — ze stopką **Przerwij** · **Wstecz** · **Dalej**/**Zakończ**; po **Zakończ** okno samo
+   przechodzi do Cech. Jeśli w kroku czegoś nie wybierzesz, okno zapyta, zanim pójdziesz dalej. **Przerwij**, inny
+   krok albo zamknięcie okna w trakcie wyborów pyta, czy je porzucić (postać zostaje wtedy bez zmian).
    Postać startuje z pełnymi PW wg Neuroshimy (np. Twardziel 16 + mod. KON). Profesję wybierasz w tym
    samym oknie, gdy klasa ją daje (3. poziom) — nie przeciągasz jej osobno. Biegłości klasy i profesji
    (umiejętności, zestawy narzędzi, instrumenty, kategorie broni) okno nadaje samo — stałe i do wyboru;
@@ -50,11 +53,11 @@ domyślnych kompendiów SRD dnd5e (te reprezentują fantasy, nie post-apo).
 3. **Cechy** (SIŁ/ZRC/KON/INT/MDR/CHA) ustalasz w kroku 2 okna: gotowy zestaw A, B albo C (rozdany pod klasę — zmiana
    wartości przy Cesze zamienia ją z inną), zakup za 27 punktów (8–15) albo gotowe wartości według klasy. Okno nie
    zapisze Cech, które nie spełniają wymagania klasy (np. Brutal: SIŁ 15), i mówi dlaczego przy tej Cesze. Do
-   zatwierdzenia tworzenia żadna Cecha nie przekroczy 18: premia ponad 18 przepada, a okno awansu ostrzega o tym przed
-   zatwierdzeniem kroku. Krok Cech można powtórzyć po Pochodzeniu — premia z Pochodzenia zostaje. Zmiana klasy po Cechach
+   zatwierdzenia tworzenia żadna Cecha nie przekroczy 18: premia ponad 18 przepada, a krok wyboru premii ostrzega o
+   tym przed jej zatwierdzeniem. Krok Cech można powtórzyć po Pochodzeniu — premia z Pochodzenia zostaje. Zmiana klasy po Cechach
    otwiera ten krok od nowa: ten sam zestaw rozdany pod nową klasę, do zapisania jeszcze raz. MG może dopuścić tylko
    jeden sposób (ustawienie **Tworzenie postaci: Cechy Bazowe**).
-4. **Pochodzenie** wybierasz albo losujesz (k12) w kroku 3: okno awansu doda +1/+1 do Cech i jedną z trzech zdolności
+4. **Pochodzenie** wybierasz albo losujesz (k12) w kroku 3: wybory Pochodzenia dodadzą +1/+1 do Cech i jedną z trzech zdolności
    regionu — wybraną albo wylosowaną przyciskiem **Losuj k6**. Zachowanie z Tabeli zachowań (jedno z czterech, k4 albo
    własne) trafia do Cech charakteru w Biografii. Pochodzenie przeciągnięte z **Neuroshima — Pochodzenia** też działa;
    okno poprosi wtedy tylko o zachowanie i [Dalej].
@@ -93,7 +96,7 @@ domyślnych kompendiów SRD dnd5e (te reprezentują fantasy, nie post-apo).
    **Losowa postać** (przycisk w nagłówku kroku, także pole w narzędziu **Nowa postać**) przechodzi kroki rzutami z
    podręcznika i szybkimi ścieżkami: klasa k6, Cechy gotowe wg klasy, Pochodzenie k12 ze zdolnością k6 i zachowaniem
    k4, Ćwiczenie czyni mistrza, zestaw (B), sylwetka, wzrost, waga i wiek. Zatrzymuje się tylko tam, gdzie wybór należy
-   do ciebie — okna awansu, przedmiot z wyboru klasy, budżet do wydania, „choroba czy fobia” przy wieku 30–49, wybór z
+   do ciebie — wybory klasy i premii, przedmiot z wyboru klasy, budżet do wydania, „choroba czy fobia” przy wieku 30–49, wybór z
    wylosowanej pary — i mówi w nagłówku, na co czeka; **Dalej losowo** wznawia. Zatwierdzasz sam.
 7. Później amunicję, magazynki, materiały wybuchowe, leki, prowiant i surowce dodajesz w zakładce
    **Zasoby** — każdy panel ma na dole przycisk **DODAJ …** (cennik z podręcznika, ilość, cena

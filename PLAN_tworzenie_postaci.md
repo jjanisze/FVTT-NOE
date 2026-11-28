@@ -1,7 +1,7 @@
 # PLAN — Tworzenie postaci zgodne z NOE (RAW)
 
-> Status: **ZATWIERDZONY; E0–E7 wykonane** (2026-11-28, §4 i §8), z przebudową pregenów (D15, D30) — czeka na przegląd
-> całości przez MG. Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
+> Status: **ZATWIERDZONY; E0–E8 wykonane** (2026-11-28, §4 i §8), z przebudową pregenów (D15, D30) i jednym oknem od
+> początku do końca (D31) — czeka na przegląd całości przez MG. Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
 > §7) i wagi zawartości plecaków (D27–D29).
 > **Priorytet (MG 2026-11-26):** tworzenie postaci idzie **pierwsze**, przed K1–K5 z `PLAN_beta.md` §0, a termin
 > kandydata przesuwa się o tyle, ile trzeba. Powód: tworzenie to pierwsza rzecz, z którą styka się każdy gracz.
@@ -97,6 +97,7 @@ tego planu (poprawka w E1).
 | D28 | (2026-11-27) **„Kilka książek” naukowca to dwie Książki.** Tytuły z listy MG (100 przedwojennych podręczników, tabela „Książki naukowca (k100)”); gracz losuje, przelosowuje albo wpisuje własny. |
 | D29 | (2026-11-27) **„Trzy przebrania” oszusta to WKK Przebranie**, lżejsze od Kostiumu z podręcznika (trzy Kostiumy ważyłyby cały plecak). |
 | D30 | (2026-11-28) **Pregeni to wzorcowi przedstawiciele klas**, nie kopie alfy: Cechy reprezentatywne dla profesji, bez skrajnego min-maxu, legalne — wymaganie klasy i pełne 27 punktów. Stare statystyki tylko poglądowo (§8 E7). |
+| D31 | (2026-11-28) **Jedno okno od początku do końca**, jak w kreatorach gier: wybory dnd5e (klasa, Pochodzenie, Sztuczka, awanse do poziomu startowego) w treści kroku zamiast osobnego okna awansu, stopka [Wstecz]/[Dalej] w każdym kroku, pytania i wybory na później kartą w oknie. Osobne okna zostają tylko tam, gdzie są rzadkie, a ich usunięcie kosztowne albo ryzykowne (§4 E8). |
 
 ### Domyślne agenta (MG może zmienić; `PLAN_przeglad.md` §7)
 
@@ -293,7 +294,17 @@ i zrzutem w hand-offie.
   IMPLEMENTATION.md, `npm run build:review`.
 - Pregeni (§3.7): propozycja Cech → zatwierdzenie MG → kopia zapasowa → przebudowa.
 
-**Razem ≈ 12–14 sesji** (z E4b). Rdzeń zgłoszony przez MG to E0–E2, E5 i E6. Przy D0 = „pierwsze” wszystko to idzie
+### E8 — Jedno okno od początku do końca (≈1) — ✅ 2026-11-28 (§8, D31)
+
+- Menedżer awansu dnd5e bez ramki i bez pozycji, narysowany w treści kroku (klasa, Pochodzenie, Sztuczka, cofnięcia,
+  awanse 2…N); jego [Wstecz]/[Dalej]/[Zakończ] i dodane [Przerwij] to stopka okna. Po [Zakończ] okno idzie dalej.
+- Stopka każdego kroku: [Wstecz], „Krok n z 8”, przyciski kroku, [Dalej] aktywny po zrobionym kroku.
+- Pytania (Zatwierdź, Zmień…, Przerwij, „Niedokończony wybór”, wiek 30–49 w Losowej) i wybory na później (Ulubiona
+  broń, Mój biom, Wychuchana spluwa) — kartą w oknie.
+- Zostają osobne okna (rzadkie i kosztowne): okno odłączone do osobnego okna przeglądarki (menedżer w zwykłym oknie,
+  to przygaszone), narzędzie MG „Nowa postać” (tworzy okno), awans i druga klasa z karty postaci po tworzeniu.
+
+**Razem ≈ 13–15 sesji** (z E4b i E8). Rdzeń zgłoszony przez MG to E0–E2, E5 i E6. Przy D0 = „pierwsze” wszystko to idzie
 przed K1.
 
 ---
@@ -737,3 +748,52 @@ braków — odrzuca dziś Cechy spoza RAW) → `buduj` z `przebuduj` w kampanii:
 plecak na Plecach (D23), bez błędów w konsoli. Karty w folderze PC (`pregeny.js` budował w folderze starej karty, a ta
 od D17 leży w „alfa” — poprawione); tokeny na scenie szablonów przepięte na nowe karty (żadnego osieroconego); oryginały
 z alfy zostają w „alfa”. Klasa, Pochodzenie, Sztuczka, umiejętności, ekwipunek i grafika — bez zmian względem D17.
+
+### E8 — 2026-11-28
+
+Uwaga MG po E7: wybór klasy otwierał okno awansu dnd5e nad oknem tworzenia — dwa kreatory naraz, każdy ze swoim
+[Dalej], i nowy gracz nie wie, którym się zajmować. Kreatory gier (BG3) to jedna płaszczyzna od początku do końca.
+D31: wszystko w jednym oknie z [Wstecz]/[Dalej] i kolejnością z podręcznika; osobne okna tylko tam, gdzie są rzadkie,
+a ich usunięcie drogie albo ryzykowne.
+
+Jak: **menedżer dnd5e w oknie, bez łatania dnd5e.** Fabryki menedżera (`forNewItem`, `forDeletedItem`,
+`forLevelChange`) dostają opcje `window: { frame: false, positioned: false }` i klasę `neuro-tw-awans`
+(`opcjeMenedzera`). Okno najpierw rysuje w kroku miejsce z id menedżera, a rdzeń przy pierwszym rysowaniu zastępuje je
+elementem menedżera (`_insertElement` zastępuje element o tym samym id) — tak samo menedżer wstawia u siebie kroki
+dnd5e (szablon z id kroku). Przy każdym przerysowaniu okna ten sam żywy element wraca na swoje miejsce
+(`_replaceHTML`), więc słuchacze dnd5e zostają. Hak `renderAdvancementManager`: opis w nagłówku kroku („Wybory klasy —
+Twardziel • Poziom 1 • Krok 2 z 5”), przyciski M9 i [Przerwij]. Nawigacja menedżera jest przyklejona na dole treści
+jak stopka okna. Wybór innego kroku na szynie, [Przerwij], [X] i Esc w trakcie — pytanie „Przerwać wybory?” w oknie;
+`close()` z kodu przerywa bez pytania (menedżer nie zostaje bez okna). Okno odłączone (osobne okno przeglądarki) albo
+nienarysowane — zwykłe okno awansu, a to okno przygaszone z „Dokończ wybory w oknie awansu”.
+
+Pytania w oknie (`actors/tworzenie-pytanie.mjs`): karta nad treścią (szyna i stopka pod spodem nieaktywne), Esc —
+brak odpowiedzi, karta przeżywa przerysowanie okna; bez okna — zwykły `DialogV2`. Przez nią idą [Zatwierdź], Zmień
+klasę/Pochodzenie/Sztuczkę/sprzęt/chorobę, Sztuczka MG mimo braków, „Reszta przepadnie”, Przerwij tworzenie i cofnięcie
+zatwierdzenia (MG), wiek 30–49 w [Losowej postaci], „Niedokończony wybór” menedżera w oknie (`awans-okno.mjs` — z karty
+dalej `DialogV2.confirm`) i wybory na później: Ulubiona broń (`wybierzUlubiona(…, { pytaj })`), Mój biom
+(`openBiomePicker(…, { pytaj })`), Wychuchana spluwa. Z karty postaci te okna wyglądają jak przedtem.
+
+Stopka kroku: [Wstecz], „Krok n z 8”, przyciski kroku przeniesione z treści (`data-neuro-tw-stopka`: [Zapisz Cechy],
+[Dalej] Pochodzenia i Choroby, [Weź sprzęt], [Zapisz i dalej], [Zatwierdź tworzenie], [Awansuj na poziom …]) i
+[Dalej: następny krok] — aktywny po zrobionym kroku; dopóki krok nie jest zrobiony, a ma swój przycisk, dalej prowadzi
+on. Przewinięcie treści przeżywa przerysowanie tego samego kroku (sklep, lista Sztuczek).
+
+Zostają osobne okna (rzadkie, a usunięcie drogie albo ryzykowne): okno odłączone do osobnego okna przeglądarki;
+narzędzie MG „Nowa postać” (tworzy to okno); wieloklasowość i awanse z karty po tworzeniu (zwykły menedżer dnd5e);
+karta postaci, gdy gracz sam ją otworzy ([Otwórz kartę]).
+
+Testy: Quench `tworzenie-okno` 42 (nowe: menedżer w treści kroku bez ramki i bez `<body>`, przeżywa przerysowanie;
+„Niedokończony wybór”, [Przerwij] i krok z szyny pytają w oknie; [X] pyta, `close()` z kodu przerywa; [Zakończ] → Cechy;
+stopka [Wstecz]/[Dalej]; pytanie w oknie — Esc, przerysowanie, bez okna `DialogV2`; [Zatwierdź] w stopce z pytaniem w
+oknie; awans na 2. poziom w treści Podsumowania); cały Quench 1792/1792; regresja e2e `postac` i `towarzysz-tworzenie` (awans z karty, `DialogV2` jak przedtem) zielona. e2e `tworzenie-postaci` zielony: 34 kroki
+menedżerów, wszystkie w oknie tworzenia, [Zatwierdź] bez okna dialogu. Poligon `kreator`: nowa sonda `jedno-okno`,
+opisy sond `pochodzenie`, `okno-klasa`, `sztuczka-albo-gamble`, `limit-18`, `podsumowanie`, `nowa-postac-poziom` i
+`losowa-postac` bez „okna awansu”. `docs/Pierwsze-kroki.md` §4. Zrzuty: `logs/tworzenie/inline/`.
+
+Ustalenia:
+
+- **Zamknięcie okna w Foundry czeka na koniec animacji do 1 s** (`_awaitTransition(el, 1000)`); bez animacji — pełną
+  sekundę na okno. Hak `afterEach` Quench z dwoma oknami przekraczał domyślne 2 s — ma teraz 10 s.
+- **Esc zamyka wszystkie okna z ramką** (`ClientKeybindings._onDismiss`), menedżera bez ramki pomija — dlatego
+  zamknięcie okna tworzenia samo przerywa menedżera, a Esc w trakcie wyborów pyta.

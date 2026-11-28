@@ -28,10 +28,10 @@ import { kolorNeuroshimy, KOLORY_NEUROSHIMY } from "../config/settings.mjs";
 import { daneWyniku } from "../production/wynik.mjs";
 import { addDisease, addPhobia, getChoroby, getFobie } from "./health-panel.mjs";
 import { esc, button } from "../ui/noe.mjs";
+import { potwierdzWOknie } from "./tworzenie-pytanie.mjs";
 import { MODULE_ID, stanTworzenia, rozpocznijTworzenie, faktyPostaci, zapiszStan } from "./tworzenie-stan.mjs";
 
 const ZNACZNIK = "tworzenieChoroba";
-const DialogV2 = () => foundry.applications.api.DialogV2;
 const RODZAJE = Object.freeze({
   choroba: { label: "Choroba przewlekła", tabela: CHRONIC_DISEASES, zRzutu: chorobaZRzutu, s: "s. 109" },
   fobia: { label: "Fobia", tabela: PHOBIAS, zRzutu: fobiaZRzutu, s: "s. 112" }
@@ -136,15 +136,16 @@ export function htmlChoroba(app, k) {
     if (o.czeka) braki.push(`${RODZAJE[r].label}: przyjmij jedną z dwóch${o.obowiazkowa ? "" : " albo odmów obu"}.`);
     else if (o.obowiazkowa && !o.przyjeta) braki.push(`${RODZAJE[r].label} jest obowiązkowa (${_zrodla(o)}) — wylosuj i przyjmij.`);
   }
-  const dalej = button(k.zrobiony ? "Zrobione" : "Dalej", {
-    variant: "primary", icon: "fa-solid fa-check", action: "dalejChoroba", disabled: zablokowany || !st.gotowe || k.zrobiony,
-    title: braki.join(" ") || "Krok zrobiony"
+  // Zrobiony krok: dalej prowadzi stopka okna ([Dalej: Podsumowanie]).
+  const dalej = k.zrobiony ? "" : button("Dalej", {
+    variant: "primary", icon: "fa-solid fa-check", action: "dalejChoroba", disabled: zablokowany || !st.gotowe,
+    title: braki.join(" ") || "Choroba i fobia gotowe"
   });
   return `${intro}
     ${_htmlRodzaj(app, "choroba", st, stan, wartosci, zablokowany)}
     ${_htmlRodzaj(app, "fobia", st, stan, wartosci, zablokowany)}
     ${braki.length ? `<ul class="neuro-tw__bledy">${braki.map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
-    <div class="neuro-tw__pasek">${dalej}</div>`;
+    ${dalej ? `<div class="neuro-tw__pasek" data-neuro-tw-stopka>${dalej}</div>` : ""}`;
 }
 
 /** Wybór z dwóch, Cecha i lek — do szkicu, z przerysowaniem. */
@@ -272,11 +273,10 @@ export const AKCJE_CHOROBY = Object.freeze({
   },
   async zmienChorobe(_ev, target) {
     const rodzaj = target.dataset.rodzaj;
-    const ok = await DialogV2().confirm({
-      classes: ["noe"],
-      window: { title: `Zmień: ${RODZAJE[rodzaj]?.label ?? rodzaj} — ${this.actor.name}` },
-      content: "<p>Wpis na zakładce Stan zdrowia, lek z kroku i premia (albo kara) do Cechy znikną. Wylosowana para zostaje.</p>",
-      rejectClose: false
+    const ok = await potwierdzWOknie(this, {
+      tytul: `Zmień: ${RODZAJE[rodzaj]?.label ?? rodzaj} — ${this.actor.name}`, ikona: "fa-solid fa-rotate-left",
+      tresc: "<p>Wpis na zakładce Stan zdrowia, lek z kroku i premia (albo kara) do Cechy znikną. Wylosowana para zostaje.</p>",
+      tak: "Zmień", nie: "Zostaw", domyslnie: "nie"
     });
     if (!ok) return;
     await zmienChorobe(this.actor, rodzaj);

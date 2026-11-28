@@ -22,6 +22,7 @@ import {
 } from "../config/tworzenie-rules.mjs";
 import { GAMBLE_ZAMIAST_SZTUCZKI } from "../config/tworzenie-data.mjs";
 import { esc, button } from "../ui/noe.mjs";
+import { potwierdzWOknie } from "./tworzenie-pytanie.mjs";
 import { MODULE_ID, stanTworzenia, rozpocznijTworzenie, faktyPostaci, zapiszStan, zmianyLimitu } from "./tworzenie-stan.mjs";
 import { ocenSztuczke, stanWymagan, kluczSztuczki } from "./wymagania-postaci.mjs";
 
@@ -201,14 +202,11 @@ export async function uruchomSztuczke(app, id, { bezPytania = false } = {}) {
       ui.notifications.warn(`${SZTUCZKI[id].label}: ${ocena.braki.join("; ")}`);
       return false;
     }
-    const ok = bezPytania || await foundry.applications.api.DialogV2.confirm({
-      classes: ["noe"],
-      window: { title: `Sztuczka mimo wymagań — ${SZTUCZKI[id].label}` },
-      content: `<p>Postać nie spełnia wymagań: <strong>${esc(ocena.braki.join("; "))}</strong>.</p>
+    const ok = bezPytania || await potwierdzWOknie(app, {
+      tytul: `Sztuczka mimo wymagań — ${SZTUCZKI[id].label}`, ikona: "fa-solid fa-user-shield",
+      tresc: `<p>Postać nie spełnia wymagań: <strong>${esc(ocena.braki.join("; "))}</strong>.</p>
         <p>Jako MG możesz mimo to dać tę Sztuczkę (D7). Wybór zostanie oznaczony w oknie tworzenia.</p>`,
-      yes: { label: "Daj mimo to (MG)" },
-      no: { label: "Anuluj", default: true },
-      rejectClose: false
+      tak: "Daj mimo to (MG)", nie: "Anuluj", domyslnie: "nie"
     });
     if (!ok) return false;
     mg = ocena.braki;
@@ -221,13 +219,13 @@ export async function uruchomSztuczke(app, id, { bezPytania = false } = {}) {
   await zapiszStan(app.actor, { ...stan, sztuczkaWybor: { rodzaj: "sztuczka", id, ...(mg ? { mg } : {}) } }, zmianyLimitu(app.actor));
   const dane = game.items.fromCompendium(doc);
   const AM = AdvancementManager();
-  const manager = AM ? AM.forNewItem(app.actor, dane) : null;
+  const manager = AM ? AM.forNewItem(app.actor, dane, app.opcjeMenedzera?.() ?? {}) : null;
   if (!manager?.steps?.length) {
     await app.actor.createEmbeddedDocuments("Item", [dane]);
     await poSztuczce(app);
     return true;
   }
-  await app._czekajNaMenedzera(manager, () => poSztuczce(app));
+  await app._czekajNaMenedzera(manager, () => poSztuczce(app), { krok: "sztuczka", opis: "Wybory Sztuczki" });
   return true;
 }
 
@@ -279,18 +277,17 @@ export const AKCJE_SZTUCZKI = Object.freeze({
     if (!wybor) return;
     const item = wybor.rodzaj === "sztuczka" ? sztuczkaZKroku(this.actor, wybor.id) : null;
     if (item) {
-      const ok = await foundry.applications.api.DialogV2.confirm({
-        classes: ["noe"],
-        window: { title: `Zmień Sztuczkę — ${this.actor.name}` },
-        content: `<p>Sztuczka <strong>${esc(item.name)}</strong> zniknie z postaci razem z premią do Cech i biegłościami, które dała.</p>`,
-        rejectClose: false
+      const ok = await potwierdzWOknie(this, {
+        tytul: `Zmień Sztuczkę — ${this.actor.name}`, ikona: "fa-solid fa-rotate-left",
+        tresc: `<p>Sztuczka <strong>${esc(item.name)}</strong> zniknie z postaci razem z premią do Cech i biegłościami, które dała.</p>`,
+        tak: "Zmień Sztuczkę", nie: "Zostaw", domyslnie: "nie"
       });
       if (!ok) return;
       await zapiszStan(this.actor, { ...stan, sztuczkaWybor: null });
       const AM = AdvancementManager();
-      const manager = AM ? AM.forDeletedItem(this.actor, item.id) : null;
+      const manager = AM ? AM.forDeletedItem(this.actor, item.id, this.opcjeMenedzera()) : null;
       if (!manager?.steps?.length) { await item.delete(); await poSztuczce(this); }
-      else await this._czekajNaMenedzera(manager, () => poSztuczce(this));
+      else await this._czekajNaMenedzera(manager, () => poSztuczce(this), { krok: "sztuczka", opis: "Cofanie Sztuczki" });
     } else {
       await zapiszStan(this.actor, { ...stan, sztuczkaWybor: null });
       await poSztuczce(this);

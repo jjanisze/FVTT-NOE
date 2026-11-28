@@ -6,11 +6,13 @@
  * ===================================================================== */
 
 .neuro-tworzenie .window-content {
+  position: relative;
   padding: 0;
   overflow: hidden;
 }
 
 .neuro-tw {
+  position: relative;
   display: grid;
   grid-template-columns: 220px 1fr;
   height: 100%;
@@ -79,13 +81,121 @@
 }
 .neuro-tw__ikona { font-size: var(--noe-fs-12); color: var(--noe-text-muted); }
 
-/* ---- Treść kroku ---- */
+/* ---- Treść kroku: nagłówek, przewijana treść, stopka (D31) ---- */
 .neuro-tw__tresc {
   display: flex;
   flex-direction: column;
   min-height: 0;
+  overflow: hidden;
+}
+.neuro-tw__przewijane {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
 }
+
+/* Stopka kroku: [Wstecz] · „Krok n z 8” · przyciski kroku · [Dalej] — zawsze w tym samym miejscu. */
+.neuro-tw__stopka {
+  display: flex;
+  align-items: center;
+  gap: var(--noe-sp-3);
+  padding: var(--noe-sp-3) var(--noe-sp-5);
+  background: var(--noe-panel);
+  border-top: var(--noe-border) solid var(--noe-line);
+}
+.neuro-tw__stopka-postep { white-space: nowrap; }
+.neuro-tw__stopka-akcje {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--noe-sp-3);
+  margin-inline-start: auto;
+  min-width: 0;
+}
+.neuro-tw__stopka-akcje > .neuro-tw__pasek { justify-content: flex-end; }
+.neuro-tw__stopka-akcje .noe-badge { margin: 0; }
+
+/* Menedżer awansu dnd5e w treści kroku (D31): bez ramki, jego nawigacja przyklejona na dole jak stopka okna. */
+.neuro-tw__awans-opis {
+  flex-basis: 100%;
+  margin: 0;
+  font-family: var(--noe-font-label);
+  font-size: var(--noe-fs-12);
+  color: var(--noe-text-muted);
+}
+.neuro-tw__awans,
+.neuro-tw__awans > .neuro-tw-awans,
+.neuro-tw__awans > .neuro-tw-awans > [data-application-part="manager"] {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+}
+.neuro-tw__awans > .neuro-tw-awans > [data-application-part="manager"] > .step {
+  flex: 1 0 auto;
+  padding: var(--noe-sp-4) var(--noe-sp-5);
+}
+.neuro-tw__awans > .neuro-tw-awans > [data-application-part="manager"] > nav {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--noe-sp-3);
+  margin: 0;
+  padding: var(--noe-sp-3) var(--noe-sp-5);
+  background: var(--noe-panel);
+  border-top: var(--noe-border) solid var(--noe-line);
+}
+.neuro-tw__awans > .neuro-tw-awans > [data-application-part="manager"] > nav > button {
+  flex: 0 0 auto;
+  width: auto;
+  margin: 0;
+}
+.neuro-tw__awans > .neuro-tw-awans > [data-application-part="manager"] > nav > :is([data-action="next"], [data-action="complete"]) {
+  margin-inline-start: auto;
+}
+
+/* Okno odłączone albo menedżer w zwykłym oknie: to okno przygaszone, aż wybory się skończą. */
+.neuro-tw__czeka {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  background: var(--noe-scrim);
+}
+
+/* Pytanie w oknie (`tworzenie-pytanie.mjs`): karta nad treścią zamiast osobnego okna dialogu. */
+.neuro-tw__pytanie {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: var(--noe-sp-5);
+  background: var(--noe-scrim);
+}
+.neuro-tw__pytanie-karta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--noe-sp-3);
+  width: min(520px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: var(--noe-sp-4) var(--noe-sp-5);
+  background: var(--noe-panel);
+  border: var(--noe-border) solid var(--noe-line);
+  border-top: var(--noe-border-select) solid var(--noe-accent);
+  border-radius: var(--noe-r-panel);
+  color: var(--noe-text);
+}
+.neuro-tw__pytanie-karta .noe-section { margin: 0; }
+.neuro-tw__pytanie-tresc { line-height: 1.45; }
+.neuro-tw__pytanie-tresc :is(p, ul) { margin: 0 0 var(--noe-sp-2); }
+.neuro-tw__pytanie-tresc :is(p, ul):last-child { margin-block-end: 0; }
+.neuro-tw__pytanie-przyciski { justify-content: flex-end; }
 .neuro-tw__naglowek {
   display: flex;
   align-items: center;

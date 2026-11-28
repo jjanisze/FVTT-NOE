@@ -6,6 +6,11 @@
  * zamknąć i wznowić, a postać pamięta, gdzie skończyła. Zasady i kroki są czyste (`config/tworzenie-rules.mjs`); tu
  * tylko okno, zapis flagi i menedżer awansu dnd5e.
  *
+ *   - **Jedno okno od początku do końca** (D31): menedżer awansu dnd5e (klasa, Pochodzenie, Sztuczka, awanse 2…N)
+ *     rysuje się w treści kroku, bez ramki — jego [Wstecz]/[Dalej]/[Zakończ] to stopka okna, a po zakończeniu okno
+ *     przechodzi do następnego kroku. Pytania i wybory na później — karta w oknie (`tworzenie-pytanie.mjs`). Stopka
+ *     każdego kroku: [Wstecz], „Krok n z 8”, przyciski kroku (`data-neuro-tw-stopka`) i [Dalej]. Okno odłączone do
+ *     osobnego okna przeglądarki albo nienarysowane — menedżer w zwykłym oknie, a to okno przygaszone.
  *   - **Klasa** (E1): sześć kart z Podsumowaniem klas (s. 48), [Losuj k6] na czacie, [Wybierz] uruchamia
  *     `AdvancementManager` klasy. Okno czeka na **zamknięcie** menedżera, nie na „complete” (§5: Sztuczka z Rozwojem
  *     Cechy w ItemChoice idzie dalej po „complete”). [Zmień klasę] cofa ją `forDeletedItem` (D9), tylko przed
@@ -44,6 +49,7 @@ import { htmlChoroba, podepnijChorobe, AKCJE_CHOROBY } from "./tworzenie-choroba
 import { htmlPodsumowanie, AKCJE_PODSUMOWANIA, registerPodsumowanie } from "./tworzenie-podsumowanie.mjs";
 import { losowaPostac, losowaDostepna, AKCJE_LOSOWEJ } from "./tworzenie-losowa.mjs";
 import { registerWymaganiaPostaci } from "./wymagania-postaci.mjs";
+import { potwierdzWOknie, pytanieOkna, wstawPytanie, zamknijPytanie } from "./tworzenie-pytanie.mjs";
 
 export { FLAG_TWORZENIE, tworzenieDotyczy, stanTworzenia, faktyPostaci, krokiPostaci, rozpocznijTworzenie };
 
@@ -51,6 +57,8 @@ const SOCKET_EVENT = `module.${MODULE_ID}`;
 const SOCKET_OTWORZ = "tworzenie.otworz";
 const PACK_KLASY = `${MODULE_ID}.klasy`;
 const MARK_PIGULKI = "data-neuro-tworzenie-pigulki";
+/** Klasa menedżera awansu narysowanego w oknie tworzenia (D31). */
+const KLASA_AWANSU = "neuro-tw-awans";
 
 const DialogV2 = () => foundry.applications.api.DialogV2;
 const AdvancementManager = () => globalThis.dnd5e?.applications?.advancement?.AdvancementManager ?? null;
@@ -142,8 +150,10 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
     /** Kroki 6–7 (`tworzenie-wyglad.mjs`, `tworzenie-choroba.mjs`): szkice pól i wyborów. */
     this.szkicWygladu = null;
     this.szkicChoroby = null;
-    /** Menedżer awansu w toku — okno czeka na jego zamknięcie. */
+    /** Menedżer awansu w toku — okno czeka na jego zamknięcie. W oknie (D31): krok, w którym się rysuje, i opis. */
     this.menedzer = null;
+    this.krokMenedzera = null;
+    this.opisMenedzera = null;
     /** Obietnica końca ostatniego menedżera (po `poKoncu`) — czeka na nią [Losowa postać]. */
     this.koniecMenedzera = null;
     /** [Losowa postać]: w toku, powód ostatniej przerwy, start po pierwszym narysowaniu. */
@@ -168,19 +178,54 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
   async _renderHTML() {
     const stan = stanTworzenia(this.actor) ?? nowyStan();
     const kroki = stanKrokow(stan, faktyPostaci(this.actor));
-    const k = this._krokWidoku(kroki);
+    const wOknie = this._menedzerWOknie();
+    const k = (wOknie && kroki.find(x => x.id === this.krokMenedzera)) || this._krokWidoku(kroki);
     const root = document.createElement("div");
-    root.className = "neuro-tw";
-    root.innerHTML = `${this._htmlKroki(kroki, k)}<section class="neuro-tw__tresc" aria-live="polite">${await this._htmlKroku(k, stan)}</section>`;
+    root.className = `neuro-tw${wOknie ? " is-awans" : ""}`;
+    const tresc = wOknie ? this._htmlAwans(k) : await this._htmlKroku(k, stan, kroki);
+    root.innerHTML = `${this._htmlKroki(kroki, k)}<section class="neuro-tw__tresc" data-widok="${wOknie ? "awans" : "krok"}:${k.id}">${tresc}</section>`;
+    if (!wOknie) this._przeniesStopke(root, k);
+    if (this.menedzer && !wOknie) root.insertAdjacentHTML("beforeend", `<div class="neuro-tw__czeka" role="status" data-neuro-tw-czeka>
+        <p class="noe-badge noe-badge--info"><i class="fa-solid fa-hourglass-half" inert></i> Dokończ wybory w oknie awansu — to okno poczeka</p></div>`);
     return root;
   }
 
+  /** Przyciski kroku oznaczone `data-neuro-tw-stopka` idą do stopki; [Dalej] znika, dopóki to one prowadzą dalej. */
+  _przeniesStopke(root, k) {
+    const miejsce = root.querySelector(".neuro-tw__stopka-akcje");
+    const pasek = root.querySelector(".neuro-tw__cialo [data-neuro-tw-stopka]");
+    if (!miejsce || !pasek) return;
+    miejsce.append(pasek);
+    if (!k.zrobiony) root.querySelector("[data-neuro-tw-dalej]")?.remove();
+  }
+
   _replaceHTML(result, content) {
+    // Przewinięcie zostaje, dopóki to ten sam widok (sklep, lista Sztuczek) — przerysowanie go nie zeruje.
+    const widok = content.querySelector(".neuro-tw__tresc")?.dataset.widok;
+    const top = content.querySelector(".neuro-tw__przewijane")?.scrollTop ?? 0;
+    // Menedżer w oknie (D31): ten sam, żywy element wraca na swoje miejsce w nowej treści (słuchacze zostają).
+    const m = this.menedzer;
+    if (this._menedzerWOknie(m) && m.element) result.querySelector("[data-neuro-tw-awans-slot]")?.replaceWith(m.element);
     content.replaceChildren(result);
+    const nowe = content.querySelector(".neuro-tw__przewijane");
+    if (nowe && top && widok && widok === content.querySelector(".neuro-tw__tresc")?.dataset.widok) nowe.scrollTop = top;
+    wstawPytanie(this);
+  }
+
+  _onFirstRender(context, options) {
+    super._onFirstRender?.(context, options);
+    // [X] przy wyborach w toku pyta w oknie, jak dnd5e przy swoim oknie awansu; `close()` z kodu — bez pytania.
+    this.window?.close?.addEventListener("click", ev => {
+      if (!this.menedzer || ev.button !== 0) return;
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      void this._przerwijMenedzera().then(ok => { if (ok) this.close(); });
+    }, { capture: true });
   }
 
   _onRender(context, options) {
     super._onRender?.(context, options);
+    if (this._menedzerWOknie() && this.menedzer.rendered) this._poRenderzeMenedzera(this.menedzer);
     podepnijCechy(this, this.element);
     podepnijPochodzenie(this, this.element);
     podepnijSztuczke(this, this.element);
@@ -206,7 +251,7 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
     return `<nav class="noe-tabs noe-tabs--rail neuro-tw__kroki" aria-label="Kroki tworzenia postaci">${pozycje}</nav>`;
   }
 
-  async _htmlKroku(k, stan) {
+  async _htmlKroku(k, stan, kroki) {
     const naglowek = `<header class="neuro-tw__naglowek">
         <h2 class="noe-title">${k.nr}. ${esc(k.label)}</h2>
         ${k.powod ? `<p class="noe-badge noe-badge--cond neuro-tw__powod"><i class="fa-solid fa-lock" inert></i> ${esc(k.powod)}</p>` : ""}
@@ -221,7 +266,122 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
                 : k.id === "choroba" ? htmlChoroba(this, k)
                   : htmlPodsumowanie(this, k);
     const mg = game.user.isGM ? this._htmlMg(stan) : "";
-    return `${naglowek}<div class="neuro-tw__cialo">${tresc}</div>${mg}`;
+    return `${naglowek}<div class="neuro-tw__przewijane"><div class="neuro-tw__cialo" aria-live="polite">${tresc}</div>${mg}</div>${this._htmlStopka(k, kroki)}`;
+  }
+
+  /**
+   * Stopka kroku: [Wstecz], „Krok n z 8”, miejsce na przyciski kroku i [Dalej] — aktywny, gdy krok zrobiony; bez
+   * przycisków kroku i niezrobiony — wyłączony z podpowiedzią (Klasa, Sztuczka: wybór z listy prowadzi dalej sam).
+   */
+  _htmlStopka(k, kroki) {
+    const i = kroki.findIndex(x => x.id === k.id);
+    const poprzedni = kroki[i - 1] ?? null;
+    const nastepny = kroki[i + 1] ?? null;
+    const wstecz = poprzedni ? button("Wstecz", {
+      icon: "fa-solid fa-arrow-left", action: "krok", title: `${poprzedni.nr}. ${poprzedni.label}`,
+      attrs: { "data-krok": poprzedni.id, "data-neuro-tw-wstecz": true }
+    }) : "";
+    const dalej = nastepny ? button(`Dalej: ${nastepny.label}`, {
+      variant: k.zrobiony ? "primary" : null, icon: "fa-solid fa-arrow-right", action: "krok", disabled: !k.zrobiony,
+      title: k.zrobiony ? `${nastepny.nr}. ${nastepny.label}` : `Najpierw: ${k.nr}. ${k.label}`,
+      attrs: { "data-krok": nastepny.id, "data-neuro-tw-dalej": true }
+    }) : "";
+    return `<footer class="neuro-tw__stopka">
+        <span class="neuro-tw__stopka-wstecz">${wstecz}</span>
+        <span class="neuro-tw__stopka-postep noe-subtitle">Krok ${k.nr} z ${kroki.length}</span>
+        <span class="neuro-tw__stopka-akcje"></span>
+        ${dalej}
+      </footer>`;
+  }
+
+  /* ---- Menedżer awansu w oknie (D31) ---- */
+
+  /**
+   * Opcje menedżera awansu dla kroków okna: bez ramki i bez pozycji — rysuje się w treści kroku zamiast w osobnym
+   * oknie. Okno nienarysowane albo odłączone do osobnego okna przeglądarki — zwykłe okno awansu (puste opcje).
+   */
+  opcjeMenedzera() {
+    if (!this.rendered || this.window?.windowId) return {};
+    return { window: { frame: false, positioned: false }, classes: [KLASA_AWANSU] };
+  }
+
+  /** Czy menedżer rysuje się w tym oknie (bez ramki — `opcjeMenedzera`). */
+  _menedzerWOknie(m = this.menedzer) {
+    return !!m && m.options?.window?.frame === false;
+  }
+
+  _opisAwansu(m) {
+    let pod = "";
+    try { pod = m?.step ? m.subtitle : ""; } catch { pod = ""; }
+    return [this.opisMenedzera, pod].filter(Boolean).join(" — ");
+  }
+
+  /** Krok z menedżerem w treści: nagłówek kroku z opisem wyborów, menedżer; jego nawigacja jest stopką. */
+  _htmlAwans(k) {
+    const m = this.menedzer;
+    return `<header class="neuro-tw__naglowek">
+        <h2 class="noe-title">${k.nr}. ${esc(k.label)}</h2>
+        <p class="neuro-tw__awans-opis" data-neuro-tw-awans-opis>${esc(this._opisAwansu(m))}</p>
+      </header>
+      <div class="neuro-tw__przewijane"><div class="neuro-tw__awans"><div id="${esc(m.id)}" data-neuro-tw-awans-slot></div></div></div>`;
+  }
+
+  /**
+   * Po każdym narysowaniu menedżera w oknie (hak `renderAdvancementManager`): opis kroku w nagłówku, przyciski M9,
+   * [Przerwij] po lewej i nowy krok menedżera od góry.
+   */
+  _poRenderzeMenedzera(m) {
+    if (m !== this.menedzer || !m.element) return;
+    const opis = this.element?.querySelector("[data-neuro-tw-awans-opis]");
+    if (opis) opis.textContent = this._opisAwansu(m);
+    const nav = m.element.querySelector('[data-application-part="manager"] > nav');
+    if (nav) {
+      for (const b of nav.querySelectorAll("button[data-action]")) {
+        b.classList.add("noe-btn");
+        if (["next", "complete"].includes(b.dataset.action)) b.classList.add("noe-btn--primary");
+      }
+      if (!nav.querySelector("[data-neuro-tw-przerwij-awans]")) {
+        const p = document.createElement("button");
+        p.type = "button";
+        p.className = "noe-btn neuro-tw__przerwij-awans";
+        p.dataset.neuroTwPrzerwijAwans = "";
+        p.dataset.tooltip = "Przerywa wybory — postać zostaje bez zmian";
+        p.innerHTML = `<i class="fa-solid fa-xmark" inert></i> Przerwij`;
+        p.addEventListener("click", ev => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          void this._przerwijMenedzera();
+        });
+        nav.prepend(p);
+      }
+    }
+    if (m.step !== this._krokRysowany) {
+      this._krokRysowany = m.step;
+      const s = this.element?.querySelector(".neuro-tw__przewijane");
+      if (s) s.scrollTop = 0;
+    }
+  }
+
+  /**
+   * Przerwanie menedżera w toku: pytanie w oknie, potem zamknięcie bez pytania dnd5e. Wybory z menedżera przepadają
+   * (pracuje na kopii aktora). `true` — menedżera już nie ma.
+   */
+  async _przerwijMenedzera({ pytaj = true } = {}) {
+    const m = this.menedzer;
+    if (!m) return true;
+    if (pytaj) {
+      const ok = await potwierdzWOknie(this, {
+        tytul: "Przerwać wybory?", ikona: "fa-solid fa-triangle-exclamation",
+        tresc: `<p>${esc(this.opisMenedzera ?? "Wybory")} nie są skończone. Jeśli przerwiesz, to, co wybrano od ich początku,
+          przepadnie, a postać zostanie bez zmian.</p>`,
+        tak: "Przerwij", nie: "Wróć do wyborów", domyslnie: "nie", wariant: "danger"
+      });
+      if (!ok) return false;
+    }
+    if (this.menedzer !== m) return !this.menedzer;
+    await m.close({ skipConfirmation: true });
+    await this.koniecMenedzera;
+    return !this.menedzer;
   }
 
   /* ---- [Losowa postać] ---- */
@@ -306,7 +466,12 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
   /* ---- Akcje ---- */
 
   static async #onKrok(_event, target) {
-    this.widok = target.dataset.krok;
+    const cel = target.dataset.krok;
+    // Wybory w toku (menedżer w oknie): inny krok — dopiero po pytaniu i przerwaniu.
+    if (this.menedzer) {
+      if (cel === this.krokMenedzera || !(await this._przerwijMenedzera())) return;
+    }
+    this.widok = cel;
     const stan = stanTworzenia(this.actor);
     const k = krokiPostaci(this.actor).find(x => x.id === this.widok);
     if (stan && k?.dostepny && stan.krok !== k.id && this.actor.isOwner) await _zapisz(this.actor, { ...stan, krok: k.id });
@@ -339,12 +504,12 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
     await rozpocznijTworzenie(this.actor);
     const dane = game.items.fromCompendium(doc);
     const AM = AdvancementManager();
-    const manager = AM ? AM.forNewItem(this.actor, dane) : null;
+    const manager = AM ? AM.forNewItem(this.actor, dane, this.opcjeMenedzera()) : null;
     if (!manager?.steps?.length) {
       await this.actor.createEmbeddedDocuments("Item", [dane]);
       return this._poKlasie();
     }
-    await this._czekajNaMenedzera(manager);
+    await this._czekajNaMenedzera(manager, undefined, { krok: "klasa", opis: "Wybory klasy" });
   }
 
   /**
@@ -352,9 +517,21 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
    * menedżer skończył i zamknął okno), hak `dnd5e.advancementManagerComplete` tego menedżera i stan CLOSED po `render` —
    * menedżer z samymi krokami automatycznymi (cofnięcie klasy) kończy i zamyka się, zanim narysuje okno, a wtedy rdzeń
    * nie wysyła `close` (`ApplicationV2#close` bez elementu). „Complete” w trakcie nie wystarcza (§5) — liczy się koniec.
+   *
+   * Menedżer bez ramki (`opcjeMenedzera`, D31) rysuje się w treści kroku `krok`: okno najpierw rysuje miejsce z id
+   * menedżera, a rdzeń wstawia tam jego element (`_insertElement` zastępuje element o tym samym id) — tak samo, jak
+   * menedżer wstawia u siebie kroki dnd5e.
+   * @param {object} manager
+   * @param {Function} [poKoncu]
+   * @param {{krok?: string, opis?: string}} [o]  krok okna, w którym menedżer się rysuje, i opis do nagłówka
    */
-  async _czekajNaMenedzera(manager, poKoncu = () => this._poKlasie()) {
+  async _czekajNaMenedzera(manager, poKoncu = () => this._poKlasie(), { krok = null, opis = null } = {}) {
     this.menedzer = manager;
+    const wOknie = this._menedzerWOknie(manager);
+    this.krokMenedzera = krok ?? this._krokWidoku(krokiPostaci(this.actor)).id;
+    this.opisMenedzera = opis;
+    this._krokRysowany = null;
+    if (wOknie) manager.neuroOkno = this;
     let zrobione = false;
     let hak = null;
     let rozwiaz;
@@ -363,14 +540,20 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
       if (zrobione) return;
       zrobione = true;
       if (hak !== null) Hooks.off("dnd5e.advancementManagerComplete", hak);
-      this.menedzer = null;
+      if (this.menedzer === manager) {
+        this.menedzer = null;
+        this.krokMenedzera = null;
+        this.opisMenedzera = null;
+      }
       Promise.resolve().then(poKoncu).catch(e => console.error(`${MODULE_ID} | po menedżerze:`, e)).finally(rozwiaz);
     };
     manager.addEventListener("close", koniec, { once: true });
     hak = Hooks.on("dnd5e.advancementManagerComplete", m => { if (m === manager) koniec(); });
+    if (wOknie && this.rendered) await this.render();
     await manager.render({ force: true });
     if (manager.state === foundry.applications.api.ApplicationV2.RENDER_STATES.CLOSED) koniec();
-    else if (this.rendered) this.render();
+    // Okno przerysowane w trakcie pierwszego rysowania menedżera: jego element trafił do <body> — wraca do okna.
+    else if (!wOknie || !this.element?.contains(manager.element)) { if (this.rendered) this.render(); }
   }
 
   async _poKlasie() {
@@ -388,12 +571,11 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
   static async #onZmienKlase() {
     const cls = this.actor.itemTypes.class[0];
     if (!cls || this.menedzer) return;
-    const ok = await DialogV2().confirm({
-      classes: ["noe"],
-      window: { title: `Zmień klasę — ${this.actor.name}` },
-      content: `<p>Klasa <strong>${esc(cls.name)}</strong> zniknie z postaci razem z tym, co dało okno awansu: biegłościami,
+    const ok = await potwierdzWOknie(this, {
+      tytul: `Zmień klasę — ${this.actor.name}`, ikona: "fa-solid fa-rotate-left",
+      tresc: `<p>Klasa <strong>${esc(cls.name)}</strong> zniknie z postaci razem z tym, co dały jej wybory: biegłościami,
         zdolnościami 1. poziomu i PW. Potem wybierzesz klasę od nowa.</p>`,
-      rejectClose: false
+      tak: "Zmień klasę", nie: "Zostaw", domyslnie: "nie"
     });
     if (!ok) return;
     await this._cofnijKlase();
@@ -404,12 +586,12 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
     const cls = this.actor.itemTypes.class[0];
     if (!cls || this.menedzer) return;
     const AM = AdvancementManager();
-    const manager = AM ? AM.forDeletedItem(this.actor, cls.id) : null;
+    const manager = AM ? AM.forDeletedItem(this.actor, cls.id, this.opcjeMenedzera()) : null;
     if (!manager?.steps?.length) {
       await cls.delete();
       return this._poKlasie();
     }
-    await this._czekajNaMenedzera(manager);
+    await this._czekajNaMenedzera(manager, undefined, { krok: "klasa", opis: "Cofanie klasy" });
   }
 
   static #onOtworzKarte() {
@@ -419,12 +601,11 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
   static async #onPrzerwij() {
     if (this.menedzer) return ui.notifications.warn("Okno awansu jest otwarte — dokończ je albo zamknij.");
     if (!game.user.isGM) return;
-    const ok = await DialogV2().confirm({
-      classes: ["noe"],
-      window: { title: `Przerwij tworzenie — ${this.actor.name}` },
-      content: "<p>Stan tworzenia zniknie z postaci (kroki, księga Cech, poziom startowy), a limit Cech wróci do 20. Karta, "
+    const ok = await potwierdzWOknie(this, {
+      tytul: `Przerwij tworzenie — ${this.actor.name}`, ikona: "fa-solid fa-xmark",
+      tresc: "<p>Stan tworzenia zniknie z postaci (kroki, księga Cech, poziom startowy), a limit Cech wróci do 20. Karta, "
         + "Cechy, klasa i przedmioty zostają bez zmian.</p>",
-      rejectClose: false
+      tak: "Przerwij tworzenie", nie: "Wróć", domyslnie: "nie", wariant: "danger"
     });
     if (!ok) return;
     const limit = Object.fromEntries(CECHY.map(c => [`system.abilities.${c}.max`, null]));
@@ -432,8 +613,24 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
     this.close();
   }
 
+  /**
+   * Zamknięcie z wyborami w toku (menedżer w oknie): Esc pyta w oknie, jak dnd5e przy swoim oknie (drugi Esc — „nie”);
+   * [X] pyta przez `_onFirstRender`; `close()` z kodu przerywa bez pytania — menedżer nie zostaje bez okna.
+   */
+  async close(options = {}) {
+    if (this.menedzer) {
+      if (options.closeKey) {
+        if (pytanieOkna(this)) { zamknijPytanie(this); return this; }
+        if (!(await this._przerwijMenedzera())) return this;
+      } else await this._przerwijMenedzera({ pytaj: false });
+    }
+    return super.close(options);
+  }
+
   _onClose(options) {
     super._onClose?.(options);
+    zamknijPytanie(this);
+    if (this._menedzerWOknie()) void this.menedzer.close({ skipConfirmation: true });
     _okna.delete(this.actor.id);
     // Szkic sprzętu (koszyk, wybory) żyje w oknie — zapis przy zamknięciu, żeby wybór przetrwał.
     void zapiszSzkicSprzetu(this);
@@ -614,6 +811,8 @@ export function registerTworzeniePostaci() {
       if (app?.rendered && !app.menedzer) app.render();
     });
   }
+  // Menedżer awansu w oknie tworzenia (D31): opis, przyciski i [Przerwij] po każdym jego narysowaniu.
+  Hooks.on("renderAdvancementManager", m => m?.neuroOkno?._poRenderzeMenedzera?.(m));
   Hooks.once("ready", () => game.socket.on(SOCKET_EVENT, data => {
     if (data?.type !== SOCKET_OTWORZ || data.do !== game.user.id) return;
     const actor = fromUuidSync(data.aktor);
