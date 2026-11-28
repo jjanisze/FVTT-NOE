@@ -1,7 +1,7 @@
 # PLAN — Tworzenie postaci zgodne z NOE (RAW)
 
-> Status: **ZATWIERDZONY; E0–E7 wykonane** (2026-11-28, §4 i §8) — **czeka na MG: Cechy pregenów do zatwierdzenia przed
-> ich przebudową** (§8 E7, D15) i przegląd całości. Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
+> Status: **ZATWIERDZONY; E0–E7 wykonane** (2026-11-28, §4 i §8), z przebudową pregenów (D15, D30) — czeka na przegląd
+> całości przez MG. Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
 > §7) i wagi zawartości plecaków (D27–D29).
 > **Priorytet (MG 2026-11-26):** tworzenie postaci idzie **pierwsze**, przed K1–K5 z `PLAN_beta.md` §0, a termin
 > kandydata przesuwa się o tyle, ile trzeba. Powód: tworzenie to pierwsza rzecz, z którą styka się każdy gracz.
@@ -96,6 +96,7 @@ tego planu (poprawka w E1).
 | D27 | (2026-11-27) **Wagi rzeczy bez wiersza w Sprzęcie, dwa tryby.** Bez Kobaltu: dobrane tak, żeby plecak klasy ważył dokładnie tyle, co w podręczniku, najlepiej jak się da (nawet gdy pojedyncza rzecz wychodzi za lekka albo za ciężka). Z Kolorem Kobaltu: wagi realistyczne, a suma plecaka przestaje się zgadzać z podręcznikiem — zasada WKK 49 (`docs/Kobalt.md`). |
 | D28 | (2026-11-27) **„Kilka książek” naukowca to dwie Książki.** Tytuły z listy MG (100 przedwojennych podręczników, tabela „Książki naukowca (k100)”); gracz losuje, przelosowuje albo wpisuje własny. |
 | D29 | (2026-11-27) **„Trzy przebrania” oszusta to WKK Przebranie**, lżejsze od Kostiumu z podręcznika (trzy Kostiumy ważyłyby cały plecak). |
+| D30 | (2026-11-28) **Pregeni to wzorcowi przedstawiciele klas**, nie kopie alfy: Cechy reprezentatywne dla profesji, bez skrajnego min-maxu, legalne — wymaganie klasy i pełne 27 punktów. Stare statystyki tylko poglądowo (§8 E7). |
 
 ### Domyślne agenta (MG może zmienić; `PLAN_przeglad.md` §7)
 
@@ -209,6 +210,8 @@ skarbcu ani na aktorach nie ma śladu wcześniejszego wyrównania do RAW; jedyna
 (Iris INT 18 → 16 → 17). E7 przebudowuje ich kreatorem: agent proponuje najbliższe legalne Cechy (ta sama klasa,
 Pochodzenie, Sztuczka, ekwipunek i grafika), **MG zatwierdza liczby przed przebudową**, potem kopia zapasowa świata,
 budowa i stare karty do „alfa”. `pregeny.js` odrzuca nielegalne `cechy` tą samą funkcją zasad.
+**D30 (MG, 2026-11-28) zmienia wzór:** nie „najbliższe alfie”, tylko wzorcowi przedstawiciele klas (Gotowe wartości wg
+klas, pełne 27 pkt) — wykonanie w §8 E7.
 
 ---
 
@@ -276,7 +279,7 @@ i zrzutem w hand-offie.
 - [Zatwierdź]: Fuks startowy, `max` → `null`, `zakonczono`, szept do MG. Potem awanse 2…N, jeśli N > 1.
 - [Losowa postać] składa kroki E1–E5.
 
-### E7 — Testy, dokumentacja, Poligon, pregeni (≈1,5) — ✅ 2026-11-28 (§8); przebudowa pregenów czeka na liczby od MG
+### E7 — Testy, dokumentacja, Poligon, pregeni (≈1,5) — ✅ 2026-11-28 (§8), pregeni przebudowani (D30)
 
 - Quench `tworzenie` (kolejność, ponowienie Cech, księga, limit, utracone +1, odmowa, budżet, reszta → amunicja,
   Fuks, wycofanie klasy, poziom N z Kolorem).
@@ -713,23 +716,24 @@ Ustalenia:
 - **Testy z kośćmi stałymi**: `CONFIG.Dice.randomUniform` (ścianka = ⌈(1 − u) × ścianki⌉): u = 0,99 — same jedynki
   (Brutal, pierwsze Pochodzenie, wiek 15), u = 0,55 — Spec (przerwa w Sprzęcie).
 
-**Pregeni (§3.7, D15) — propozycja Cech do zatwierdzenia przez MG.** Najbliższe legalne Cechy Bazowe (najmniejsza
-suma zmian względem bazy z `pregeny.js`; ta sama `ocenBaze` co okno), ta sama klasa, Pochodzenie, Sztuczka, ekwipunek
-i grafika. Wszystkie sześć dzisiejszych baz jest spoza RAW: Buźka, Dante i Góra ponad 27 punktów (30, 29, 29), Carson
-ZRC 16, Iris INT 16, Kluczyk ZRC 17 (zakup kończy się na 15); Carson nie spełnia też wymagania klasy (Zwiadowca:
-MDR 15 — ma 13), Góra też nie (Twardziel: KON 15 — ma 14).
+**Pregeni (§3.7, D15, D30) — przebudowani 2026-11-28.** MG: wzorcowi przedstawiciele klas, Cechy reprezentatywne dla
+profesji bez skrajnego min-maxu, legalne z pełnymi 27 punktami; alfa tylko poglądowo. Wzór to *Gotowe wartości według
+klas* (s. 49 — zestaw A rozdany pod klasę, 27 pkt) — u pięciu pasuje wprost, łącznie z wymaganiem ich Sztuczki po
+Pochodzeniu (krok 3 przed krokiem 4: Góra ZRC 14 + Vegas = 15 dla Szybkich palców). Wyjątek: **Carson** — Przycelowanie
+wymaga ZRC 15, a Posterunek daje INT i MDR, więc zakup 27 pkt z ZRC 15 i MDR 15 (wymaganie Zwiadowcy).
 
-| Pregen | Klasa | Sposób | Baza dziś | Baza proponowana | Wynik dziś | Wynik po przebudowie |
-|---|---|---|---|---|---|---|
-| Buźka | Cwaniak | zakup 27 | 11 14 12 12 11 15 | **10 13** 12 12 11 15 | 11 14 12 12 12 17 | 10 13 12 12 12 17 |
-| Carson | Zwiadowca | zestaw A | 12 16 14 10 13 8 | 12 **14 13** 10 **15** 8 | 12 17 14 11 14 8 | 12 15 13 11 16 8 |
-| Dante | Brutal | zakup 27 | 15 14 15 8 8 12 | 15 **13** 15 8 8 12 | 16 14 16 8 8 12 | 16 13 16 8 8 12 |
-| Góra | Twardziel | zakup 27 | 14 15 14 11 10 9 | **13 14 15** 11 10 9 | 14 17 14 11 10 10 | 13 16 15 11 10 10 |
-| Iris | Spec | zakup 27 | 10 14 13 16 10 11 | **9** 14 13 **15** 10 11 | 10 14 14 17 10 12 | 9 14 14 16 10 12 |
-| Kluczyk | Złodziej | zakup 25 | 9 17 10 12 13 12 | 9 **15** 10 12 13 12 | 9 19 10 12 14 12 | 9 17 10 12 14 12 |
+| Pregen | Klasa | Pochodzenie | Sztuczka | Baza (sposób) | Wynik |
+|---|---|---|---|---|---|
+| Buźka | Cwaniak | Salt Lake City | Muzyk (CHA 13+) | 8 14 12 13 10 15 (gotowe) | 8 14 12 13 11 17 |
+| Carson | Zwiadowca | Posterunek | Przycelowanie (ZRC 15+) | 10 15 13 8 15 10 (zakup 27) | 10 16 13 9 16 10 |
+| Dante | Brutal | Hegemonia | Mistrz walki wręcz | 15 13 14 8 10 12 (gotowe) | 16 13 15 8 10 12 |
+| Góra | Twardziel | Vegas | Szybkie palce (ZRC 15+) | 13 14 15 10 12 8 (gotowe) | 13 16 15 10 12 9 |
+| Iris | Spec | Teksas | Pan Plaster (Medycyna) | 10 14 13 15 12 8 (gotowe) | 10 14 14 16 12 9 |
+| Kluczyk | Złodziej | Detroit | Ciszej niż cień (ZRC 15+) | 8 15 12 13 14 10 (gotowe) | 8 17 12 13 15 10 |
 
-Kolejność: SIŁ ZRC KON INT MDR CHA; „wynik” = baza + Pochodzenie + Rozwój Cechy ze Sztuczki (bez zmian w wyborach).
-Kluczykowi zostają 2 punkty z 27 — MG może je dać (np. MDR 13 → 14). `pregeny.js` (vault `Integracje/pregeny/`)
-odrzuca w trybie `plan` bazę spoza RAW (`ocenBaze`) i po budowie kładzie plecak na Plecy (D23). Po zatwierdzeniu
-liczb: wpisać je w `pregeny.js` (`cechy`, `oczekiwane.cechy`), kopia zapasowa świata, `buduj --przebuduj`, stare do
-„alfa” (jak w D17).
+Kolejność: SIŁ ZRC KON INT MDR CHA; wynik = baza + Pochodzenie + Rozwój Cechy ze Sztuczki. Sprawdzone `ocenBaze` i
+wymaganiami Sztuczek przed budową. Budowa: kopia zapasowa świata (CRC OK, rejestr w vaulcie), `pregeny.js` `plan` (bez
+braków — odrzuca dziś Cechy spoza RAW) → `buduj` z `przebuduj` w kampanii: sześć kart bez różnic względem oczekiwań,
+plecak na Plecach (D23), bez błędów w konsoli. Karty w folderze PC (`pregeny.js` budował w folderze starej karty, a ta
+od D17 leży w „alfa” — poprawione); tokeny na scenie szablonów przepięte na nowe karty (żadnego osieroconego); oryginały
+z alfy zostają w „alfa”. Klasa, Pochodzenie, Sztuczka, umiejętności, ekwipunek i grafika — bez zmian względem D17.
