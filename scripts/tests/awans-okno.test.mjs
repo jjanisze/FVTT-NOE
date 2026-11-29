@@ -9,7 +9,7 @@
 
 import { MODULE_ID, SCRATCH_PREFIX, scratchActor, scratchCleanup, waitFor } from "./helpers.mjs";
 import { niewybrane } from "../actors/awans-okno.mjs";
-import { listaPl, liczbyPW, opisPW, podpowiedzBieglosci } from "../config/awans-teksty.mjs";
+import { listaPl, liczbyPW, opisPW, podpowiedzBieglosci, rzutObronnyNa } from "../config/awans-teksty.mjs";
 
 const dialogi = () => [...foundry.applications.instances.values()].filter(a => a.constructor.name === "DialogV2" && a.rendered);
 
@@ -69,6 +69,17 @@ export function registerAwansOknoTests(quench) {
         expect(html).to.not.match(/\b(or|from|and)\b/);
         expect(podpowiedzBieglosci({}), "nic do pokazania").to.equal("");
       });
+
+      // Uwaga MG 2026-11-29: „Twoje biegłości: Inteligencja, Zręczność” czytało się jak biegłość w Cesze.
+      it("Rzuty Obronne klasy: „Rzut Obronny na Inteligencję”, osobny akapit podpowiedzi", function () {
+        expect(rzutObronnyNa("int")).to.equal("Rzut Obronny na Inteligencję");
+        expect(rzutObronnyNa("con")).to.equal("Rzut Obronny na Kondycję");
+        expect(rzutObronnyNa("xyz")).to.equal(null);
+        const html = podpowiedzBieglosci({ rzutyObronne: ["int", "dex"], grants: ["Broń biała"] });
+        expect(html).to.contain("Rzuty Obronne na:</strong> Inteligencję i Zręczność.");
+        expect(html.indexOf("Rzuty Obronne"), "Rzuty Obronne przed resztą").to.be.below(html.indexOf("Otrzymujesz"));
+        expect(podpowiedzBieglosci({ rzutyObronne: ["wis"] })).to.contain("Rzut Obronny na:</strong> Mądrość.");
+      });
     });
 
     describe("Okno awansu: Zwiadowca od zera", function () {
@@ -105,6 +116,12 @@ export function registerAwansOknoTests(quench) {
           expect(el.querySelector("fieldset > legend").textContent.trim()).to.equal("Wybierz biegłość");
           expect(el.querySelector("select[name=added] option").textContent.trim()).to.match(/^Wybierz jeszcze \d \(Biegłości\)$/);
           expect(el.querySelector(".items-header .item-name").textContent.trim(), "nagłówek listy").to.equal("Twoje biegłości");
+          // Zwiadowca: Rzuty Obronne na Kondycję i Mądrość — nie „Kondycja”, „Mądrość” jak biegłość w Cesze.
+          const tytul = key => el.querySelector(`li[data-key="${key}"] .title`)?.textContent.trim();
+          expect(tytul("saves:con")).to.equal("Rzut Obronny na Kondycję");
+          expect(tytul("saves:wis")).to.equal("Rzut Obronny na Mądrość");
+          expect(naglowek.textContent).to.contain("Rzuty Obronne na: Kondycję i Mądrość");
+          expect(naglowek.textContent, "Rzuty Obronne nie wśród „Otrzymujesz”").to.not.match(/Otrzymujesz:[^.]*Kondycja/);
 
           await wybierzBieglosc(mgr, /kowala/);
           const ikona = key => el.querySelector(`li[data-key="${key}"] dnd5e-icon`)?.getAttribute("src") ?? "";

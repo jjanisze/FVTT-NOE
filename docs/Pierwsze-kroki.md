@@ -79,7 +79,7 @@ domyślnych kompendiów SRD dnd5e (te reprezentują fantasy, nie post-apo).
    narzędzi Speca, tytuły dwóch książek). **Sklep startowy** ma cały towar z cenami z podręcznika (Kolor je zmienia:
    Rdza ×2, Stal ×½ broń i amunicja, Chrom ×½ leki), budżet z (A), z 50 gambli zamiast Sztuczki i ze startu na wyższym
    poziomie (+100 gb za poziom), licznik i udźwig na żywo; Shift+klik dodaje po 10. Najechanie na nazwę pokazuje kartę
-   przedmiotu, klik w nazwę rozwija ją w wierszu. To, na co budżet w ogóle nie starcza, jest na dole listy, zwinięte pod
+   przedmiotu, klik w nazwę rozwija ją w wierszu — tak samo przedmioty plecaka, zestawu (B) i wydanego sprzętu. To, na co budżet w ogóle nie starcza, jest na dole listy, zwinięte pod
    **Poza budżetem**; na co nie starcza tego, co zostało — przygaszone. **Korekta budżetu** (obok (A)/(B)) dodaje albo
    odejmuje gamble na start za zgodą MG — widać ją w Podsumowaniu i na szepcie po zatwierdzeniu. Pochodzenie z **Nówką sztuką**
    (Asgard) ma osobne miejsce na jeden przedmiot do 100 gb. Resztę budżetu zamieniasz na amunicję wybranego kalibru —
@@ -89,8 +89,9 @@ domyślnych kompendiów SRD dnd5e (te reprezentują fantasy, nie post-apo).
    10 + 5k10 (**Losuj wszystko** rzuca to naraz). Wiek 30–49 to choroba albo fobia — wybierasz, co; 50+ — obie.
    **Choroba i fobia** (krok 7): obowiązkowe z wieku i Koloru (Rdza — choroba, Rtęć — fobia), pozostałe można
    wylosować dobrowolnie. Dwa rzuty k8, przyjęcie jednej daje +1 do wybranej Cechy (najwyżej 18) i wpis na zakładce
-   Stan zdrowia, a choroba — 3 dawki leku przypięte do wpisu (Hemofilia: lek do wyboru). Odmowa obu: −1 do Cechy,
-   tylko gdy nie były obowiązkowe. Wylosowana para zostaje zapisana; **Zmień** cofa przyjęcie albo odmowę.
+   Stan zdrowia, a choroba — 3 dawki leku przypięte do wpisu (Hemofilia: lek do wyboru). Odmowa obu (**Żadna z dwóch**):
+   −1 do Cechy, tylko gdy nie były obowiązkowe — a rzut dobrowolny wiąże: kto rzucił, przyjmuje jedną albo odmawia
+   obu. Jedno pole Cechy pod wyborem jest premią albo karą i pokazuje wynik („Siła 13 → 14”). Wylosowana para zostaje zapisana; **Zmień** cofa przyjęcie albo odmowę.
    **Podsumowanie** (krok 8): czego brakuje (z przejściem do kroku), Cechy ze źródłami premii, choroba i fobia, sprzęt
    oraz **wybory na później** — Ulubiona broń, Mój biom i Wychuchana spluwa, jeśli zostały puste (przycisk **Ustaw**;
    nie blokują zatwierdzenia, ale zdolność bez wyboru nie działa — na karcie ma żółty znacznik „nie ustawiono”). **Zatwierdź tworzenie** daje Fuksa na start (Rtęć: bez), zdejmuje

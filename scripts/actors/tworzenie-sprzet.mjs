@@ -165,11 +165,29 @@ function _nazwaPozycji(ref, kobalt) {
   return wpisPozycji(ref, { kobalt })?.nazwa ?? KATALOG.get(ref)?.nazwa ?? ref;
 }
 
-function _chipsPozycji(pozycje, kobalt) {
-  return pozycje.filter(p => p.ksiazka == null).map(p => {
-    const kg = wpisPozycji(p.ref, { kobalt })?.waga;
-    return chip(`${_nazwaPozycji(p.ref, kobalt)}${p.ilosc > 1 ? ` ×${p.ilosc}` : ""}`, { title: kg != null ? _kg(kg * p.ilosc) : undefined });
-  }).join("");
+/**
+ * Pozycja zestawu jako chip z podglądem (Uwaga MG 2026-11-29: plecak i zestaw (B) były „anonimowe” — ile TT daje Kurtka
+ * ćwiekowana?): najechanie — dymek z kartą przedmiotu, klik — karta rozwinięta pod listą (`_kartaZestawu`).
+ * @param {object} app
+ * @param {"plecak"|"b"|"wydany"} gdzie  lista, pod którą rozwija się karta
+ * @param {string} ref  odwołanie zestawu albo uuid przedmiotu na postaci
+ */
+function _chipPodgladu(app, gdzie, ref, tekst) {
+  const klucz = `${gdzie}|${ref}`;
+  const otwarty = app.podgladZestawu === klucz;
+  return `<button type="button" class="noe-chip neuro-tw-sprzet__chip${otwarty ? " is-rozwiniety" : ""}" data-action="podgladZestawu"
+      data-klucz="${esc(klucz)}" data-neuro-tw-podglad="${esc(ref)}" aria-expanded="${otwarty}">${esc(tekst)}</button>`;
+}
+
+/** Rozwinięta karta pod listą chipów `gdzie` albo nic. */
+function _kartaZestawu(app, gdzie) {
+  const [g, ref] = String(app.podgladZestawu ?? "").split(/\|(.*)/s);
+  return g === gdzie && ref ? _htmlKarty(ref) : "";
+}
+
+function _chipsPozycji(app, gdzie, pozycje, kobalt) {
+  return pozycje.filter(p => p.ksiazka == null)
+    .map(p => _chipPodgladu(app, gdzie, p.ref, `${_nazwaPozycji(p.ref, kobalt)}${p.ilosc > 1 ? ` ×${p.ilosc}` : ""}`)).join("");
 }
 
 function _htmlPlecak(app, s, w, zablokowany) {
@@ -192,7 +210,8 @@ function _htmlPlecak(app, s, w, zablokowany) {
   return `<section class="neuro-tw-sprzet__sekcja" data-neuro-tw-plecak>
       <h3 class="noe-section"><span class="noe-section__title">${esc(z.nazwa)}</span>
         <span class="noe-subtitle"${w.kx.kobalt && wagaPlecaka(w.kx.klasa, { kobalt: true }) !== z.waga ? ` data-tooltip="${esc(`Kolor Kobaltu: wagi realistyczne (zasada 49); podręcznik ${_kg(z.waga)}`)}"` : ""}>${esc(_kg(wagaPlecaka(w.kx.klasa, { kobalt: w.kx.kobalt })))} · s. ${z.s}</span></h3>
-      <div class="neuro-tw-sprzet__chipy">${_chipsPozycji(plecak, w.kx.kobalt)}${ksiazki ? chip(`Książka ×${liczbaKsiazek(w.kx.klasa)}`) : ""}</div>
+      <div class="neuro-tw-sprzet__chipy">${_chipsPozycji(app, "plecak", plecak, w.kx.kobalt)}${ksiazki ? _chipPodgladu(app, "plecak", "raw:ksiazka", `Książka ×${liczbaKsiazek(w.kx.klasa)}`) : ""}</div>
+      ${_kartaZestawu(app, "plecak")}
       ${wybory || ksiazki ? `<div class="neuro-tw-sprzet__wybory">${wybory}${ksiazki}</div>` : ""}
     </section>`;
 }
@@ -203,7 +222,8 @@ function _htmlOpcje(app, s, w, zablokowany) {
   const gbA = Number(c?.startingEquipment?.choice?.A?.gb) || 0;
   const tab = (id, label) => `<button type="button" class="noe-tab${s.opcja === id ? " is-active" : ""}" data-action="opcjaSprzetu" data-opcja="${id}"
       aria-pressed="${s.opcja === id}"${zablokowany ? " disabled" : ""}>${esc(label)}</button>`;
-  const b = s.opcja === "B" ? `<div class="neuro-tw-sprzet__chipy" data-neuro-tw-opcja-b>${_chipsPozycji(z.B.map(p => ({ ref: p.ref, ilosc: p.ilosc })), w.kx.kobalt)}</div>` : "";
+  const b = s.opcja === "B" ? `<div class="neuro-tw-sprzet__chipy" data-neuro-tw-opcja-b>${_chipsPozycji(app, "b", z.B.map(p => ({ ref: p.ref, ilosc: p.ilosc })), w.kx.kobalt)}</div>
+      ${_kartaZestawu(app, "b")}` : "";
   const k = korektaBudzetu(s.korekta);
   const korekta = `<label class="neuro-tw-sprzet__korekta" data-tooltip="Więcej albo mniej gambli na start, za zgodą MG. Korektę widać w Podsumowaniu i na szepcie po zatwierdzeniu.">
       <span class="noe-label">Korekta budżetu</span>
@@ -274,7 +294,8 @@ function _oczyscKarte(html) {
 }
 
 async function _kartaPodgladu(ref) {
-  const uuid = await _uuidPodgladu(ref);
+  // Wydany sprzęt: przedmiot na postaci (uuid); reszta — odwołanie zestawu albo sklepu.
+  const uuid = String(ref).startsWith("Actor.") ? ref : await _uuidPodgladu(ref);
   const doc = (uuid ? await fromUuid(uuid).catch(() => null) : null) ?? await _przedmiotZDanych(ref);
   const r = doc ? await (doc.richTooltip?.() ?? doc.system?.richTooltip?.()) : null;
   return r?.content ? _oczyscKarte(r.content) : null;
@@ -321,16 +342,17 @@ async function _podepnijPodglad(app, root) {
     if (gotowa) _ustawDymek(el, gotowa);
     else el.addEventListener("pointerenter", _dymekPrzyNajechaniu);
   }
-  const karta = root.querySelector("[data-neuro-tw-karta]");
-  if (!karta) return;
-  const ref = karta.dataset.neuroTwKarta;
-  if (!_kartyGotowe.has(ref)) {
-    const html = await kartaPodgladu(ref);
-    if (karta.isConnected) karta.innerHTML = html ?? BRAK_KARTY;
-  }
-  if (app.przewinDoKarty && karta.isConnected) {
-    app.przewinDoKarty = false;
-    karta.closest("li")?.scrollIntoView({ block: "nearest" });
+  // Rozwinięte karty: w wierszu sklepu i pod listą chipów (plecak, (B), wydany sprzęt) — po jednej na miejsce.
+  for (const karta of root.querySelectorAll("[data-neuro-tw-karta]")) {
+    const ref = karta.dataset.neuroTwKarta;
+    if (!_kartyGotowe.has(ref)) {
+      const html = await kartaPodgladu(ref);
+      if (karta.isConnected) karta.innerHTML = html ?? BRAK_KARTY;
+    }
+    if (app.przewinDoKarty === ref && karta.isConnected) {
+      app.przewinDoKarty = null;
+      (karta.closest("li") ?? karta).scrollIntoView({ block: "nearest" });
+    }
   }
 }
 
@@ -468,7 +490,8 @@ function _htmlWydany(app, k, stan) {
           : `Opcja (${esc(sp.opcja)}), budżet ${esc(fmtGb(sp.budzet))}${sp.korekta ? ` (korekta ${esc(znakGb(sp.korekta))})` : ""}, wydane ${esc(fmtGb(sp.wydane))}${reszta ? `; ${reszta}` : ""}. Broń bez naboi w magazynku — amunicja w Zasobach.`}</span>
       </div>
     </div>
-    <div class="neuro-tw-sprzet__chipy">${przedmioty.map(i => chip(`${i.name}${Number(i.system?.quantity) > 1 ? ` ×${i.system.quantity}` : ""}`)).join("")}</div>
+    <div class="neuro-tw-sprzet__chipy">${przedmioty.map(i => _chipPodgladu(app, "wydany", i.uuid, `${i.name}${Number(i.system?.quantity) > 1 ? ` ×${i.system.quantity}` : ""}`)).join("")}</div>
+    ${_kartaZestawu(app, "wydany")}
     <div class="neuro-tw__pasek">
       ${zatwierdzone ? "" : button("Zmień sprzęt", { variant: nieaktualny ? "primary" : null, icon: "fa-solid fa-rotate-left", action: "zmienSprzet", disabled: !!app.menedzer, title: "Zabiera sprzęt początkowy z postaci i otwiera krok od nowa" })}
       ${button("Otwórz kartę", { icon: "fa-solid fa-id-card", action: "otworzKarte" })}
@@ -745,7 +768,15 @@ export const AKCJE_SPRZETU = Object.freeze({
   podgladSprzetu(_ev, target) {
     const ref = target.dataset.ref;
     this.podgladSklepu = this.podgladSklepu === ref ? null : ref;
-    this.przewinDoKarty = !!this.podgladSklepu;
+    this.przewinDoKarty = this.podgladSklepu;
+    game.tooltip?.deactivate?.();
+    this.render();
+  },
+  /** Chip plecaka, (B) albo wydanego sprzętu: karta rozwinięta pod listą; drugi klik albo inny chip — zwija. */
+  podgladZestawu(_ev, target) {
+    const klucz = target.dataset.klucz;
+    this.podgladZestawu = this.podgladZestawu === klucz ? null : klucz;
+    this.przewinDoKarty = this.podgladZestawu ? klucz.split(/\|(.*)/s)[1] : null;
     game.tooltip?.deactivate?.();
     this.render();
   },

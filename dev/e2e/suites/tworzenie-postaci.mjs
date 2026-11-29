@@ -248,7 +248,7 @@ async function choroba({ nazwa, rodzaj, cecha }) {
   await app.render();
   (await __e2e.until(() => app.element.querySelector(`[data-action="losujChorobe"][data-rodzaj="${rodzaj}"]`), { message: `roll ${rodzaj}` })).click();
   await __e2e.until(() => app.element.querySelector(`[data-neuro-tw-opcja="${rodzaj}"]`), { message: "the pair" });
-  const odmowa = !!app.element.querySelector(`[data-action="odmowChoroby"][data-rodzaj="${rodzaj}"]`);
+  const odmowa = !!app.element.querySelector(`[data-neuro-tw-odmowa-opcja="${rodzaj}"]`);
   const sel = app.element.querySelector(`select[data-neuro-tw-choroba="${rodzaj}"][data-pole="cecha"]`);
   sel.value = cecha;
   sel.dispatchEvent(new Event("change", { bubbles: true }));

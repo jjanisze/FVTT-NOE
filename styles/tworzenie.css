@@ -417,6 +417,21 @@
 .neuro-tw-sprzet__sekcja { display: flex; flex-direction: column; gap: var(--noe-sp-2); }
 .neuro-tw-sprzet__sekcja .noe-section { margin: 0; }
 .neuro-tw-sprzet__chipy { display: flex; flex-wrap: wrap; gap: var(--noe-sp-1); }
+/* Chip plecaka, (B) i wydanego sprzętu to przycisk podglądu (Uwaga MG 2026-11-29): wygląda jak chip, kursor i
+   podkreślenie mówią, że pokazuje kartę przedmiotu. */
+button.noe-chip.neuro-tw-sprzet__chip {
+  flex: none;
+  width: auto;
+  height: auto;
+  margin: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  cursor: pointer;
+}
+button.noe-chip.neuro-tw-sprzet__chip:is(:hover, [aria-expanded="true"]) { text-decoration: underline dotted; text-underline-offset: 3px; }
+button.noe-chip.neuro-tw-sprzet__chip[aria-expanded="true"] { border-color: var(--noe-focus); }
+button.noe-chip.neuro-tw-sprzet__chip:focus-visible { outline: var(--noe-border-select) solid var(--noe-focus); outline-offset: 1px; }
 .neuro-tw-sprzet__wybory { display: flex; flex-direction: column; gap: var(--noe-sp-2); }
 .neuro-tw-sprzet__wybor { display: flex; flex-wrap: wrap; align-items: center; gap: var(--noe-sp-3); }
 .neuro-tw-sprzet__wybor select.noe-input { min-width: 260px; }
@@ -489,9 +504,9 @@ button.neuro-tw-sklep__nazwa {
 }
 button.neuro-tw-sklep__nazwa:is(:hover, [aria-expanded="true"]) { text-decoration: underline dotted; text-underline-offset: 3px; }
 button.neuro-tw-sklep__nazwa:focus-visible { outline: var(--noe-border-select) solid var(--noe-focus); outline-offset: 2px; }
-/* Rozwinięta karta (D38): klasy dymka dnd5e (inaczej karta byłaby bez wyglądu), ale w wierszu — nie pływa nad oknem,
-   nie znika, przyjmuje kliknięcia, zajmuje całą szerokość wiersza. */
-.neuro-tw-sklep__lista .neuro-tw-sklep__karta.locked-tooltip.document-tooltip.dnd5e-tooltip {
+/* Rozwinięta karta (D38): klasy dymka dnd5e (inaczej karta byłaby bez wyglądu), ale w wierszu sklepu albo pod listą
+   chipów — nie pływa nad oknem, nie znika, przyjmuje kliknięcia, zajmuje całą szerokość. */
+.neuro-tworzenie .neuro-tw-sklep__karta.locked-tooltip.document-tooltip.dnd5e-tooltip {
   grid-column: 1 / -1;
   position: static;
   width: auto;
@@ -579,6 +594,25 @@ button.neuro-tw-sklep__nazwa:focus-visible { outline: var(--noe-border-select) s
 /* ---- Krok 7: Choroba i fobia ---- */
 [data-neuro-tw-opcja] { cursor: pointer; }
 [data-neuro-tw-opcja] > input[type="radio"] { justify-self: center; }
+/* Wybór: przełącznik, glif (32 px, `.noe-glyph--sm`) albo znak odmowy, opis. */
+.neuro-tw-szt.neuro-tw-chf__opcja { grid-template-columns: auto 32px 1fr; }
+.neuro-tw-chf__brak { display: inline-grid; place-items: center; color: var(--noe-text-muted); font-size: var(--noe-fs-16); }
+/* Rozstrzygnięcie: jedno pole Cechy (premia albo kara), lek, przycisk — podpisane, w jednym rzędzie. */
+.neuro-tw-chf__decyzja {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--noe-sp-3);
+  padding: var(--noe-sp-2) var(--noe-sp-3);
+  background: var(--noe-inset);
+  border: var(--noe-border) solid var(--noe-line);
+  border-left: var(--noe-border-select) solid var(--noe-ok);
+  border-radius: var(--noe-r-panel);
+}
+.neuro-tw-chf__decyzja.is-odmowa { border-left-color: var(--noe-warn); }
+.neuro-tw-chf__pole { display: flex; flex-direction: column; gap: var(--noe-sp-1); min-width: 220px; }
+.neuro-tw-chf__lek { min-height: var(--noe-control-h); display: inline-flex; align-items: center; }
+.neuro-tw-chf__akcja { margin-left: auto; }
 
 /* ---- W oknie awansu (zakres `.noe` menedżera) ---- */
 .noe.advancement.manager .neuro-wymaganie-brak .item-name { opacity: 0.6; }

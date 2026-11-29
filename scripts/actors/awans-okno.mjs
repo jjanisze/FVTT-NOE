@@ -23,7 +23,7 @@
 import { CLASSES } from "../config/classes-data.mjs";
 import { BIOMY } from "../config/podroz-data.mjs";
 import { toolProficiencyIcon } from "../config/proficiency-icons-data.mjs";
-import { podpowiedzBieglosci, liczbyPW, opisPW } from "../config/awans-teksty.mjs";
+import { podpowiedzBieglosci, liczbyPW, opisPW, rzutObronnyNa } from "../config/awans-teksty.mjs";
 import { biomeSlots, getBiomy, setBiomy } from "./party-travel.mjs";
 import { potwierdzWOknie } from "./tworzenie-pytanie.mjs";
 
@@ -82,12 +82,18 @@ function podpowiedzZKonfiguracji(config) {
     if (pool.length === 1 && pool[0].endsWith(":*")) return { count: c.count, any: esc(Trait.traitLabel(pool[0].split(":")[0], c.count)) };
     return { count: c.count, items: pool.map(label) };
   });
-  return podpowiedzBieglosci({ grants: [...(config.grants ?? [])].map(label), choices });
+  const grants = [...(config.grants ?? [])];
+  const rzut = k => k.startsWith("saves:");
+  return podpowiedzBieglosci({
+    grants: grants.filter(k => !rzut(k)).map(label), choices, rzutyObronne: grants.filter(rzut).map(k => k.slice(6))
+  });
 }
 
 /**
  * Po narysowaniu kroku Biegłości:
  *  - nagłówek listy „Cechy” (dnd5e: Traits) to biegłości, nie cechy postaci;
+ *  - `saves:int` to „Rzut Obronny na Inteligencję”, nie „Inteligencja” (biegłość w Rzucie Obronnym, nie w Testach Cechy —
+ *    Uwaga MG 2026-11-29);
  *  - każdy zestaw narzędzi dostaje własny glif. `Trait.keyIcon("tool:tool:kowala")` bierze ikonę kategorii „tool”
  *    (klucz `parts[0]`) i nigdy nie dochodzi do narzędzia, więc wszystkie zestawy miały ten sam klucz francuski
  *    (Uwaga MG 2026-11-25), mimo że 34 glify narzędzi leżą w `icons/tools/` (`config/proficiency-icons-data.mjs`).
@@ -95,6 +101,11 @@ function podpowiedzZKonfiguracji(config) {
 function onRenderBieglosci(flow, element) {
   const naglowek = element.querySelector(".items-header .item-name");
   if (naglowek) naglowek.textContent = "Twoje biegłości";
+  for (const li of element.querySelectorAll("li[data-key^='saves:']")) {
+    const tytul = li.querySelector(".title");
+    const nazwa = rzutObronnyNa(li.dataset.key.split(":").at(-1));
+    if (tytul && nazwa) tytul.textContent = nazwa;
+  }
   for (const li of element.querySelectorAll("li[data-key^='tool:']")) {
     const id = li.dataset.key.split(":").at(-1);
     if (CONFIG.DND5E.tools?.[id]) li.querySelector("dnd5e-icon")?.setAttribute("src", toolProficiencyIcon(id));

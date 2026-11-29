@@ -1,7 +1,7 @@
 # PLAN — Tworzenie postaci zgodne z NOE (RAW)
 
 > Status: **ZATWIERDZONY; E0–E8 wykonane** (2026-11-28, §4 i §8), z przebudową pregenów (D15, D30) i jednym oknem od
-> początku do końca (D31); przegląd MG w toku — poprawki 2026-11-29 (D32–D38, §8 „Po przeglądzie E8”, „runda 2” i „runda 3”). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
+> początku do końca (D31); przegląd MG w toku — poprawki 2026-11-29 (D32–D38, §8 „Po przeglądzie E8”, rundy 2–4). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
 > §7) i wagi zawartości plecaków (D27–D29).
 > **Priorytet (MG 2026-11-26):** tworzenie postaci idzie **pierwsze**, przed K1–K5 z `PLAN_beta.md` §0, a termin
 > kandydata przesuwa się o tyle, ile trzeba. Powód: tworzenie to pierwsza rzecz, z którą styka się każdy gracz.
@@ -85,7 +85,7 @@ tego planu (poprawka w E1).
 |---|---|
 | D0 | **Tworzenie postaci pierwsze**, przed K1–K5; termin kandydata się przesuwa (`PLAN_beta.md` §0, K11). |
 | D1 | **Limit 18 przy tworzeniu, 20 potem**, bez sprzeczności z rozdziałem Sztuczek: s. 18 mówi, że 20 to najwyższa wartość dla BG, a s. 49/50 ograniczają tworzenie do 18. Kreator **zatrzymuje** próbę przekroczenia; punkt ponad limit **przepada**, a karta **ostrzega** (§3.2). Nie da się „wyklikać” 19 ani 20. |
-| D3 | Gdy choroba lub fobia jest **obowiązkowa** (Rdza, Rtęć, wiek), opcji odmowy obu (−1 Cecha) nie ma. Przy losowaniu dobrowolnym jest. |
+| D3 | Gdy choroba lub fobia jest **obowiązkowa** (Rdza, Rtęć, wiek), opcji odmowy obu (−1 Cecha) nie ma. Przy losowaniu dobrowolnym jest. **Dobrowolny rzut wiąże** (autor systemu, 2026-11-29, o fobiach opcjonalnych: „jest wyraźnie napisane, czym ryzykujesz”): kto rzucił, przyjmuje jedną z dwóch albo odmawia obu za −1 do Cechy — nie wraca do „nie rzucałem”. Para k8 zostaje zapisana także po [Zmień]. To samo przy chorobie przewlekłej (ta sama zasada, s. 109). |
 | D5 | **Niewydany budżet → amunicja.** Gracz wybiera kaliber i dostaje `⌊reszta ÷ cena naboju⌋` sztuk (np. 7× 9 mm); reszta z dzielenia przepada (§3.4). |
 | D15 | **Pregeni Jazdy Próbnej** — przebudowa do RAW (§3.7). |
 | D16 | **Bez blokady karty.** Kreator pilnuje zasad; ręczna edycja Cechy na karcie to świadoma decyzja gracza i nie jest blokowana. Kreator ma zapobiegać pomyłkom z nieuwagi lub niewiedzy (także udawanym), a nie oszustwu. Księga tworzenia pokazuje, co jest legalne (§3.1). |
@@ -908,3 +908,29 @@ Testy: Quench `tworzenie-zasady` (korekta w budżecie), `tworzenie-okno` (sklep 
 wg grupy, zwijanie, szukanie, kolejność po zakupie, przygaszone z „brakuje”, przewinięcie po [+]; podgląd: dymek bez stanu
 „na postaci”, karta w wierszu, ulepszenie z opisu definicji; korekta: budżet, 0, zapis, krok zostaje, Podsumowanie, szept;
 PW w tworzeniu za KON, poza tworzeniem — bez leczenia). e2e `tworzenie-postaci`: Losowa na 4. poziomie z pełnymi PW (36/36).
+
+### Po przeglądzie E8, runda 4 — 2026-11-29
+
+1. **Rzuty Obronne klasy.** Krok Biegłości (dnd5e `TraitFlow`) podpisywał `saves:int` samą nazwą Cechy: „Twoje biegłości:
+   Inteligencja, Zręczność” czyta się jak biegłość we wszystkim, co robi się Inteligencją, a klasa daje biegłość tylko
+   w Rzucie Obronnym. Teraz wiersz to „Rzut Obronny na Inteligencję”, a podpowiedź kroku ma osobny akapit „Rzuty Obronne
+   na: Inteligencję i Zręczność” przed „Otrzymujesz:” (`rzutObronnyNa`, `CECHY_BIERNIK` w `config/awans-teksty.mjs`).
+   Karta klasy w kroku 1 już mówiła „Rzuty Obronne KON, SIŁ”.
+2. **Plecak i zestaw (B) z podglądem** (rozszerzenie D38). Przedmioty plecaków są pełnoprawnymi przedmiotami paczki
+   `sprzet` (cena, waga, ikona — 31 glifów Codexa z 2026-11-28), ale w kroku były gołymi chipami: ile TT daje Kurtka
+   ćwiekowana, było widać dopiero na karcie. Chipy plecaka, (B) i wydanego sprzętu są teraz przyciskami jak nazwy w
+   sklepie: najechanie — dymek z kartą, klik — karta rozwinięta pod listą (wydany sprzęt — karta przedmiotu z postaci).
+   Każda z 73 pozycji plecaków, „zawsze”, (B) i Zasobów sześciu klas ma kartę i ikonę modułu (test).
+3. **Krok 7 czytelniej.** Były dwa pola Cechy naraz (+1 do przyjęcia, −1 do odmowy), oba bez podpisu, i lek bez
+   podpisu. Teraz jedna grupa wyboru: dwie wylosowane i — przy dobrowolnej — „Żadna z dwóch: −1 do Cechy” z
+   przypomnieniem, że rzut wiąże (D3). Pod nią jedno pole Cechy: „Premia: +1 do Cechy (najwyżej 18)” albo „Kara za
+   odmowę: −1 do Cechy”, opcje mówią, co się stanie („Siła 13 → 14”), lek „Lek na start (3 dawki)”, a przycisk nazywa
+   skutek („Przyjmij: Hemofilia, +1 KON”, „Odmów obu: −1 SIŁ”). Przycisk dobrowolnego rzutu ostrzega w podpowiedzi,
+   że rzut wiąże.
+4. **Rozstrzygnięcie autora: dobrowolny rzut wiąże** — dopisane do D3 i do listy rozstrzygnięć autora w `docs/Kobalt.md`.
+   Okno działało już tak (para k8 zostaje po [Zmień], odmowa tylko za −1).
+
+Testy: Quench `awans-okno` (Rzut Obronny na…: podpis wiersza i akapit podpowiedzi, Zwiadowca KON/MDR), `tworzenie-okno`
+(podgląd plecaka, (B) i wydanego sprzętu; karta i ikona modułu dla każdej pozycji zestawów; krok 7: jedno pole Cechy,
+odmowa przełącza premię na karę, opcje z „→”, przycisk ze skutkiem). e2e `tworzenie-postaci` (odmowa rozpoznana po
+nowej opcji).

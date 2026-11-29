@@ -780,6 +780,9 @@ czego w podręczniku nie ma, a co **nie jest** WKK:
 - w walce nie ładuje się naboi do wymiennego magazynka (zasada 32 dopuszcza to za test);
 - zasięg rzutu granatem to co najmniej 18 m — „minimum 9” dotyczy modyfikatora;
 - Widły Cywila zadają obrażenia kłute (wydanie październikowe zgubiło typ);
+- dobrowolny rzut na fobię wiąże, także gdy stół gra na fobiach opcjonalnych: kto rzucił i nie przyjmuje żadnej z dwóch,
+  odejmuje 1 od wybranej Cechy (s. 112 — „jest wyraźnie napisane, czym ryzykujesz”); moduł stosuje to samo do choroby
+  przewlekłej (ta sama zasada, s. 109);
 - tabele schematów Speca stoją **obok** przepisu standardowego, tylko dla tej profesji, i wymagają zestawu
   profesji oraz zwykłych narzędzi przedmiotu (z Kobaltem zastępuje je zasada 9);
 - Oporządzenie — sloty ciała, ręce i kabury, ziemia jako miejsce upuszczenia, BN upuszczający broń przy 0 PW

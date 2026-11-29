@@ -43,6 +43,7 @@ import { AMMO_CALIBERS } from "../config/ammo-data.mjs";
 import { KSIAZKI } from "../config/ksiazki-data.mjs";
 import { katalogSklepu, wpisSklepu } from "../config/sklep-startowy.mjs";
 import { ADDON_DEFS } from "../config/addons-data.mjs";
+import { ZESTAWY_KLAS } from "../config/zestawy-data.mjs";
 import { resztaNaAmunicje, fuksyStartowe } from "../config/tworzenie-rules.mjs";
 import { kolorNeuroshimy, isKobaltEnabled } from "../config/settings.mjs";
 import { wornBackpack } from "../actors/doll.mjs";
@@ -1155,6 +1156,50 @@ export function registerTworzenieOknoTests(quench) {
         await waitFor(() => karta(bagnet)?.textContent.includes("uchwyt bagnetu"), { label: "karta bagnetu w wierszu", timeout: 8000 });
       });
 
+      // Uwaga MG 2026-11-29: plecak i zestaw (B) były „anonimowe” — ile TT daje Kurtka ćwiekowana?
+      it("podgląd plecaka, (B) i wydanego sprzętu: chip z kartą w dymku, klik rozwija ją pod listą; każda pozycja zestawów ma kartę i ikonę modułu", async function () {
+        this.timeout(60000);
+        const { pc, app } = await naSprzecie("twardziel", "sprzet podgląd zestawu"); // bez wyborów w plecaku — [Weź sprzęt] od razu
+        const chip = (gdzie, ref) => app.element.querySelector(`${gdzie} .neuro-tw-sprzet__chip[data-neuro-tw-podglad="${ref}"]`);
+        const karta = gdzie => app.element.querySelector(`${gdzie} [data-neuro-tw-karta]`);
+        // Plecak: dymek przy pierwszym najechaniu, klik — karta pod chipami, drugi klik — zwija.
+        chip("[data-neuro-tw-plecak]", "zestaw:palatka").dispatchEvent(new PointerEvent("pointerenter"));
+        await waitFor(() => chip("[data-neuro-tw-plecak]", "zestaw:palatka")?.dataset.tooltipHtml, { label: "dymek pałatki" });
+        chip("[data-neuro-tw-plecak]", "zestaw:palatka").click();
+        await waitFor(() => karta("[data-neuro-tw-plecak]")?.querySelector(".title")?.textContent.includes("Pałatka"), { label: "karta pałatki", timeout: 8000 });
+        expect(chip("[data-neuro-tw-plecak]", "zestaw:palatka").getAttribute("aria-expanded")).to.equal("true");
+        expect(getComputedStyle(karta("[data-neuro-tw-plecak]")).position, "pod listą, nie pływająca").to.equal("static");
+        expect(karta("[data-neuro-tw-plecak]").querySelector("img")?.getAttribute("src"), "ikona Codexa").to.match(/icons\/items\/loot\/palatka\.svg$/);
+        chip("[data-neuro-tw-plecak]", "zestaw:palatka").click();
+        await waitFor(() => !karta("[data-neuro-tw-plecak]"), { label: "drugi klik zwija" });
+        // (B): pancerz mówi, ile daje TT (Uwaga MG: Kurtka ćwiekowana Cwaniaka — ten sam mechanizm).
+        app.element.querySelector("[data-action=opcjaSprzetu][data-opcja=B]").click();
+        await waitFor(() => chip("[data-neuro-tw-opcja-b]", "armor:plate-carrier-i"), { label: "lista (B)" });
+        chip("[data-neuro-tw-opcja-b]", "armor:plate-carrier-i").click();
+        await waitFor(() => /Trudność Trafienia/.test(app.element.querySelector("[data-neuro-tw-opcja-b] ~ [data-neuro-tw-karta]")?.textContent ?? ""), { label: "karta pancerza z TT", timeout: 8000 });
+        // Wydany sprzęt: chip prowadzi do przedmiotu na postaci.
+        expect(await TE.wezSprzet(app, { bezPytania: true })).to.equal(true);
+        app.widok = "sprzet"; // [Weź sprzęt] prowadzi dalej; gracz wraca do kroku 5
+        await app.render();
+        await waitFor(() => app.element.querySelector("[data-neuro-tw-sprzet-wydany]"), { label: "sprzęt wydany" });
+        const bron = pc.items.find(i => znak(i) === "weapon:empepiatka");
+        // Zapis stanu przerysowuje okno jeszcze po [Weź sprzęt] — klik w odłączony chip ginie; klikamy, aż akcja go przyjmie.
+        const klucz = `wydany|${bron.uuid}`;
+        await waitFor(() => {
+          if (app.podgladZestawu !== klucz) chip("", bron.uuid)?.click();
+          return karta("")?.querySelector(".title")?.textContent.includes(bron.name);
+        }, { label: "karta przedmiotu z postaci", timeout: 8000 });
+        // Każda pozycja plecaków, „zawsze”, (B) i Zasobów wszystkich klas: karta i ikona modułu (nie rdzenia).
+        const refs = new Set(Object.values(ZESTAWY_KLAS).flatMap(z => [...z.plecak, ...z.zawsze.filter(x => x.ref), ...z.B].map(p => p.ref)));
+        const braki = [];
+        for (const ref of refs) {
+          const html = await TE.kartaPodgladu(ref);
+          const src = html?.match(/<img[^>]+src="([^"]+)"/)?.[1] ?? "";
+          if (!html || !src.startsWith(`modules/${MODULE_ID}/`)) braki.push(`${ref}: ${html ? src || "bez ikony" : "bez karty"}`);
+        }
+        expect(braki, braki.join("; ")).to.have.length(0);
+      });
+
       it("korekta budżetu (D36): ± gb w kroku, zapisana ze sprzętem, w Podsumowaniu i na szepcie po zatwierdzeniu; krok nie wraca", async function () {
         this.timeout(40000);
         const { pc, app } = await naSprzecie("brutal", "sprzet D36");
@@ -1267,8 +1312,26 @@ export function registerTworzenieOknoTests(quench) {
           choroba: { rzuty: [1, 6] }, fobia: { rzuty: [1, 2] }
         });
         await waitFor(() => app.element.querySelector("[data-neuro-tw-rodzaj=choroba] [data-neuro-tw-obowiazkowa]"), { label: "choroba obowiązkowa (wiek, D4)" });
-        expect(app.element.querySelector("[data-neuro-tw-rodzaj=choroba] [data-action=odmowChoroby]"), "obowiązkowa — bez odmowy (D3)").to.not.exist;
-        expect(app.element.querySelector("[data-neuro-tw-rodzaj=fobia] [data-action=odmowChoroby]"), "fobia dobrowolna — z odmową").to.exist;
+        const sekcja = r => app.element.querySelector(`[data-neuro-tw-rodzaj=${r}]`);
+        expect(sekcja("choroba").querySelector("[data-neuro-tw-odmowa-opcja]"), "obowiązkowa — bez odmowy (D3)").to.not.exist;
+        expect(sekcja("fobia").querySelector("[data-neuro-tw-odmowa-opcja]"), "fobia dobrowolna — z odmową").to.exist;
+        // Uwaga MG 2026-11-29: jedno pole Cechy na rodzaj — premia albo kara zależnie od wyboru; lek z podpisem.
+        for (const r of ["choroba", "fobia"]) expect(sekcja(r).querySelectorAll("select[data-pole=cecha]"), `${r}: jedno pole Cechy`).to.have.length(1);
+        expect(sekcja("choroba").querySelector("[data-neuro-tw-decyzja]").textContent).to.contain("Premia: +1 do Cechy").and.to.contain("Lek na start (3 dawki)");
+        const odm = sekcja("fobia").querySelector("[data-neuro-tw-odmowa-opcja] input[type=radio]");
+        odm.checked = true;
+        odm.dispatchEvent(new Event("change", { bubbles: true }));
+        await waitFor(() => sekcja("fobia")?.querySelector("[data-neuro-tw-decyzja].is-odmowa"), { label: "odmowa wybrana" });
+        const dec = sekcja("fobia").querySelector("[data-neuro-tw-decyzja]");
+        expect(dec.textContent).to.contain("Kara za odmowę: −1 do Cechy");
+        const [, przed, po] = dec.querySelector("select[data-pole=cecha] option[value=str]").textContent.match(/(\d+) → (\d+)/);
+        expect(Number(po), "opcja mówi, co się stanie: −1").to.equal(Number(przed) - 1);
+        expect(dec.querySelector("[data-action=odmowChoroby]")?.disabled, "bez Cechy — nieaktywny").to.equal(true);
+        expect(dec.querySelector("[data-action=przyjmijChorobe]"), "przy odmowie nie ma [Przyjmij]").to.not.exist;
+        const pole = dec.querySelector("select[data-pole=cecha]");
+        pole.value = "str";
+        pole.dispatchEvent(new Event("change", { bubbles: true }));
+        await waitFor(() => sekcja("fobia")?.querySelector("[data-action=odmowChoroby]:not([disabled])")?.textContent.includes("−1 SIŁ"), { label: "[Odmów obu: −1 SIŁ]" });
         const kon = pc.system._source.abilities.con.value;
         const sil = pc.system._source.abilities.str.value;
         expect((await TH.odmowChoroby(pc, "choroba", { cecha: "str" })).ok, "odmowa obowiązkowej").to.equal(false);

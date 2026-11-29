@@ -40,19 +40,38 @@ export function opisPW({ first, perLevel, hd }) {
     + `<p>Kość Wytrzymałości (${kosc}) to osobna pula: wydajesz ją na Krótkim odpoczynku.</p>`;
 }
 
+/** Cechy w bierniku — „Rzut Obronny na Inteligencję”. */
+export const CECHY_BIERNIK = Object.freeze({
+  str: "Siłę", dex: "Zręczność", con: "Kondycję", int: "Inteligencję", wis: "Mądrość", cha: "Charyzmę"
+});
+
+/**
+ * Biegłość klasy w Rzucie Obronnym, nie w Testach Cechy (Uwaga MG 2026-11-29): dnd5e podpisuje klucz `saves:int` samą
+ * nazwą Cechy („Inteligencja”), co czyta się jak biegłość we wszystkim, co robi się Inteligencją.
+ * @param {string} cecha  klucz dnd5e (`int`)
+ * @returns {string|null}  „Rzut Obronny na Inteligencję”
+ */
+export function rzutObronnyNa(cecha) {
+  return CECHY_BIERNIK[cecha] ? `Rzut Obronny na ${CECHY_BIERNIK[cecha]}` : null;
+}
+
 /**
  * Podpowiedź kroku Biegłości jako akapity HTML.
  *
+ *  - Rzuty Obronne klasy: „Rzuty Obronne na: Inteligencję i Zręczność” (osobno — to nie biegłość w Cesze),
  *  - stałe biegłości: „Otrzymujesz: …”,
  *  - wybór z puli: „Wybierz 3 z: A, B, C” (jedna rzecz: „Wybierz 1 z: A, B lub C”),
  *  - wybór „dowolnych” (jedna pula z gwiazdką): „Wybierz 2: Biegłości w umiejętnościach”.
  *
  * Nazwy przychodzą już przetłumaczone i bezpieczne dla HTML — funkcja niczego nie ucieka sama.
- * @param {{grants?: string[], choices?: {count: number, items?: string[], any?: string}[]}} p
+ * @param {{grants?: string[], choices?: {count: number, items?: string[], any?: string}[], rzutyObronne?: string[]}} p
+ *   `rzutyObronne` — klucze Cech (`int`), nie etykiety
  * @returns {string}
  */
-export function podpowiedzBieglosci({ grants = [], choices = [] } = {}) {
+export function podpowiedzBieglosci({ grants = [], choices = [], rzutyObronne = [] } = {}) {
   const akapity = [];
+  const ro = rzutyObronne.map(c => CECHY_BIERNIK[c]).filter(Boolean);
+  if (ro.length) akapity.push(`<p><strong>${ro.length > 1 ? "Rzuty Obronne" : "Rzut Obronny"} na:</strong> ${listaPl(ro)}.</p>`);
   if (grants.length) akapity.push(`<p><strong>Otrzymujesz:</strong> ${listaPl(grants)}.</p>`);
   for (const wybor of choices) {
     const ile = Number(wybor.count) || 0;

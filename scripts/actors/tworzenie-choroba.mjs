@@ -8,8 +8,10 @@
  *   - **2 × k8** na czacie, wynik zapisany w stanie (zamknięcie okna go nie zmienia). Przyjęcie jednej z dwóch: +1 do
  *     wybranej Cechy (najwyżej 18 — Cechy na limicie wyłączone z powodem), wpis na zakładce Stan zdrowia
  *     (`addDisease`/`addPhobia`), przy chorobie 3 dawki leku przypięte do wpisu (`itemId`); Hemofilia — lek do wyboru
- *     (D21). Odmowa obu: −1 do wybranej Cechy — tylko dobrowolna (D3). Ten sam wynik dwa razy — dwie karty tej samej
- *     choroby.
+ *     (D21). Odmowa obu: −1 do wybranej Cechy — tylko dobrowolna (D3). Dobrowolny rzut wiąże: kto rzucił, nie
+ *     wraca do „nie rzucałem” (autor systemu, 2026-11-29). Ten sam wynik dwa razy — dwie karty tej samej choroby.
+ *   - Wybór: jedna grupa — dwie wylosowane i (dobrowolna) „żadna z dwóch” — i jedno pole Cechy, premia albo kara zależnie
+ *     od wyjścia, z podpisem i skutkiem w opcjach („Siła 12 → 13”); lek z podpisem (Uwaga MG 2026-11-29).
  *   - [Zmień] cofa przyjęcie albo odmowę (wpis, lek, księga); wylosowana para zostaje.
  *
  * Stan: `stan.choroba`, `stan.fobia` = `{ rzuty: [k8, k8], wybor, odmowa, cecha, lek, entryId, itemId }`. Szkic
@@ -40,10 +42,13 @@ const RODZAJE = Object.freeze({
 
 const _zmianyCech = wartosci => Object.fromEntries(CECHY.map(c => [`system.abilities.${c}.value`, wartosci[c]]));
 
-/** Szkic wyboru dla rodzaju: która z dwóch, Cecha nagrody/kary, lek. */
+/** Wartość wyboru „żadna z dwóch” (odmowa obu) w grupie obok 0 i 1. */
+const ODMOWA = "odmowa";
+
+/** Szkic wyboru dla rodzaju: która z dwóch (`0`, `1`) albo `ODMOWA`, Cecha (premii albo kary), lek. */
 function _szkic(app, rodzaj) {
   app.szkicChoroby ??= {};
-  app.szkicChoroby[rodzaj] ??= { nr: 0, cecha: null, cechaOdmowy: null, lek: 0 };
+  app.szkicChoroby[rodzaj] ??= { nr: 0, cecha: null, lek: 0 };
   return app.szkicChoroby[rodzaj];
 }
 
@@ -58,11 +63,20 @@ function _opis(rodzaj, klucz) {
   return d.effect ?? "";
 }
 
-function _selectCech(rodzaj, pole, wybrana, cechy, { nagroda }) {
-  const dostep = nagroda ? cechyDoNagrody(cechy) : CECHY.map(c => ({ cecha: c, dostepna: true, powod: "" }));
-  return `<select class="noe-input" data-neuro-tw-choroba="${rodzaj}" data-pole="${pole}" aria-label="${nagroda ? "Cecha +1" : "Cecha −1"}">
-      <option value="">— Cecha ${nagroda ? "+1" : "−1"} —</option>
-      ${dostep.map(x => `<option value="${x.cecha}"${x.cecha === wybrana ? " selected" : ""}${x.dostepna ? "" : ` disabled title="${esc(x.powod)}"`}>${esc(NAZWY_CECH[x.cecha])} (${cechy[x.cecha]})${x.dostepna ? "" : ` — ${esc(x.powod)}`}</option>`).join("")}
+/** Cechy do premii (+1, najwyżej 18) albo do kary za odmowę (−1). */
+function _dostepCech(cechy, nagroda) {
+  return nagroda ? cechyDoNagrody(cechy) : CECHY.map(c => ({ cecha: c, dostepna: true, powod: "" }));
+}
+
+/** Jedno pole Cechy — premia albo kara, zależnie od wyboru; każda opcja mówi, co się stanie („Siła 12 → 13”). */
+function _selectCech(rodzaj, wybrana, cechy, { nagroda }) {
+  const d = nagroda ? 1 : -1;
+  return `<select class="noe-input" data-neuro-tw-choroba="${rodzaj}" data-pole="cecha" aria-label="${nagroda ? "Cecha +1" : "Cecha −1"}">
+      <option value="">— wybierz Cechę —</option>
+      ${_dostepCech(cechy, nagroda).map(x => {
+        const v = Number(cechy[x.cecha]) || 0;
+        return `<option value="${x.cecha}"${x.cecha === wybrana ? " selected" : ""}${x.dostepna ? "" : " disabled"}>${esc(NAZWY_CECH[x.cecha])} ${v} → ${v + d}${x.dostepna ? "" : ` — ${esc(x.powod)}`}</option>`;
+      }).join("")}
     </select>`;
 }
 
@@ -84,31 +98,50 @@ function _htmlRodzaj(app, rodzaj, st, stan, cechy, zablokowany) {
       </div>`;
   } else if (o.odmowa) {
     tresc = `<div class="neuro-tw-szt${o.obowiazkowa ? " is-brak" : ""}" data-neuro-tw-odmowa="${rodzaj}">
-        <div class="neuro-tw-szt__tresc"><strong class="neuro-tw-szt__nazwa">Odmowa obu</strong>
-          <span class="neuro-tw__opis">−1 ${esc(SKROTY_CECH[s.cecha] ?? "")}.${o.obowiazkowa ? " Teraz obowiązkowa — trzeba przyjąć jedną z dwóch." : ""}</span></div>
+        <div class="neuro-tw-szt__tresc"><strong class="neuro-tw-szt__nazwa">Żadna z dwóch</strong>
+          <span class="neuro-tw__opis">−1 ${esc(SKROTY_CECH[s.cecha] ?? "")} za odmowę (${R.s}).${o.obowiazkowa ? " Teraz obowiązkowa — trzeba przyjąć jedną z dwóch." : ""}</span></div>
         <div class="neuro-tw-szt__akcja">${button("Zmień", { icon: "fa-solid fa-rotate-left", action: "zmienChorobe", disabled: zablokowany, attrs: { "data-rodzaj": rodzaj } })}</div>
       </div>`;
   } else if (o.rzuty) {
+    // Uwaga MG 2026-11-29: dwa pola Cechy naraz (+1 i −1) i lek bez podpisu. Teraz trzy wyjścia w jednej grupie — jedna
+    // z dwóch albo (dobrowolna) żadna — i jedno pole Cechy, które jest premią albo karą zależnie od wyjścia.
     const sz = _szkic(app, rodzaj);
+    if (sz.nr === ODMOWA && o.obowiazkowa) sz.nr = 0; // obowiązek mógł przyjść po wyborze (wiek, Kolor)
+    const odmowa = sz.nr === ODMOWA;
     const klucze = o.rzuty.map(k => R.zRzutu(k));
-    const opcje = klucze.map((klucz, i) => `<label class="neuro-tw-szt${sz.nr === i ? " neuro-tw-szt--wybrana" : ""}" data-neuro-tw-opcja="${rodzaj}">
-        <input type="radio" name="neuro-tw-${rodzaj}" data-neuro-tw-choroba="${rodzaj}" data-pole="nr" value="${i}"${sz.nr === i ? " checked" : ""}${zablokowany ? " disabled" : ""}>
-        ${healthGlyph(rodzaj, klucz)}<div class="neuro-tw-szt__tresc"><strong class="neuro-tw-szt__nazwa">k8 = ${o.rzuty[i]}: ${esc(R.tabela[klucz]?.label ?? "?")}</strong>
+    const radio = (wartosc, zaznaczony) => `<input type="radio" name="neuro-tw-${rodzaj}" data-neuro-tw-choroba="${rodzaj}" data-pole="nr"
+        value="${wartosc}"${zaznaczony ? " checked" : ""}${zablokowany ? " disabled" : ""}>`;
+    const opcje = klucze.map((klucz, i) => `<label class="neuro-tw-szt neuro-tw-chf__opcja${sz.nr === i ? " neuro-tw-szt--wybrana" : ""}" data-neuro-tw-opcja="${rodzaj}">
+        ${radio(i, sz.nr === i)}${healthGlyph(rodzaj, klucz)}<div class="neuro-tw-szt__tresc"><strong class="neuro-tw-szt__nazwa">k8 = ${o.rzuty[i]}: ${esc(R.tabela[klucz]?.label ?? "?")}</strong>
           <span class="neuro-tw__opis">${esc(_opis(rodzaj, klucz))}</span></div>
       </label>`).join("");
-    const wybrany = klucze[sz.nr] ?? klucze[0];
-    const leki = rodzaj === "choroba" ? lekiChoroby(wybrany) : [];
-    const lekSel = leki.length > 1 ? `<select class="noe-input" data-neuro-tw-choroba="${rodzaj}" data-pole="lek" aria-label="Lek (D21)">
-        ${leki.map((l, i) => `<option value="${i}"${sz.lek === i ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>` : "";
-    const przyjmij = `${_selectCech(rodzaj, "cecha", sz.cecha, cechy, { nagroda: true })}${lekSel}
-      ${button("Przyjmij", { variant: "primary", icon: "fa-solid fa-check", action: "przyjmijChorobe", disabled: zablokowany || !sz.cecha, attrs: { "data-rodzaj": rodzaj }, title: sz.cecha ? "" : "Wybierz Cechę +1 (najwyżej 18)" })}`;
-    const odmow = o.obowiazkowa ? "" : `<span class="neuro-tw__pasek">${_selectCech(rodzaj, "cechaOdmowy", sz.cechaOdmowy, cechy, { nagroda: false })}
-      ${button("Odmów obu", { icon: "fa-solid fa-xmark", action: "odmowChoroby", disabled: zablokowany || !sz.cechaOdmowy, attrs: { "data-rodzaj": rodzaj }, title: "−1 do wybranej Cechy (D3: tylko dobrowolna)" })}</span>`;
-    tresc = `<div class="neuro-tw-szt__lista">${opcje}</div><div class="neuro-tw__pasek">${przyjmij}</div>${odmow}`;
+    // RAW (s. 109, 112) i autor systemu (2026-11-29): dobrowolny rzut wiąże — kto rzucił i odmawia obu, traci 1 punkt Cechy.
+    const opcjaOdmowy = o.obowiazkowa ? "" : `<label class="neuro-tw-szt neuro-tw-chf__opcja${odmowa ? " neuro-tw-szt--wybrana" : ""}" data-neuro-tw-opcja="${rodzaj}" data-neuro-tw-odmowa-opcja="${rodzaj}">
+        ${radio(ODMOWA, odmowa)}<span class="noe-glyph noe-glyph--sm neuro-tw-chf__brak"><i class="fa-solid fa-ban" inert></i></span>
+        <div class="neuro-tw-szt__tresc"><strong class="neuro-tw-szt__nazwa">Żadna z dwóch: −1 do Cechy</strong>
+          <span class="neuro-tw__opis">Rzut był dobrowolny, ale wiąże: odmowa obu kosztuje 1 punkt wybranej Cechy (${R.s}).</span></div>
+      </label>`;
+    const wybrany = odmowa ? null : klucze[sz.nr] ?? klucze[0];
+    const cecha = sz.cecha && _dostepCech(cechy, !odmowa).find(x => x.cecha === sz.cecha)?.dostepna ? sz.cecha : null;
+    const pole = (etykieta, tresc) => `<label class="neuro-tw-chf__pole"><span class="noe-label">${etykieta}</span>${tresc}</label>`;
+    const leki = wybrany && rodzaj === "choroba" ? lekiChoroby(wybrany) : [];
+    const lek = leki.length > 1
+      ? pole(`Lek na start (${DAWKI_LEKU_STARTOWE} dawki)`, `<select class="noe-input" data-neuro-tw-choroba="${rodzaj}" data-pole="lek" aria-label="Lek na start (D21)">
+          ${leki.map((l, i) => `<option value="${i}"${sz.lek === i ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`)
+      : leki.length ? `<span class="neuro-tw-chf__pole"><span class="noe-label">Lek na start</span><span class="neuro-tw-chf__lek">${esc(leki[0])} ×${DAWKI_LEKU_STARTOWE}</span></span>` : "";
+    const akcja = odmowa
+      ? button(`Odmów obu${cecha ? `: −1 ${SKROTY_CECH[cecha]}` : ""}`, { icon: "fa-solid fa-xmark", action: "odmowChoroby", disabled: zablokowany || !cecha, attrs: { "data-rodzaj": rodzaj }, title: cecha ? "" : "Wybierz Cechę −1" })
+      : button(`Przyjmij: ${R.tabela[wybrany]?.label ?? "?"}${cecha ? `, +1 ${SKROTY_CECH[cecha]}` : ""}`, { variant: "primary", icon: "fa-solid fa-check", action: "przyjmijChorobe", disabled: zablokowany || !cecha, attrs: { "data-rodzaj": rodzaj }, title: cecha ? "" : "Wybierz Cechę +1 (najwyżej 18)" });
+    tresc = `<div class="neuro-tw-szt__lista" role="radiogroup" aria-label="${esc(R.label)}: wybór">${opcje}${opcjaOdmowy}</div>
+      <div class="neuro-tw-chf__decyzja${odmowa ? " is-odmowa" : ""}" data-neuro-tw-decyzja="${rodzaj}">
+        ${pole(odmowa ? "Kara za odmowę: −1 do Cechy" : "Premia: +1 do Cechy (najwyżej 18)", _selectCech(rodzaj, cecha, cechy, { nagroda: !odmowa }))}
+        ${lek}<span class="neuro-tw-chf__akcja">${akcja}</span>
+      </div>`;
   } else {
     tresc = `<div class="neuro-tw__pasek">${button(o.obowiazkowa ? "Losuj 2 × k8" : "Losuj 2 × k8 (dobrowolnie)", {
       variant: o.obowiazkowa ? "primary" : null, icon: "fa-solid fa-dice", action: "losujChorobe", disabled: zablokowany,
-      attrs: { "data-rodzaj": rodzaj }, title: `Dwa rzuty k8 na czacie (${R.s}); przyjęcie jednej — +1 do Cechy` })}</div>`;
+      attrs: { "data-rodzaj": rodzaj }, title: o.obowiazkowa ? `Dwa rzuty k8 na czacie (${R.s}); przyjęcie jednej — +1 do Cechy`
+        : `Dwa rzuty k8 na czacie (${R.s}). Rzut wiąże: potem przyjmujesz jedną (+1 do Cechy) albo odmawiasz obu (−1 do Cechy).` })}</div>`;
   }
   return `<section class="neuro-tw-sprzet__sekcja" data-neuro-tw-rodzaj="${rodzaj}">
       <h3 class="noe-section"><span class="noe-section__title">${esc(R.label)}</span> ${znak}</h3>
@@ -127,7 +160,8 @@ export function htmlChoroba(app, k) {
   const zablokowany = (!k.dostepny && !k.zrobiony) || !!app.menedzer || stan?.zakonczono === true;
   const { wartosci } = przeliczKsiege(stan?.ksiega ?? []);
   const intro = `<p class="neuro-tw__opis">Choroba przewlekła i fobia (s. 109–112): dwa rzuty k8, przyjęcie jednej daje +1 do wybranej Cechy
-      (najwyżej 18), a choroba — 3 dawki leku. Odmowa obu: −1 do Cechy, tylko gdy nie są obowiązkowe (wiek, Kolor).</p>`;
+      (najwyżej 18), a choroba — 3 dawki leku. Odmowa obu: −1 do Cechy, tylko gdy nie są obowiązkowe (wiek, Kolor). Rzut dobrowolny
+      też wiąże: kto rzucił, przyjmuje jedną albo odmawia obu.</p>`;
   if (!stan?.wyglad) {
     return `${intro}<p class="noe-badge noe-badge--cond"><i class="fa-solid fa-lock" inert></i> Najpierw: 6. Wygląd i wiek — wiek mówi, co jest obowiązkowe</p>`;
   }
@@ -156,8 +190,10 @@ export function podepnijChorobe(app, root) {
       if (el.type === "radio" && !el.checked) return;
       const sz = _szkic(app, el.dataset.neuroTwChoroba);
       const pole = el.dataset.pole;
-      sz[pole] = ["nr", "lek"].includes(pole) ? Number(el.value) : (el.value || null);
-      if (pole === "nr") sz.lek = 0;
+      if (pole === "nr") {
+        sz.nr = el.value === ODMOWA ? ODMOWA : Number(el.value);
+        sz.lek = 0;
+      } else sz[pole] = pole === "lek" ? Number(el.value) : (el.value || null);
       app.render();
     });
   }
@@ -268,7 +304,7 @@ export const AKCJE_CHOROBY = Object.freeze({
   },
   async odmowChoroby(_ev, target) {
     const rodzaj = target.dataset.rodzaj;
-    const r = await odmowChoroby(this.actor, rodzaj, { cecha: _szkic(this, rodzaj).cechaOdmowy });
+    const r = await odmowChoroby(this.actor, rodzaj, { cecha: _szkic(this, rodzaj).cecha });
     if (!r.ok) ui.notifications.warn(r.blad);
     this.render();
   },
