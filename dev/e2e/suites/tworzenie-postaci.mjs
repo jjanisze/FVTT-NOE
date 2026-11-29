@@ -342,6 +342,7 @@ async function awanse({ nazwa }) {
   const ks = game.neuroshima.tworzenie.stan(a)?.ksiega ?? [];
   return {
     poziom: poziom(), zamkniete: !app.rendered, karta: !!a.sheet?.rendered,
+    pw: [a.system.attributes.hp.value, a.system.attributes.hp.max],
     ok: app.rendered ? !!app.element.querySelector("[data-neuro-tw-poziom-ok]") : !!a.sheet?.rendered,
     awans: ks.filter(w => w.zrodlo === "awans").length
   };
@@ -477,6 +478,7 @@ export default {
       const r = await p1.eval(awanse, { nazwa: LOSOWA });
       t.equal(r.poziom, 4, "level 4");
       t.equal(r.ok, true, "level reached: the window closed onto the sheet, or „4. poziom osiągnięty” with a choice left", r);
+      t.equal(r.pw[0], r.pw[1], "full PW at the start (was 34/36: class picked at KON 10, GM 2026-11-29)", r);
       await t.screenshot("Gracz 1", "Losowa — poziom 4");
     });
 

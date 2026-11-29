@@ -18,7 +18,9 @@
  * Current PW follow the same numbers: the HitPoints advancement adds the hit-die gain
  * (8 at level 1 for a k8 class) to `hp.value`, so a character built from zero came out
  * at 8/16 PW (found by the clean-install check, B6, 2026-10-08). On completion the
- * advancement's gain is replaced by the PW max delta — `pwGainOnAdvancement`.
+ * advancement's gain is replaced by the PW max delta — `pwGainOnAdvancement`. While a character is being created
+ * (`wTrakcieTworzenia`), a KON change written straight to the actor (Cechy step, disease/phobia ±1) moves current PW by
+ * the same delta — the class, and its PW, is picked at KON 10, before the Cechy.
  *
  * Kolory Neuroshimy (s. 201–203; PLAN_tworzenie_postaci D19): przy każdym awansie Rdza −2, Rtęć −3, Stal +1, Chrom +2
  * PW — `korektaPwKoloru(kolor, poziom)` liczy tylko awanse (bez 1. poziomu). Bez Koloru (domyślnie; kampania
@@ -28,6 +30,7 @@
 import { CLASSES } from "../config/classes-data.mjs";
 import { korektaPwKoloru } from "../config/tworzenie-rules.mjs";
 import { kolorNeuroshimy } from "../config/settings.mjs";
+import { wTrakcieTworzenia } from "./tworzenie-stan.mjs";
 
 const MODULE_ID = "neuroshima-2026-overrides";
 
@@ -157,6 +160,26 @@ export function registerPW() {
       if (value !== null) foundry.utils.setProperty(actorUpdates, "system.attributes.hp.value", value);
     } catch (err) {
       console.error(`${MODULE_ID} | PW on advancement failed for ${actor.name}`, err);
+    }
+  });
+
+  // Postać w trakcie tworzenia nie jest ranna, a klasę (i jej PW) wybiera się przed Cechami — przy KON 10. Zmiana KON
+  // zapisem prosto na aktora (krok Cechy, +1/−1 za chorobę i fobię) przesuwała tylko maksimum: Brutal z KON 14 zostawał
+  // z 16/18 PW na stałe, Losowa na 4. poziomie — 34/36 (MG 2026-11-29). W tworzeniu bieżące PW idą za maksimum, jak przy
+  // awansie (`pwGainOnAdvancement`; awans liczy to sam, wyżej). Poza tworzeniem — jak w dnd5e: wyższa KON nie leczy.
+  Hooks.on("preUpdateActor", (actor, changes, options) => {
+    if (options?.isAdvancement || !pwGoverns(actor) || !wTrakcieTworzenia(actor)) return;
+    if (!foundry.utils.hasProperty(changes, "system.abilities.con")) return;
+    if (foundry.utils.hasProperty(changes, "system.attributes.hp.value")) return;
+    try {
+      const value = pwGainOnAdvancement({
+        valueBefore: actor._source.system.attributes.hp.value,
+        maxBefore: computeNeuroshimaPW(actor),
+        maxAfter: computeNeuroshimaPW(actor.clone(foundry.utils.deepClone(changes)))
+      });
+      if (value !== null) foundry.utils.setProperty(changes, "system.attributes.hp.value", value);
+    } catch (err) {
+      console.error(`${MODULE_ID} | PW on KON change in creation failed for ${actor.name}`, err);
     }
   });
 

@@ -32,6 +32,7 @@ import { ABILITY_KEYS, getResolvedAbility } from "./abilities.mjs";
 import { isPamperedWeapon, setPamperedWeapon } from "../weapons/jams.mjs";
 import { kolorNeuroshimy, KOLORY_NEUROSHIMY } from "../config/settings.mjs";
 import { fmtGb } from "../config/handel-rules.mjs";
+import { znakGb } from "./tworzenie-sprzet.mjs";
 import { wybierzUlubiona, FLAG_ULUBIONE } from "../combat/zdolnosci-akcje.mjs";
 import { biomeSlots, getBiomy, openBiomePicker } from "./party-travel.mjs";
 import { przyznajFuksa } from "./fuksy.mjs";
@@ -245,6 +246,8 @@ function _htmlReszta(actor, stan) {
   linie.push(["Fobia", opis(fo, PHOBIAS)]);
   const sp = stan?.sprzet;
   linie.push(["Sprzęt", sp?.dane ? `opcja (${sp.opcja}), budżet ${fmtGb(sp.budzet)}, wydane ${fmtGb(sp.wydane)}${sp.reszta?.sztuk ? `, reszta → ${sp.reszta.sztuk} naboi` : ""}` : "—"]);
+  // Korekta budżetu (D36) jest poza RAW — osobny wiersz, żeby MG ją widział przed zatwierdzeniem.
+  if (sp?.dane && sp.korekta) linie.push(["Korekta budżetu", `${znakGb(sp.korekta)} (poza podręcznikiem)`]);
   const w = stan?.wyglad;
   if (w) linie.push(["Wygląd", `${w.wzrost} cm, ${w.waga} kg, ${w.wiek} lat`]);
   const kolor = kolorNeuroshimy();
@@ -370,6 +373,7 @@ export async function zatwierdzTworzenie(actor, { bezPytania = false, app = null
     content: `<p><i class="fa-solid fa-flag-checkered"></i> <strong>${esc(actor.name)}</strong> — tworzenie zatwierdzone:
       ${esc(CLASSES[klasa]?.label ?? "—")}, ${CECHY.map(c => `${SKROTY_CECH[c]} ${actor.system._source.abilities?.[c]?.value ?? "?"}`).join(" · ")}.
       Fuks na start: ${fuksy}.${(stan.poziomDocelowy ?? 1) > 1 ? ` Start na ${stan.poziomDocelowy}. poziomie — awanse w oknie.` : ""}</p>
+      ${stan.sprzet?.korekta ? `<p data-neuro-tw-korekta-szept><strong>Korekta budżetu sprzętu: ${esc(znakGb(stan.sprzet.korekta))}</strong> (budżet ${esc(fmtGb(stan.sprzet.budzet))}).</p>` : ""}
       ${button("Cofnij zatwierdzenie (MG)", { icon: "fa-solid fa-rotate-left", attrs: { [ATR_COFNIJ]: true } })}`,
     flags: { [MODULE_ID]: { [KARTA_ZATWIERDZENIA]: { actorUuid: actor.uuid } } }
   });

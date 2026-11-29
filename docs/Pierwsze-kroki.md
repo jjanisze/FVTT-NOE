@@ -78,7 +78,10 @@ domyślnych kompendiów SRD dnd5e (te reprezentują fantasy, nie post-apo).
    zakupy albo (B) gotowy zestaw z opisu klasy. Okno pyta o to, co klasa każe wybrać (instrument Cwaniaka, zestaw
    narzędzi Speca, tytuły dwóch książek). **Sklep startowy** ma cały towar z cenami z podręcznika (Kolor je zmienia:
    Rdza ×2, Stal ×½ broń i amunicja, Chrom ×½ leki), budżet z (A), z 50 gambli zamiast Sztuczki i ze startu na wyższym
-   poziomie (+100 gb za poziom), licznik i udźwig na żywo; Shift+klik dodaje po 10. Pochodzenie z **Nówką sztuką**
+   poziomie (+100 gb za poziom), licznik i udźwig na żywo; Shift+klik dodaje po 10. Najechanie na nazwę pokazuje kartę
+   przedmiotu, klik w nazwę rozwija ją w wierszu. To, na co budżet w ogóle nie starcza, jest na dole listy, zwinięte pod
+   **Poza budżetem**; na co nie starcza tego, co zostało — przygaszone. **Korekta budżetu** (obok (A)/(B)) dodaje albo
+   odejmuje gamble na start za zgodą MG — widać ją w Podsumowaniu i na szepcie po zatwierdzeniu. Pochodzenie z **Nówką sztuką**
    (Asgard) ma osobne miejsce na jeden przedmiot do 100 gb. Resztę budżetu zamieniasz na amunicję wybranego kalibru —
    co zostanie z dzielenia, przepada. **Weź sprzęt** daje wszystko na kartę (broń bez naboi w magazynku, amunicja w
    Zasobach); **Zmień sprzęt** zabiera dokładnie to i pozwala wybrać od nowa. Szybko: **zestaw (B)**.

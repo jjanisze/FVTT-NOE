@@ -52,7 +52,8 @@ function _sprzetAktualny(stan, klasa) {
   const sp = stan?.sprzet;
   if (!sp?.dane) return true;
   if (sp.klasa !== klasa || !CLASSES[klasa]) return false;
-  const gb = budzetSprzetu({ klasa, opcja: sp.opcja, gamble: stan.sztuczkaWybor?.rodzaj === "gamble", poziom: stan.poziomDocelowy }).gb;
+  // Korekta budżetu (D36) jest częścią wydanego sprzętu — zmienia się tylko razem z nim, więc nie cofa kroku.
+  const gb = budzetSprzetu({ klasa, opcja: sp.opcja, gamble: stan.sztuczkaWybor?.rodzaj === "gamble", poziom: stan.poziomDocelowy, korekta: sp.korekta }).gb;
   return gb === sp.budzet;
 }
 

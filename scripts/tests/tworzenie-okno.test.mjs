@@ -42,6 +42,7 @@ import { CLASSES } from "../config/classes-data.mjs";
 import { AMMO_CALIBERS } from "../config/ammo-data.mjs";
 import { KSIAZKI } from "../config/ksiazki-data.mjs";
 import { katalogSklepu, wpisSklepu } from "../config/sklep-startowy.mjs";
+import { ADDON_DEFS } from "../config/addons-data.mjs";
 import { resztaNaAmunicje, fuksyStartowe } from "../config/tworzenie-rules.mjs";
 import { kolorNeuroshimy, isKobaltEnabled } from "../config/settings.mjs";
 import { wornBackpack } from "../actors/doll.mjs";
@@ -543,6 +544,29 @@ export function registerTworzenieOknoTests(quench) {
         expect(PW.computeNeuroshimaPW(stubPW(3), { kolor: "chrom" })).to.equal(brak + 4);
         expect(PW.computeNeuroshimaPW(stubPW(1), { kolor: "rtec" }), "1. poziom bez korekty").to.equal(16);
       });
+
+      // MG 2026-11-29: Losowa na 4. poziomie kończyła z 34/36 PW. Klasę (i jej PW) wybiera się przy KON 10, Cechy — potem.
+      it("PW w tworzeniu idą za KON zapisaną prosto na aktora (Cechy, choroba); poza tworzeniem KON nie leczy (dnd5e)", async function () {
+        this.timeout(20000);
+        const zKlasa = async nazwa => {
+          const pc = await scratchActor({ name: `${SCRATCH_PREFIX} ${nazwa}` });
+          await pc.createEmbeddedDocuments("Item", [{ name: `${SCRATCH_PREFIX} klasa`, type: "class", system: { identifier: "brutal", levels: 1 } }]);
+          await pc.update({ "system.attributes.hp.value": pc.system.attributes.hp.max });
+          return pc;
+        };
+        const pw = pc => [pc.system.attributes.hp.value, pc.system.attributes.hp.max];
+        const tworzona = await zKlasa("pw kon tworzenie");
+        await rozpocznijTworzenie(tworzona);
+        expect(pw(tworzona), "Brutal przy KON 10").to.deep.equal([16, 16]);
+        await TC.zapiszCechy(tworzona, { baza: GOTOWE_CECHY.brutal, metoda: "gotowe" });
+        expect(tworzona.system.abilities.con.mod, "KON z s. 49").to.equal(2);
+        expect(pw(tworzona), "krok Cechy — pełne PW").to.deep.equal([18, 18]);
+        await tworzona.update({ "system.abilities.con.value": 16 });
+        expect(pw(tworzona), "+1 do KON (choroba) — dalej pełne").to.deep.equal([19, 19]);
+        const gotowa = await zKlasa("pw kon poza tworzeniem");
+        await gotowa.update({ "system.abilities.con.value": 14 });
+        expect(pw(gotowa), "poza tworzeniem — maksimum rośnie, bieżące nie").to.deep.equal([16, 18]);
+      });
     });
 
     describe("[Losowa postać] (D18)", function () {
@@ -959,6 +983,7 @@ export function registerTworzenieOknoTests(quench) {
 
     describe("Krok Sprzęt (E4)", function () {
       const znak = i => i.flags?.[MODULE_ID]?.tworzenieSprzet?.ref;
+      const li0 = (app, ref) => app.element.querySelector(`.neuro-tw-sklep__poz[data-ref="${ref}"]`);
       /** Postać po krokach 1–4 (klasa bez advancementu, gotowe Cechy, tło, Sztuczka albo gamble), okno na kroku 5. */
       async function naSprzecie(klasa, nazwa, { gamble = false, items = [] } = {}) {
         const pc = await scratchActor({ name: `${SCRATCH_PREFIX} ${nazwa}` });
@@ -1046,6 +1071,118 @@ export function registerTworzenieOknoTests(quench) {
         const ksiazki = pc.items.filter(i => znak(i) === "raw:ksiazka").map(i => i.name).sort();
         expect(ksiazki).to.have.length(2);
         expect(ksiazki.join("|")).to.contain("Własny tytuł").and.contain(KSIAZKI[0].tytul);
+      });
+
+      // Uwagi MG 2026-11-29 (5.1–5.4): podgląd przedmiotu, przedmioty poza budżetem, korekta budżetu.
+      it("sklep wg budżetu startowego (D37): pod kreską zwinięte „Poza budżetem”, zakupy nie zmieniają kolejności, lista nie wraca na górę", async function () {
+        this.timeout(40000);
+        const { app } = await naSprzecie("brutal", "sprzet D37");
+        const o = { kolor: kolorNeuroshimy(), kobalt: isKobaltEnabled() };
+        const budzet = CLASSES.brutal.startingEquipment.choice.A.gb;
+        const lista = () => app.element.querySelector(".neuro-tw-sklep__lista");
+        const kolejnosc = () => [...lista().children].map(li => li.dataset.ref ?? "|");
+        const li = ref => lista().querySelector(`.neuro-tw-sklep__poz[data-ref="${ref}"]`);
+        const poza = katalogSklepu(o).filter(w => w.cena > budzet);
+        expect(poza.length, "jest co schować").to.be.above(0);
+        // Sklep otwiera się na grupie Broń; licznik pod kreską liczy to, co pasuje do filtra — tu wszystkie grupy.
+        expect(app.grupaSklepu).to.equal("bron");
+        expect(app.element.querySelector("[data-neuro-tw-granica-liczba]").textContent, "licznik wg filtra grupy")
+          .to.equal(String(poza.filter(w => w.grupa === "bron").length));
+        zmien(app.element.querySelector("[data-neuro-tw-sklep-grupa]"), "");
+        const przed = kolejnosc();
+        expect(przed.slice(przed.indexOf("|") + 1).sort(), "pod kreską dokładnie to, na co budżet nie starcza").to.deep.equal(poza.map(w => w.ref).sort());
+        expect(li(poza[0].ref).hidden, "zwinięte").to.equal(true);
+        expect(li(poza[0].ref).classList.contains("is-poza-budzetem")).to.equal(true);
+        expect(app.element.querySelector("[data-neuro-tw-granica-liczba]").textContent).to.equal(String(poza.length));
+        const granica = () => app.element.querySelector("[data-neuro-tw-poza-budzetem]");
+        granica().click();
+        expect(li(poza[0].ref).hidden, "rozwinięte").to.equal(false);
+        expect(granica().getAttribute("aria-expanded")).to.equal("true");
+        granica().click();
+        expect(li(poza[0].ref).hidden, "zwinięte znowu").to.equal(true);
+        const szukaj = app.element.querySelector("[data-neuro-tw-sklep-szukaj]");
+        szukaj.value = poza[0].nazwa.toLowerCase();
+        szukaj.dispatchEvent(new Event("input"));
+        expect(li(poza[0].ref).hidden, "szukanie sięga pod kreskę").to.equal(false);
+        szukaj.value = "";
+        szukaj.dispatchEvent(new Event("input"));
+        // Zakup najdroższego, na co starcza: kolejność ta sama, reszta budżetu przygasza to, na co nie starcza.
+        const kup = katalogSklepu(o).filter(w => w.cena <= budzet).sort((a, b) => Math.abs(a.cena - budzet / 2) - Math.abs(b.cena - budzet / 2))[0];
+        lista().scrollTop = 600;
+        const top = lista().scrollTop;
+        expect(top, "lista się przewija").to.be.above(0);
+        li(kup.ref).querySelector("[data-action=kupSprzet]").click();
+        await waitFor(() => app.szkicSprzetu.koszyk.some(p => p.ref === kup.ref) && lista()?.querySelector(".is-za-drogi"), { label: "zakup i przygaszone" });
+        expect(kolejnosc(), "kolejność bez zmian").to.deep.equal(przed);
+        expect(Math.abs(lista().scrollTop - top), "przewinięcie zostaje po przerysowaniu").to.be.below(2);
+        const zostalo = budzet - kup.cena;
+        const zaDrogi = katalogSklepu(o).find(w => w.cena <= budzet && w.cena > zostalo && w.ref !== kup.ref);
+        expect(li(zaDrogi.ref).classList.contains("is-za-drogi"), zaDrogi.nazwa).to.equal(true);
+        expect(li(zaDrogi.ref).querySelector(".neuro-tw-sklep__cena").dataset.tooltip).to.contain("brakuje");
+        expect(getComputedStyle(li(zaDrogi.ref).querySelector(".neuro-tw-sklep__cena")).color, "cena w kolorze ostrzeżenia")
+          .to.not.equal(getComputedStyle(li(katalogSklepu(o).find(w => w.cena > 0 && w.cena <= zostalo).ref).querySelector(".neuro-tw-sklep__cena")).color);
+      });
+
+      it("podgląd przedmiotu (D38): dymek z kartą dnd5e nad nazwą, klik rozwija ją w wierszu; ulepszenie bez wpisu — karta z danych", async function () {
+        this.timeout(40000);
+        const { app } = await naSprzecie("brutal", "sprzet D38");
+        const o = { kolor: kolorNeuroshimy(), kobalt: isKobaltEnabled() };
+        const bron = katalogSklepu(o).find(w => w.ref === "weapon:maczuga") ?? katalogSklepu(o).find(w => w.ref.startsWith("weapon:"));
+        const nazwa = ref => app.element.querySelector(`.neuro-tw-sklep__poz[data-ref="${ref}"] .neuro-tw-sklep__nazwa`);
+        const karta = ref => app.element.querySelector(`.neuro-tw-sklep__poz[data-ref="${ref}"] [data-neuro-tw-karta]`);
+        // Dymek liczy się przy pierwszym najechaniu (karta z kompendium, bez „Niewyposażone”/„Brak biegłości”).
+        nazwa(bron.ref).dispatchEvent(new PointerEvent("pointerenter"));
+        await waitFor(() => nazwa(bron.ref)?.dataset.tooltipHtml, { label: "dymek z kartą" });
+        expect(nazwa(bron.ref).dataset.tooltipClass).to.equal(TE.__testing.KLASY_DYMKA);
+        const tpl = document.createElement("template");
+        tpl.innerHTML = nazwa(bron.ref).dataset.tooltipHtml;
+        expect(tpl.content.querySelector(".title")?.textContent.trim(), "nazwa na karcie").to.not.equal("");
+        expect(tpl.content.textContent, "bez stanu „na postaci”").to.not.contain(game.i18n.localize("DND5E.Unequipped"));
+        expect(tpl.content.querySelector(".lock-hint"), "bez podpowiedzi przypinania").to.not.exist;
+        nazwa(bron.ref).click();
+        await waitFor(() => karta(bron.ref)?.querySelector(".title"), { label: "karta w wierszu", timeout: 8000 });
+        expect(nazwa(bron.ref).getAttribute("aria-expanded")).to.equal("true");
+        expect(nazwa(bron.ref).dataset.tooltipHtml, "rozwinięta — bez dymka").to.equal(undefined);
+        expect(getComputedStyle(karta(bron.ref)).position, "karta w wierszu, nie pływająca").to.equal("static");
+        nazwa(bron.ref).click();
+        await waitFor(() => !karta(bron.ref), { label: "drugi klik zwija" });
+        await waitFor(() => nazwa(bron.ref)?.dataset.tooltipHtml, { label: "po zwinięciu dymek od razu (z pamięci)" });
+        // Bagnet nie ma wpisu w kompendium: karta z danych sklepu, opis z definicji ulepszenia.
+        expect(TE.__testing._opisUlepszenia(ADDON_DEFS.kolimator)).to.contain("Nasadka").and.contain("(SM)").and.contain("palna krótka").and.contain("+2 TA (normalny zasięg)");
+        const bagnet = "addon:bagnet";
+        if (!li0(app, bagnet)) return; // poza katalogiem tej konfiguracji (Kobalt) — wystarczy opis z definicji
+        nazwa(bagnet).click();
+        await waitFor(() => karta(bagnet)?.textContent.includes("uchwyt bagnetu"), { label: "karta bagnetu w wierszu", timeout: 8000 });
+      });
+
+      it("korekta budżetu (D36): ± gb w kroku, zapisana ze sprzętem, w Podsumowaniu i na szepcie po zatwierdzeniu; krok nie wraca", async function () {
+        this.timeout(40000);
+        const { pc, app } = await naSprzecie("brutal", "sprzet D36");
+        const budzet = CLASSES.brutal.startingEquipment.choice.A.gb;
+        const pole = () => app.element.querySelector("input[data-neuro-tw-korekta]");
+        const naglowek = () => app.element.querySelector(".neuro-tw-sklep .noe-subtitle")?.textContent ?? "";
+        expect(pole(), "pole korekty").to.exist;
+        zmien(pole(), "100");
+        await waitFor(() => naglowek().includes(`Budżet ${budzet + 100}`), { label: "budżet z korektą" });
+        expect(naglowek()).to.contain("korekta +100");
+        zmien(pole(), "-9999");
+        await waitFor(() => !app.element.querySelector(".neuro-tw-sklep"), { label: "budżet 0 — bez sklepu" });
+        expect(TE.kontekstSprzetu(pc, "A", -9999).budzet.gb).to.equal(0);
+        zmien(pole(), "100");
+        await waitFor(() => naglowek().includes(`Budżet ${budzet + 100}`), { label: "korekta z powrotem" });
+        expect(await TE.wezSprzet(app, { bezPytania: true })).to.equal(true);
+        expect(stanTworzenia(pc).sprzet).to.include({ korekta: 100, budzet: budzet + 100 });
+        expect(krokiPostaci(pc)[4].zrobiony, "korekta to część wydanego sprzętu — krok zostaje").to.equal(true);
+        await waitFor(() => app.element.querySelector("[data-neuro-tw-sprzet-wydany]")?.textContent.includes("korekta +100"), { label: "korekta przy wydanym" });
+        const st = stanTworzenia(pc);
+        await pc.setFlag(MODULE_ID, FLAG_TWORZENIE, { ...st, zrobione: [...new Set([...st.zrobione, "wyglad", "choroba"])], krok: "podsumowanie" });
+        app.widok = "podsumowanie";
+        await app.render();
+        await waitFor(() => app.element.textContent.includes("Korekta budżetu"), { label: "korekta w Podsumowaniu" });
+        const r = await TPS.zatwierdzTworzenie(pc, { bezPytania: true });
+        expect(r.ok, r.blad).to.equal(true);
+        const szept = game.messages.contents.findLast(m => m.flags?.[MODULE_ID]?.[TPS.__testing.KARTA_ZATWIERDZENIA]?.actorUuid === pc.uuid);
+        expect(szept?.content, "szept do MG").to.contain("Korekta budżetu sprzętu: +100");
       });
 
       it("Nówka sztuka (Asgard): osobne miejsce do 100 gb poza budżetem — sklep także przy (B) bez gambli", async function () {

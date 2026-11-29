@@ -203,12 +203,20 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
     // Przewinięcie zostaje, dopóki to ten sam widok (sklep, lista Sztuczek) — przerysowanie go nie zeruje.
     const widok = content.querySelector(".neuro-tw__tresc")?.dataset.widok;
     const top = content.querySelector(".neuro-tw__przewijane")?.scrollTop ?? 0;
+    // Listy z własnym przewijaniem (sklep): każdy [+] przerysowuje okno, a lista wracała na górę (MG 2026-11-29).
+    const wewnatrz = new Map([...content.querySelectorAll("[data-neuro-tw-przewijanie]")].map(el => [el.dataset.neuroTwPrzewijanie, el.scrollTop]));
     // Menedżer w oknie (D31): ten sam, żywy element wraca na swoje miejsce w nowej treści (słuchacze zostają).
     const m = this.menedzer;
     if (this._menedzerWOknie(m) && m.element) result.querySelector("[data-neuro-tw-awans-slot]")?.replaceWith(m.element);
     content.replaceChildren(result);
-    const nowe = content.querySelector(".neuro-tw__przewijane");
-    if (nowe && top && widok && widok === content.querySelector(".neuro-tw__tresc")?.dataset.widok) nowe.scrollTop = top;
+    if (widok && widok === content.querySelector(".neuro-tw__tresc")?.dataset.widok) {
+      const nowe = content.querySelector(".neuro-tw__przewijane");
+      if (nowe && top) nowe.scrollTop = top;
+      for (const el of content.querySelectorAll("[data-neuro-tw-przewijanie]")) {
+        const v = wewnatrz.get(el.dataset.neuroTwPrzewijanie);
+        if (v) el.scrollTop = v;
+      }
+    }
     wstawPytanie(this);
   }
 

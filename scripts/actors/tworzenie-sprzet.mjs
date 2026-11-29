@@ -14,6 +14,14 @@
  *     przedmioty i otwiera krok od nowa z poprzednimi wyborami. Broń bez naboi w magazynku (D14), amunicja w Zasobach.
  *   - Zmiana klasy albo budżetu (gamble, poziom startowy) po wydaniu cofa krok (fakt `sprzet` w `faktyPostaci`) —
  *     wydany sprzęt zostaje, dopóki gracz go nie zmieni.
+ *   - **Korekta budżetu** (D36, poza RAW): ± gb w szkicu kroku, za zgodą MG — wpisuje gracz albo MG; zapisana z wydanym
+ *     sprzętem, widać ją w Podsumowaniu i na szepcie po zatwierdzeniu.
+ *   - **Sklep wg budżetu startowego** (D37): najpierw to, na co budżet w ogóle starcza, pod kreską zwinięte „Poza
+ *     budżetem” — kolejność nie zmienia się w trakcie zakupów. Na co nie starcza tego, co zostało: wiersz przygaszony,
+ *     cena w kolorze ostrzeżenia, „brakuje n gb” w podpowiedzi. Przewinięcie listy przeżywa przerysowanie okna.
+ *   - **Podgląd przedmiotu** (D38): karta dnd5e (ta sama co w dymku na karcie i w Oporządzeniu) w dymku nad nazwą, a po
+ *     kliknięciu nazwy — rozwinięta w wierszu (dotyk, klawiatura, długie opisy). Z kompendium, a bez wpisu (ulepszenia,
+ *     prowiant, drobiazgi z produkcji) — z danych, z których krok wyda przedmiot.
  *
  * Stan: `sprzetSzkic` (niezapisany wybór — zapis przy zamknięciu okna) i `sprzet` (wydany: wybory, budżet, reszta,
  * `dane`). Szkic żyje w oknie (`app.szkicSprzetu`), bo każdy zapis flagi przerysowuje okno.
@@ -21,7 +29,13 @@
 
 import { CLASSES } from "../config/classes-data.mjs";
 import { AMMO_CALIBERS } from "../config/ammo-data.mjs";
-import { budzetSprzetu, kalibryNaReszte, resztaNaAmunicje, najtanszyNaboj, nowkaSztuka, oznaczZrobiony, cofnijKrok } from "../config/tworzenie-rules.mjs";
+import {
+  budzetSprzetu, korektaBudzetu, KOREKTA_BUDZETU, kalibryNaReszte, resztaNaAmunicje, najtanszyNaboj, nowkaSztuka, oznaczZrobiony,
+  cofnijKrok
+} from "../config/tworzenie-rules.mjs";
+import { ADDON_DEFS, rodzajUlepszenia } from "../config/addons-data.mjs";
+import { NEURO_WEAPON_TYPES } from "../config/weapons.mjs";
+import { opisEfektowUlepszenia } from "../weapons/addons.mjs";
 import { ZESTAWY_KLAS, wpisPozycji, wagaPlecaka } from "../config/zestawy-data.mjs";
 import { KSIAZKI, ksiazkaZRzutu } from "../config/ksiazki-data.mjs";
 import {
@@ -43,21 +57,23 @@ const EPS = 1e-9;
 const NOWKA = "nowka-sztuka";
 const ZNACZNIK = "tworzenieSprzet";
 const _kg = v => `${String(Math.round((Number(v) || 0) * 100) / 100).replace(".", ",")} kg`;
+/** „+100 gb” / „−50 gb” — korekta budżetu ze znakiem. */
+export const znakGb = gb => `${gb > 0 ? "+" : "−"}${fmtGb(Math.abs(gb))}`;
 
 /** Czy postać ma zdolność Pochodzenia Nówka sztuka (Asgard, s. 60). */
 export function maNowkeSztuke(actor) {
   return (actor?.items ?? []).some(i => i.flags?.[MODULE_ID]?.originAbilityId === NOWKA);
 }
 
-/** Kontekst kroku: klasa, Kolor, Kobalt, budżet. */
-export function kontekstSprzetu(actor, opcja = "A") {
+/** Kontekst kroku: klasa, Kolor, Kobalt, budżet (z korektą D36 ze szkicu). */
+export function kontekstSprzetu(actor, opcja = "A", korekta = 0) {
   const stan = stanTworzenia(actor);
   const klasa = klasaTworzenia(actor);
   const kolor = kolorNeuroshimy();
   const kobalt = isKobaltEnabled();
   const gamble = stan?.sztuczkaWybor?.rodzaj === "gamble";
   const poziom = stan?.poziomDocelowy ?? 1;
-  const budzet = CLASSES[klasa] ? budzetSprzetu({ klasa, opcja, gamble, poziom }) : { gb: 0, skladniki: [] };
+  const budzet = CLASSES[klasa] ? budzetSprzetu({ klasa, opcja, gamble, poziom, korekta }) : { gb: 0, skladniki: [], korekta: 0 };
   return { stan, klasa, kolor, kobalt, gamble, poziom, budzet, maNowke: maNowkeSztuke(actor) };
 }
 
@@ -66,7 +82,7 @@ export function kontekstSprzetu(actor, opcja = "A") {
 /* -------------------------------------------- */
 
 function _pustySzkic(klasa) {
-  return { klasa, opcja: "A", koszyk: [], nowka: null, kaliber: null, wybory: {}, ksiazki: Array.from({ length: liczbaKsiazek(klasa) }, () => "") };
+  return { klasa, opcja: "A", koszyk: [], nowka: null, kaliber: null, wybory: {}, ksiazki: Array.from({ length: liczbaKsiazek(klasa) }, () => ""), korekta: 0 };
 }
 
 function _zZapisu(z, klasa) {
@@ -104,7 +120,7 @@ export async function zapiszSzkicSprzetu(app) {
 function _pelnySzkic(s) {
   return {
     klasa: s.klasa, opcja: s.opcja, koszyk: s.koszyk.map(p => ({ ref: p.ref, ilosc: p.ilosc })), nowka: s.nowka ?? null,
-    kaliber: s.kaliber ?? null, wybory: { ...s.wybory }, ksiazki: [...s.ksiazki]
+    kaliber: s.kaliber ?? null, wybory: { ...s.wybory }, ksiazki: [...s.ksiazki], korekta: korektaBudzetu(s.korekta)
   };
 }
 
@@ -114,7 +130,7 @@ function _pelnySzkic(s) {
 
 /** Wszystko, co okno liczy ze szkicu: ocena, rachunek, reszta, waga, udźwig. */
 export function wyliczSprzet(actor, s) {
-  const kx = kontekstSprzetu(actor, s.opcja);
+  const kx = kontekstSprzetu(actor, s.opcja, s.korekta);
   const ocena = ocenSprzet({
     klasa: kx.klasa, opcja: s.opcja, wybory: s.wybory, ksiazki: s.ksiazki, budzet: kx.budzet.gb, koszyk: s.koszyk,
     nowka: s.nowka, maNowke: kx.maNowke, kolor: kx.kolor, kobalt: kx.kobalt
@@ -188,10 +204,145 @@ function _htmlOpcje(app, s, w, zablokowany) {
   const tab = (id, label) => `<button type="button" class="noe-tab${s.opcja === id ? " is-active" : ""}" data-action="opcjaSprzetu" data-opcja="${id}"
       aria-pressed="${s.opcja === id}"${zablokowany ? " disabled" : ""}>${esc(label)}</button>`;
   const b = s.opcja === "B" ? `<div class="neuro-tw-sprzet__chipy" data-neuro-tw-opcja-b>${_chipsPozycji(z.B.map(p => ({ ref: p.ref, ilosc: p.ilosc })), w.kx.kobalt)}</div>` : "";
+  const k = korektaBudzetu(s.korekta);
+  const korekta = `<label class="neuro-tw-sprzet__korekta" data-tooltip="Więcej albo mniej gambli na start, za zgodą MG. Korektę widać w Podsumowaniu i na szepcie po zatwierdzeniu.">
+      <span class="noe-label">Korekta budżetu</span>
+      <input type="number" class="noe-input noe-num" data-neuro-tw-korekta step="${KOREKTA_BUDZETU.krok}" min="${KOREKTA_BUDZETU.min}" max="${KOREKTA_BUDZETU.max}"
+        value="${k}" aria-label="Korekta budżetu w gamblach"${zablokowany ? " disabled" : ""}> <span class="noe-label">gb</span></label>`;
   return `<section class="neuro-tw-sprzet__sekcja">
-      <nav class="noe-tabs neuro-tw-sprzet__opcje" aria-label="Opcja sprzętu">${tab("A", `(A) ${gbA} gb na zakupy`)}${tab("B", "(B) zestaw przedmiotów")}</nav>
+      <div class="neuro-tw__pasek"><nav class="noe-tabs neuro-tw-sprzet__opcje" aria-label="Opcja sprzętu">${tab("A", `(A) ${gbA} gb na zakupy`)}${tab("B", "(B) zestaw przedmiotów")}</nav>
+        ${korekta}</div>
       ${b}
     </section>`;
+}
+
+/* -------------------------------------------- */
+/*  Podgląd przedmiotu (D38)                     */
+/* -------------------------------------------- */
+
+/**
+ * Karta dnd5e jak w dymku w Oporządzeniu i na pasie (`actors/doll-panel.mjs`). `neuro-tw-podglad` — znacznik sklepu.
+ * Rozwinięta w wierszu karta nosi też `locked-tooltip` (dnd5e rysuje kartę tylko w `#tooltip` i `.locked-tooltip`);
+ * rdzeń zna przypięte dymki z własnej listy, nie z klasy — tę kartę zostawia w spokoju (`tworzenie.css` ją stawia w wierszu).
+ */
+const KLASY_DYMKA = "dnd5e2 dnd5e-tooltip item-tooltip document-tooltip themed theme-light neuro-tw-podglad";
+const _uuidy = new Map();        // ref → Promise<uuid|null>
+const _karty = new Map();        // ref → Promise<html|null>
+const _kartyGotowe = new Map();  // ref → html|null — do wstawienia bez czekania (przerysowanie po zakupie nie miga)
+
+function _uuidPodgladu(ref) {
+  if (!_uuidy.has(ref)) _uuidy.set(ref, uuidWKompendium(ref).catch(() => null));
+  return _uuidy.get(ref);
+}
+
+/** Ulepszenie nie ma opisu w danych — mówimy, na co pasuje i co daje (te same słowa co karta montażu). */
+function _opisUlepszenia(def) {
+  const kategorie = (def.requiresWeaponTypes ?? []).map(k => String(NEURO_WEAPON_TYPES[k] ?? k).replace(/^Broń /, ""));
+  const gdzie = def.usesSMSlot ? " na szynę montażową (SM)"
+    : (def.requiresAddons ?? []).includes("uchwyt-bagnetu") ? " na uchwyt bagnetu" : "";
+  const efekty = opisEfektowUlepszenia(def);
+  return `<p><strong>${rodzajUlepszenia(def) === "nasadka" ? "Nasadka" : "Przeróbka"}</strong>${gdzie}.`
+    + `${kategorie.length ? ` Kategorie broni: ${esc(kategorie.join(", "))}.` : ""}</p>${efekty ? `<p>${esc(efekty)}.</p>` : ""}`;
+}
+
+/** Przedmiot bez wpisu w kompendium — z danych, z których krok go wyda (`daneWyniku`), bez zapisu. */
+async function _przedmiotZDanych(ref) {
+  const w = await daneWyniku(ref);
+  if (!w?.data) return null;
+  const data = foundry.utils.deepClone(w.data);
+  const [src, id] = String(ref).split(/:(.*)/s);
+  const def = src === "addon" ? ADDON_DEFS[id] : null;
+  if (def && !String(data.system?.description?.value ?? "").replace(/<[^>]+>/g, "").trim()) {
+    foundry.utils.setProperty(data, "system.description.value", _opisUlepszenia(def));
+  }
+  return new Item.implementation(data);
+}
+
+/**
+ * Z karty znika to, co mówi o przedmiocie na postaci („Niewyposażone”, „Brak biegłości”) — w sklepie to nieprawda —
+ * i podpowiedź przypinania dymka (środkowy przycisk). Właściwości broni zostają.
+ */
+function _oczyscKarte(html) {
+  const loc = v => game.i18n.localize(String(v?.label ?? v ?? ""));
+  const pomin = new Set([loc("DND5E.Unequipped"), loc("DND5E.Equipped"), ...Object.values(CONFIG.DND5E?.proficiencyLevels ?? {}).map(loc)]);
+  const tpl = document.createElement("template");
+  tpl.innerHTML = html;
+  for (const el of tpl.content.querySelectorAll(".lock-hint")) el.remove();
+  for (const li of tpl.content.querySelectorAll(".pills > .pill")) if (pomin.has(li.textContent.trim())) li.remove();
+  for (const ul of tpl.content.querySelectorAll(".pills")) if (!ul.children.length) ul.remove();
+  return tpl.innerHTML;
+}
+
+async function _kartaPodgladu(ref) {
+  const uuid = await _uuidPodgladu(ref);
+  const doc = (uuid ? await fromUuid(uuid).catch(() => null) : null) ?? await _przedmiotZDanych(ref);
+  const r = doc ? await (doc.richTooltip?.() ?? doc.system?.richTooltip?.()) : null;
+  return r?.content ? _oczyscKarte(r.content) : null;
+}
+
+/** Karta przedmiotu dnd5e dla pozycji sklepu (HTML) albo `null`. Raz na `ref`. */
+export function kartaPodgladu(ref) {
+  if (!_karty.has(ref)) {
+    _karty.set(ref, _kartaPodgladu(ref)
+      .catch(e => { console.warn(`${MODULE_ID} | podgląd ${ref}:`, e); return null; })
+      .then(html => { _kartyGotowe.set(ref, html); return html; }));
+  }
+  return _karty.get(ref);
+}
+
+const BRAK_KARTY = `<p class="neuro-tw__opis">Brak karty przedmiotu.</p>`;
+
+function _htmlKarty(ref) {
+  const html = _kartyGotowe.has(ref) ? (_kartyGotowe.get(ref) ?? BRAK_KARTY) : `<i class="fa-solid fa-spinner fa-spin-pulse" inert></i>`;
+  return `<div class="neuro-tw-sklep__karta ${KLASY_DYMKA} locked-tooltip active" data-neuro-tw-karta="${esc(ref)}">${html}</div>`;
+}
+
+function _ustawDymek(el, html) {
+  el.dataset.tooltipHtml = html;
+  el.dataset.tooltipClass = KLASY_DYMKA;
+  el.dataset.tooltipDirection = "LEFT";
+}
+
+/** Pierwsze najechanie: karta liczy się raz (kompendium, szablon dnd5e), potem dymek pokazuje się od razu. */
+async function _dymekPrzyNajechaniu(ev) {
+  const el = ev.currentTarget;
+  if (el.dataset.tooltipHtml || el.closest(".is-rozwiniety")) return;
+  const html = await kartaPodgladu(el.dataset.neuroTwPodglad);
+  if (!html || !el.isConnected || el.closest(".is-rozwiniety")) return;
+  _ustawDymek(el, html);
+  if (el.matches(":hover")) game.tooltip.activate(el);
+}
+
+/** Dymki z kartą nad nazwami (lista, koszyk, Nówka) i treść rozwiniętej karty — po narysowaniu, z pamięci podręcznej. */
+async function _podepnijPodglad(app, root) {
+  for (const el of root.querySelectorAll("[data-neuro-tw-podglad]")) {
+    if (el.closest(".is-rozwiniety")) continue; // karta i tak jest pod nazwą
+    const gotowa = _kartyGotowe.get(el.dataset.neuroTwPodglad);
+    if (gotowa) _ustawDymek(el, gotowa);
+    else el.addEventListener("pointerenter", _dymekPrzyNajechaniu);
+  }
+  const karta = root.querySelector("[data-neuro-tw-karta]");
+  if (!karta) return;
+  const ref = karta.dataset.neuroTwKarta;
+  if (!_kartyGotowe.has(ref)) {
+    const html = await kartaPodgladu(ref);
+    if (karta.isConnected) karta.innerHTML = html ?? BRAK_KARTY;
+  }
+  if (app.przewinDoKarty && karta.isConnected) {
+    app.przewinDoKarty = false;
+    karta.closest("li")?.scrollIntoView({ block: "nearest" });
+  }
+}
+
+/* -------------------------------------------- */
+/*  Sklep (D37: wg budżetu startowego)           */
+/* -------------------------------------------- */
+
+/** Wiersz ukryty filtrem (grupa, szukanie) albo zwiniętym „Poza budżetem”. Ten sam wynik w HTML i w `podepnijSprzet`. */
+function _ukryty(app, { nazwa, grupa, wZasiegu }) {
+  const q = app.szukajSklep ?? "";
+  const pasuje = q ? nazwa.includes(q) : (!app.grupaSklepu || grupa === app.grupaSklepu);
+  return { pasuje, ukryty: !pasuje || (!wZasiegu && !app.sklepPozaBudzetem && !q) };
 }
 
 function _htmlSklep(app, s, w, zablokowany) {
@@ -200,23 +351,44 @@ function _htmlSklep(app, s, w, zablokowany) {
   const katalog = katalogSklepu({ kobalt: kx.kobalt, kolor: kx.kolor });
   const nowkaWolna = kx.maNowke && !s.nowka;
   const zostalo = Math.max(0, r.zostalo);
-  const wiersze = katalog.map(p => {
-    const stac = p.cena <= zostalo + EPS;
+  const budzet = kx.budzet.gb;
+  const wpisy = katalog.map(p => {
     const ns = nowkaWolna ? nowkaSztuka(p.cenaPodr, { kolor: kx.kolor, kategoria: kategoriaKoloru(KATALOG.get(p.ref)) }) : null;
-    const cenaTip = p.cena !== p.cenaPodr ? ` data-tooltip="${esc(`podręcznik ${fmtGb(p.cenaPodr)} — Kolor`)}"` : "";
-    return `<li class="neuro-tw-sklep__poz" data-ref="${esc(p.ref)}" data-grupa="${p.grupa}" data-nazwa="${esc(p.nazwa.toLowerCase())}">
-        <span class="neuro-tw-sklep__nazwa">${esc(p.nazwa)}</span>
-        <span class="noe-num neuro-tw-sklep__cena"${cenaTip}>${esc(fmtGb(p.cena))}</span>
+    // W zasięgu budżetu startowego (albo Nówki sztuki) — nie zmienia się w trakcie zakupów, więc wiersze nie skaczą.
+    return { p, ns, wZasiegu: p.cena <= budzet + EPS || !!ns?.dozwolona, stac: p.cena <= zostalo + EPS };
+  });
+  const wiersz = ({ p, ns, wZasiegu, stac }) => {
+    const brakuje = budzet > 0 && !stac ? p.cena - zostalo : 0;
+    const tip = [p.cena !== p.cenaPodr ? `podręcznik ${fmtGb(p.cenaPodr)} — Kolor` : null, brakuje > EPS ? `brakuje ${fmtGb(brakuje)}` : null]
+      .filter(Boolean).join(" · ");
+    const rozwiniety = app.podgladSklepu === p.ref;
+    const nazwa = p.nazwa.toLowerCase();
+    const { ukryty } = _ukryty(app, { nazwa, grupa: p.grupa, wZasiegu });
+    const klasy = ["neuro-tw-sklep__poz", !wZasiegu ? "is-poza-budzetem" : brakuje > EPS ? "is-za-drogi" : null, rozwiniety ? "is-rozwiniety" : null];
+    return `<li class="${klasy.filter(Boolean).join(" ")}" data-ref="${esc(p.ref)}" data-grupa="${p.grupa}" data-nazwa="${esc(nazwa)}"${wZasiegu ? "" : " data-poza-budzetem"}${ukryty ? " hidden" : ""}>
+        <button type="button" class="neuro-tw-sklep__nazwa" data-action="podgladSprzetu" data-ref="${esc(p.ref)}" data-neuro-tw-podglad="${esc(p.ref)}"
+          aria-expanded="${rozwiniety}">${esc(p.nazwa)}</button>
+        <span class="noe-num neuro-tw-sklep__cena"${tip ? ` data-tooltip="${esc(tip)}"` : ""}>${esc(fmtGb(p.cena))}</span>
         <span class="noe-num neuro-tw-sklep__waga">${esc(_kg(p.waga))}</span>
         <span class="neuro-tw-sklep__akcje">
-          ${kx.budzet.gb > 0 ? button(`Dodaj: ${p.nazwa}`, { iconOnly: true, icon: "fa-solid fa-plus", action: "kupSprzet", disabled: zablokowany || !stac, attrs: { "data-ref": p.ref, "data-krok": "1" }, title: stac ? `Dodaj: ${p.nazwa} (Shift: ×10)` : `Brak gambli: ${fmtGb(p.cena)}, zostało ${fmtGb(zostalo)}` }) : ""}
+          ${budzet > 0 ? button(`Dodaj: ${p.nazwa}`, { iconOnly: true, icon: "fa-solid fa-plus", action: "kupSprzet", disabled: zablokowany || !stac, attrs: { "data-ref": p.ref, "data-krok": "1" }, title: stac ? `Dodaj: ${p.nazwa} (Shift: ×10)` : `Brak gambli: ${fmtGb(p.cena)}, zostało ${fmtGb(zostalo)}` }) : ""}
           ${ns?.dozwolona ? button(`Nówka sztuka: ${p.nazwa}`, { iconOnly: true, icon: "fa-solid fa-gift", action: "nowkaSprzet", disabled: zablokowany, attrs: { "data-ref": p.ref } }) : ""}
         </span>
+        ${rozwiniety ? _htmlKarty(p.ref) : ""}
       </li>`;
-  }).join("");
+  };
+  const wZasiegu = wpisy.filter(x => x.wZasiegu);
+  const poza = wpisy.filter(x => !x.wZasiegu);
+  const widacPoza = poza.filter(x => _ukryty(app, { nazwa: x.p.nazwa.toLowerCase(), grupa: x.p.grupa, wZasiegu: true }).pasuje).length;
+  const rozwiniete = !!app.sklepPozaBudzetem || !!app.szukajSklep;
+  const granica = poza.length ? `<li class="neuro-tw-sklep__granica" data-neuro-tw-granica${widacPoza ? "" : " hidden"}>
+      <button type="button" class="neuro-tw-sklep__granica-przycisk" data-neuro-tw-poza-budzetem aria-expanded="${rozwiniete}">
+        <i class="fa-solid fa-chevron-right fa-fw" inert></i> Poza budżetem <span class="noe-num" data-neuro-tw-granica-liczba>${widacPoza}</span></button>
+    </li>` : "";
+  const wiersze = [...wZasiegu.map(wiersz), granica, ...poza.map(wiersz)].join("");
   const grupy = `<option value="">Wszystkie grupy</option>${GRUPY_SKLEPU.map(g => `<option value="${g.id}"${app.grupaSklepu === g.id ? " selected" : ""}>${esc(g.label)}</option>`).join("")}`;
   const koszyk = r.pozycje.length ? `<ul class="neuro-tw-sklep__koszyk-lista">${r.pozycje.map(p => `<li class="neuro-tw-sklep__w-koszyku" data-ref="${esc(p.ref)}">
-        <span class="neuro-tw-sklep__nazwa">${esc(p.nazwa)}${p.ilosc > 1 ? ` <span class="noe-num">×${p.ilosc}</span>` : ""}</span>
+        <span class="neuro-tw-sklep__nazwa" data-neuro-tw-podglad="${esc(p.ref)}">${esc(p.nazwa)}${p.ilosc > 1 ? ` <span class="noe-num">×${p.ilosc}</span>` : ""}</span>
         <span class="noe-num">${esc(fmtGb(p.suma))}</span>
         <span class="neuro-tw-sklep__akcje">
           ${button(`Odejmij: ${p.nazwa}`, { iconOnly: true, icon: "fa-solid fa-minus", action: "kupSprzet", disabled: zablokowany, attrs: { "data-ref": p.ref, "data-krok": "-1" }, title: "Odejmij (Shift: ×10)" })}
@@ -225,20 +397,21 @@ function _htmlSklep(app, s, w, zablokowany) {
     : `<p class="neuro-tw__opis">Koszyk pusty — dodaj przedmioty z listy.</p>`;
   const nowka = kx.maNowke ? `<div class="neuro-tw-sklep__nowka" data-neuro-tw-nowka>
       <span class="noe-label"><i class="fa-solid fa-gift" inert></i> Nówka sztuka (Asgard)</span>
-      ${s.nowka ? `<span>${esc(KATALOG.get(s.nowka)?.nazwa ?? s.nowka)}</span> ${button("Zdejmij", { icon: "fa-solid fa-xmark", action: "nowkaZdejmij", disabled: zablokowany })}`
+      ${s.nowka ? `<span data-neuro-tw-podglad="${esc(s.nowka)}">${esc(KATALOG.get(s.nowka)?.nazwa ?? s.nowka)}</span> ${button("Zdejmij", { icon: "fa-solid fa-xmark", action: "nowkaZdejmij", disabled: zablokowany })}`
         : `<span class="neuro-tw__opis">Jeden przedmiot do 100 gb, poza budżetem — przycisk <i class="fa-solid fa-gift" inert></i> na liście.</span>`}
     </div>` : "";
-  const skladniki = kx.budzet.skladniki.map(x => `${x.opis}: ${x.gb}`).join("; ");
+  const skladniki = kx.budzet.skladniki.map(x => `${x.opis}: ${x.zrodlo === "korekta" ? znakGb(x.gb) : x.gb}`).join("; ");
+  const korekta = kx.budzet.korekta ? ` <span data-neuro-tw-korekta-info>(korekta ${esc(znakGb(kx.budzet.korekta))})</span>` : "";
   return `<section class="neuro-tw-sprzet__sekcja neuro-tw-sklep">
       <h3 class="noe-section"><span class="noe-section__title">Sklep startowy</span>
-        <span class="noe-subtitle"${skladniki ? ` data-tooltip="${esc(skladniki)}"` : ""}>Budżet ${esc(fmtGb(kx.budzet.gb))} · wydane ${esc(fmtGb(r.wydane))} · zostaje <strong data-neuro-tw-zostaje>${esc(fmtGb(r.zostalo))}</strong></span></h3>
+        <span class="noe-subtitle"${skladniki ? ` data-tooltip="${esc(skladniki)}"` : ""}>Budżet ${esc(fmtGb(kx.budzet.gb))}${korekta} · wydane ${esc(fmtGb(r.wydane))} · zostaje <strong data-neuro-tw-zostaje>${esc(fmtGb(r.zostalo))}</strong></span></h3>
       <div class="neuro-tw-sklep__uklad">
         <div class="neuro-tw-sklep__katalog">
           <div class="neuro-tw__pasek">
             <select class="noe-input" data-neuro-tw-sklep-grupa aria-label="Grupa towaru">${grupy}</select>
             <input type="search" class="noe-input neuro-tw-szt__szukaj" data-neuro-tw-sklep-szukaj placeholder="szukaj w sklepie" value="${esc(app.szukajSklep ?? "")}">
           </div>
-          <ul class="neuro-tw-sklep__lista">${wiersze}</ul>
+          <ul class="neuro-tw-sklep__lista" data-neuro-tw-przewijanie="sklep">${wiersze}</ul>
         </div>
         <div class="neuro-tw-sklep__koszyk">
           <span class="noe-label">Koszyk</span>
@@ -292,7 +465,7 @@ function _htmlWydany(app, k, stan) {
       <div class="noe-callout__body">
         <strong class="noe-callout__title">${nieaktualny ? "Sprzęt do zmiany" : `Sprzęt wydany: ${przedmioty.length} przedmiotów`}</strong>
         <span class="noe-callout__text">${nieaktualny ? `${esc(powod)} [Zmień sprzęt] zabierze wydany sprzęt i otworzy krok od nowa.`
-          : `Opcja (${esc(sp.opcja)}), budżet ${esc(fmtGb(sp.budzet))}, wydane ${esc(fmtGb(sp.wydane))}${reszta ? `; ${reszta}` : ""}. Broń bez naboi w magazynku — amunicja w Zasobach.`}</span>
+          : `Opcja (${esc(sp.opcja)}), budżet ${esc(fmtGb(sp.budzet))}${sp.korekta ? ` (korekta ${esc(znakGb(sp.korekta))})` : ""}, wydane ${esc(fmtGb(sp.wydane))}${reszta ? `; ${reszta}` : ""}. Broń bez naboi w magazynku — amunicja w Zasobach.`}</span>
       </div>
     </div>
     <div class="neuro-tw-sprzet__chipy">${przedmioty.map(i => chip(`${i.name}${Number(i.system?.quantity) > 1 ? ` ×${i.system.quantity}` : ""}`)).join("")}</div>
@@ -339,18 +512,39 @@ export function podepnijSprzet(app, root) {
   const grupa = root.querySelector("[data-neuro-tw-sklep-grupa]");
   const szukaj = root.querySelector("[data-neuro-tw-sklep-szukaj]");
   if (grupa || szukaj) {
+    // Bez przerysowania: filtr grupy, szukanie i zwinięcie „Poza budżetem” (D37) przestawiają tylko `hidden`.
     const zastosuj = () => {
       app.grupaSklepu = grupa?.value ?? "";
       app.szukajSklep = String(szukaj?.value ?? "").trim().toLowerCase();
-      const q = app.szukajSklep;
+      let poza = 0;
       for (const li of root.querySelectorAll(".neuro-tw-sklep__poz")) {
-        li.hidden = q ? !li.dataset.nazwa.includes(q) : (!!app.grupaSklepu && li.dataset.grupa !== app.grupaSklepu);
+        const wZasiegu = !li.hasAttribute("data-poza-budzetem");
+        const { pasuje, ukryty } = _ukryty(app, { nazwa: li.dataset.nazwa, grupa: li.dataset.grupa, wZasiegu });
+        if (pasuje && !wZasiegu) poza++;
+        li.hidden = ukryty;
+      }
+      const granica = root.querySelector("[data-neuro-tw-granica]");
+      if (granica) {
+        granica.hidden = !poza;
+        granica.querySelector("[data-neuro-tw-granica-liczba]").textContent = String(poza);
+        granica.querySelector("[data-neuro-tw-poza-budzetem]").setAttribute("aria-expanded", String(!!app.sklepPozaBudzetem || !!app.szukajSklep));
       }
     };
     grupa?.addEventListener("change", zastosuj);
     szukaj?.addEventListener("input", zastosuj);
-    zastosuj();
+    root.querySelector("[data-neuro-tw-poza-budzetem]")?.addEventListener("click", ev => {
+      ev.preventDefault();
+      app.sklepPozaBudzetem = !app.sklepPozaBudzetem;
+      zastosuj();
+    });
   }
+  void _podepnijPodglad(app, root);
+  root.querySelector("input[data-neuro-tw-korekta]")?.addEventListener("change", ev => {
+    const s = szkicSprzetu(app);
+    s.korekta = korektaBudzetu(ev.currentTarget.value);
+    _zmieniono(app);
+    app.render();
+  });
   for (const sel of root.querySelectorAll("select[data-neuro-tw-wybor]")) {
     sel.addEventListener("change", ev => {
       const s = szkicSprzetu(app);
@@ -547,6 +741,14 @@ export const AKCJE_SPRZETU = Object.freeze({
     _zmieniono(this);
     this.render();
   },
+  /** Nazwa w sklepie: karta przedmiotu rozwinięta w wierszu (D38); drugi klik albo inna nazwa — zwija. */
+  podgladSprzetu(_ev, target) {
+    const ref = target.dataset.ref;
+    this.podgladSklepu = this.podgladSklepu === ref ? null : ref;
+    this.przewinDoKarty = !!this.podgladSklepu;
+    game.tooltip?.deactivate?.();
+    this.render();
+  },
   nowkaSprzet(_ev, target) {
     szkicSprzetu(this).nowka = target.dataset.ref;
     _zmieniono(this);
@@ -594,4 +796,4 @@ export const AKCJE_SPRZETU = Object.freeze({
   }
 });
 
-export const __testing = Object.freeze({ _dane, _daneDoUtworzenia, _rozladowana, ZNACZNIK });
+export const __testing = Object.freeze({ _dane, _daneDoUtworzenia, _rozladowana, ZNACZNIK, _opisUlepszenia, KLASY_DYMKA, _oczyscKarte });

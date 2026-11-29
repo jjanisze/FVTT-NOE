@@ -994,6 +994,10 @@
   color: var(--noe-text);
   font-family: var(--noe-font-ui);
 }
+/* Cena na karcie przedmiotu: dnd5e rysuje monetę (`<i class="currency gb">`), a gamble obrazka nie mają — zostawała
+   goła liczba „50”. Skrót po liczbie, jak wszędzie w module („50 gb”). */
+:is(#tooltip, .locked-tooltip).dnd5e2 .price > i.currency.gb { display: none; }
+:is(#tooltip, .locked-tooltip).dnd5e2 .price:has(> i.currency.gb) > span::after { content: " gb"; }
 
 .noe #context-menu,
 .noe.dnd5e2 #context-menu,

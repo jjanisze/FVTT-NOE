@@ -651,13 +651,21 @@ export function ocenWyglad({ wzrost, waga, wiek, wybor = null, kolor = "brak" } 
 /*  Sprzęt, budżet, reszta (§3.4)                */
 /* -------------------------------------------- */
 
+/** Korekta budżetu startowego (D36): całe gamble, w granicach ±9999. Śmieci i ułamki — do liczby całkowitej albo 0. */
+export const KOREKTA_BUDZETU = Object.freeze({ min: -9999, max: 9999, krok: 10 });
+export function korektaBudzetu(v) {
+  return Math.min(KOREKTA_BUDZETU.max, Math.max(KOREKTA_BUDZETU.min, _int(v)));
+}
+
 /**
  * Budżet sprzętu początkowego.
- * @param {{klasa: string, opcja?: "A"|"B", gamble?: boolean, poziom?: number}} p
- *   `gamble` — 50 gambli zamiast Sztuczki (s. 50); `poziom` — start na wyższym poziomie (s. 59)
- * @returns {{gb: number, skladniki: {zrodlo: string, opis: string, gb: number}[]}}
+ * @param {{klasa: string, opcja?: "A"|"B", gamble?: boolean, poziom?: number, korekta?: number}} p
+ *   `gamble` — 50 gambli zamiast Sztuczki (s. 50); `poziom` — start na wyższym poziomie (s. 59); `korekta` — więcej
+ *   albo mniej gambli na start za zgodą MG (D36, poza RAW: widać ją w Podsumowaniu i na szepcie po zatwierdzeniu).
+ *   Budżet nie spada poniżej 0.
+ * @returns {{gb: number, skladniki: {zrodlo: string, opis: string, gb: number}[], korekta: number}}
  */
-export function budzetSprzetu({ klasa, opcja = "A", gamble = false, poziom = 1 } = {}) {
+export function budzetSprzetu({ klasa, opcja = "A", gamble = false, poziom = 1, korekta = 0 } = {}) {
   const c = CLASSES[klasa];
   if (!c) throw new Error(`budżet: nieznana klasa „${klasa}”`);
   const skladniki = [];
@@ -665,7 +673,9 @@ export function budzetSprzetu({ klasa, opcja = "A", gamble = false, poziom = 1 }
   if (gamble) skladniki.push({ zrodlo: "gamble", opis: "50 gambli zamiast Sztuczki", gb: GAMBLE_ZAMIAST_SZTUCZKI });
   const n = _int(poziom);
   if (n > 1) skladniki.push({ zrodlo: "poziom", opis: `start na ${n}. poziomie: ${GAMBLE_ZA_POZIOM} gb × ${n}`, gb: GAMBLE_ZA_POZIOM * n });
-  return { gb: skladniki.reduce((s, x) => s + x.gb, 0), skladniki };
+  const k = korektaBudzetu(korekta);
+  if (k) skladniki.push({ zrodlo: "korekta", opis: "korekta budżetu", gb: k });
+  return { gb: Math.max(0, skladniki.reduce((s, x) => s + x.gb, 0)), skladniki, korekta: k };
 }
 
 /** „Nówka sztuka”: osobne miejsce na jeden przedmiot wart najwyżej 100 gb (cena z mnożnikiem Koloru). */

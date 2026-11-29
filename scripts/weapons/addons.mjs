@@ -927,6 +927,11 @@ function _buildRemoveMessage(def, weapon, dependents = [], opts = {}) {
   `;
 }
 
+/** Efekty ulepszenia słowami („+2 TA (normalny zasięg)”) — karty czatu montażu i podgląd w sklepie startowym. */
+export function opisEfektowUlepszenia(def) {
+  return _describeEffects(def);
+}
+
 function _describeEffects(def) {
   const parts = [];
   if (def.attackBonus > 0) parts.push(`+${def.attackBonus} do Testów Ataku`);

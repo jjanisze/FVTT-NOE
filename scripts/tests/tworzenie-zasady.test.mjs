@@ -19,7 +19,7 @@ import {
   utraconeZAsi, klasaZRzutu, mozeAwansowacW, wZakresie, pochodzenieZRzutu, zdolnoscPochodzeniaZRzutu,
   zachowanieZRzutu, SZTUCZKA_SZYBKA, mnoznikCeny, pwKoloruZaPoziom, korektaPwKoloru, pwZaPoziom, fuksyStartowe,
   sylwetkaZRzutu, wzorySylwetki, wzrostIWaga, WZOR_WIEKU, wiekZRzutu, obowiazki, chorobaZRzutu, fobiaZRzutu,
-  lekiChoroby, cechyDoNagrody, rozstrzygnijChorobeFobie, budzetSprzetu, nowkaSztuka, kalibryNaReszte,
+  lekiChoroby, cechyDoNagrody, rozstrzygnijChorobeFobie, budzetSprzetu, korektaBudzetu, nowkaSztuka, kalibryNaReszte,
   resztaNaAmunicje, najtanszyNaboj, KROKI, WERSJA_STANU, nowyStan, normalizujStan, stanKrokow, oznaczZrobiony, cofnijKrok,
   dozwoloneSposoby, kolejnoscPodKlase, domyslnyRozklad, zamienWartosc, zamienCechy, pustyZakup, zmienZakup, zamienWpisy,
   wpisyPochodzenia, premieKsiegi, zamienRozstrzygniecie, stanChorobyFobii, ocenWyglad
@@ -533,6 +533,21 @@ export function registerTworzenieZasadyTests(quench) {
         expect(budzetSprzetu({ klasa: "brutal", opcja: "B", gamble: true }).gb).to.equal(50);
         expect(budzetSprzetu({ klasa: "spec", gamble: true, poziom: 4 }).gb).to.equal(170 + 50 + 400);
         expect(budzetSprzetu({ klasa: "spec", poziom: 1 }).skladniki.map(s => s.zrodlo)).to.deep.equal(["klasa"]);
+      });
+
+      it("korekta budżetu (D36): ± gb jako osobny składnik, budżet nie spada poniżej 0, śmieci — 0", function () {
+        const b = budzetSprzetu({ klasa: "brutal", korekta: 100 });
+        expect(b.gb).to.equal(250);
+        expect(b.korekta).to.equal(100);
+        expect(b.skladniki.find(s => s.zrodlo === "korekta")?.gb).to.equal(100);
+        expect(budzetSprzetu({ klasa: "brutal", korekta: -50 }).gb).to.equal(100);
+        expect(budzetSprzetu({ klasa: "brutal", korekta: -500 }).gb, "nie poniżej 0").to.equal(0);
+        expect(budzetSprzetu({ klasa: "brutal", opcja: "B", korekta: 30 }).gb, "także przy (B)").to.equal(30);
+        expect(budzetSprzetu({ klasa: "brutal" }).skladniki.some(s => s.zrodlo === "korekta"), "0 — bez składnika").to.equal(false);
+        expect(korektaBudzetu("abc")).to.equal(0);
+        expect(korektaBudzetu(12.7)).to.equal(12);
+        expect(korektaBudzetu(1e9)).to.equal(9999);
+        expect(korektaBudzetu(-1e9)).to.equal(-9999);
       });
 
       it("Kolor a ceny: Rdza ×2 wszystko, Stal ½ amunicja i broń, Chrom ½ leczenie", function () {

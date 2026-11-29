@@ -469,6 +469,76 @@
 .neuro-tw-sklep__waga { min-width: 7ch; text-align: right; color: var(--noe-text-muted); font-size: var(--noe-fs-12); }
 .neuro-tw-sklep__akcje { display: inline-flex; gap: var(--noe-sp-1); }
 .neuro-tw-sklep__koszyk { display: flex; flex-direction: column; gap: var(--noe-sp-2); }
+/* Nazwa na liście to przycisk podglądu (D38): czyta się jak tekst, kursor i podkreślenie mówią, że się rozwija. */
+button.neuro-tw-sklep__nazwa {
+  display: block;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  justify-self: start;
+  border: none;
+  background: none;
+  box-shadow: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  white-space: normal;
+  cursor: pointer;
+}
+button.neuro-tw-sklep__nazwa:is(:hover, [aria-expanded="true"]) { text-decoration: underline dotted; text-underline-offset: 3px; }
+button.neuro-tw-sklep__nazwa:focus-visible { outline: var(--noe-border-select) solid var(--noe-focus); outline-offset: 2px; }
+/* Rozwinięta karta (D38): klasy dymka dnd5e (inaczej karta byłaby bez wyglądu), ale w wierszu — nie pływa nad oknem,
+   nie znika, przyjmuje kliknięcia, zajmuje całą szerokość wiersza. */
+.neuro-tw-sklep__lista .neuro-tw-sklep__karta.locked-tooltip.document-tooltip.dnd5e-tooltip {
+  grid-column: 1 / -1;
+  position: static;
+  width: auto;
+  max-width: none;
+  margin: var(--noe-sp-1) 0 var(--noe-sp-2);
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  z-index: auto;
+  transition: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+/* Sklep wg budżetu startowego (D37): na co nie starcza tego, co zostało — przygaszone, cena w kolorze ostrzeżenia;
+   pod kreską (poza budżetem w ogóle) — tak samo, zwinięte. Wiersze nie zmieniają kolejności w trakcie zakupów. */
+.neuro-tw-sklep__poz:is(.is-za-drogi, .is-poza-budzetem) .neuro-tw-sklep__nazwa { color: var(--noe-text-muted); }
+.neuro-tw-sklep__poz:is(.is-za-drogi, .is-poza-budzetem) .neuro-tw-sklep__cena { color: var(--noe-warn); }
+.neuro-tw-sklep__granica {
+  flex-shrink: 0;
+  background: var(--noe-inset);
+  border-bottom: var(--noe-border) solid var(--noe-line);
+}
+.neuro-tw-sklep__granica[hidden] { display: none; }
+.neuro-tw-sklep__granica-przycisk {
+  display: flex;
+  align-items: center;
+  gap: var(--noe-sp-2);
+  width: 100%;
+  height: auto;
+  min-height: var(--noe-control-h);
+  margin: 0;
+  padding: var(--noe-sp-1) var(--noe-sp-3);
+  border: none;
+  background: none;
+  box-shadow: none;
+  font-family: var(--noe-font-label);
+  font-size: var(--noe-fs-12);
+  letter-spacing: var(--noe-track);
+  text-transform: uppercase;
+  color: var(--noe-text-muted);
+  cursor: pointer;
+}
+.neuro-tw-sklep__granica-przycisk[aria-expanded="true"] > i { transform: rotate(90deg); }
+.neuro-tw-sklep__granica-przycisk:focus-visible { outline: var(--noe-border-select) solid var(--noe-focus); outline-offset: -2px; }
+/* Korekta budżetu (D36) obok opcji (A)/(B). */
+.neuro-tw-sprzet__korekta { display: inline-flex; align-items: center; gap: var(--noe-sp-2); margin-left: auto; }
+.neuro-tw-sprzet__korekta input { width: 9ch; text-align: right; }
 .neuro-tw-sklep__nowka {
   display: flex;
   flex-wrap: wrap;

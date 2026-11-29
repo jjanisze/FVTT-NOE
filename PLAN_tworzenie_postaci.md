@@ -1,7 +1,7 @@
 # PLAN — Tworzenie postaci zgodne z NOE (RAW)
 
 > Status: **ZATWIERDZONY; E0–E8 wykonane** (2026-11-28, §4 i §8), z przebudową pregenów (D15, D30) i jednym oknem od
-> początku do końca (D31); przegląd MG w toku — poprawki 2026-11-29 (D32–D35, §8 „Po przeglądzie E8” i „runda 2”). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
+> początku do końca (D31); przegląd MG w toku — poprawki 2026-11-29 (D32–D38, §8 „Po przeglądzie E8”, „runda 2” i „runda 3”). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
 > §7) i wagi zawartości plecaków (D27–D29).
 > **Priorytet (MG 2026-11-26):** tworzenie postaci idzie **pierwsze**, przed K1–K5 z `PLAN_beta.md` §0, a termin
 > kandydata przesuwa się o tyle, ile trzeba. Powód: tworzenie to pierwsza rzecz, z którą styka się każdy gracz.
@@ -102,6 +102,9 @@ tego planu (poprawka w E1).
 | D33 | (2026-11-29) **Nazwy szablonów idą za rozrzutem wartości** (podręcznik ma tylko litery): C Wszechstronny (15/12/12/12/12/10 — najbardziej wyrównany), A Wyspecjalizowany (15/14/13/12/10/8 — pośrodku; to też Gotowe wartości według klas, s. 49), B Skrajny (15/15/15/8/8/8). W oknie w tej kolejności; na start wybrany A. |
 | D34 | (2026-11-29) **Zapis okna awansu w trakcie tworzenia to nie obrażenia.** Cofnięcie klasy zdejmuje jej PW i postać spada do 0 — umieranie (Stopień Zranienia, Nieprzytomność z Powaleniem, Krwawienie, karta „Umiera”) i krew modułu Splatter tego nie widzą. Wyjątek obejmuje tylko zapis z opcją `isAdvancement` (stawia ją wyłącznie menedżer awansu dnd5e) na postaci w trakcie tworzenia; obrażenia w trakcie tworzenia i awans po zatwierdzeniu działają jak zawsze. |
 | D35 | (2026-11-29) **Koniec tworzenia zamyka okno i pokazuje kartę**, gdy w oknie nic już nie czeka: poziom startowy osiągnięty i żaden wybór na później (Ulubiona broń, Mój biom, Wychuchana spluwa) nie jest pusty. Inaczej okno zostaje na Podsumowaniu. [Cofnij zatwierdzenie (MG)] jest też na szepcie po zatwierdzeniu, bo okna zwykle już nie ma (a zatwierdza najczęściej gracz u siebie). |
+| D36 | (2026-11-29) **Korekta budżetu startowego** (poza RAW): jedno pole ± gb w kroku Sprzęt, które wpisuje gracz albo MG — bez zgody w systemie, bo korektę widać w Podsumowaniu (osobny wiersz) i na szepcie do MG po zatwierdzeniu. Budżet nie spada poniżej 0. Korekta jest częścią wydanego sprzętu (zmienia się tylko razem z nim). Bez ustawienia świata — dojdzie, jeśli MG zechce bogatszego startu całej kampanii. |
+| D37 | (2026-11-29) **Sklep wg budżetu startowego**: na górze to, na co budżet w ogóle starcza; pod kreską, zwinięte, „Poza budżetem” (w zasięgu jest też to, co można wziąć jako Nówkę sztukę). Granica liczona od budżetu startowego, nie od reszty — kolejność nie zmienia się w trakcie zakupów. Na co nie starcza reszty: wiersz przygaszony, cena w kolorze ostrzeżenia, „brakuje n gb” w podpowiedzi. Bez przełącznika „tylko w budżecie” (chowałby wiersze w trakcie zakupów). |
+| D38 | (2026-11-29) **Podgląd przedmiotu w sklepie**: karta dnd5e (ta sama co w dymku w Oporządzeniu) w dymku nad nazwą i rozwinięta w wierszu po kliknięciu nazwy — dotyk, klawiatura, długie opisy. Bez stanu „na postaci” (Niewyposażone, Brak biegłości). Przedmioty bez wpisu w kompendium (ulepszenia, prowiant, drobiazgi z produkcji) — karta z danych, z których krok je wyda; ulepszenia z opisem z definicji (na co pasują, co dają). |
 
 ### Domyślne agenta (MG może zmienić; `PLAN_przeglad.md` §7)
 
@@ -863,10 +866,45 @@ Prawdziwe przeciągnięcie myszą (CDP) sprawdzone na żywo. e2e `tworzenie-post
 7. **Okno po zatwierdzeniu** — D35: gdy nic nie czeka, zamyka się samo i pokazuje kartę (także po ostatnim awansie
    startowym); [Cofnij zatwierdzenie (MG)] na szepcie.
 
-Otwarte — do decyzji MG: podgląd przedmiotu w sklepie (5.1), przedmioty poza budżetem (5.3), inny budżet startowy (5.4).
+Otwarte — do decyzji MG: podgląd przedmiotu w sklepie (5.1), przedmioty poza budżetem (5.3), inny budżet startowy (5.4)
+— rozstrzygnięte w rundzie 3.
 
 Testy: Quench `tworzenie-okno` (nowe: PW do 0 z awansu w trakcie tworzenia bez umierania i krwi, z kontrolami;
 [Zmień klasę] po klasie z PW; szablony C · A · B wg rozrzutu; zatwierdzenie zamyka okno i pokazuje kartę, cofnięcie
 z szeptu; zatwierdzenie z wyborem na później zostawia okno; start na 2. poziomie zamyka się po awansie), `awans-okno`
 (Premia z Pochodzenia i Rozwój Cechy: odczyt, przygaszone/wyszarzone, [+] na wysokości liczby i działa). e2e
 `tworzenie-postaci`: awanse do poziomu startowego kończą się zamknięciem okna.
+
+### Po przeglądzie E8, runda 3 — sklep startowy, 2026-11-29
+
+MG przyjął rekomendacje do 5.1, 5.3 i 5.4:
+
+1. **Podgląd przedmiotu (D38).** Nazwa na liście to przycisk: najechanie — dymek z kartą dnd5e, klik — ta sama karta
+   w wierszu (drugi klik zwija). Karta liczy się raz na przedmiot przy pierwszym najechaniu (`kartaPodgladu`: kompendium
+   przez `uuidWKompendium`, a bez wpisu — tymczasowy przedmiot z `daneWyniku`), dymek idzie przez `data-tooltip-html`.
+   274 z 318 pozycji ma wpis w kompendium; reszta to ulepszenia (13 — opis z `ADDON_DEFS` i `opisEfektowUlepszenia`),
+   prowiant (16) i drobiazgi z produkcji (15). Z karty znika stan „na postaci” i podpowiedź przypinania. Karta w wierszu
+   nosi klasy dymka dnd5e z `locked-tooltip` (dnd5e rysuje kartę tylko tam), postawioną w wierszu przez `tworzenie.css`.
+   Przy okazji: gamble nie mają ikony monety dnd5e — na każdej karcie przedmiotu w module cena była gołą liczbą; teraz
+   „50 gb” (`dnd5e-bridge.css`).
+2. **Poza budżetem (D37).** Policzone: bez Koloru przy 150 gb ponad budżet jest 19 z 318 pozycji (Rdza: 58), a przy
+   reszcie 50 gb — 87 (Rdza: 184); szare [+] mnożą się w trakcie zakupów. Sortowanie po reszcie przesuwałoby wiersze pod
+   kursorem przy każdym zakupie, przełącznik „tylko w budżecie” — chował je. Granica od budżetu startowego (z korektą
+   i Nówką sztuką), zwinięta lista pod kreską z licznikiem wg filtra grupy, szukanie sięga pod kreskę; reszta — stan
+   wiersza. Przy okazji: każdy [+] przerysowuje okno, a lista sklepu wracała na górę — przewinięcie list oznaczonych
+   `data-neuro-tw-przewijanie` przeżywa przerysowanie (`_replaceHTML`).
+3. **Korekta budżetu (D36).** `budzetSprzetu({ …, korekta })` (składnik „korekta budżetu”, budżet ≥ 0,
+   `korektaBudzetu` — całe gamble ±9999), pole w kroku, zapis w szkicu i w `stan.sprzet.korekta`; `faktyPostaci` liczy
+   budżet z zapisaną korektą, więc wydany sprzęt nie wraca do zmiany. Podsumowanie: wiersz „Korekta budżetu”; szept:
+   „Korekta budżetu sprzętu: +n gb”.
+4. **Pełne PW na start** (zauważone w e2e: Losowa na 4. poziomie kończyła z 34/36). Klasę, a z nią PW, wybiera się w kroku
+   1 przy KON 10; krok Cechy podnosi KON, a z nią maksimum PW (`computeNeuroshimaPW` liczy mod. KON × poziom), bieżące PW
+   zostawały — tak działa dnd5e: wyższa KON nie leczy. Awans przesuwał już bieżące PW o zmianę maksimum
+   (`pwGainOnAdvancement`), zapisy prosto na aktora (krok Cechy, ±1 za chorobę i fobię) — nie. Teraz w trakcie tworzenia
+   (`wTrakcieTworzenia`) `preUpdateActor` w `actors/pw.mjs` robi to samo przy zmianie KON; poza tworzeniem bez zmian.
+   Dotyczyło każdej postaci z KON ≥ 12 z okna tworzenia (np. Brutal z s. 49: 16/18 zamiast 18/18).
+
+Testy: Quench `tworzenie-zasady` (korekta w budżecie), `tworzenie-okno` (sklep wg budżetu startowego: kreska, licznik
+wg grupy, zwijanie, szukanie, kolejność po zakupie, przygaszone z „brakuje”, przewinięcie po [+]; podgląd: dymek bez stanu
+„na postaci”, karta w wierszu, ulepszenie z opisu definicji; korekta: budżet, 0, zapis, krok zostaje, Podsumowanie, szept;
+PW w tworzeniu za KON, poza tworzeniem — bez leczenia). e2e `tworzenie-postaci`: Losowa na 4. poziomie z pełnymi PW (36/36).
