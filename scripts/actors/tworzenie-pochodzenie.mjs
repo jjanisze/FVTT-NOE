@@ -21,6 +21,7 @@ import {
   przeliczKsiege, oznaczZrobiony, cofnijKrok
 } from "../config/tworzenie-rules.mjs";
 import { esc, button } from "../ui/noe.mjs";
+import { przyciskPodgladu, uuidyZPaczki } from "../ui/podglad-dokumentu.mjs";
 import { potwierdzWOknie } from "./tworzenie-pytanie.mjs";
 import {
   MODULE_ID, stanTworzenia, rozpocznijTworzenie, wTrakcieTworzenia, faktyPostaci, zapiszStan, zmianyLimitu,
@@ -28,6 +29,7 @@ import {
 } from "./tworzenie-stan.mjs";
 
 const PACK_POCHODZENIA = `${MODULE_ID}.pochodzenia`;
+const PACK_ZDOLNOSCI_POCHODZEN = `${MODULE_ID}.zdolnosci-pochodzenia`;
 const MARK_K6 = "data-neuro-tw-k6";
 const MARK_LIMIT = "data-neuro-tw-limit";
 const AdvancementManager = () => globalThis.dnd5e?.applications?.advancement?.AdvancementManager ?? null;
@@ -83,10 +85,13 @@ function _ostrzezenia(app, klucz) {
   return ostrzezeniaLimitu(cechy, attrBonus(klucz), LIMIT_CECHY.tworzenie);
 }
 
-function _karta(app, klucz, { img, wybrana = false, wylosowana = false, akcja = "" } = {}) {
+function _karta(app, klucz, { img, wybrana = false, wylosowana = false, akcja = "", uuidy = new Map() } = {}) {
   const p = POCHODZENIA[klucz];
-  const zdolnosci = abilitiesOf(klucz).map(a =>
-    `<dt class="noe-num">${esc(a.roll)}</dt><dd data-tooltip="${esc(a.text)}">${esc(a.label)}</dd>`).join("");
+  // Zdolność: karta w dymku, klik — okno przedmiotu z pełnym opisem (Uwaga MG 2026-11-29); bez wpisu w paczce — skrót.
+  const zdolnosci = abilitiesOf(klucz).map(a => {
+    const uuid = uuidy.get(a.id)?.uuid ?? null;
+    return `<dt class="noe-num">${esc(a.roll)}</dt><dd${uuid ? "" : ` data-tooltip="${esc(a.text)}"`}>${przyciskPodgladu(uuid, a.label)}</dd>`;
+  }).join("");
   const limit = _ostrzezenia(app, klucz).map(o =>
     `<span class="noe-badge noe-badge--warn"><i class="fa-solid fa-triangle-exclamation" inert></i> ${esc(o.opis)}</span>`).join("");
   return `<article class="neuro-tw-klasa neuro-tw-poch${wybrana ? " is-wybrana" : ""}${wylosowana ? " is-wylosowana" : ""}" data-pochodzenie="${klucz}">
@@ -132,6 +137,7 @@ function _zachowanie(app, klucz) {
  */
 export async function htmlPochodzenie(app, k) {
   const paczka = await _pochodzeniaZPaczki();
+  const uuidy = await uuidyZPaczki(PACK_ZDOLNOSCI_POCHODZEN, e => e.flags?.[MODULE_ID]?.originAbilityId, [`flags.${MODULE_ID}.originAbilityId`]);
   const { bg, klucz } = pochodzeniePostaci(app.actor);
   const zablokowany = !k.dostepny && !k.zrobiony;
   const zatwierdzone = stanTworzenia(app.actor)?.zakonczono === true;
@@ -141,7 +147,7 @@ export async function htmlPochodzenie(app, k) {
     const zdolnosc = app.actor.itemTypes.feat.find(f => f.getFlag(MODULE_ID, "origin") === klucz);
     const akcja = zatwierdzone ? "" : button("Zmień Pochodzenie", { icon: "fa-solid fa-rotate-left", action: "zmienPochodzenie", disabled: !!app.menedzer, title: "Cofa tło: premię do Cech i zdolność" });
     const karta = klucz
-      ? _karta(app, klucz, { img: paczka[klucz]?.img ?? bg.img, wybrana: true, akcja })
+      ? _karta(app, klucz, { img: paczka[klucz]?.img ?? bg.img, wybrana: true, akcja, uuidy })
       : `<article class="neuro-tw-klasa is-wybrana"><h3 class="neuro-tw-klasa__nazwa">${esc(bg.name)}</h3><p class="neuro-tw__opis">Tło spoza kompendium Pochodzenia.</p><div class="neuro-tw-klasa__akcje">${akcja}</div></article>`;
     // Zrobiony krok: dalej prowadzi stopka okna ([Dalej: Sztuczka]).
     const dalej = k.zrobiony ? "" : button("Dalej", {
@@ -157,6 +163,7 @@ export async function htmlPochodzenie(app, k) {
 
   const karty = Object.keys(POCHODZENIA).map(id => _karta(app, id, {
     img: paczka[id]?.img,
+    uuidy,
     wylosowana: app.wylosowanePochodzenie === id,
     akcja: button("Wybierz", {
       variant: "primary", icon: "fa-solid fa-check", action: "wybierzPochodzenie",

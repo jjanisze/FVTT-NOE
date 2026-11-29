@@ -130,6 +130,30 @@ export function registerAwansOknoTests(quench) {
         } finally { await zamknij(); }
       });
 
+      // Uwaga MG 2026-11-29: zdolności na listach okna awansu bez opisu — dymek z kartą, klik (dnd5e) otwiera okno.
+      it("Zdolności klasowe: karta w dymku nad nazwą, klik otwiera okno przedmiotu", async function () {
+        this.timeout(30000);
+        const actor = await scratchActor({ name: `${SCRATCH_PREFIX} awans opisy` });
+        try {
+          mgr = await otworzAwans(actor);
+          await doBiegloscis(mgr);
+          await wybierzWszystkieBieglosci(mgr);
+          await krok(mgr, "next");
+          await waitFor(() => mgr.element.querySelector("li[data-uuid] .item-name.neuro-podglad-wiersz"), { label: "lista zdolności klasowych" });
+          const wiersze = [...mgr.element.querySelectorAll("li[data-uuid] .item-name")];
+          expect(wiersze.every(w => w.classList.contains("neuro-podglad-wiersz")), "każdy wiersz z podglądem").to.equal(true);
+          const wrog = wiersze.find(w => w.textContent.includes("Mój wróg"));
+          wrog.dispatchEvent(new PointerEvent("pointerenter"));
+          await waitFor(() => wrog.dataset.tooltipHtml, { label: "dymek Mojego wroga" });
+          expect(wrog.dataset.tooltipHtml).to.contain("Masz doświadczenie w zabijaniu");
+          const uuid = wrog.closest("[data-uuid]").dataset.uuid;
+          const okna = () => [...foundry.applications.instances.values()].filter(a => a.rendered && a.document?.uuid === uuid);
+          wrog.click();
+          await waitFor(() => okna().length === 1, { label: "okno zdolności" });
+          await okna()[0].close();
+        } finally { await zamknij(); }
+      });
+
       it("niewybrana biegłość: „Dalej” pyta, a po wyborze przechodzi bez pytania", async function () {
         this.timeout(30000);
         const actor = await scratchActor({ name: `${SCRATCH_PREFIX} awans ostrzeżenie` });

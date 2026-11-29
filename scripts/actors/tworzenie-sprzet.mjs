@@ -50,6 +50,7 @@ import { PREFIKS_PLECAKA, przedmiotPlecakaItemData } from "../wkk/config/zawarto
 import { udzwigStatus } from "./encumbrance-breakdown.mjs";
 import { familyOf, place, wornBackpack } from "./doll.mjs";
 import { esc, button, chip } from "../ui/noe.mjs";
+import { KLASY_DYMKA, oczyscKarte as _oczyscKarte, ustawDymek as _ustawDymek } from "../ui/podglad-dokumentu.mjs";
 import { potwierdzWOknie } from "./tworzenie-pytanie.mjs";
 import { MODULE_ID, stanTworzenia, rozpocznijTworzenie, faktyPostaci, zapiszStan, klasaTworzenia } from "./tworzenie-stan.mjs";
 
@@ -241,11 +242,11 @@ function _htmlOpcje(app, s, w, zablokowany) {
 /* -------------------------------------------- */
 
 /**
- * Karta dnd5e jak w dymku w Oporządzeniu i na pasie (`actors/doll-panel.mjs`). `neuro-tw-podglad` — znacznik sklepu.
- * Rozwinięta w wierszu karta nosi też `locked-tooltip` (dnd5e rysuje kartę tylko w `#tooltip` i `.locked-tooltip`);
- * rdzeń zna przypięte dymki z własnej listy, nie z klasy — tę kartę zostawia w spokoju (`tworzenie.css` ją stawia w wierszu).
+ * Karta dnd5e jak w dymku w Oporządzeniu i na pasie (`actors/doll-panel.mjs`); klasy dymka i czyszczenie karty — wspólne
+ * z podglądem Sztuczek i zdolności (`ui/podglad-dokumentu.mjs`). Rozwinięta w wierszu karta nosi też `locked-tooltip`
+ * (dnd5e rysuje kartę tylko w `#tooltip` i `.locked-tooltip`); rdzeń zna przypięte dymki z własnej listy, nie z klasy —
+ * tę kartę zostawia w spokoju (`tworzenie.css` ją stawia w wierszu).
  */
-const KLASY_DYMKA = "dnd5e2 dnd5e-tooltip item-tooltip document-tooltip themed theme-light neuro-tw-podglad";
 const _uuidy = new Map();        // ref → Promise<uuid|null>
 const _karty = new Map();        // ref → Promise<html|null>
 const _kartyGotowe = new Map();  // ref → html|null — do wstawienia bez czekania (przerysowanie po zakupie nie miga)
@@ -278,21 +279,6 @@ async function _przedmiotZDanych(ref) {
   return new Item.implementation(data);
 }
 
-/**
- * Z karty znika to, co mówi o przedmiocie na postaci („Niewyposażone”, „Brak biegłości”) — w sklepie to nieprawda —
- * i podpowiedź przypinania dymka (środkowy przycisk). Właściwości broni zostają.
- */
-function _oczyscKarte(html) {
-  const loc = v => game.i18n.localize(String(v?.label ?? v ?? ""));
-  const pomin = new Set([loc("DND5E.Unequipped"), loc("DND5E.Equipped"), ...Object.values(CONFIG.DND5E?.proficiencyLevels ?? {}).map(loc)]);
-  const tpl = document.createElement("template");
-  tpl.innerHTML = html;
-  for (const el of tpl.content.querySelectorAll(".lock-hint")) el.remove();
-  for (const li of tpl.content.querySelectorAll(".pills > .pill")) if (pomin.has(li.textContent.trim())) li.remove();
-  for (const ul of tpl.content.querySelectorAll(".pills")) if (!ul.children.length) ul.remove();
-  return tpl.innerHTML;
-}
-
 async function _kartaPodgladu(ref) {
   // Wydany sprzęt: przedmiot na postaci (uuid); reszta — odwołanie zestawu albo sklepu.
   const uuid = String(ref).startsWith("Actor.") ? ref : await _uuidPodgladu(ref);
@@ -316,12 +302,6 @@ const BRAK_KARTY = `<p class="neuro-tw__opis">Brak karty przedmiotu.</p>`;
 function _htmlKarty(ref) {
   const html = _kartyGotowe.has(ref) ? (_kartyGotowe.get(ref) ?? BRAK_KARTY) : `<i class="fa-solid fa-spinner fa-spin-pulse" inert></i>`;
   return `<div class="neuro-tw-sklep__karta ${KLASY_DYMKA} locked-tooltip active" data-neuro-tw-karta="${esc(ref)}">${html}</div>`;
-}
-
-function _ustawDymek(el, html) {
-  el.dataset.tooltipHtml = html;
-  el.dataset.tooltipClass = KLASY_DYMKA;
-  el.dataset.tooltipDirection = "LEFT";
 }
 
 /** Pierwsze najechanie: karta liczy się raz (kompendium, szablon dnd5e), potem dymek pokazuje się od razu. */

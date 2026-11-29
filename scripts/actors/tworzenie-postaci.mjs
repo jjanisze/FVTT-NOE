@@ -36,6 +36,7 @@ import {
   KROKI, nowyStan, stanKrokow, oznaczZrobiony, cofnijKrok, klasaZRzutu, ZRODLA_KSIEGI
 } from "../config/tworzenie-rules.mjs";
 import { esc, button, chip } from "../ui/noe.mjs";
+import { przyciskPodgladu, podepnijPodglady, uuidyZPaczki } from "../ui/podglad-dokumentu.mjs";
 import {
   MODULE_ID, FLAG_TWORZENIE, tworzenieDotyczy, stanTworzenia, faktyPostaci, krokiPostaci, zapiszStan,
   rozpocznijTworzenie, ksiegaPostaci, awansWTworzeniu
@@ -56,6 +57,7 @@ export { FLAG_TWORZENIE, tworzenieDotyczy, stanTworzenia, faktyPostaci, krokiPos
 const SOCKET_EVENT = `module.${MODULE_ID}`;
 const SOCKET_OTWORZ = "tworzenie.otworz";
 const PACK_KLASY = `${MODULE_ID}.klasy`;
+const PACK_ZDOLNOSCI_KLAS = `${MODULE_ID}.zdolnosci-klasowe`;
 const MARK_PIGULKI = "data-neuro-tworzenie-pigulki";
 /** Klasa menedżera awansu narysowanego w oknie tworzenia (D31). */
 const KLASA_AWANSU = "neuro-tw-awans";
@@ -240,6 +242,8 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
     podepnijSprzet(this, this.element);
     podepnijWyglad(this, this.element);
     podepnijChorobe(this, this.element);
+    // Sztuczki, zdolności klas i Pochodzeń: karta w dymku, klik — okno przedmiotu (Uwaga MG 2026-11-29).
+    podepnijPodglady(this.element);
     if (this.losowaNaStart) {
       this.losowaNaStart = false;
       void losowaPostac(this);
@@ -412,6 +416,7 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
 
   async _htmlKlasa(k) {
     const klasy = await _klasyZPaczki();
+    const zdolnosci = await uuidyZPaczki(PACK_ZDOLNOSCI_KLAS, e => e.flags?.[MODULE_ID]?.abilityId, [`flags.${MODULE_ID}.abilityId`]);
     const obecna = this.actor.itemTypes.class[0] ?? null;
     const obecnaId = obecna?.system?.identifier ?? null;
     const zablokowane = !k.dostepny && !k.zrobiony;
@@ -422,6 +427,9 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
       const img = klasy[id]?.img ?? "icons/svg/mystery-man.svg";
       const jest = id === obecnaId;
       const wiersze = wierszeKlasy(id).map(([l, v]) => `<dt>${esc(l)}</dt><dd>${esc(v)}</dd>`).join("");
+      // Co klasa daje na 1. poziomie — nazwy z podglądem (`@profesja`, `@sztuczka` to wybory na później).
+      const naStart = (c.levels?.[1] ?? []).filter(f => !String(f).startsWith("@"))
+        .map(f => przyciskPodgladu(zdolnosci.get(f)?.uuid ?? null, zdolnosci.get(f)?.name ?? f)).join(", ");
       const akcja = jest
         ? (poziomObecnej <= 1 && !zatwierdzone
           ? button("Zmień klasę", { icon: "fa-solid fa-rotate-left", action: "zmienKlase", title: "Cofa klasę i jej wybory z okna awansu (D9)" })
@@ -440,7 +448,7 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
             ${jest ? `<span class="noe-badge noe-badge--ok"><i class="fa-solid fa-check" inert></i> Wybrana</span>` : ""}
             ${this.wylosowana === id && !jest ? `<span class="noe-badge noe-badge--info"><i class="fa-solid fa-dice" inert></i> Wylosowana</span>` : ""}
           </header>
-          <dl class="noe-summary neuro-tw-klasa__dane">${wiersze}</dl>
+          <dl class="noe-summary neuro-tw-klasa__dane">${wiersze}${naStart ? `<dt>Na 1. poziomie</dt><dd class="neuro-tw-klasa__zdolnosci" data-neuro-tw-zdolnosci-klasy>${naStart}</dd>` : ""}</dl>
           <div class="neuro-tw-klasa__akcje">${akcja}</div>
         </article>`;
     }).join("");

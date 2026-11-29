@@ -22,6 +22,7 @@ import {
 } from "../config/tworzenie-rules.mjs";
 import { GAMBLE_ZAMIAST_SZTUCZKI } from "../config/tworzenie-data.mjs";
 import { esc, button } from "../ui/noe.mjs";
+import { przyciskPodgladu } from "../ui/podglad-dokumentu.mjs";
 import { potwierdzWOknie } from "./tworzenie-pytanie.mjs";
 import { MODULE_ID, stanTworzenia, rozpocznijTworzenie, faktyPostaci, zapiszStan, zmianyLimitu } from "./tworzenie-stan.mjs";
 import { ocenSztuczke, stanWymagan, kluczSztuczki } from "./wymagania-postaci.mjs";
@@ -37,7 +38,7 @@ async function _sztuczkiZPaczki() {
   const pack = game.packs.get(PACK_SZTUCZKI);
   if (!pack) return {};
   const index = await pack.getIndex({ fields: [`flags.${MODULE_ID}.sztuczka`, "img"] });
-  _cache = Object.fromEntries(index.map(e => [e.flags?.[MODULE_ID]?.sztuczka, { id: e._id, img: e.img, name: e.name }]).filter(([k]) => k));
+  _cache = Object.fromEntries(index.map(e => [e.flags?.[MODULE_ID]?.sztuczka, { id: e._id, uuid: e.uuid, img: e.img, name: e.name }]).filter(([k]) => k));
   return _cache;
 }
 
@@ -72,7 +73,8 @@ function _nieDziala(ocena) {
   return ` <span class="noe-badge noe-badge--info" data-neuro-tw-nie-dziala><i class="fa-solid fa-circle-info" inert></i> ${esc(ocena.nieDziala.join("; "))}</span>`;
 }
 
-function _wiersz(app, id, ocena, img, { zablokowany, k }) {
+function _wiersz(app, id, ocena, wpis, { zablokowany, k }) {
+  const img = wpis?.img;
   const s = SZTUCZKI[id];
   const ok = ocena?.spelnia !== false;
   const gm = game.user.isGM;
@@ -89,7 +91,7 @@ function _wiersz(app, id, ocena, img, { zablokowany, k }) {
   return `<li class="neuro-tw-szt${ok ? "" : " is-brak"}" data-sztuczka="${id}" data-nazwa="${esc(s.label.toLowerCase())}"${!ok && app.tylkoDostepne !== false ? " hidden" : ""}>
       <img class="neuro-tw-szt__ikona" src="${esc(img ?? "icons/svg/upgrade.svg")}" alt="">
       <div class="neuro-tw-szt__tresc">
-        <strong class="neuro-tw-szt__nazwa">${esc(s.label)}</strong>${id === SZTUCZKA_SZYBKA ? ` <span class="noe-badge noe-badge--info">szybko</span>` : ""}
+        <strong class="neuro-tw-szt__nazwa">${przyciskPodgladu(wpis?.uuid ?? null, s.label)}</strong>${id === SZTUCZKA_SZYBKA ? ` <span class="noe-badge noe-badge--info">szybko</span>` : ""}
         <span class="neuro-tw__opis">${esc(s.text)}</span>
         <span>${stanWym}${nieDziala}</span>
       </div>
@@ -117,7 +119,7 @@ function _wybrane(app, k, wybor) {
   return `<div class="neuro-tw-szt neuro-tw-szt--wybrana">
       <img class="neuro-tw-szt__ikona" src="${esc(item?.img ?? "icons/svg/upgrade.svg")}" alt="">
       <div class="neuro-tw-szt__tresc">
-        <strong class="neuro-tw-szt__nazwa">${esc(s?.label ?? wybor.id)}</strong> <span class="noe-badge noe-badge--ok"><i class="fa-solid fa-check" inert></i> Wybrana</span>
+        <strong class="neuro-tw-szt__nazwa">${przyciskPodgladu(item?.uuid ?? null, s?.label ?? wybor.id)}</strong> <span class="noe-badge noe-badge--ok"><i class="fa-solid fa-check" inert></i> Wybrana</span>
         <span class="neuro-tw__opis">${esc(s?.text ?? "")}</span>
         <span class="neuro-tw__opis">Wymagania: ${esc(s?.req ?? "—")}</span>
         ${mg}${juzNie}${teraz}
@@ -149,7 +151,7 @@ export async function htmlSztuczka(app, k) {
   const grupy = Object.entries(SZTUCZKI_CATEGORIES).map(([kat, label]) => {
     const ids = Object.keys(SZTUCZKI).filter(id => SZTUCZKI[id].category === kat);
     if (!ids.length) return "";
-    const wiersze = ids.map(id => _wiersz(app, id, oceny[id], paczka[id]?.img, { zablokowany, k })).join("");
+    const wiersze = ids.map(id => _wiersz(app, id, oceny[id], paczka[id], { zablokowany, k })).join("");
     return `<section class="neuro-tw-szt__grupa" data-kategoria="${kat}"><h3 class="noe-section"><span class="noe-section__title">${esc(label)}</span></h3><ul class="neuro-tw-szt__lista">${wiersze}</ul></section>`;
   }).join("");
   const filtr = app.tylkoDostepne !== false;

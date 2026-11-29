@@ -1234,6 +1234,13 @@ Mechanika mieszka osobno od tekstu (`diseases-data.mjs` cytuje podręcznik i nie
 
 ## Changelog
 
+### K11 — Tworzenie postaci: opis Sztuczek i zdolności (2026-11-29)
+
+`PLAN_tworzenie_postaci.md` §8 „Po przeglądzie E8, runda 5”, D39.
+- Nazwy Sztuczek, zdolności klas i zdolności Pochodzeń w oknie Tworzenie postaci: najechanie pokazuje kartę z opisem,
+  klik otwiera okno zdolności. Karty klas mówią, co klasa daje na 1. poziomie.
+- Listy zdolności w oknie awansu (także przy awansie postaci): ta sama karta nad nazwą.
+
 ### Choroby — ręcznie wyłączony efekt zostaje wyłączony (2026-11-29)
 
 `actors/disease-effects.mjs`. Efekt choroby, który MG wyłączył na karcie, włączał się sam: odświeżenie efektu

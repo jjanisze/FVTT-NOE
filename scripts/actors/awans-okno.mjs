@@ -16,6 +16,9 @@
  *     wartość jako pole liczbowe: przy stałej premii pole dało się edytować, a wpis i tak wracał. Wartość to teraz odczyt
  *     (bez fokusu, bez zaznaczania) — zmieniają ją tylko [−]/[+]. Stała premia nie ma ramek: Cechy z premią w kolorze,
  *     reszta przygaszona. Cecha zablokowana (poza listą Sztuczki) albo na limicie — wyszarzona, bez [−]/[+].
+ *  6. **Opis zdolności** (Uwaga MG 2026-11-29). Listy przedmiotów w krokach ItemGrant i ItemChoice (zdolności klasy,
+ *     „Mój wróg”, zdolność Pochodzenia, Sztuczka) — karta dnd5e w dymku nad nazwą (`ui/podglad-dokumentu.mjs`); klik
+ *     otwiera okno przedmiotu, jak dotąd w dnd5e.
  *
  * Punkty zaczepienia: prototypy przepływów dnd5e (jak `kobalt-advancement.mjs`), hooki `render<Przepływ>` i akcje menedżera.
  */
@@ -26,6 +29,7 @@ import { toolProficiencyIcon } from "../config/proficiency-icons-data.mjs";
 import { podpowiedzBieglosci, liczbyPW, opisPW, rzutObronnyNa } from "../config/awans-teksty.mjs";
 import { biomeSlots, getBiomy, setBiomy } from "./party-travel.mjs";
 import { potwierdzWOknie } from "./tworzenie-pytanie.mjs";
+import { registerPodgladDokumentu } from "../ui/podglad-dokumentu.mjs";
 
 const MODULE_ID = "neuroshima-2026-overrides";
 const BIOM_ADVANCEMENT = "mojBiom";
@@ -286,4 +290,6 @@ export function registerAwansOkno() {
   Hooks.on("renderScaleValueFlow", onRenderBiomy);
   Hooks.on("renderAbilityScoreImprovementFlow", onRenderCechy);
   Hooks.on("dnd5e.advancementManagerComplete", zapiszBiomy);
+  // 6. Listy zdolności i Sztuczek w krokach awansu: karta w dymku nad nazwą (klik — okno przedmiotu, jak w dnd5e).
+  registerPodgladDokumentu();
 }

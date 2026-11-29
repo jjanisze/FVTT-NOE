@@ -97,7 +97,8 @@ export function registerTworzenieOknoTests(quench) {
           const b = k.querySelector("[data-action=wybierzKlase]");
           expect(b, k.dataset.klasa).to.exist;
           expect(b.disabled, k.dataset.klasa).to.equal(false);
-          expect(k.querySelectorAll("dt")).to.have.length(T.wierszeKlasy(k.dataset.klasa).length);
+          // + „Na 1. poziomie” (zdolności z podglądem, Uwaga MG 2026-11-29).
+          expect(k.querySelectorAll("dt")).to.have.length(T.wierszeKlasy(k.dataset.klasa).length + 1);
         }
         expect(el.querySelector("[data-action=losujKlase]")?.disabled).to.equal(false);
         if (game.user.isGM) expect(el.querySelector(".neuro-tw__mg"), "stopka MG").to.exist;
@@ -117,6 +118,41 @@ export function registerTworzenieOknoTests(quench) {
     });
 
     describe("Krok Klasa", function () {
+      // Uwaga MG 2026-11-29: Sztuczki, zdolności klas i Pochodzeń bez opisu — gracz nie wiedział, co wybiera.
+      it("opis zdolności: klasy (na 1. poziomie), Pochodzenia i Sztuczki — karta w dymku, klik otwiera okno przedmiotu", async function () {
+        this.timeout(30000);
+        const pc = await scratchActor({ name: `${SCRATCH_PREFIX} tworzenie opisy` });
+        await otworzTworzenie(pc);
+        const app = okno(pc);
+        otwarte.push(app);
+        await waitFor(() => app?.rendered && app.element.querySelector("[data-neuro-tw-zdolnosci-klasy]"), { label: "karty klas" });
+        const bezOpisu = sel => [...app.element.querySelectorAll(sel)].filter(b => !b.dataset.neuroPodgladUuid?.startsWith("Compendium.")).map(b => b.textContent.trim());
+        for (const id of CLASS_IDS) {
+          const przyciski = app.element.querySelectorAll(`[data-klasa="${id}"] [data-neuro-tw-zdolnosci-klasy] button.neuro-podglad`);
+          expect(przyciski.length, `${id}: zdolności 1. poziomu`).to.equal(CLASSES[id].levels[1].filter(f => !f.startsWith("@")).length);
+        }
+        expect(bezOpisu("[data-neuro-tw-zdolnosci-klasy] button.neuro-podglad"), "każda zdolność z kompendium").to.have.length(0);
+        const berserk = [...app.element.querySelectorAll("[data-klasa=brutal] button.neuro-podglad")].find(b => b.textContent.includes("Berserk"));
+        berserk.dispatchEvent(new PointerEvent("pointerenter"));
+        await waitFor(() => berserk.dataset.tooltipHtml, { label: "dymek Berserka" });
+        expect(berserk.dataset.tooltipHtml, "pełny opis z podręcznika").to.contain("W Akcji Bonusowej możesz wpaść w Berserk");
+        const okna = () => [...foundry.applications.instances.values()].filter(a => a.rendered && a.document?.uuid === berserk.dataset.neuroPodgladUuid);
+        berserk.click();
+        await waitFor(() => okna().length === 1, { label: "okno Berserka" });
+        await okna()[0].close();
+        // Pochodzenie: trzy zdolności każdego z 12; Sztuczki: wszystkie 53.
+        app.widok = "pochodzenie";
+        await app.render();
+        await waitFor(() => app.element.querySelector(".neuro-tw-poch__zdolnosci button.neuro-podglad"), { label: "karty Pochodzeń" });
+        expect(app.element.querySelectorAll(".neuro-tw-poch__zdolnosci button.neuro-podglad")).to.have.length(36);
+        expect(bezOpisu(".neuro-tw-poch__zdolnosci button.neuro-podglad")).to.have.length(0);
+        app.widok = "sztuczka";
+        await app.render();
+        await waitFor(() => app.element.querySelector(".neuro-tw-szt__nazwa button.neuro-podglad"), { label: "lista Sztuczek" });
+        expect(app.element.querySelectorAll(".neuro-tw-szt__nazwa button.neuro-podglad")).to.have.length(Object.keys(SZTUCZKI).length);
+        expect(bezOpisu(".neuro-tw-szt__nazwa button.neuro-podglad")).to.have.length(0);
+      });
+
       it("menedżer awansu z okna; zamknięty bez zakończenia — bez klasy i bez zrobionego kroku", async function () {
         this.timeout(20000);
         const pc = await scratchActor({ name: `${SCRATCH_PREFIX} tworzenie menedżer` });

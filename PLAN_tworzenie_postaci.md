@@ -1,7 +1,7 @@
 # PLAN — Tworzenie postaci zgodne z NOE (RAW)
 
 > Status: **ZATWIERDZONY; E0–E8 wykonane** (2026-11-28, §4 i §8), z przebudową pregenów (D15, D30) i jednym oknem od
-> początku do końca (D31); przegląd MG w toku — poprawki 2026-11-29 (D32–D38, §8 „Po przeglądzie E8”, rundy 2–4). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
+> początku do końca (D31); przegląd MG w toku — poprawki 2026-11-29 (D32–D39, §8 „Po przeglądzie E8”, rundy 2–5). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
 > §7) i wagi zawartości plecaków (D27–D29).
 > **Priorytet (MG 2026-11-26):** tworzenie postaci idzie **pierwsze**, przed K1–K5 z `PLAN_beta.md` §0, a termin
 > kandydata przesuwa się o tyle, ile trzeba. Powód: tworzenie to pierwsza rzecz, z którą styka się każdy gracz.
@@ -104,6 +104,7 @@ tego planu (poprawka w E1).
 | D35 | (2026-11-29) **Koniec tworzenia zamyka okno i pokazuje kartę**, gdy w oknie nic już nie czeka: poziom startowy osiągnięty i żaden wybór na później (Ulubiona broń, Mój biom, Wychuchana spluwa) nie jest pusty. Inaczej okno zostaje na Podsumowaniu. [Cofnij zatwierdzenie (MG)] jest też na szepcie po zatwierdzeniu, bo okna zwykle już nie ma (a zatwierdza najczęściej gracz u siebie). |
 | D36 | (2026-11-29) **Korekta budżetu startowego** (poza RAW): jedno pole ± gb w kroku Sprzęt, które wpisuje gracz albo MG — bez zgody w systemie, bo korektę widać w Podsumowaniu (osobny wiersz) i na szepcie do MG po zatwierdzeniu. Budżet nie spada poniżej 0. Korekta jest częścią wydanego sprzętu (zmienia się tylko razem z nim). Bez ustawienia świata — dojdzie, jeśli MG zechce bogatszego startu całej kampanii. |
 | D37 | (2026-11-29) **Sklep wg budżetu startowego**: na górze to, na co budżet w ogóle starcza; pod kreską, zwinięte, „Poza budżetem” (w zasięgu jest też to, co można wziąć jako Nówkę sztukę). Granica liczona od budżetu startowego, nie od reszty — kolejność nie zmienia się w trakcie zakupów. Na co nie starcza reszty: wiersz przygaszony, cena w kolorze ostrzeżenia, „brakuje n gb” w podpowiedzi. Bez przełącznika „tylko w budżecie” (chowałby wiersze w trakcie zakupów). |
+| D39 | (2026-11-29) **Opis zdolności w oknie**: każda nazwa Sztuczki, zdolności klasy i zdolności Pochodzenia to przycisk podglądu — najechanie pokazuje kartę dnd5e (ta sama co w sklepie, D38), klik otwiera okno przedmiotu z kompendium (gracz: tylko do odczytu). Karty klas pokazują zdolności 1. poziomu. Listy okna awansu (ItemGrant, ItemChoice) dostają ten sam dymek; klik już otwierał okno w dnd5e. Bez rozwijania w wierszu: opisy zdolności są dłuższe niż karty sprzętu i łatwiej czytać je w oknie. |
 | D38 | (2026-11-29) **Podgląd przedmiotu w sklepie**: karta dnd5e (ta sama co w dymku w Oporządzeniu) w dymku nad nazwą i rozwinięta w wierszu po kliknięciu nazwy — dotyk, klawiatura, długie opisy. Bez stanu „na postaci” (Niewyposażone, Brak biegłości). Przedmioty bez wpisu w kompendium (ulepszenia, prowiant, drobiazgi z produkcji) — karta z danych, z których krok je wyda; ulepszenia z opisem z definicji (na co pasują, co dają). |
 
 ### Domyślne agenta (MG może zmienić; `PLAN_przeglad.md` §7)
@@ -934,3 +935,24 @@ Testy: Quench `awans-okno` (Rzut Obronny na…: podpis wiersza i akapit podpowie
 (podgląd plecaka, (B) i wydanego sprzętu; karta i ikona modułu dla każdej pozycji zestawów; krok 7: jedno pole Cechy,
 odmowa przełącza premię na karę, opcje z „→”, przycisk ze skutkiem). e2e `tworzenie-postaci` (odmowa rozpoznana po
 nowej opcji).
+
+### Po przeglądzie E8, runda 5 — opis zdolności, 2026-11-29
+
+Uwaga MG: Sztuczki, zdolności klas i zdolności Pochodzeń nie mówiły graczowi, co wybiera — najwyżej jednozdaniowy skrót
+(Sztuczki) albo zwykła podpowiedź (Pochodzenia); karty klas nie pokazywały zdolności wcale. D39: wspólny podgląd
+`ui/podglad-dokumentu.mjs` (wyniesiony ze sklepu — `KLASY_DYMKA`, `oczyscKarte`, `ustawDymek`, karta raz na uuid):
+
+1. **Karty klas** — wiersz „Na 1. poziomie” z nazwami zdolności (`CLASSES[*].levels[1]` bez `@profesja`/`@sztuczka`,
+   uuid z indeksu `zdolnosci-klasowe` po `abilityId`).
+2. **Karty Pochodzeń** — trzy zdolności (indeks `zdolnosci-pochodzenia` po `originAbilityId`).
+3. **Sztuczki** — nazwa w wierszu i przy wybranej (uuid z indeksu paczki `sztuczki`; przy wybranej — przedmiot postaci).
+4. **Listy okna awansu** — „Zdolności klasowe”, „Mój wróg”, zdolność Pochodzenia, Sztuczka przy awansie: ten sam dymek nad
+   nazwą (hooki `renderItemGrantFlow`/`renderItemChoiceFlow`, `awans-okno.mjs` §6), wiersz z kursorem i podkreśleniem.
+
+Klik otwiera okno przedmiotu z kompendium — paczki modułu dają graczom OBSERVER, więc okno jest tylko do odczytu.
+**Uwaga:** Sztuczki w paczce mają w opisie tylko skrót z `sztuczki-data.mjs` (36–228 znaków), a nie tekst z podręcznika
+(zdolności klas i Pochodzeń — pełny); pełny tekst wymaga decyzji MG (treść podręcznika w publicznym repo).
+
+Testy: Quench `tworzenie-okno` (zdolności 1. poziomu wszystkich klas, 36 zdolności Pochodzeń i 53 Sztuczki z uuid z
+kompendium; dymek Berserka z pełnym opisem; klik otwiera okno), `awans-okno` (Zdolności klasowe Zwiadowcy: wiersze z
+podglądem, dymek Mojego wroga, klik — okno).

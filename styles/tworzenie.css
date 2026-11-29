@@ -257,6 +257,36 @@
 .neuro-tw-klasa__dane { margin: 0; font-size: var(--noe-fs-12); }
 .neuro-tw-klasa__dane > dd { font-family: var(--noe-font-ui); }
 .neuro-tw-klasa__akcje { display: flex; justify-content: flex-end; margin-top: auto; }
+/* Co klasa daje na 1. poziomie: nazwy zdolności z podglądem, zawijane (Uwaga MG 2026-11-29). */
+.neuro-tw-klasa__dane > dd.neuro-tw-klasa__zdolnosci { text-align: right; line-height: 1.4; }
+
+/* Podgląd przedmiotu (`ui/podglad-dokumentu.mjs`): nazwa Sztuczki albo zdolności to przycisk — czyta się jak tekst,
+   kropkowane podkreślenie i kursor mówią, że najechanie pokaże kartę, a klik otworzy opis. */
+button.neuro-podglad {
+  display: inline;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--noe-text-muted);
+  text-underline-offset: 3px;
+  white-space: normal;
+  cursor: pointer;
+}
+button.neuro-podglad:hover { text-decoration-color: currentColor; }
+button.neuro-podglad:focus-visible { outline: var(--noe-border-select) solid var(--noe-focus); outline-offset: 2px; }
+/* Listy okna awansu (zdolności klasy, Mój wróg, zdolność Pochodzenia, Sztuczka): klik otwiera okno przedmiotu (dnd5e) —
+   teraz to widać. */
+.neuro-podglad-wiersz { cursor: pointer; }
+.neuro-podglad-wiersz:hover .title { text-decoration: underline dotted; text-underline-offset: 3px; }
 
 /* ---- Błędy kroku (lista powodów przy zablokowanym [Zapisz]) ---- */
 .neuro-tw__bledy {

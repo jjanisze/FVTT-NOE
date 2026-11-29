@@ -50,7 +50,9 @@ domyślnych kompendiów SRD dnd5e (te reprezentują fantasy, nie post-apo).
    samym oknie, gdy klasa ją daje (3. poziom) — nie przeciągasz jej osobno. Biegłości klasy i profesji
    (umiejętności, zestawy narzędzi, instrumenty, kategorie broni) okno nadaje samo — stałe i do wyboru;
    jeśli któraś nic nie dodała (już ją miałeś), gracz i MG dostają szept z listą. Druga klasa daje tylko
-   to, co podręcznik przewiduje przy wieloklasowości.
+   to, co podręcznik przewiduje przy wieloklasowości. Co robi zdolność, Sztuczka albo zdolność Pochodzenia: najedź
+   myszą na jej nazwę (na karcie klasy — wiersz „Na 1. poziomie”, na kartach Pochodzeń, na liście Sztuczek i w
+   wyborach klasy), żeby zobaczyć kartę z opisem, albo kliknij, żeby otworzyć ją w osobnym oknie.
 3. **Cechy** (SIŁ/ZRC/KON/INT/MDR/CHA) ustalasz w kroku 2 okna. **Szablon**: C Wszechstronny, A Wyspecjalizowany
    albo B Skrajny (od najbardziej wyrównanych wartości do najbardziej skrajnych), rozdany pod klasę według Gotowych wartości według klas (s. 49) — wartości zamieniasz, przeciągając
    jedną na inną Cechę albo klikając jedną, potem drugą. **Przydział ręczny**: zakup za 27 punktów (8–15). Okno nie
