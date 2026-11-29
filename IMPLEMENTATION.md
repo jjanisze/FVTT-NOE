@@ -2,10 +2,11 @@
 
 ## Stan projektu
 
-**Etap: późna alfa** (v0.22.0, 2026-11-22 — Foundry 14.369, dnd5e 6.0.6). Zamknięte: M0, M1 (walka i powrót do
+**Etap: późna alfa** (v0.23.0, 2026-11-29 — Foundry 14.369, dnd5e 6.0.6). Zamknięte: M0, M1 (walka i powrót do
 zdrowia wg RAW), M2 (produkcja i naprawa, v0.17.0), M3 (towarzysze i drony) i M5 (handel, szabrowanie, postój) —
 v0.19.0; migracja na dnd5e 6 — v0.20.0; M4 (pojazdy, pościgi, wierzchowce) i M6 (drobne zasady RAW z biegłościami
-profesji) — v0.21.0; M7 (zdolności poziomów 1–3) i M8 (ruch, skoki, ekonomia akcji, pasek walki) — v0.22.0. Walka,
+profesji) — v0.21.0; M7 (zdolności poziomów 1–3) i M8 (ruch, skoki, ekonomia akcji, pasek walki) — v0.22.0;
+K11 (okno Tworzenie postaci, sklep startowy, plecak-paczka) — v0.23.0. Walka,
 ekwipunek, stany i przetrwanie grały się przy żywym stole; produkcja, towarzysze, drony, handel, postój, pojazdy,
 pościgi i ekonomia tury czekają na pierwsze sesje (kampania testowa w styczniu). Czysta instalacja (B6) sprawdzana
 przy każdym wydaniu. Przed betą: M9 (wygląd, E4–E6), dokumentacja, kandydat. Przegląd ludzki całej treści —
@@ -1233,6 +1234,29 @@ Mechanika mieszka osobno od tekstu (`diseases-data.mjs` cytuje podręcznik i nie
 ---
 
 ## Changelog
+
+### v0.23.0 — Tworzenie postaci (K11), plecak-paczka, tabliczki Chorób i Fobii (2026-11-29)
+
+Wymaga **dnd5e 6.0.6** i Foundry **14.367+** (zweryfikowane na 14.369) — bez zmian względem v0.22.0. Przebieg i decyzje
+MG: `PLAN_tworzenie_postaci.md` §8 (D1–D39); szczegóły — wpisy niżej. Bramka wydania — raport `logs/release/0.23.0-*.json`.
+Migracja plecaka (`api.migration.migratePlecak()`) poszła w kampanii 2026-11-28 po kopii zapasowej; drugi przebieg jest pusty.
+
+Co zobaczy stół:
+- **Okno „Tworzenie postaci” (E0–E8):** osiem kroków w kolejności podręcznika w jednym oknie — Klasa, Cechy (szablony
+  A/B/C, zakup za 27 pkt, przydział ręczny, limit 18 przy tworzeniu), Pochodzenie, Sztuczka albo gamble, Sprzęt, Wygląd
+  i wiek, Choroba i fobia, Podsumowanie z [Zatwierdź]. Wybory dnd5e (klasa, Pochodzenie, awanse) rysują się w treści
+  kroku. [Losowa postać] rzuca kroki 1–7 wg podręcznika; start na wyższym poziomie; narzędzie MG **Nowa postać**.
+  Wymagania Sztuczek (53) liczone na żywej postaci także w oknie awansu i przy drugiej klasie.
+- **Sklep startowy:** cały towar handlu z cenami Koloru, budżet, koszyk, udźwig na żywo, podglądy kart przedmiotów,
+  plecak klasy jako przedmioty; cena na kartach przedmiotów w całym module („50 gb”).
+- **Plecak-paczka:** slot Plecy na lalce; zdjęcie albo zrzucenie kładzie na ziemi jedną paczkę z zawartością; luzem bez
+  plecaka (lalka ostrzega).
+- **Pregeni Jazdy Próbnej** przebudowani do RAW (D30); pełne PW na start (KON podniesiona przy tworzeniu podnosi też
+  bieżące PW); zmiana klasy w trakcie tworzenia nie uruchamia umierania ani krwi Splattera.
+- **Choroby i Fobie:** zatwierdzone tabliczki (oliwkowe i różowe) w panelu Stan zdrowia, na pasku Stan, w kroku 7 i na
+  efektach; ręcznie wyłączony efekt choroby zostaje wyłączony.
+- **Grafika:** plecaki klas, Cechy i domyślne grafiki (Codex); profil wykończeń `noe-m9-r08`.
+- **Narzędzia:** rejestr przeglądu (K6 R0–R2), wspólna powłoka narzędzi deweloperskich, Poligon `poligon:go`.
 
 ### K11 — Tworzenie postaci: opis Sztuczek i zdolności (2026-11-29)
 
