@@ -29,7 +29,7 @@ import { CHANGE_TYPE } from "../config/effect-changes.mjs";
 import { MODULE_ID, SCRATCH_PREFIX, scratchActor, scratchCleanup, waitFor } from "./helpers.mjs";
 import { DISEASE_ICONS, PHOBIA_ICONS, getHealthIcon, whiteHealthIcon, isManagedDiseaseIcon } from "../config/health-icons.mjs";
 import { healthGlyph } from "../ui/health-icons.mjs";
-import { addDisease } from "../actors/health-panel.mjs";
+import { addDisease, getChoroby } from "../actors/health-panel.mjs";
 import { syncDiseaseEffects } from "../actors/disease-effects.mjs";
 
 const SPEED_KEY = "system.attributes.movement.speeds.walk";
@@ -389,8 +389,7 @@ export function registerDiseaseTests(quench) {
         const pc = await scratchActor({ name: `${SCRATCH_PREFIX} tabliczki chorób` });
         const efekt = () => pc.effects.find(e => e.getFlag(MODULE_ID, "diseaseEffect"));
         await addDisease(pc, "syndromThurmana"); // stopień 0 ma zmiany — efekt powstaje (Hemofilia: tylko krwawienie)
-        await syncDiseaseEffects(pc);
-        await waitFor(() => efekt(), { label: "efekt choroby" });
+        await waitFor(() => efekt(), { label: "efekt choroby" }); // synchronizuje hook zapisu flagi
         const plate = `${PREFIX}icons/finished/disease/syndrom-thurmana.webp`;
         expect(efekt().img, "nowy efekt").to.equal(plate);
         expect(isManagedDiseaseIcon(plate), "tabliczka jest grafiką modułu").to.equal(true);
@@ -403,6 +402,28 @@ export function registerDiseaseTests(quench) {
         await efekt().update({ img: "icons/svg/skull.svg" });
         await syncDiseaseEffects(pc);
         expect(efekt().img, "własna grafika").to.equal("icons/svg/skull.svg");
+      });
+
+      // Usterka zgłoszona 2026-11-29: odświeżenie pisało `disabled: false`, a zmiana stopnia (nowy klucz efektu) tworzyła
+      // nowy, włączony efekt — kary, które MG wyłączył ręcznie, wracały po cichu.
+      it("ręczne wyłączenie efektu przeżywa odświeżenie i zmianę stopnia; włączony zostaje włączony", async function () {
+        this.timeout(20000);
+        const pc = await scratchActor({ name: `${SCRATCH_PREFIX} wyłączony efekt choroby` });
+        const efekty = () => pc.effects.filter(e => e.getFlag(MODULE_ID, "diseaseEffect") && !e.getFlag(MODULE_ID, "diseaseEffect").conditional);
+        const naStopniu = s => efekty().length === 1 && efekty()[0].getFlag(MODULE_ID, "diseaseEffect").key.endsWith(`:${s}`);
+        const stopien = s => pc.setFlag(MODULE_ID, "choroby", getChoroby(pc).map(e => ({ ...e, stage: s })));
+        await addDisease(pc, "niewydolnoscKrazenia");
+        await waitFor(() => naStopniu(0), { label: "efekt stopnia 0" });
+        await stopien(1);
+        await waitFor(() => naStopniu(1), { label: "stopień 1" });
+        expect(efekty()[0].disabled, "kontrola: włączony zostaje włączony").to.equal(false);
+        await efekty()[0].update({ disabled: true });
+        await pc.setFlag(MODULE_ID, "choroby", getChoroby(pc).map(e => ({ ...e, name: `${e.name} (zmieniona)` })));
+        await waitFor(() => efekty()[0]?.name.includes("(zmieniona)"), { label: "efekt odświeżony" });
+        expect(efekty()[0].disabled, "odświeżenie tego samego stopnia").to.equal(true);
+        await stopien(2);
+        await waitFor(() => naStopniu(2), { label: "stopień 2" });
+        expect(efekty()[0].disabled, "zmiana stopnia").to.equal(true);
       });
     });
   }, { displayName: "Neuroshima: Choroby — drabina stopni" });

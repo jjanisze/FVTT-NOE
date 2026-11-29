@@ -1234,6 +1234,13 @@ Mechanika mieszka osobno od tekstu (`diseases-data.mjs` cytuje podręcznik i nie
 
 ## Changelog
 
+### Choroby — ręcznie wyłączony efekt zostaje wyłączony (2026-11-29)
+
+`actors/disease-effects.mjs`. Efekt choroby, który MG wyłączył na karcie, włączał się sam: odświeżenie efektu
+(zmiana nazwy wpisu albo danych choroby) zapisywało `disabled: false`, a zmiana stopnia zastępowała efekt nowym,
+włączonym. Teraz wyłączenie należy do wpisu choroby — przeżywa odświeżenie i zmianę stopnia (osobno dla efektu
+sytuacyjnego). Quench `choroby`.
+
 ### M9 — Tabliczki Chorób i Fobii (profil noe-m9-r08, 2026-11-29)
 
 `HANDOFF_health_icon_finishes.md`, `PLAN_m9_style.md` §7.2.

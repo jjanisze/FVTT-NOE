@@ -19,7 +19,8 @@
  *
  * Effects are owned entirely by this module: everything it creates carries
  * `flags.<module>.diseaseEffect`, and a resync only ever touches its own. Effects
- * added by hand are never modified or deleted.
+ * added by hand are never modified or deleted. A GM's manual disable on a module effect
+ * stays: through a refresh and through the replacement a stage change makes.
  *
  * ## History: advantageMode in `postBuild…RollConfig`
  * Until 2026-10-07 the attack half wrote `advantageMode` in `dnd5e.postBuildAttackRollConfig`,
@@ -59,7 +60,8 @@ export function registerDiseaseEffects() {
   // Backfill on load. Characters that predate this layer have no effects yet,
   // and edits to `disease-effects.mjs` need to reach sheets that are not going
   // to be touched otherwise. The sync is a no-op when nothing differs, so this
-  // is cheap and it never clobbers an effect a GM disabled by hand.
+  // is cheap and it never clobbers an effect a GM disabled by hand — not on a refresh,
+  // and not when a stage change replaces the effect (the new stage stays disabled).
   Hooks.once("ready", () => {
     if (!game.user.isGM) return;
     for (const actor of game.actors) {
@@ -232,11 +234,21 @@ async function syncDiseaseEffects(actor) {
 
   const toDelete = [];
   const toUpdate = [];
+  // A GM's manual disable belongs to the disease entry, not to one stage's document. A stage change replaces the
+  // effect (the key carries the stage), so the replacement inherits it; a same-stage refresh keeps it. Both used to
+  // write `disabled: false` and quietly bring back penalties the GM had switched off (2026-11-29).
+  const disabledFor = new Set();
+  const slot = flag => `${flag.entryId}|${flag.conditional ? "cond" : "base"}`;
 
   for (const effect of actor.effects.filter(e => e.getFlag(MODULE_ID, EFFECT_FLAG))) {
-    const key = effect.getFlag(MODULE_ID, EFFECT_FLAG).key;
+    const flag = effect.getFlag(MODULE_ID, EFFECT_FLAG);
+    const key = flag.key;
     const target = wanted.get(key);
-    if (!target) { toDelete.push(effect.id); continue; }
+    if (!target) {
+      if (effect.disabled) disabledFor.add(slot(flag));
+      toDelete.push(effect.id);
+      continue;
+    }
     wanted.delete(key);
 
     // Only write when something actually differs: this resync runs on every
@@ -245,6 +257,7 @@ async function syncDiseaseEffects(actor) {
     // matches freshly built data literally (see that function's own note).
     const current = effect.toObject();
     if (!isManagedDiseaseIcon(current.img)) target.img = current.img;
+    target.disabled = !!current.disabled;
     const differs = current.name !== target.name
       || current.showIcon !== target.showIcon
       || normalizeChanges(current.system?.changes) !== normalizeChanges(target.system.changes)
@@ -256,6 +269,7 @@ async function syncDiseaseEffects(actor) {
 
   if (toDelete.length) await actor.deleteEmbeddedDocuments("ActiveEffect", toDelete);
   if (toUpdate.length) await actor.updateEmbeddedDocuments("ActiveEffect", toUpdate);
+  for (const data of wanted.values()) if (disabledFor.has(slot(data.flags[MODULE_ID][EFFECT_FLAG]))) data.disabled = true;
   if (wanted.size) await actor.createEmbeddedDocuments("ActiveEffect", [...wanted.values()]);
 }
 
