@@ -1,0 +1,95 @@
+{
+  "batch": 152,
+  "date": "2026-11-28",
+  "purpose": "Default artwork: three distinct concepts per subject",
+  "variant": "B",
+  "partialAtlas": true,
+  "emptyCells": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "subjects": [
+    {
+      "key": "character",
+      "name": "Domyślna postać · wędrowiec",
+      "concept": "W drodze",
+      "cell": 1,
+      "target": "icons/defaults/character.svg",
+      "prospectiveTargets": [
+        "icons/defaults/character.svg",
+        "icons/defaults/character.webp"
+      ],
+      "deliveryTargets": [],
+      "itemId": "default-20261128-character",
+      "request": "ONE complete generic adult WASTELAND TRAVELLER walking calmly to the right, full natural body and both complete boots visible. Plain knee-length practical coat, ONE compact rectangular backpack, one arm resting naturally on a broad shoulder strap, other arm loose. Small featureless head, no weapon, staff, cloak, fantasy hood, beard, scenery, detailed hands or tiny straps.",
+      "context": "CONFIG.DND5E.defaultArtwork.Actor.character",
+      "currentSource": "systems/dnd5e/icons/svg/actors/character.svg"
+    },
+    {
+      "key": "npc",
+      "name": "Domyślny BN · mieszkaniec pustkowi",
+      "concept": "Cywil w kurtce",
+      "cell": 2,
+      "target": "icons/defaults/npc.svg",
+      "prospectiveTargets": [
+        "icons/defaults/npc.svg",
+        "icons/defaults/npc.webp"
+      ],
+      "deliveryTargets": [],
+      "itemId": "default-20261128-npc",
+      "request": "ONE anonymous ordinary adult WASTELAND CIVILIAN as a three-quarter head-and-shoulders BUST looking left, smooth short ordinary hair, plain zip-front jacket with broad turned collar and one large diagonal seam cut. Neutral adult proportions, sparse face with a simple nose. No backpack, weapon, cap, scarf, beard, spiky hair, fantasy race or detailed portrait.",
+      "context": "CONFIG.DND5E.defaultArtwork.Actor.npc",
+      "currentSource": "systems/dnd5e/icons/svg/actors/npc.svg"
+    },
+    {
+      "key": "encounter",
+      "name": "Domyślne spotkanie · zasadzka",
+      "concept": "Barykada z opon",
+      "cell": 3,
+      "target": "icons/defaults/encounter.svg",
+      "prospectiveTargets": [
+        "icons/defaults/encounter.svg",
+        "icons/defaults/encounter.webp"
+      ],
+      "deliveryTargets": [],
+      "itemId": "default-20261128-encounter",
+      "request": "ONE compact BARRICADE made from exactly TWO broad salvaged CAR TYRES stacked slightly offset, each with one large black centre hole, beside ONE complete plain PUMP SHOTGUN standing diagonally with full stock and barrel visible. Two broad pump cuts only. Clear gaps separate weapon from tyre holes. No people, firing, ammunition, swords, spikes, rubble, text, tiny tread or fine weapon parts.",
+      "context": "CONFIG.DND5E.defaultArtwork.Actor.encounter",
+      "currentSource": "systems/dnd5e/icons/svg/actors/encounter.svg"
+    },
+    {
+      "key": "class",
+      "name": "Domyślna Klasa · rola ocaleńca",
+      "concept": "Wiedza i tożsamość",
+      "cell": 4,
+      "target": "icons/defaults/class.svg",
+      "prospectiveTargets": [
+        "icons/defaults/class.svg",
+        "icons/defaults/class.webp"
+      ],
+      "deliveryTargets": [],
+      "itemId": "default-20261128-class",
+      "request": "ONE broad OPEN FIELD MANUAL with exactly TWO blank page blocks and a thick central spine, beside ONE large BLANK IDENTIFICATION DOG TAG with one clear hole and a short stout loop. Two complete distinct objects with a broad black gap. Manual represents any survivor career, no writing, numbers, magic, quill, weapon, class-specific tools or tiny page lines.",
+      "context": "CONFIG.DND5E.defaultArtwork.Item.class",
+      "currentSource": "systems/dnd5e/icons/svg/items/class.svg"
+    },
+    {
+      "key": "profession",
+      "name": "Domyślna Profesja · fach",
+      "concept": "Karta fachowca",
+      "cell": 5,
+      "target": "icons/defaults/profession.svg",
+      "prospectiveTargets": [
+        "icons/defaults/profession.svg",
+        "icons/defaults/profession.webp"
+      ],
+      "deliveryTargets": [],
+      "itemId": "default-20261128-profession",
+      "request": "ONE stout rectangular OCCUPATIONAL ID CARD on ONE short broad LANYARD LOOP, with ONE complete plain thick CARPENTER PENCIL diagonally beside it. Card contains ONE large blank black name bar and no other markings. Two objects separated clearly, ordinary practical credential suggesting any learned trade, no person, dog tag, helmet, letters, numbers, tiny details or fine lanyard braid.",
+      "context": "CONFIG.DND5E.defaultArtwork.Item.subclass",
+      "currentSource": "systems/dnd5e/icons/svg/items/subclass.svg"
+    }
+  ]
+}

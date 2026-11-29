@@ -1,0 +1,139 @@
+{
+  "date": "2026-11-29",
+  "selectedDirection": "2 · Patient tags — opposite clipped corners",
+  "request": "How about a rectangle with the OTHER sides slanted and matching icon scale? Keep the pink (fuchsia?) color scheme/",
+  "choroby": {
+    "status": "accepted-as-shown",
+    "treatmentChanged": false,
+    "clippedCorners": [
+      "top-left",
+      "bottom-right"
+    ],
+    "glyphInsetPercent": 8
+  },
+  "fobie": {
+    "status": "revision-ready",
+    "clippedCorners": [
+      "top-right",
+      "bottom-left"
+    ],
+    "cornerCutPercent": 17,
+    "glyphInsetPercent": 8,
+    "relativeGlyphScale": 1,
+    "ink": "#e1b5cb",
+    "rim": "#b87b9c",
+    "ground": "#30202d",
+    "paletteChanged": false,
+    "glyphShapesChanged": false
+  },
+  "verification": {
+    "phobiasChecked": 9,
+    "sizes": [
+      16,
+      24,
+      32,
+      44,
+      64
+    ],
+    "chorobyGlyphInsetPercent": 8,
+    "fobieGlyphInsetPercent": 8,
+    "relativeGlyphScale": 1,
+    "outlineContinuous": true,
+    "minimumClearanceCssPx": 0.35,
+    "results": [
+      {
+        "subject": "fobie/akrofobia",
+        "clearanceCssPx": {
+          "16": 0.35,
+          "24": 1.24,
+          "32": 1.96,
+          "44": 3.17,
+          "64": 5.1
+        }
+      },
+      {
+        "subject": "fobie/arachnofobia",
+        "clearanceCssPx": {
+          "16": 1.31,
+          "24": 2.56,
+          "32": 3.69,
+          "44": 5.44,
+          "64": 8.31
+        }
+      },
+      {
+        "subject": "fobie/klaustrofobia",
+        "clearanceCssPx": {
+          "16": 0.35,
+          "24": 1.07,
+          "32": 1.87,
+          "44": 2.91,
+          "64": 4.74
+        }
+      },
+      {
+        "subject": "fobie/mutkofobia",
+        "clearanceCssPx": {
+          "16": 0.88,
+          "24": 1.95,
+          "32": 2.85,
+          "44": 4.41,
+          "64": 6.87
+        }
+      },
+      {
+        "subject": "fobie/nyktofobia",
+        "clearanceCssPx": {
+          "16": 0.35,
+          "24": 1.24,
+          "32": 1.96,
+          "44": 3.17,
+          "64": 5.1
+        }
+      },
+      {
+        "subject": "fobie/pirofobia",
+        "clearanceCssPx": {
+          "16": 1.23,
+          "24": 2.48,
+          "32": 3.64,
+          "44": 5.38,
+          "64": 8.31
+        }
+      },
+      {
+        "subject": "fobie/robofobia",
+        "clearanceCssPx": {
+          "16": 1.31,
+          "24": 2.56,
+          "32": 3.69,
+          "44": 5.44,
+          "64": 8.31
+        }
+      },
+      {
+        "subject": "fobie/rodentofobia",
+        "clearanceCssPx": {
+          "16": 1.31,
+          "24": 2.56,
+          "32": 3.69,
+          "44": 5.44,
+          "64": 8.31
+        }
+      },
+      {
+        "subject": "fobie/mizoofobia",
+        "clearanceCssPx": {
+          "16": 1.23,
+          "24": 2.48,
+          "32": 3.69,
+          "44": 5.44,
+          "64": 8.31
+        }
+      }
+    ]
+  },
+  "whiteMasterApprovals": 22,
+  "runtimeFinishChanged": false,
+  "preview": "../review/health-finish-proposals.html"
+}

@@ -1,0 +1,16 @@
+{
+  "batch": 130,
+  "validatedMasks": 9,
+  "prospectiveDeliveryTargets": 0,
+  "candidateHashes": {
+    "saperka": "68facd9ff94b171330f446f14cd2f157aa9de57ae9a842777104374dd3417bc3",
+    "scyzoryk": "e3ad9b9c8900ce55352145a28242d25f7a674b0667847a6f8ba55b8f3bfa1405",
+    "zestaw_do_rozpalania_ognia": "6e18a5c49dc72812d6fea7527b75eb46d2251b9186d7afa2bd912613646bf25d",
+    "palatka": "02ddf4b82d05ba99724bc2320264385d777f75be3297383033356e728eef9b37",
+    "stalowa_linka": "34b918aa64875d14501b96f1f59152300e3fb6aff42a92236d50e03d78ca74b1",
+    "butelka_smaru": "ba7c58f91452140a0c827da99fc9179b2c8fdda369613e3f09b1a4394aead445",
+    "flaszka_oliwy": "ec2f6658756db13717ae92735eb41206fa59725693a84e6acafedbabaa2e3fdd",
+    "zylka": "62ade36cf890617111a25c1a5f384b88645abef00497f0124d15b84eb4da94a4",
+    "przebranie": "4c15b2d841ee40ad7e1bce17cef8660d15f657921fdac7d0115b0e4ba067b630"
+  }
+}

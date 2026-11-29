@@ -1,0 +1,10 @@
+{
+  "tool": "OpenAI built-in image_gen",
+  "model": null,
+  "reference": "raw/selected-reference.png",
+  "referenceRoles": [
+    "Exact selected long-eared fox; enlarge mutant cranium only"
+  ],
+  "atlas": "Use case: precise-object-edit. EDIT the exact selected WHITE mutant FOX glyph in reference cell 1. The GM asks for a more protruding, bulging mutated cranium. Change ONLY the skull/forehead mass and the grooves following it; retain the long fox ears and selected face. ONE SQUARE 3x3 atlas of NINE EQUAL INVISIBLE cells, same layout as the square reference. ONLY CELL 1 at TOP LEFT contains the revised fox. Pure solid WHITE #FFFFFF on perfectly clean BLACK #000000, very broad simple cuts legible at 24 and 16 pixels. Keep the complete enlarged head and long ears safely INSIDE cell 1, with at least 18 percent black margin on ALL four sides, no clipping or cell crossing. No gray, gradient, shading, hatching, texture, tiny lines, labels, borders, text or visible grid.\nCELL 1: Push the FOX'S MUTANT CRANIUM further: ONE prominently SWOLLEN ROUNDED CRANIAL VAULT, with a tall broad bald forehead and TWO gently bulging upper-temple contours. Forehead height about 1.6 times the selected source, large convex dome projects above the brow and ear-root line, THREE broad curved black skin-fold cuts follow the distended skin. Make the oversized braincase the dominant head mass while retaining EXACTLY the selected fox eyes, brows, nose, narrow muzzle, cheek markings and their relative facial arrangement. Keep the selected LONG pointed fox ears, outward angles and inner-ear shapes; attach them naturally beside the expanded dome. Broad simple closed-skin mutation, no exposed brain, thin veins, texture, injury, gore, antlers, extra ears or cutesy caricature.\nCELLS 2 THROUGH 9 MUST REMAIN COMPLETELY EMPTY BLACK. No duplicates or filler.",
+  "targetedCorrections": []
+}

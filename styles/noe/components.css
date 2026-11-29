@@ -306,6 +306,19 @@
 .noe-glyph--sm { --noe-glyph-size: 32px; }
 .noe-glyph--chat { --noe-glyph-size: 36px; }
 
+/* Keep a health identity together while its controls wrap below on narrow sheets. */
+.neuro-health-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--noe-sp-2);
+  flex: 1 0 100%;
+}
+.neuro-health-identity > .neuro-health-name {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+}
+
 .noe-glyph > img,
 .noe-glyph > dnd5e-icon {
   display: block;

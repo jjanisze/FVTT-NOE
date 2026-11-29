@@ -1,0 +1,11 @@
+{
+  "tool": "OpenAI built-in image_gen",
+  "model": null,
+  "date": "2026-11-27",
+  "reference": "raw/style-reference.png",
+  "referenceRoles": [
+    "Style only: existing manierka, menazka and kompas loot glyphs"
+  ],
+  "atlas": "Use case: stylized-concept. Asset type: WHITE inventory glyph atlas for a serious utilitarian post-apocalyptic tabletop game.\nCreate ONE SQUARE 3-by-3 atlas, with NINE EQUAL invisible square cells in exact row-major order. Each active cell contains ONLY its requested complete object or gesture, centred in that cell with at least 18 percent BLACK padding on every side. Perfectly clean solid BLACK background. Pure solid WHITE silhouettes, with a handful of broad BLACK negative-space cuts. Match the attached shipped loot icons for STYLE and SIMPLICITY ONLY; do not reproduce their subjects or three-cell layout. These will be tiny 24 and 16 pixel inventory glyphs: bold mass, broad gaps, very few details. No gradients, shading, gray, colour, outline-only drawing, distressed texture, noise, dithering, detached flecks, thin lines, visible grid, frames, text, numbers, logos or labels. Sober physical objects and natural neutral adult gestures; no animals, heraldry, fantasy, oversized generic cogs, cartoon symbols or decorative motifs.\nCELL 1 (row 1, column 1): Thick duct-tape roll in three-quarter view, large central hole and a short loose peeled strip attached to roll.\nCELL 2 (row 1, column 2): Open round folding pocket mirror, two plain circular halves joined by a stout hinge, one half has a single broad diagonal reflection cut.\nCELL 3 (row 1, column 3): Five solid steel bearing balls in a compact triangular cluster, clean circles separated by wide black gaps; no highlights or shading.\nCELL 4 (row 2, column 1): Disposable plastic lighter with rounded tall body, stout metal hood, clearly offset striker wheel and one large thumb notch; no flame.\nCELLS 5, 6, 7, 8, 9 MUST BE COMPLETELY EMPTY BLACK. No filler or repeated icons.\nAll glyphs must remain inside their own invisible cell. Keep consistent solid visual weight, generous empty margins and recognizable silhouettes.",
+  "targetedCorrections": []
+}

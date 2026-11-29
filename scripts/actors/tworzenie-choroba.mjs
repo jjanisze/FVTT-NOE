@@ -28,6 +28,7 @@ import { kolorNeuroshimy, KOLORY_NEUROSHIMY } from "../config/settings.mjs";
 import { daneWyniku } from "../production/wynik.mjs";
 import { addDisease, addPhobia, getChoroby, getFobie } from "./health-panel.mjs";
 import { esc, button } from "../ui/noe.mjs";
+import { healthGlyph } from "../ui/health-icons.mjs";
 import { potwierdzWOknie } from "./tworzenie-pytanie.mjs";
 import { MODULE_ID, stanTworzenia, rozpocznijTworzenie, faktyPostaci, zapiszStan } from "./tworzenie-stan.mjs";
 
@@ -77,7 +78,7 @@ function _htmlRodzaj(app, rodzaj, st, stan, cechy, zablokowany) {
     const d = R.tabela[s.wybor];
     const lek = rodzaj === "choroba" && s.lek ? ` · ${DAWKI_LEKU_STARTOWE} dawki: ${esc(s.lek)}` : "";
     tresc = `<div class="neuro-tw-szt neuro-tw-szt--wybrana" data-neuro-tw-przyjeta="${rodzaj}">
-        <div class="neuro-tw-szt__tresc"><strong class="neuro-tw-szt__nazwa">${esc(d?.label ?? s.wybor)}</strong>
+        ${healthGlyph(rodzaj, s.wybor)}<div class="neuro-tw-szt__tresc"><strong class="neuro-tw-szt__nazwa">${esc(d?.label ?? s.wybor)}</strong>
           <span class="neuro-tw__opis">+1 ${esc(SKROTY_CECH[s.cecha] ?? "")}${lek}. Wpis na zakładce Stan zdrowia.</span></div>
         <div class="neuro-tw-szt__akcja">${button("Zmień", { icon: "fa-solid fa-rotate-left", action: "zmienChorobe", disabled: zablokowany, attrs: { "data-rodzaj": rodzaj }, title: "Cofa przyjęcie: wpis, lek i premię; wylosowana para zostaje" })}</div>
       </div>`;
@@ -92,7 +93,7 @@ function _htmlRodzaj(app, rodzaj, st, stan, cechy, zablokowany) {
     const klucze = o.rzuty.map(k => R.zRzutu(k));
     const opcje = klucze.map((klucz, i) => `<label class="neuro-tw-szt${sz.nr === i ? " neuro-tw-szt--wybrana" : ""}" data-neuro-tw-opcja="${rodzaj}">
         <input type="radio" name="neuro-tw-${rodzaj}" data-neuro-tw-choroba="${rodzaj}" data-pole="nr" value="${i}"${sz.nr === i ? " checked" : ""}${zablokowany ? " disabled" : ""}>
-        <div class="neuro-tw-szt__tresc"><strong class="neuro-tw-szt__nazwa">k8 = ${o.rzuty[i]}: ${esc(R.tabela[klucz]?.label ?? "?")}</strong>
+        ${healthGlyph(rodzaj, klucz)}<div class="neuro-tw-szt__tresc"><strong class="neuro-tw-szt__nazwa">k8 = ${o.rzuty[i]}: ${esc(R.tabela[klucz]?.label ?? "?")}</strong>
           <span class="neuro-tw__opis">${esc(_opis(rodzaj, klucz))}</span></div>
       </label>`).join("");
     const wybrany = klucze[sz.nr] ?? klucze[0];

@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-28",
+  "installedApprovedPairs": 24,
+  "wkkBackpackMappings": 17,
+  "noeGearMappings": 7,
+  "revisedSubjects": 14,
+  "newRevisionCandidates": 28,
+  "revisionBatches": [139, 140, 141, 142],
+  "originalApprovalsPreserved": true,
+  "originalRevisionNotesArchived": true,
+  "packs": {
+    "campaign": {"equipmentDocuments": 127, "build": "pass", "validation": "pass", "campaignRemainedStopped": true},
+    "sandbox": {"equipmentDocuments": 127, "build": "pass", "validation": "pass", "sessionsRestored": true},
+    "poligon": {"equipmentDocuments": 127, "build": "pass", "validation": "pass", "stationResetOrReseed": false}
+  },
+  "checks": {
+    "npmTest": "pass",
+    "candidatePairs": 1058,
+    "exactRevisionMasks": 28,
+    "finishManifest": {"subjects": 816, "assignmentGaps": 0, "approved": 782, "planned": 34},
+    "finishConsistencyRasters": 787,
+    "sandboxInventoryGlyphs": 24,
+    "sandboxGlyphWidth": 44,
+    "temporarySandboxActorRemoved": true,
+    "reviewPendingCards": 14,
+    "reviewNewOptions": 28,
+    "reviewBrokenImages": 0
+  },
+  "screenshot": "logs/recording-prep/kit-icons-20261128-sandbox.png",
+  "poligonProbe": "kreator/ikony-plecakow",
+  "existingCampaignDocumentsModified": false
+}

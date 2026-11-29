@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-28",
+  "cards": 5,
+  "newCandidates": 10,
+  "oldCandidatesPreserved": true,
+  "approvedDecisionsUnchanged": true,
+  "originalRevisionNotes": "revision-feedback-before-r2.json",
+  "batches": [
+    143,
+    144
+  ]
+}

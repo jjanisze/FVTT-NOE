@@ -1,6 +1,9 @@
 # M9: graphics closeout and coding continuation — 2026-11-18
 
 The GM asked to close the remaining graphics work and hand M9 back to the coding agent.
+The 2026-11-29 health artwork and newly approved plate treatments have their own
+[integration handoff](HANDOFF_health_icon_finishes.md): 22 white glyphs are live; the
+coloured disease/phobia finishes are approved and await the creation agent's integration.
 **Apply the current M9 style and finished icon set to the Poligon first.** The finished icon
 library is implemented; M9 as a whole still has rollout, UI coverage and acceptance work.
 

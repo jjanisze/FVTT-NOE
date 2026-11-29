@@ -13,26 +13,32 @@ export function registerTerminology() {
   abilities.str.label = "Siła";
   abilities.str.abbreviation = "SIŁ";
   abilities.str.fullKey = "sila";
+  abilities.str.icon = "modules/neuroshima-2026-overrides/icons/cechy/sila.svg";
 
   abilities.dex.label = "Zręczność";
   abilities.dex.abbreviation = "ZRC";
   abilities.dex.fullKey = "zrecznosc";
+  abilities.dex.icon = "modules/neuroshima-2026-overrides/icons/cechy/zrecznosc.svg";
 
   abilities.con.label = "Kondycja";
   abilities.con.abbreviation = "KON";
   abilities.con.fullKey = "kondycja";
+  abilities.con.icon = "modules/neuroshima-2026-overrides/icons/cechy/kondycja.svg";
 
   abilities.int.label = "Inteligencja";
   abilities.int.abbreviation = "INT";
   abilities.int.fullKey = "inteligencja";
+  abilities.int.icon = "modules/neuroshima-2026-overrides/icons/cechy/inteligencja.svg";
 
   abilities.wis.label = "Mądrość";
   abilities.wis.abbreviation = "MDR";
   abilities.wis.fullKey = "madrosc";
+  abilities.wis.icon = "modules/neuroshima-2026-overrides/icons/cechy/madrosc.svg";
 
   abilities.cha.label = "Charyzma";
   abilities.cha.abbreviation = "CHA";
   abilities.cha.fullKey = "charyzma";
+  abilities.cha.icon = "modules/neuroshima-2026-overrides/icons/cechy/charyzma.svg";
 
   // Remove honor and sanity — not used in Neuroshima
   delete abilities.hon;

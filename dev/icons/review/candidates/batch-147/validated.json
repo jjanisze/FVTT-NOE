@@ -1,0 +1,9 @@
+{
+  "batch": 147,
+  "validatedMasks": 2,
+  "prospectiveDeliveryTargets": 0,
+  "candidateHashes": {
+    "kondycja": "8a47ab138bae00ce005a6514e164c85ce3397e9766feb9eff898d16970d3039b",
+    "inteligencja": "ca71414edcc404ecf15fca57aba3524cad23d936094727400189cdd25ad63f77"
+  }
+}

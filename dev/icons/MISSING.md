@@ -2,7 +2,7 @@
 
 Full Bestiary audit, 2026-10-31: **52/52 native creature tokens and 52/52 native portraits**.
 No creature graphics remain missing in this catalog. Spawacz p06/t10 is approved and delivered.
-**No outstanding file requests remained in this queue as of 2026-11-01; one was added 2026-11-26 and two (31 kit icons, 6 Cechy glyphs) on 2026-11-27 (see "Open requests").**
+**No outstanding file requests remained in this queue as of 2026-11-01; one was added 2026-11-26, two groups (31 kit icons, 6 Cechy glyphs) on 2026-11-27, and five default-artwork subjects on 2026-11-28 (see "Open requests").**
 All seven vehicle sounds, including the optional siren, are delivered and normalized
 from six verified CC0 originals. The GM approved all seven; runtime integration is complete.
 [Sources, trims, normalization and audition](../art/m4/AUDIO.md).
@@ -25,7 +25,10 @@ pack builds and campaign updates are separate integration work in
 [FINAL_HANDOFF.md](FINAL_HANDOFF.md).
 Only outstanding asset requests belong here; delivery history is kept in the handoff.
 
-**Next batch number: 129** (M9 delivered 124, 127 and deterministic cleanup 128; attempted 125–126 remain reserved).
+**Next batch number: 172. The earlier 43 requested glyphs are approved, delivered and wired**:
+the original 38 ([receipts](kit-pass/README.md)) and five default-document graphics
+([delivery and checks](default-pass/README.md)). Batches 154–155 retain two additional fox
+cranial edits in history; the GM's final saved selection was the earlier Batch 149 A.
 
 ## M9 — confirmed legacy cleanup, 2026-11-17
 
@@ -53,11 +56,29 @@ M9 has zero assignment gaps and all 782 finishes are approved:
 
 ## Open requests
 
-| Class | Asset | Target | Brief | Source |
-|---|---|---|---|---|
-| A (white glyph) | 31 item icons for the **class backpack contents** (`sprzet` pack, folder „Zawartość plecaków” and new Różności items) | `icons/items/loot/<id>.svg` + `.webp`, then set `ikona` in `scripts/wkk/config/zawartosc-plecakow.mjs` / `icon` in `scripts/items/production-gear.mjs` (both fall back to core `icons/svg/item-bag.svg` today). Ids — WKK: saperka, scyzoryk, zestaw_do_rozpalania_ognia, palatka, stalowa_linka, butelka_smaru, flaszka_oliwy, zylka, przebranie, dzwoneczek, flaszka_oleju, grzebien, piersiowka, talia_kart, linijka, miarka, nozyczki, piornik, suwak_logarytmiczny, termometr, waga_stolowa, lina_5m, denaturat, odrdzewiacz; NOE: lina_15m, ksiazka, super_klej, tasma_klejaca, lusterko_z_klapka, kulki_stalowe, zapalniczka_plastikowa | Everyday post-apocalyptic objects in the existing loot-glyph style (see `manierka.svg`, `menazka.svg`, `kompas.svg`); each must read at 24 px in an inventory row. The two liquids (denaturat, odrdzewiacz) and the two flasks (oliwa, olej) need distinct silhouettes. | PLAN_tworzenie_postaci E0, D17 (2026-11-27) |
-| A (white glyph) | Six **Cechy** glyphs: Siła, Zręczność, Kondycja, Inteligencja, Mądrość, Charyzma (dnd5e `str dex con int wis cha`) | `icons/cechy/<sila\|zrecznosc\|kondycja\|inteligencja\|madrosc\|charyzma>.svg` + `.webp`, then set `abilities.<key>.icon` in `scripts/config/terminology.mjs` (today `CONFIG.DND5E.abilities.*.icon` is dnd5e's `systems/dnd5e/icons/svg/abilities/*.svg`). The okno Tworzenie postaci (krok Cechy) will use the same paths. | dnd5e's ability icons are animal heraldry (fantasy), not post-apo. Wanted: six glyphs in the existing white-glyph style, readable at 24 px and distinct from each other in one row — e.g. SIŁ a clenched fist or a bent rebar, ZRC a hand catching/flipping a coin or a knife, KON a heart with stitches or a gas-mask filter, INT a screwdriver/gear or a cracked-skull schematic, MDR an eye/binoculars, CHA a mouth with a cigarette or a handshake. No animals, no heraldry. | GM, 2026-11-27 (PLAN_tworzenie_postaci E2) |
-| A (white glyph) | Armour proficiency row **Pancerz lekki** | `icons/armor/pancerz-lekki.svg` + `.webp`, then repoint `ARMOR_PROFICIENCY_ICONS.lgt` in `scripts/config/proficiency-icons-data.mjs` | The row currently reuses the item glyph `pancerz-skorzany.svg`, which the GM reads as a medieval, hand-sewn leather cuirass. Wanted: a light, modern/post-apocalyptic protection (a padded or studded jacket, a bike jacket with plates) that stays distinct from the medium row (`kamizelka-taktyczna`) at 24 px in the Traits list. | GM Uwaga 2026-11-25 (Kreator → Zwiadowca, Biegłości step) |
+**Choroby / Fobie, GM approval 2026-11-29:** all 22 subjects are approved, delivered
+and wired into health views, creation cards and applicable owned disease effects. The actual
+Poligon client was refreshed; its legacy rat-fever and Paranoja effects now have the
+selected artwork. Szaleństwo bostońskie A170 closes the queue. The GM's notes,
+older candidates and all 22 approvals are preserved. There are no missing health glyphs.
+Distinct disease/phobia finishes are now approved, retaining the approved shapes.
+Exports and runtime routing are assigned to the creation agent in the
+[integration handoff](../../HANDOFF_health_icon_finishes.md).
+[Prompts, exact delivery receipts and checks](health-pass/README.md).
+Targets: `icons/choroby/<subject-key>.svg` + `.webp` and `icons/fobie/<subject-key>.svg` +
+`.webp`. Exact subjects/keys and briefs: [health-pass/subjects.json](health-pass/subjects.json);
+exact atlas prompts and frozen target paths: [health-pass/jobs.json](health-pass/jobs.json)
+and the batch-local `batch.json` files. White masters and their runtime wiring are complete.
+
+The previous queue is complete: all 31 backpack glyphs,
+Pancerz lekki, all six Cechy and the five default-document graphics are delivered as exact
+approved SVG/WEBP pairs. Source references, generation prompts and saved decisions remain
+in [kit-pass](kit-pass/README.md) and [default-pass](default-pass/README.md).
+
+The [default-artwork audit](default-artwork-audit-20261128.md) records six existing-art reuse
+proposals, a missing generic effect path and the shield follow-up. Those are separate wiring
+findings, not requests for additional illustrations. Existing 782 finish approvals are preserved;
+74 subsequently added semantic finish entries remain planned.
 
 ## How an item gets added here
 

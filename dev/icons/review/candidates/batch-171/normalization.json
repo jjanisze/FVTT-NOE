@@ -1,0 +1,9 @@
+[
+  {
+    "key": "szalenstwo-bostonskie",
+    "source": "raw/batch-171-atlas-a.png, cell 1",
+    "removedTinyPixels": 11,
+    "recoveredOverhangPixels": 0,
+    "split": "whole components; majority cell or explicit source-space ownership region"
+  }
+]

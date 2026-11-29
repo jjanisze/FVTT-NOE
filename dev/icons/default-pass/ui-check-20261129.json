@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-29",
+  "world": "agent-tworzenie-20261127",
+  "nativeDialogs": 2,
+  "components": 5,
+  "paths": [
+    "modules/neuroshima-2026-overrides/icons/defaults/npc.svg",
+    "modules/neuroshima-2026-overrides/icons/defaults/character.svg",
+    "modules/neuroshima-2026-overrides/icons/defaults/encounter.svg",
+    "modules/neuroshima-2026-overrides/icons/defaults/class.svg",
+    "modules/neuroshima-2026-overrides/icons/defaults/profession.svg"
+  ],
+  "remainingScratchDocuments": 0,
+  "screenshot": "logs/recording-prep/default-artwork-20261129.png"
+}

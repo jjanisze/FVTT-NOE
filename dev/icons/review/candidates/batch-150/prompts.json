@@ -1,0 +1,10 @@
+{
+  "tool": "OpenAI built-in image_gen",
+  "model": null,
+  "reference": "raw/selected-reference.png",
+  "referenceRoles": [
+    "Exact selected fox with forehead folds; change ear length only"
+  ],
+  "atlas": "Use case: precise-object-edit. EDIT ONLY THE EAR LENGTH of the selected WHITE mutant fox glyph in reference cell 1. This is the exact chosen design with forehead folds. Keep a close match: every other facial feature and skull shape stays unchanged. ONE SQUARE 3x3 atlas with NINE EQUAL INVISIBLE cells. Only CELL 1 (top-left) contains the fox. Pure solid WHITE on perfectly clean BLACK, broad simple negative-space cuts readable at 24 and 16 pixels. Keep the ENTIRE longer-eared head centered inside cell 1, with generous black padding on all sides; no clipping or overhang into neighbouring cells. No grey, gradients, shading, texture, tiny lines, labels, borders, text or visible grid.\nCELL 1: Extend BOTH pointed fox ears to about 1.65 times their selected length, preserving their outward angle and wide-set broad bases. The ears remain slim tapered FOX ears with natural elongated black inner-ear cutouts. Preserve the entire selected forehead dome and its THREE folds, eyes, eyebrows, muzzle, nose and cheek markings exactly. No enlargement or shrinking of the skull or eyes, no added fur, veins or other details.\nCELLS 2, 3, 4, 5, 6, 7, 8, 9 MUST REMAIN COMPLETELY EMPTY BLACK. No duplicate foxes or filler.",
+  "targetedCorrections": []
+}

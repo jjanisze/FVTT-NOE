@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-29",
+  "defaultSelections": {
+    "character": "batch151-character",
+    "npc": "batch152-npc",
+    "encounter": "batch153-encounter",
+    "class": "batch152-class",
+    "profession": "batch152-profession"
+  },
+  "defaultReceipt": "reviewed-installed.json",
+  "defaultArtworkMappings": 5,
+  "nativeBrowserTabMappings": 4,
+  "foxSelection": "batch149-inteligencja",
+  "foxReceipt": "../kit-pass/reviewed-installed-r5.json",
+  "foxAdditionalRevisionBatches": [154, 155],
+  "kitDelivered": 38,
+  "defaultsDelivered": 5,
+  "checks": {
+    "npmTest": "pass",
+    "finishTestsPassed": 12,
+    "candidatePairs": 1095,
+    "finishManifestSubjects": 834,
+    "finishAssignmentGaps": 0,
+    "previousFinishApprovals": 782,
+    "plannedFinishes": 52,
+    "existingFinishRasters": 787,
+    "sandboxNewDefaultDocuments": 5,
+    "sandboxCustomArtworkPreserved": true,
+    "sandboxScratchDocumentsDeleted": 6,
+    "nativeCreationDialogs": 2,
+    "nativeCreationComponents": 5,
+    "dialogsClosed": true,
+    "reviewBrokenImages": 0
+  },
+  "screenshot": "logs/recording-prep/default-artwork-20261129.png",
+  "poligonProbe": "kreator/ikony-domyslne",
+  "campaignReloadOrMigration": false,
+  "packBuild": false,
+  "poligonResetOrReseed": false
+}

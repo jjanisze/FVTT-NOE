@@ -1,0 +1,134 @@
+{
+  "batch": 133,
+  "date": "2026-11-27",
+  "purpose": "Missing backpack, ability and light-armour glyphs",
+  "variant": "A",
+  "subjects": [
+    {
+      "key": "suwak_logarytmiczny",
+      "name": "Suwak logarytmiczny",
+      "target": "icons/items/loot/suwak_logarytmiczny.svg",
+      "request": "Analog slide rule: long rectangular outer ruler, offset central sliding strip and one bold square cursor frame; only three broad ticks, no numbers.",
+      "cell": 1,
+      "itemId": "kit-20261127-suwak_logarytmiczny",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/suwak_logarytmiczny.svg",
+        "icons/items/loot/suwak_logarytmiczny.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "termometr",
+      "name": "Termometr",
+      "target": "icons/items/loot/termometr.svg",
+      "request": "Simple glass thermometer silhouette, large rounded bulb and long thick stem with two broad scale cuts, upright.",
+      "cell": 2,
+      "itemId": "kit-20261127-termometr",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/termometr.svg",
+        "icons/items/loot/termometr.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "waga_stolowa",
+      "name": "Waga stołowa",
+      "target": "icons/items/loot/waga_stolowa.svg",
+      "request": "Small tabletop balance scale with a stout pedestal, thick horizontal beam and two shallow hanging pans, no decorative scrollwork.",
+      "cell": 3,
+      "itemId": "kit-20261127-waga_stolowa",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/waga_stolowa.svg",
+        "icons/items/loot/waga_stolowa.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "lina_5m",
+      "name": "Lina (5 m)",
+      "target": "icons/items/loot/lina_5m.svg",
+      "request": "Short rope in a compact three-loop coil with one stout loose end and a simple knot, no fine braided texture.",
+      "cell": 4,
+      "itemId": "kit-20261127-lina_5m",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/lina_5m.svg",
+        "icons/items/loot/lina_5m.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "denaturat",
+      "name": "Denaturat (1 l)",
+      "target": "icons/items/loot/denaturat.svg",
+      "request": "Tall rounded-shoulder PLASTIC solvent bottle with screw cap and two wide horizontal rib cutouts; one large blank rectangular label gap.",
+      "cell": 5,
+      "itemId": "kit-20261127-denaturat",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/denaturat.svg",
+        "icons/items/loot/denaturat.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "odrdzewiacz",
+      "name": "Odrdzewiacz (1 l)",
+      "target": "icons/items/loot/odrdzewiacz.svg",
+      "request": "Rectangular metal rust-remover can with broad flat shoulders, short offset screw neck and one large square label cutout; distinct from plastic solvent bottle.",
+      "cell": 6,
+      "itemId": "kit-20261127-odrdzewiacz",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/odrdzewiacz.svg",
+        "icons/items/loot/odrdzewiacz.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "lina_15m",
+      "name": "Lina (15 m)",
+      "target": "icons/items/loot/lina_15m.svg",
+      "request": "Long heavy rope in a large five-loop oval coil, stout securing band and two long loose ends; no fine braid.",
+      "cell": 7,
+      "itemId": "kit-20261127-lina_15m",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/lina_15m.svg",
+        "icons/items/loot/lina_15m.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "ksiazka",
+      "name": "Książka",
+      "target": "icons/items/loot/ksiazka.svg",
+      "request": "Open practical hardcover book with two broad page blocks and a central gutter, one folded corner; blank pages.",
+      "cell": 8,
+      "itemId": "kit-20261127-ksiazka",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/ksiazka.svg",
+        "icons/items/loot/ksiazka.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "super_klej",
+      "name": "Super klej",
+      "target": "icons/items/loot/super_klej.svg",
+      "request": "Small instant-glue tube with flattened crimped bottom and long narrow capped nozzle, one broad blank label cutout.",
+      "cell": 9,
+      "itemId": "kit-20261127-super_klej",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/super_klej.svg",
+        "icons/items/loot/super_klej.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    }
+  ]
+}

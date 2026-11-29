@@ -1,0 +1,161 @@
+{
+  "batch": 156,
+  "date": "2026-11-29",
+  "variant": "A",
+  "purpose": "Choroby / Fobie review concepts",
+  "subjects": [
+    {
+      "key": "hemofilia",
+      "name": "Hemofilia",
+      "cell": 1,
+      "target": "icons/choroby/hemofilia.svg",
+      "catalogKey": "hemofilia",
+      "kind": "disease",
+      "source": "NOE s. 109",
+      "itemId": "health-20261129-hemofilia",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/hemofilia.svg",
+        "icons/choroby/hemofilia.webp"
+      ],
+      "concept": "Kropla i przerwany skrzep",
+      "request": "ONE broad BLOOD DROP beside ONE thick CIRCULAR CLOT RING with a single obvious open break. Two complete simple white masses, large black centre and gap; symbolic failure to clot, no body, wound, needle, blood spray or fine texture."
+    },
+    {
+      "key": "niewydolnosc-krazenia",
+      "name": "Niewydolność krążenia",
+      "cell": 2,
+      "target": "icons/choroby/niewydolnosc-krazenia.svg",
+      "catalogKey": "niewydolnoscKrazenia",
+      "kind": "disease",
+      "source": "NOE s. 109",
+      "itemId": "health-20261129-niewydolnosc-krazenia",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/niewydolnosc-krazenia.svg",
+        "icons/choroby/niewydolnosc-krazenia.webp"
+      ],
+      "concept": "Serce i przerwany obieg",
+      "request": "ONE bold familiar HEART SYMBOL inside ONE thick incomplete CIRCULAR CIRCULATION RING with a broad gap at upper right. Clear black space separates heart and ring, no arrows, anatomical organ, writing or fine vessels."
+    },
+    {
+      "key": "syndrom-draculi",
+      "name": "Syndrom Draculi",
+      "cell": 3,
+      "target": "icons/choroby/syndrom-draculi.svg",
+      "catalogKey": "syndromDraculi",
+      "kind": "disease",
+      "source": "NOE s. 109",
+      "itemId": "health-20261129-syndrom-draculi",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/syndrom-draculi.svg",
+        "icons/choroby/syndrom-draculi.webp"
+      ],
+      "concept": "Dłoń przed słońcem",
+      "request": "ONE complete natural ADULT OPEN HAND raised protectively before ONE small SUN DISC with exactly FOUR broad short rays. One coherent thumb and four fingers, broad gaps, short complete wrist. Light sensitivity, no injury, vampire, fangs, bat or fantasy cloak."
+    },
+    {
+      "key": "syndrom-thurmana",
+      "name": "Syndrom Thurmana",
+      "cell": 4,
+      "target": "icons/choroby/syndrom-thurmana.svg",
+      "catalogKey": "syndromThurmana",
+      "kind": "disease",
+      "source": "NOE s. 110",
+      "itemId": "health-20261129-syndrom-thurmana",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/syndrom-thurmana.svg",
+        "icons/choroby/syndrom-thurmana.webp"
+      ],
+      "concept": "Przerwane myślenie",
+      "request": "ONE simple neutral HUMAN HEAD PROFILE containing a large simple BRAIN SYMBOL split by ONE broad black vertical discontinuity. Only TWO broad rounded brain lobes, no tiny wrinkles. Symbolic fictional cognitive decline, no caricature, caveman, wound, exposed brain or violence."
+    },
+    {
+      "key": "szalenstwo-bostonskie",
+      "name": "Szaleństwo bostońskie",
+      "cell": 5,
+      "target": "icons/choroby/szalenstwo-bostonskie.svg",
+      "catalogKey": "szalenstwoBostonskie",
+      "kind": "disease",
+      "source": "NOE s. 110",
+      "itemId": "health-20261129-szalenstwo-bostonskie",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/szalenstwo-bostonskie.svg",
+        "icons/choroby/szalenstwo-bostonskie.webp"
+      ],
+      "concept": "Impuls furii",
+      "request": "ONE neutral HUMAN HEAD PROFILE containing ONE large broad LIGHTNING-BOLT cut. ONE stout CLENCHED FIST beside the head, separate by generous black space. Restrained symbolic frustration, natural anatomy. No attack victim, weapon, blood, snarling face, beard, stigmatizing caricature or tiny detail."
+    },
+    {
+      "key": "osteoporoza",
+      "name": "Osteoporoza",
+      "cell": 6,
+      "target": "icons/choroby/osteoporoza.svg",
+      "catalogKey": "osteoporoza",
+      "kind": "disease",
+      "source": "NOE s. 110",
+      "itemId": "health-20261129-osteoporoza",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/osteoporoza.svg",
+        "icons/choroby/osteoporoza.webp"
+      ],
+      "concept": "Krucha kość",
+      "request": "ONE complete stout LONG BONE SYMBOL with two rounded ends and ONE broad ZIGZAG FRACTURE cut across the middle. Exactly THREE large round porosity holes distributed in the broad ends. Simple flat medical symbol, no skin, wound, blood, gore or bone texture."
+    },
+    {
+      "key": "paranoja",
+      "name": "Paranoja",
+      "cell": 7,
+      "target": "icons/choroby/paranoja.svg",
+      "catalogKey": "paranoja",
+      "kind": "disease",
+      "source": "NOE s. 110",
+      "itemId": "health-20261129-paranoja",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/paranoja.svg",
+        "icons/choroby/paranoja.webp"
+      ],
+      "concept": "Obserwujące oczy",
+      "request": "ONE large alert EYE with a natural round pupil, above TWO smaller watchful EYES looking toward it. Three broad eye shapes in a compact triangle, no face, tiny eyelashes, sinister grin, weapon or writing."
+    },
+    {
+      "key": "zaburzenia-blednika",
+      "name": "Zaburzenia błędnika",
+      "cell": 8,
+      "target": "icons/choroby/zaburzenia-blednika.svg",
+      "catalogKey": "zaburzeniaBledinka",
+      "kind": "disease",
+      "source": "NOE s. 111",
+      "itemId": "health-20261129-zaburzenia-blednika",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/zaburzenia-blednika.svg",
+        "icons/choroby/zaburzenia-blednika.webp"
+      ],
+      "concept": "Błędnik",
+      "request": "ONE simple recognisable HUMAN EAR with ONE large broad SPIRAL CUT curling inward. Exactly TWO short stout sway marks beside the ear, broad clean negative space. No tiny inner-ear anatomy, hair, face, letters or arrows."
+    },
+    {
+      "key": "popromienna",
+      "name": "Choroba popromienna",
+      "cell": 9,
+      "target": "icons/choroby/popromienna.svg",
+      "catalogKey": "popromienna",
+      "kind": "disease",
+      "source": "NOE s. 111",
+      "itemId": "health-20261129-popromienna",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/popromienna.svg",
+        "icons/choroby/popromienna.webp"
+      ],
+      "concept": "Napromieniony organizm",
+      "request": "ONE plain generic ADULT UPPER-TORSO silhouette, intact head and shoulders, containing ONE large familiar RADIATION TREFOIL cut into the chest. Broad three-lobed trefoil and centre disc, no face, gore, lesions, text, numbers or thin rays."
+    }
+  ]
+}

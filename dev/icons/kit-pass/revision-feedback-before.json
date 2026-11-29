@@ -1,0 +1,100 @@
+{
+  "kit-20261127-butelka_smaru": {
+    "itemId": "kit-20261127-butelka_smaru",
+    "decision": "revise",
+    "candidateId": "batch129-butelka_smaru",
+    "notes": "Not clear it's a solid grease lubricant. Stylize it as a polish TOWOT can. ",
+    "updatedAt": "2026-11-27T22:49:15.051Z"
+  },
+  "kit-20261127-flaszka_oleju": {
+    "itemId": "kit-20261127-flaszka_oleju",
+    "decision": "revise",
+    "candidateId": "batch131-flaszka_oleju",
+    "notes": "Too medieval-ish. Make it contemporary.",
+    "updatedAt": "2026-11-27T22:54:18.205Z"
+  },
+  "kit-20261127-nozyczki": {
+    "itemId": "kit-20261127-nozyczki",
+    "decision": "revise",
+    "candidateId": "batch131-nozyczki",
+    "notes": "",
+    "updatedAt": "2026-11-27T22:54:51.054Z"
+  },
+  "kit-20261127-suwak_logarytmiczny": {
+    "itemId": "kit-20261127-suwak_logarytmiczny",
+    "decision": "revise",
+    "candidateId": "batch134-suwak_logarytmiczny",
+    "notes": "Try to make it more readable.",
+    "updatedAt": "2026-11-27T22:55:18.223Z"
+  },
+  "kit-20261127-termometr": {
+    "itemId": "kit-20261127-termometr",
+    "decision": "revise",
+    "candidateId": "batch134-termometr",
+    "notes": "Add a scale, increase the readability.",
+    "updatedAt": "2026-11-27T22:55:38.923Z"
+  },
+  "kit-20261127-waga_stolowa": {
+    "itemId": "kit-20261127-waga_stolowa",
+    "decision": "revise",
+    "candidateId": "batch134-waga_stolowa",
+    "notes": "Remember - contemporary, not old fashioned. Think drug dealer's pocket electric scale, not an old timey one.",
+    "updatedAt": "2026-11-27T22:56:20.370Z"
+  },
+  "kit-20261127-odrdzewiacz": {
+    "itemId": "kit-20261127-odrdzewiacz",
+    "decision": "revise",
+    "candidateId": "batch134-odrdzewiacz",
+    "notes": "The icon mixes a 2d with 3d view. Go with the slightly angled 3d view, correct the flat handle and connect the spout and redo.",
+    "updatedAt": "2026-11-27T22:58:08.997Z"
+  },
+  "kit-20261127-pancerz-lekki": {
+    "itemId": "kit-20261127-pancerz-lekki",
+    "decision": "revise",
+    "candidateId": "batch137-pancerz-lekki",
+    "notes": "One sleeve and make it SLIGHTLY more like a motorcycle armored jacket (elbow guard).",
+    "updatedAt": "2026-11-27T23:08:52.693Z"
+  },
+  "kit-20261127-charyzma": {
+    "itemId": "kit-20261127-charyzma",
+    "decision": "revise",
+    "candidateId": "current",
+    "notes": "On second thought, let's keep the animal - but make it post-apo themed. Maybe a little bit mutated and shaggy. Edit the original image from reference - we want a close match.",
+    "updatedAt": "2026-11-27T23:09:54.101Z"
+  },
+  "kit-20261127-madrosc": {
+    "itemId": "kit-20261127-madrosc",
+    "decision": "revise",
+    "candidateId": "current",
+    "notes": "On second thought, let's keep the animal - but make it post-apo themed. Maybe a little bit mutated and shaggy. Edit the original image from reference - we want a close match.",
+    "updatedAt": "2026-11-27T23:09:59.188Z"
+  },
+  "kit-20261127-inteligencja": {
+    "itemId": "kit-20261127-inteligencja",
+    "decision": "revise",
+    "candidateId": "current",
+    "notes": "On second thought, let's keep the animal - but make it post-apo themed. Maybe a little bit mutated and shaggy. Edit the original image from reference - we want a close match.",
+    "updatedAt": "2026-11-27T23:10:04.808Z"
+  },
+  "kit-20261127-kondycja": {
+    "itemId": "kit-20261127-kondycja",
+    "decision": "revise",
+    "candidateId": "current",
+    "notes": "On second thought, let's keep the animal - but make it post-apo themed. Maybe a little bit mutated and shaggy. Edit the original image from reference - we want a close match.",
+    "updatedAt": "2026-11-27T23:10:08.936Z"
+  },
+  "kit-20261127-zrecznosc": {
+    "itemId": "kit-20261127-zrecznosc",
+    "decision": "revise",
+    "candidateId": "current",
+    "notes": "On second thought, let's keep the animal - but make it post-apo themed. Maybe a little bit mutated and shaggy. Edit the original image from reference - we want a close match.",
+    "updatedAt": "2026-11-27T23:10:14.854Z"
+  },
+  "kit-20261127-sila": {
+    "itemId": "kit-20261127-sila",
+    "decision": "revise",
+    "candidateId": "current",
+    "notes": "On second thought, let's keep the animal - but make it post-apo themed. Maybe a little bit mutated and shaggy. Edit the original image from reference - we want a close match.",
+    "updatedAt": "2026-11-27T23:10:19.778Z"
+  }
+}

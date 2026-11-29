@@ -4137,6 +4137,461 @@
       "candidateId": "batch124-anestix",
       "notes": "",
       "updatedAt": "2026-11-17T21:37:12.656Z"
+    },
+    "kit-20261127-saperka": {
+      "itemId": "kit-20261127-saperka",
+      "decision": "approve",
+      "candidateId": "batch129-saperka",
+      "notes": "",
+      "updatedAt": "2026-11-27T22:48:14.440Z"
+    },
+    "kit-20261127-scyzoryk": {
+      "itemId": "kit-20261127-scyzoryk",
+      "decision": "approve",
+      "candidateId": "batch129-scyzoryk",
+      "notes": "",
+      "updatedAt": "2026-11-27T22:48:20.335Z"
+    },
+    "kit-20261127-zestaw_do_rozpalania_ognia": {
+      "itemId": "kit-20261127-zestaw_do_rozpalania_ognia",
+      "decision": "approve",
+      "candidateId": "batch129-zestaw_do_rozpalania_ognia",
+      "notes": "",
+      "updatedAt": "2026-11-27T22:48:30.729Z"
+    },
+    "kit-20261127-palatka": {
+      "itemId": "kit-20261127-palatka",
+      "decision": "approve",
+      "candidateId": "batch129-palatka",
+      "notes": "",
+      "updatedAt": "2026-11-27T22:48:35.576Z"
+    },
+    "kit-20261127-stalowa_linka": {
+      "itemId": "kit-20261127-stalowa_linka",
+      "decision": "approve",
+      "candidateId": "batch130-stalowa_linka",
+      "notes": "",
+      "updatedAt": "2026-11-27T22:48:42.130Z"
+    },
+    "kit-20261127-butelka_smaru": {
+      "itemId": "kit-20261127-butelka_smaru",
+      "decision": "approve",
+      "candidateId": "batch139-butelka_smaru",
+      "notes": "Not clear it's a solid grease lubricant. Stylize it as a polish TOWOT can. ",
+      "updatedAt": "2026-11-27T23:35:16.086Z"
+    },
+    "kit-20261127-flaszka_oliwy": {
+      "itemId": "kit-20261127-flaszka_oliwy",
+      "decision": "approve",
+      "candidateId": "batch130-flaszka_oliwy",
+      "notes": "",
+      "updatedAt": "2026-11-27T22:49:27.849Z"
+    },
+    "kit-20261127-zylka": {
+      "itemId": "kit-20261127-zylka",
+      "decision": "approve",
+      "candidateId": "batch130-zylka",
+      "notes": "",
+      "updatedAt": "2026-11-27T22:49:34.924Z"
+    },
+    "kit-20261127-przebranie": {
+      "itemId": "kit-20261127-przebranie",
+      "decision": "approve",
+      "candidateId": "batch129-przebranie",
+      "notes": "",
+      "updatedAt": "2026-11-27T22:49:52.677Z"
+    },
+    "kit-20261127-dzwoneczek": {
+      "itemId": "kit-20261127-dzwoneczek",
+      "decision": "approve",
+      "candidateId": "batch132-dzwoneczek",
+      "notes": "",
+      "updatedAt": "2026-11-27T22:50:01.646Z"
+    },
+    "kit-20261127-flaszka_oleju": {
+      "itemId": "kit-20261127-flaszka_oleju",
+      "decision": "approve",
+      "candidateId": "batch139-flaszka_oleju",
+      "notes": "Too medieval-ish. Make it contemporary.",
+      "updatedAt": "2026-11-27T23:35:24.254Z"
+    },
+    "kit-20261127-grzebien": {
+      "itemId": "kit-20261127-grzebien",
+      "decision": "approve",
+      "candidateId": "batch131-grzebien",
+      "notes": "",
+      "updatedAt": "2026-11-27T22:54:23.419Z"
+    },
+    "kit-20261127-piersiowka": {
+      "itemId": "kit-20261127-piersiowka",
+      "decision": "approve",
+      "candidateId": "batch132-piersiowka",
+      "notes": "",
+      "updatedAt": "2026-11-27T22:54:28.463Z"
+    },
+    "kit-20261127-talia_kart": {
+      "itemId": "kit-20261127-talia_kart",
+      "decision": "approve",
+      "candidateId": "batch132-talia_kart",
+      "notes": "",
+      "updatedAt": "2026-11-27T22:54:34.737Z"
+    },
+    "kit-20261127-linijka": {
+      "itemId": "kit-20261127-linijka",
+      "decision": "approve",
+      "candidateId": "batch131-linijka",
+      "notes": "",
+      "updatedAt": "2026-11-27T22:54:41.483Z"
+    },
+    "kit-20261127-miarka": {
+      "itemId": "kit-20261127-miarka",
+      "decision": "approve",
+      "candidateId": "batch132-miarka",
+      "notes": "",
+      "updatedAt": "2026-11-27T22:54:46.391Z"
+    },
+    "kit-20261127-nozyczki": {
+      "itemId": "kit-20261127-nozyczki",
+      "decision": "approve",
+      "candidateId": "batch139-nozyczki",
+      "notes": "",
+      "updatedAt": "2026-11-27T23:35:32.606Z"
+    },
+    "kit-20261127-piornik": {
+      "itemId": "kit-20261127-piornik",
+      "decision": "approve",
+      "candidateId": "batch131-piornik",
+      "notes": "",
+      "updatedAt": "2026-11-27T22:55:03.097Z"
+    },
+    "kit-20261127-suwak_logarytmiczny": {
+      "itemId": "kit-20261127-suwak_logarytmiczny",
+      "decision": "approve",
+      "candidateId": "batch140-suwak_logarytmiczny",
+      "notes": "Try to make it more readable.",
+      "updatedAt": "2026-11-27T23:35:53.536Z"
+    },
+    "kit-20261127-termometr": {
+      "itemId": "kit-20261127-termometr",
+      "decision": "approve",
+      "candidateId": "batch140-termometr",
+      "notes": "Add a scale, increase the readability.",
+      "updatedAt": "2026-11-27T23:36:02.642Z"
+    },
+    "kit-20261127-waga_stolowa": {
+      "itemId": "kit-20261127-waga_stolowa",
+      "decision": "approve",
+      "candidateId": "batch139-waga_stolowa",
+      "notes": "Remember - contemporary, not old fashioned. Think drug dealer's pocket electric scale, not an old timey one.",
+      "updatedAt": "2026-11-27T23:36:11.289Z"
+    },
+    "kit-20261127-lina_5m": {
+      "itemId": "kit-20261127-lina_5m",
+      "decision": "approve",
+      "candidateId": "batch134-lina_5m",
+      "notes": "",
+      "updatedAt": "2026-11-27T22:56:34.014Z"
+    },
+    "kit-20261127-denaturat": {
+      "itemId": "kit-20261127-denaturat",
+      "decision": "approve",
+      "candidateId": "batch133-denaturat",
+      "notes": "",
+      "updatedAt": "2026-11-27T22:56:53.929Z"
+    },
+    "kit-20261127-odrdzewiacz": {
+      "itemId": "kit-20261127-odrdzewiacz",
+      "decision": "approve",
+      "candidateId": "batch140-odrdzewiacz",
+      "notes": "The icon mixes a 2d with 3d view. Go with the slightly angled 3d view, correct the flat handle and connect the spout and redo.",
+      "updatedAt": "2026-11-27T23:36:33.516Z"
+    },
+    "kit-20261127-lina_15m": {
+      "itemId": "kit-20261127-lina_15m",
+      "decision": "approve",
+      "candidateId": "batch134-lina_15m",
+      "notes": "",
+      "updatedAt": "2026-11-27T22:58:17.641Z"
+    },
+    "kit-20261127-ksiazka": {
+      "itemId": "kit-20261127-ksiazka",
+      "decision": "approve",
+      "candidateId": "batch134-ksiazka",
+      "notes": "",
+      "updatedAt": "2026-11-27T22:58:24.702Z"
+    },
+    "kit-20261127-super_klej": {
+      "itemId": "kit-20261127-super_klej",
+      "decision": "approve",
+      "candidateId": "batch133-super_klej",
+      "notes": "",
+      "updatedAt": "2026-11-27T22:58:31.690Z"
+    },
+    "kit-20261127-tasma_klejaca": {
+      "itemId": "kit-20261127-tasma_klejaca",
+      "decision": "approve",
+      "candidateId": "batch136-tasma_klejaca",
+      "notes": "",
+      "updatedAt": "2026-11-27T22:58:36.610Z"
+    },
+    "kit-20261127-lusterko_z_klapka": {
+      "itemId": "kit-20261127-lusterko_z_klapka",
+      "decision": "approve",
+      "candidateId": "batch136-lusterko_z_klapka",
+      "notes": "",
+      "updatedAt": "2026-11-27T22:58:44.833Z"
+    },
+    "kit-20261127-kulki_stalowe": {
+      "itemId": "kit-20261127-kulki_stalowe",
+      "decision": "approve",
+      "candidateId": "batch135-kulki_stalowe",
+      "notes": "",
+      "updatedAt": "2026-11-27T22:58:51.173Z"
+    },
+    "kit-20261127-zapalniczka_plastikowa": {
+      "itemId": "kit-20261127-zapalniczka_plastikowa",
+      "decision": "approve",
+      "candidateId": "batch135-zapalniczka_plastikowa",
+      "notes": "",
+      "updatedAt": "2026-11-27T22:59:09.722Z"
+    },
+    "kit-20261127-pancerz-lekki": {
+      "itemId": "kit-20261127-pancerz-lekki",
+      "decision": "approve",
+      "candidateId": "batch140-pancerz-lekki",
+      "notes": "One sleeve and make it SLIGHTLY more like a motorcycle armored jacket (elbow guard).",
+      "updatedAt": "2026-11-27T23:41:26.861Z"
+    },
+    "kit-20261127-charyzma": {
+      "itemId": "kit-20261127-charyzma",
+      "decision": "approve",
+      "candidateId": "batch141-charyzma",
+      "notes": "On second thought, let's keep the animal - but make it post-apo themed. Maybe a little bit mutated and shaggy. Edit the original image from reference - we want a close match.",
+      "updatedAt": "2026-11-27T23:40:30.913Z"
+    },
+    "kit-20261127-madrosc": {
+      "itemId": "kit-20261127-madrosc",
+      "decision": "approve",
+      "candidateId": "batch143-madrosc",
+      "notes": "Give it a more ragged appearance",
+      "updatedAt": "2026-11-27T23:56:20.750Z"
+    },
+    "kit-20261127-inteligencja": {
+      "itemId": "kit-20261127-inteligencja",
+      "decision": "approve",
+      "candidateId": "batch149-inteligencja",
+      "notes": "Try to lean into the protruding bulging mutated cranium a little bit more. ",
+      "updatedAt": "2026-11-29T02:38:27.867Z"
+    },
+    "kit-20261127-kondycja": {
+      "itemId": "kit-20261127-kondycja",
+      "decision": "approve",
+      "candidateId": "batch148-kondycja",
+      "notes": "Try giving it an X of sorts where the missing eye is supposed to be.",
+      "updatedAt": "2026-11-28T01:24:54.504Z"
+    },
+    "kit-20261127-zrecznosc": {
+      "itemId": "kit-20261127-zrecznosc",
+      "decision": "approve",
+      "candidateId": "batch142-zrecznosc",
+      "notes": "Give it a more ragged appearance",
+      "updatedAt": "2026-11-27T23:57:48.252Z"
+    },
+    "kit-20261127-sila": {
+      "itemId": "kit-20261127-sila",
+      "decision": "approve",
+      "candidateId": "batch144-sila",
+      "notes": "Give it asymmetric, patchy fur.",
+      "updatedAt": "2026-11-28T00:40:13.314Z"
+    },
+    "default-20261128-character": {
+      "itemId": "default-20261128-character",
+      "decision": "approve",
+      "candidateId": "batch151-character",
+      "notes": "",
+      "updatedAt": "2026-11-29T02:14:45.969Z"
+    },
+    "default-20261128-npc": {
+      "itemId": "default-20261128-npc",
+      "decision": "approve",
+      "candidateId": "batch152-npc",
+      "notes": "",
+      "updatedAt": "2026-11-29T02:14:59.868Z"
+    },
+    "default-20261128-encounter": {
+      "itemId": "default-20261128-encounter",
+      "decision": "approve",
+      "candidateId": "batch153-encounter",
+      "notes": "",
+      "updatedAt": "2026-11-29T02:15:19.536Z"
+    },
+    "default-20261128-class": {
+      "itemId": "default-20261128-class",
+      "decision": "approve",
+      "candidateId": "batch152-class",
+      "notes": "",
+      "updatedAt": "2026-11-29T02:15:26.728Z"
+    },
+    "default-20261128-profession": {
+      "itemId": "default-20261128-profession",
+      "decision": "approve",
+      "candidateId": "batch152-profession",
+      "notes": "",
+      "updatedAt": "2026-11-29T02:15:37.064Z"
+    },
+    "health-20261129-hemofilia": {
+      "itemId": "health-20261129-hemofilia",
+      "decision": "approve",
+      "candidateId": "batch157-hemofilia",
+      "notes": "",
+      "updatedAt": "2026-11-29T17:45:27.213Z"
+    },
+    "health-20261129-niewydolnosc-krazenia": {
+      "itemId": "health-20261129-niewydolnosc-krazenia",
+      "decision": "approve",
+      "candidateId": "batch157-niewydolnosc-krazenia",
+      "notes": "",
+      "updatedAt": "2026-11-29T17:45:55.262Z"
+    },
+    "health-20261129-syndrom-draculi": {
+      "itemId": "health-20261129-syndrom-draculi",
+      "decision": "approve",
+      "candidateId": "batch165-syndrom-draculi",
+      "notes": "Make the figure turn directly away from the light - back of the head towards the light, and a hand trying to block it. ",
+      "updatedAt": "2026-11-29T18:25:53.315Z"
+    },
+    "health-20261129-syndrom-thurmana": {
+      "itemId": "health-20261129-syndrom-thurmana",
+      "decision": "approve",
+      "candidateId": "batch166-syndrom-thurmana",
+      "notes": "Inside the empty head draw a cymbal-banging monkey",
+      "updatedAt": "2026-11-29T18:26:02.118Z"
+    },
+    "health-20261129-szalenstwo-bostonskie": {
+      "itemId": "health-20261129-szalenstwo-bostonskie",
+      "decision": "approve",
+      "candidateId": "batch170-szalenstwo-bostonskie",
+      "notes": "Too cartoony / simple, and anatomically incorrect. Put a little bit more effort in.",
+      "updatedAt": "2026-11-29T19:07:03.789Z"
+    },
+    "health-20261129-osteoporoza": {
+      "itemId": "health-20261129-osteoporoza",
+      "decision": "approve",
+      "candidateId": "batch168-osteoporoza",
+      "notes": "Ok, the lendthwise crack does not work. This looks like a cock and balls, especially 166. Let's go with a diagonal crack, and remove the dots. ",
+      "updatedAt": "2026-11-29T18:50:42.539Z"
+    },
+    "health-20261129-paranoja": {
+      "itemId": "health-20261129-paranoja",
+      "decision": "approve",
+      "candidateId": "batch166-paranoja",
+      "notes": "There should be eyes where the person ISN'T looking. (They're everywhere except where you look, man!)",
+      "updatedAt": "2026-11-29T18:27:47.258Z"
+    },
+    "health-20261129-zaburzenia-blednika": {
+      "itemId": "health-20261129-zaburzenia-blednika",
+      "decision": "approve",
+      "candidateId": "batch157-zaburzenia-blednika",
+      "notes": "",
+      "updatedAt": "2026-11-29T17:53:04.656Z"
+    },
+    "health-20261129-popromienna": {
+      "itemId": "health-20261129-popromienna",
+      "decision": "approve",
+      "candidateId": "batch165-popromienna",
+      "notes": "Add glowing rays",
+      "updatedAt": "2026-11-29T18:27:53.188Z"
+    },
+    "health-20261129-szczurza-goraczka": {
+      "itemId": "health-20261129-szczurza-goraczka",
+      "decision": "approve",
+      "candidateId": "batch158-szczurza-goraczka",
+      "notes": "",
+      "updatedAt": "2026-11-29T17:53:45.429Z"
+    },
+    "health-20261129-zakazna": {
+      "itemId": "health-20261129-zakazna",
+      "decision": "approve",
+      "candidateId": "batch159-zakazna",
+      "notes": "",
+      "updatedAt": "2026-11-29T18:03:32.423Z"
+    },
+    "health-20261129-death-breath": {
+      "itemId": "health-20261129-death-breath",
+      "decision": "approve",
+      "candidateId": "batch165-death-breath",
+      "notes": "Almost. Widen the mouth a bit, and make it look more like a cloud coming out from the mouth than a sharpened speech bubble. ",
+      "updatedAt": "2026-11-29T18:28:03.455Z"
+    },
+    "health-20261129-schizofrenia-paranoidalna": {
+      "itemId": "health-20261129-schizofrenia-paranoidalna",
+      "decision": "approve",
+      "candidateId": "batch158-schizofrenia-paranoidalna",
+      "notes": "",
+      "updatedAt": "2026-11-29T18:04:15.550Z"
+    },
+    "health-20261129-akrofobia": {
+      "itemId": "health-20261129-akrofobia",
+      "decision": "approve",
+      "candidateId": "batch160-akrofobia",
+      "notes": "",
+      "updatedAt": "2026-11-29T18:04:29.674Z"
+    },
+    "health-20261129-arachnofobia": {
+      "itemId": "health-20261129-arachnofobia",
+      "decision": "approve",
+      "candidateId": "batch162-arachnofobia",
+      "notes": "",
+      "updatedAt": "2026-11-29T18:04:36.120Z"
+    },
+    "health-20261129-klaustrofobia": {
+      "itemId": "health-20261129-klaustrofobia",
+      "decision": "approve",
+      "candidateId": "batch160-klaustrofobia",
+      "notes": "",
+      "updatedAt": "2026-11-29T18:04:41.098Z"
+    },
+    "health-20261129-mutkofobia": {
+      "itemId": "health-20261129-mutkofobia",
+      "decision": "approve",
+      "candidateId": "batch160-mutkofobia",
+      "notes": "And you lost the nose. Restore the nose, move the mouth downwards. ",
+      "updatedAt": "2026-11-29T18:50:49.616Z"
+    },
+    "health-20261129-nyktofobia": {
+      "itemId": "health-20261129-nyktofobia",
+      "decision": "approve",
+      "candidateId": "batch160-nyktofobia",
+      "notes": "",
+      "updatedAt": "2026-11-29T18:06:30.252Z"
+    },
+    "health-20261129-pirofobia": {
+      "itemId": "health-20261129-pirofobia",
+      "decision": "approve",
+      "candidateId": "batch161-pirofobia",
+      "notes": "",
+      "updatedAt": "2026-11-29T18:06:38.046Z"
+    },
+    "health-20261129-robofobia": {
+      "itemId": "health-20261129-robofobia",
+      "decision": "approve",
+      "candidateId": "batch161-robofobia",
+      "notes": "",
+      "updatedAt": "2026-11-29T18:06:45.244Z"
+    },
+    "health-20261129-rodentofobia": {
+      "itemId": "health-20261129-rodentofobia",
+      "decision": "approve",
+      "candidateId": "batch166-rodentofobia",
+      "notes": "Make the rat a little bit fiercer, and add a hand that it's biting",
+      "updatedAt": "2026-11-29T18:28:57.851Z"
+    },
+    "health-20261129-mizoofobia": {
+      "itemId": "health-20261129-mizoofobia",
+      "decision": "approve",
+      "candidateId": "batch162-mizoofobia",
+      "notes": "",
+      "updatedAt": "2026-11-29T18:07:32.375Z"
     }
   }
 }

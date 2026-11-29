@@ -1,0 +1,44 @@
+{
+  "batch": 155,
+  "date": "2026-11-29",
+  "purpose": "Fox bulging mutant cranium revision",
+  "variant": "B",
+  "subjects": [
+    {
+      "key": "inteligencja",
+      "name": "Inteligencja (INT)",
+      "target": "icons/cechy/inteligencja.svg",
+      "itemId": "kit-20261127-inteligencja",
+      "cell": 1,
+      "request": "Push the FOX'S MUTANT CRANIUM further: ONE prominently SWOLLEN ROUNDED CRANIAL VAULT, with a tall broad bald forehead and TWO gently bulging upper-temple contours. Forehead height about 1.6 times the selected source, large convex dome projects above the brow and ear-root line, THREE broad curved black skin-fold cuts follow the distended skin. Make the oversized braincase the dominant head mass while retaining EXACTLY the selected fox eyes, brows, nose, narrow muzzle, cheek markings and their relative facial arrangement. Keep the selected LONG pointed fox ears, outward angles and inner-ear shapes; attach them naturally beside the expanded dome. Broad simple closed-skin mutation, no exposed brain, thin veins, texture, injury, gore, antlers, extra ears or cutesy caricature.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/inteligencja.svg",
+        "icons/cechy/inteligencja.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-inteligencja",
+          "decision": "revise",
+          "candidateId": "batch150-inteligencja",
+          "notes": "Try to lean into the protruding bulging mutated cranium a little bit more. ",
+          "updatedAt": "2026-11-28T17:37:06.675Z"
+        },
+        "candidateId": "batch150-inteligencja",
+        "selectedSource": "candidates/batch-150/inteligencja.png",
+        "sourceSha256": "7faf54fa762d8b2c3df3d7446236c8dec2a8ddd36e7144921ed233ac09d8255e"
+      }
+    }
+  ],
+  "partialAtlas": true,
+  "emptyCells": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ]
+}

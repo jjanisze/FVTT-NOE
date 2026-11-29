@@ -1,0 +1,10 @@
+{
+  "batch": 163,
+  "prompt": "Use case: precise-object-edit. Reference contains THREE EXACT selected WHITE icon designs in the TOP ROW of a square 3x3 atlas. Correct ONLY THE SPIDER ANATOMY in each of those three icons; preserve all other subjects, head/hand shapes, composition and broad stencil style. Each spider MUST have EXACTLY EIGHT LEGS: FOUR separately visible complete jointed legs on its LEFT and FOUR separately visible complete jointed legs on its RIGHT. Use a top-down spider silhouette with ONE small front body section and ONE larger abdomen, no antennae. On EACH side show leg 1 angled up/out, leg 2 angled slightly up/out, leg 3 angled slightly down/out, leg 4 angled down/out. Eight distinct leg tips, large BLACK gaps between all four legs on each side. Each leg is thick and has one broad elbow joint. Do NOT produce an insect with six legs or three legs per side. Count FOUR LEFT AND FOUR RIGHT. No extra legs, tiny joints, hairs or eyes. CELL 1 top left: isolated spider with TWO short broad alarm strokes above it, preserve other design. CELL 2 top centre: preserve complete recoiling adult HAND at LEFT and corrected EIGHT-LEGGED spider at RIGHT. CELL 3 top right: preserve exact adult HEAD PROFILE at LEFT, corrected EIGHT-LEGGED spider at RIGHT hanging on ONE stout vertical thread. Keep all complete objects inside their own cells with at least 20 percent black margins on all four sides. ONE SQUARE 3x3 atlas, equal invisible cells; CELLS 4 THROUGH 9 COMPLETELY EMPTY BLACK. PURE SOLID WHITE #FFFFFF on perfectly clean BLACK #000000, broad sparse negative-space cuts legible at 16/24/32 px. No letters, text, numbers, grid, labels, frame, shading, gray, gradients, hatching, speckles, thin lines, cute or cartoon styling.",
+  "reference": "dev/icons/review/candidates/batch-163/raw/selected-reference.png",
+  "parents": [
+    160,
+    161,
+    162
+  ]
+}

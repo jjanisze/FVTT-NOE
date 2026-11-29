@@ -1,0 +1,280 @@
+{
+  "date": "2026-11-29",
+  "installed": [
+    {
+      "itemId": "health-20261129-hemofilia",
+      "candidateId": "batch157-hemofilia",
+      "feedback": {
+        "itemId": "health-20261129-hemofilia",
+        "decision": "approve",
+        "candidateId": "batch157-hemofilia",
+        "notes": "",
+        "updatedAt": "2026-11-29T17:45:27.213Z"
+      },
+      "files": [
+        {
+          "path": "icons/choroby/hemofilia.svg",
+          "sha256": "0dc04a6deb08013797dfe1aa8a100948f3a551429c539e7c6a348870ec31a959"
+        },
+        {
+          "path": "icons/choroby/hemofilia.webp",
+          "sha256": "d7ed5e754be5d9194ad04fc9ebed845b2bab5ecd003bd01f475182a88513fa81"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-niewydolnosc-krazenia",
+      "candidateId": "batch157-niewydolnosc-krazenia",
+      "feedback": {
+        "itemId": "health-20261129-niewydolnosc-krazenia",
+        "decision": "approve",
+        "candidateId": "batch157-niewydolnosc-krazenia",
+        "notes": "",
+        "updatedAt": "2026-11-29T17:45:55.262Z"
+      },
+      "files": [
+        {
+          "path": "icons/choroby/niewydolnosc-krazenia.svg",
+          "sha256": "d0def38e4c9313590b19a30f8f5b1ae2095854a6513e1b8f7832a36231c84d6d"
+        },
+        {
+          "path": "icons/choroby/niewydolnosc-krazenia.webp",
+          "sha256": "8082086d8fcc3ce697fb56f381253b98f9376ef0af56ffb87fa226527bfce725"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-zaburzenia-blednika",
+      "candidateId": "batch157-zaburzenia-blednika",
+      "feedback": {
+        "itemId": "health-20261129-zaburzenia-blednika",
+        "decision": "approve",
+        "candidateId": "batch157-zaburzenia-blednika",
+        "notes": "",
+        "updatedAt": "2026-11-29T17:53:04.656Z"
+      },
+      "files": [
+        {
+          "path": "icons/choroby/zaburzenia-blednika.svg",
+          "sha256": "7118be08da93e0166ca3dad4afa55dd60cfbd65ecadd62b337eef91eed6c746f"
+        },
+        {
+          "path": "icons/choroby/zaburzenia-blednika.webp",
+          "sha256": "bae4c703adca617d57f41fb8fc13eeea614a128ad266636642e97c508dc2e0b1"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-szczurza-goraczka",
+      "candidateId": "batch158-szczurza-goraczka",
+      "feedback": {
+        "itemId": "health-20261129-szczurza-goraczka",
+        "decision": "approve",
+        "candidateId": "batch158-szczurza-goraczka",
+        "notes": "",
+        "updatedAt": "2026-11-29T17:53:45.429Z"
+      },
+      "files": [
+        {
+          "path": "icons/choroby/szczurza-goraczka.svg",
+          "sha256": "b13e3c766e3055b4634b2038cbdc1ec34a2d5fafdc8098d7913d16c60d9e048a"
+        },
+        {
+          "path": "icons/choroby/szczurza-goraczka.webp",
+          "sha256": "fe5683dbde5ec8807e0dfbc96aec9d0ea553c7e74f2ce22f68388b209cf4bcdf"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-zakazna",
+      "candidateId": "batch159-zakazna",
+      "feedback": {
+        "itemId": "health-20261129-zakazna",
+        "decision": "approve",
+        "candidateId": "batch159-zakazna",
+        "notes": "",
+        "updatedAt": "2026-11-29T18:03:32.423Z"
+      },
+      "files": [
+        {
+          "path": "icons/choroby/zakazna.svg",
+          "sha256": "ae5c083a5af025a446c94310546bc629d605dd561277d8757f3f7447f7502a24"
+        },
+        {
+          "path": "icons/choroby/zakazna.webp",
+          "sha256": "f8f425905d9d61613545e5f66de48696ae5d37c045d32cd5e966d6d263e40886"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-schizofrenia-paranoidalna",
+      "candidateId": "batch158-schizofrenia-paranoidalna",
+      "feedback": {
+        "itemId": "health-20261129-schizofrenia-paranoidalna",
+        "decision": "approve",
+        "candidateId": "batch158-schizofrenia-paranoidalna",
+        "notes": "",
+        "updatedAt": "2026-11-29T18:04:15.550Z"
+      },
+      "files": [
+        {
+          "path": "icons/choroby/schizofrenia-paranoidalna.svg",
+          "sha256": "7aef3a726848e2bd536e510acb6e4d457d6a4d5994d1ae68d5391a5b2e42fbaa"
+        },
+        {
+          "path": "icons/choroby/schizofrenia-paranoidalna.webp",
+          "sha256": "0f2a019f1a8f5a76942ffa58dc97895b43db801100e3a097f0bff84c2b81b606"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-akrofobia",
+      "candidateId": "batch160-akrofobia",
+      "feedback": {
+        "itemId": "health-20261129-akrofobia",
+        "decision": "approve",
+        "candidateId": "batch160-akrofobia",
+        "notes": "",
+        "updatedAt": "2026-11-29T18:04:29.674Z"
+      },
+      "files": [
+        {
+          "path": "icons/fobie/akrofobia.svg",
+          "sha256": "3f2a0406ca610c02269907bbb668e133f53d1f2c9dd10402ab2c54004cf89fca"
+        },
+        {
+          "path": "icons/fobie/akrofobia.webp",
+          "sha256": "c8db3b799b94d77983918aaedbf13e859f91f9b44bc8cc3e7ba492871245a7ea"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-arachnofobia",
+      "candidateId": "batch162-arachnofobia",
+      "feedback": {
+        "itemId": "health-20261129-arachnofobia",
+        "decision": "approve",
+        "candidateId": "batch162-arachnofobia",
+        "notes": "",
+        "updatedAt": "2026-11-29T18:04:36.120Z"
+      },
+      "files": [
+        {
+          "path": "icons/fobie/arachnofobia.svg",
+          "sha256": "ef87da9ef4990356e5b21d2f88923130b1c330ee1cd65f5e5efa4a859b940f22"
+        },
+        {
+          "path": "icons/fobie/arachnofobia.webp",
+          "sha256": "abf3890d0eca2c47dc43705635fed4223b21e41d6668eca4b33bff85bae2fddc"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-klaustrofobia",
+      "candidateId": "batch160-klaustrofobia",
+      "feedback": {
+        "itemId": "health-20261129-klaustrofobia",
+        "decision": "approve",
+        "candidateId": "batch160-klaustrofobia",
+        "notes": "",
+        "updatedAt": "2026-11-29T18:04:41.098Z"
+      },
+      "files": [
+        {
+          "path": "icons/fobie/klaustrofobia.svg",
+          "sha256": "dc89a8a5cd74dd5d5248d25f54ae32474b96d8c84de03104aafec75dc83e7924"
+        },
+        {
+          "path": "icons/fobie/klaustrofobia.webp",
+          "sha256": "7762abf71c7f3dcca2bd76cf16e129d6b51eaa6307ae8aa2b748f3ff34ce22ca"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-nyktofobia",
+      "candidateId": "batch160-nyktofobia",
+      "feedback": {
+        "itemId": "health-20261129-nyktofobia",
+        "decision": "approve",
+        "candidateId": "batch160-nyktofobia",
+        "notes": "",
+        "updatedAt": "2026-11-29T18:06:30.252Z"
+      },
+      "files": [
+        {
+          "path": "icons/fobie/nyktofobia.svg",
+          "sha256": "f1ea6e48f42059508b0877b7018dd9fff849ce0a87deaebeebcd628fdc5b2d5e"
+        },
+        {
+          "path": "icons/fobie/nyktofobia.webp",
+          "sha256": "402c9ae924ee6c25b47f6a4d3685ad4c71b892c46203f0193e8d307e457618fe"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-pirofobia",
+      "candidateId": "batch161-pirofobia",
+      "feedback": {
+        "itemId": "health-20261129-pirofobia",
+        "decision": "approve",
+        "candidateId": "batch161-pirofobia",
+        "notes": "",
+        "updatedAt": "2026-11-29T18:06:38.046Z"
+      },
+      "files": [
+        {
+          "path": "icons/fobie/pirofobia.svg",
+          "sha256": "ebe30761114c05a137153bc87c4c514bbc5ba369c813837036efdb3acc613ce4"
+        },
+        {
+          "path": "icons/fobie/pirofobia.webp",
+          "sha256": "8779fcfe86504d94cf167eea5b3cd1a201f6a22c66c97dd513a42433156da3ed"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-robofobia",
+      "candidateId": "batch161-robofobia",
+      "feedback": {
+        "itemId": "health-20261129-robofobia",
+        "decision": "approve",
+        "candidateId": "batch161-robofobia",
+        "notes": "",
+        "updatedAt": "2026-11-29T18:06:45.244Z"
+      },
+      "files": [
+        {
+          "path": "icons/fobie/robofobia.svg",
+          "sha256": "fde3056fcac6d595a6c991b7bf5a1042612c8bc23fda3bab8d561694618a47c3"
+        },
+        {
+          "path": "icons/fobie/robofobia.webp",
+          "sha256": "a7d07399daf65e77c53b7d7ade12e217e213b876dd2b75d183973f97b60f35e3"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-mizoofobia",
+      "candidateId": "batch162-mizoofobia",
+      "feedback": {
+        "itemId": "health-20261129-mizoofobia",
+        "decision": "approve",
+        "candidateId": "batch162-mizoofobia",
+        "notes": "",
+        "updatedAt": "2026-11-29T18:07:32.375Z"
+      },
+      "files": [
+        {
+          "path": "icons/fobie/mizoofobia.svg",
+          "sha256": "6be98efbf03e1d0368949311e742885b1bd875ec54f1a384b3c1680f5348cd80"
+        },
+        {
+          "path": "icons/fobie/mizoofobia.webp",
+          "sha256": "a4ec96fc1aefbec3b91f67aaf938ae6eb47d91fdb0432ef2bca4b01d20559cb0"
+        }
+      ]
+    }
+  ],
+  "exactApprovedPixels": true,
+  "feedbackUnchanged": true
+}

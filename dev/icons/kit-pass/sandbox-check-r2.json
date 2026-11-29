@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-28",
+  "world": "agent-e2e-20261128",
+  "approvedItems": 31,
+  "inventoryGlyphs": 31,
+  "glyphWidths": [
+    44
+  ],
+  "inventoryTab": "inventory",
+  "sandboxOnly": true,
+  "screenshot": "logs/recording-prep/kit-icons-20261128-sandbox-r2.png"
+}

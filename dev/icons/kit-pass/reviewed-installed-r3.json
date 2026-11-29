@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-28",
+  "round": 3,
+  "installed": [
+    {
+      "itemId": "kit-20261127-sila",
+      "candidateId": "batch144-sila",
+      "source": "candidates/batch-144/sila.png",
+      "feedback": {
+        "itemId": "kit-20261127-sila",
+        "decision": "approve",
+        "candidateId": "batch144-sila",
+        "notes": "Give it asymmetric, patchy fur.",
+        "updatedAt": "2026-11-28T00:40:13.314Z"
+      },
+      "files": [
+        {
+          "path": "icons/cechy/sila.svg",
+          "sha256": "05f7b14c5d461e9b780330ecc929c336df4e43fb36c296cade03e4b429c9eee5"
+        },
+        {
+          "path": "icons/cechy/sila.webp",
+          "sha256": "b351fe9887109891e97f280440d4d161f854c8ca94bf2e002313007109ad3039"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-zrecznosc",
+      "candidateId": "batch142-zrecznosc",
+      "source": "candidates/batch-142/zrecznosc.png",
+      "feedback": {
+        "itemId": "kit-20261127-zrecznosc",
+        "decision": "approve",
+        "candidateId": "batch142-zrecznosc",
+        "notes": "Give it a more ragged appearance",
+        "updatedAt": "2026-11-27T23:57:48.252Z"
+      },
+      "files": [
+        {
+          "path": "icons/cechy/zrecznosc.svg",
+          "sha256": "d46778afb5d4d93e7475b8b4e45eae612818b6ffb0088d6cfa0d936fe8085c22"
+        },
+        {
+          "path": "icons/cechy/zrecznosc.webp",
+          "sha256": "0981338be3b8d691c6cf5b6e77af7b9a676e9f8a440f933bf429ecf787e2c6e1"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-madrosc",
+      "candidateId": "batch143-madrosc",
+      "source": "candidates/batch-143/madrosc.png",
+      "feedback": {
+        "itemId": "kit-20261127-madrosc",
+        "decision": "approve",
+        "candidateId": "batch143-madrosc",
+        "notes": "Give it a more ragged appearance",
+        "updatedAt": "2026-11-27T23:56:20.750Z"
+      },
+      "files": [
+        {
+          "path": "icons/cechy/madrosc.svg",
+          "sha256": "ba07d4e7bf13cb8e4f197361bebd794db008bf1e21fa891ef1762877427058fa"
+        },
+        {
+          "path": "icons/cechy/madrosc.webp",
+          "sha256": "1c6c447b8771fd8fd8b956f90042799c8bcd27f4c674b3e148bacce4bd3fafdd"
+        }
+      ]
+    }
+  ],
+  "feedbackPreserved": true,
+  "feedbackSha256": "f2a54c7302e5ab2e98b8b0f6288e73da8d884686b84a754bcda90af0c14d5c1b",
+  "installedTotal": 36,
+  "remainingSubjects": 2
+}

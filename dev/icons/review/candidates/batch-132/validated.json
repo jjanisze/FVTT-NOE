@@ -1,0 +1,16 @@
+{
+  "batch": 132,
+  "validatedMasks": 9,
+  "prospectiveDeliveryTargets": 0,
+  "candidateHashes": {
+    "dzwoneczek": "0bccbb71d0dc5cf955b748938492f6efe4349a954e9a366a855cf880be7fd05b",
+    "flaszka_oleju": "46a785c296bf3557387379c0d0912e2ac162b0ecea545a954d91fbc3c513463e",
+    "grzebien": "04a97f16818dbe71914c26454e338cf3d7f68aac252f6f5ce203ca8ba164a752",
+    "piersiowka": "f732361bdb613113420d340670553a7241f965deee794a9228262e5ce81c9832",
+    "talia_kart": "22c74a84366b6875c172ca3844ca01a15edc9e2e5a5a59a4060e018e81fca16d",
+    "linijka": "aa6ffcdab9d67194d875a9e0184a7ed6e1d33354b53e14d70711ee7fa2ebf1f5",
+    "miarka": "bb41a84e19027354f7b18474412151d120124691e28a317a6b6e1bd82fb05050",
+    "nozyczki": "bb003a7a1f1c95b51cc6b8cf0d590f6355ae96f944cecf1957d312baaea70309",
+    "piornik": "6fc45b61381bc51804b3a7782a96a94b602f3a52583c797e1a570c22301d008b"
+  }
+}

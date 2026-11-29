@@ -1,0 +1,44 @@
+{
+  "batch": 170,
+  "date": "2026-11-29",
+  "variant": "A",
+  "purpose": "Final short-temper anatomy redraw",
+  "partialAtlas": true,
+  "emptyCells": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "subjects": [
+    {
+      "key": "szalenstwo-bostonskie",
+      "name": "Szaleństwo bostońskie",
+      "cell": 1,
+      "itemId": "health-20261129-szalenstwo-bostonskie",
+      "target": "icons/choroby/szalenstwo-bostonskie.svg",
+      "prospectiveTargets": [
+        "icons/choroby/szalenstwo-bostonskie.svg",
+        "icons/choroby/szalenstwo-bostonskie.webp"
+      ],
+      "deliveryTargets": [],
+      "request": "Natural adult human HEAD IN TRUE SIDE PROFILE facing right, bald rounded skull, a realistic forehead slope, brow ridge, correctly set single eye, proportional projecting nose, upper lip, lower lip, chin, jaw angle, visible ear at eye-to-nose height and complete neck. Make the expression unmistakably IRRITABLE AND MEAN through a heavy lowered brow, narrow naturally positioned eye, tense cheek and compressed downturned CLOSED lips. Use a few substantial BLACK anatomical cuts: eye and brow region, ear bowl, nostril, closed lip crease and one jaw/cheek plane. The facial features belong to the head rather than floating on a circle. Keep ONE short curved lit FUSE at the crown with a compact three-stroke spark, signifying a short temper. The skull is a HUMAN SKULL shape, not a spherical ball with an attached nose. No exaggerated hooked nose, tiny receding chin or cartoon proportions.",
+      "revisionOf": {
+        "feedback": {
+          "itemId": "health-20261129-szalenstwo-bostonskie",
+          "decision": "pending",
+          "candidateId": "batch167-szalenstwo-bostonskie",
+          "notes": "Too cartoony / simple, and anatomically incorrect. Put a little bit more effort in.",
+          "updatedAt": "2026-11-29T18:50:31.667Z"
+        },
+        "candidateId": "batch167-szalenstwo-bostonskie",
+        "selectedSource": "candidates/batch-167/szalenstwo-bostonskie.png",
+        "sourceSha256": "17225239f53a64e073dde347f39c06a105b9fcb9d4c145ce7b231190441fabdb"
+      }
+    }
+  ]
+}

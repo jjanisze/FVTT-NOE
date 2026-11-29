@@ -1,0 +1,989 @@
+{
+  "title": "Choroby i Fobie · 22 tematy · 53 kandydatów",
+  "updated": "2026-11-29",
+  "items": [
+    {
+      "id": "health-20261129-hemofilia",
+      "name": "Hemofilia",
+      "batch": 156,
+      "batches": [
+        156,
+        157
+      ],
+      "tier": "Choroby · dwa warianty A/B · NOE s. 109",
+      "target": "icons/choroby/hemofilia.svg",
+      "prospectiveTargets": [
+        "icons/choroby/hemofilia.svg",
+        "icons/choroby/hemofilia.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "hemofilia",
+      "context": "NOE s. 109; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch156-hemofilia",
+          "label": "A · Kropla i przerwany skrzep",
+          "src": "candidates/batch-156/hemofilia.png",
+          "note": "ONE broad BLOOD DROP beside ONE thick CIRCULAR CLOT RING with a single obvious open break. Two complete simple white masses, large black centre and gap; symbolic failure to clot, no body, wound, needle, blood spray or fine texture.",
+          "prompt": "candidates/batch-156/prompts.json",
+          "sha256": "d5284b96cf445050ef5d6a217a8f706d810ee1e5bf82a7595af765d31a0b2a4e"
+        },
+        {
+          "id": "batch157-hemofilia",
+          "label": "B · Opatrunek i krople",
+          "src": "candidates/batch-157/hemofilia.png",
+          "note": "ONE thick simple PRESSURE BANDAGE strip crossing a short complete abstract forearm segment, beside exactly TWO large falling BLOOD DROPS. Broad bandage overlap cut, intact skin, no wound, gore, cut, needle or tiny fabric lines.",
+          "prompt": "candidates/batch-157/prompts.json",
+          "sha256": "3eb1e9aede9a31d28ce272f17996c02c3d85b2f5f61658e2acb95fb5d56fac69"
+        }
+      ]
+    },
+    {
+      "id": "health-20261129-niewydolnosc-krazenia",
+      "name": "Niewydolność krążenia",
+      "batch": 156,
+      "batches": [
+        156,
+        157
+      ],
+      "tier": "Choroby · dwa warianty A/B · NOE s. 109",
+      "target": "icons/choroby/niewydolnosc-krazenia.svg",
+      "prospectiveTargets": [
+        "icons/choroby/niewydolnosc-krazenia.svg",
+        "icons/choroby/niewydolnosc-krazenia.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "niewydolnoscKrazenia",
+      "context": "NOE s. 109; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch156-niewydolnosc-krazenia",
+          "label": "A · Serce i przerwany obieg",
+          "src": "candidates/batch-156/niewydolnosc-krazenia.png",
+          "note": "ONE bold familiar HEART SYMBOL inside ONE thick incomplete CIRCULAR CIRCULATION RING with a broad gap at upper right. Clear black space separates heart and ring, no arrows, anatomical organ, writing or fine vessels.",
+          "prompt": "candidates/batch-156/prompts.json",
+          "sha256": "46103e05e63cba93902242ed13480248858cd2846bf6faa8290feb9019efefdc"
+        },
+        {
+          "id": "batch157-niewydolnosc-krazenia",
+          "label": "B · Słaby rytm serca",
+          "src": "candidates/batch-157/niewydolnosc-krazenia.png",
+          "note": "ONE bold familiar HEART SYMBOL with ONE thick interrupted ECG zigzag cut across its centre: two broad line segments stop either side of one clear black gap. Strong complete heart outline, no numerals, thin pulse grid, gore or anatomy.",
+          "prompt": "candidates/batch-157/prompts.json",
+          "sha256": "1740548990058ac3fd3bfe59a75711d29f1f5948065b65a2e93ba69c9a99ec23"
+        }
+      ]
+    },
+    {
+      "id": "health-20261129-syndrom-draculi",
+      "name": "Syndrom Draculi",
+      "batch": 156,
+      "batches": [
+        156,
+        157
+      ],
+      "tier": "Choroby · dwa warianty A/B · NOE s. 109",
+      "target": "icons/choroby/syndrom-draculi.svg",
+      "prospectiveTargets": [
+        "icons/choroby/syndrom-draculi.svg",
+        "icons/choroby/syndrom-draculi.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "syndromDraculi",
+      "context": "NOE s. 109; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch156-syndrom-draculi",
+          "label": "A · Dłoń przed słońcem",
+          "src": "candidates/batch-156/syndrom-draculi.png",
+          "note": "ONE complete natural ADULT OPEN HAND raised protectively before ONE small SUN DISC with exactly FOUR broad short rays. One coherent thumb and four fingers, broad gaps, short complete wrist. Light sensitivity, no injury, vampire, fangs, bat or fantasy cloak.",
+          "prompt": "candidates/batch-156/prompts.json",
+          "sha256": "dfd1d5e452e4dc64e6527875be830f2766c3f1020420852e9aa9e69ca1111b4e"
+        },
+        {
+          "id": "batch157-syndrom-draculi",
+          "label": "B · Twarz chroniona przed światłem",
+          "src": "candidates/batch-157/syndrom-draculi.png",
+          "note": "ONE plain neutral ADULT HEAD IN SIDE PROFILE facing away from ONE SUN DISC with FOUR broad rays; ONE raised forearm shields the brow. Minimal face and natural adult proportions, broad clear gaps. No vampire, bat, fangs, heroic hood, injury or tiny rays.",
+          "prompt": "candidates/batch-157/prompts.json",
+          "sha256": "59d3032a670285ca84eb377321f5d282606ea4c7dde251a3868bfe66f54f32c1"
+        }
+      ]
+    },
+    {
+      "id": "health-20261129-syndrom-thurmana",
+      "name": "Syndrom Thurmana",
+      "batch": 156,
+      "batches": [
+        156,
+        157
+      ],
+      "tier": "Choroby · dwa warianty A/B · NOE s. 110",
+      "target": "icons/choroby/syndrom-thurmana.svg",
+      "prospectiveTargets": [
+        "icons/choroby/syndrom-thurmana.svg",
+        "icons/choroby/syndrom-thurmana.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "syndromThurmana",
+      "context": "NOE s. 110; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch156-syndrom-thurmana",
+          "label": "A · Przerwane myślenie",
+          "src": "candidates/batch-156/syndrom-thurmana.png",
+          "note": "ONE simple neutral HUMAN HEAD PROFILE containing a large simple BRAIN SYMBOL split by ONE broad black vertical discontinuity. Only TWO broad rounded brain lobes, no tiny wrinkles. Symbolic fictional cognitive decline, no caricature, caveman, wound, exposed brain or violence.",
+          "prompt": "candidates/batch-156/prompts.json",
+          "sha256": "04fb72cd84d7e010aeef7c283fa2772da6e965bc374c59ea0ca4a3496aa15c99"
+        },
+        {
+          "id": "batch157-syndrom-thurmana",
+          "label": "B · Niepełny wzór myślenia",
+          "src": "candidates/batch-157/syndrom-thurmana.png",
+          "note": "ONE neutral HUMAN HEAD PROFILE containing exactly THREE thick simple interconnected neural NODES, with ONE link visibly interrupted by a broad gap. Large circles and stout links, sparse diagram within intact head. No letters, puzzle-piece logo, fine circuitry, exposed brain or cartoon expression.",
+          "prompt": "candidates/batch-157/prompts.json",
+          "sha256": "6d0652e0a7777d2e9e9b4b5cf1ddaa36557ba93a8db7a4bf667ca797e4fcb762"
+        }
+      ]
+    },
+    {
+      "id": "health-20261129-szalenstwo-bostonskie",
+      "name": "Szaleństwo bostońskie",
+      "batch": 156,
+      "batches": [
+        156,
+        157
+      ],
+      "tier": "Choroby · dwa warianty A/B · NOE s. 110",
+      "target": "icons/choroby/szalenstwo-bostonskie.svg",
+      "prospectiveTargets": [
+        "icons/choroby/szalenstwo-bostonskie.svg",
+        "icons/choroby/szalenstwo-bostonskie.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "szalenstwoBostonskie",
+      "context": "NOE s. 110; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch156-szalenstwo-bostonskie",
+          "label": "A · Impuls furii",
+          "src": "candidates/batch-156/szalenstwo-bostonskie.png",
+          "note": "ONE neutral HUMAN HEAD PROFILE containing ONE large broad LIGHTNING-BOLT cut. ONE stout CLENCHED FIST beside the head, separate by generous black space. Restrained symbolic frustration, natural anatomy. No attack victim, weapon, blood, snarling face, beard, stigmatizing caricature or tiny detail.",
+          "prompt": "candidates/batch-156/prompts.json",
+          "sha256": "3bdb76cc75f116dd4dca9be6ffa55f962dada97acc3cb03e942e1cb7ea8833a1"
+        },
+        {
+          "id": "batch157-szalenstwo-bostonskie",
+          "label": "B · Napięcie i pięść",
+          "src": "candidates/batch-157/szalenstwo-bostonskie.png",
+          "note": "ONE complete natural adult CLENCHED FIST with short intact wrist inside ONE thick CIRCULAR TENSION ARC, with a single broad jagged break above the knuckles. Coherent thumb over four folded fingers, sparse cuts, no head, weapon, target, injury, blood or fine knuckles.",
+          "prompt": "candidates/batch-157/prompts.json",
+          "sha256": "7ccdc75957fbcc8a60d4593d2a02fe7426ee927ddcb339dfcb305bae03448454"
+        }
+      ]
+    },
+    {
+      "id": "health-20261129-osteoporoza",
+      "name": "Osteoporoza",
+      "batch": 156,
+      "batches": [
+        156,
+        157
+      ],
+      "tier": "Choroby · dwa warianty A/B · NOE s. 110",
+      "target": "icons/choroby/osteoporoza.svg",
+      "prospectiveTargets": [
+        "icons/choroby/osteoporoza.svg",
+        "icons/choroby/osteoporoza.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "osteoporoza",
+      "context": "NOE s. 110; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch156-osteoporoza",
+          "label": "A · Krucha kość",
+          "src": "candidates/batch-156/osteoporoza.png",
+          "note": "ONE complete stout LONG BONE SYMBOL with two rounded ends and ONE broad ZIGZAG FRACTURE cut across the middle. Exactly THREE large round porosity holes distributed in the broad ends. Simple flat medical symbol, no skin, wound, blood, gore or bone texture.",
+          "prompt": "candidates/batch-156/prompts.json",
+          "sha256": "cbaffdace10446d4628fe4a5948625f42c9a935c28b42b9e2f792886113141d9"
+        },
+        {
+          "id": "batch157-osteoporoza",
+          "label": "B · Pęknięta kość",
+          "src": "candidates/batch-157/osteoporoza.png",
+          "note": "ONE stout LONG BONE SYMBOL broken cleanly into TWO complete large pieces separated by a broad diagonal black gap. Two broad round voids indicate fragility. No splinters, skin, blood, gore, fine cracks or texture.",
+          "prompt": "candidates/batch-157/prompts.json",
+          "sha256": "9324885a78cc072d359935013825b3e8075c40e0d7612532aa8b56c506b8ef29"
+        }
+      ]
+    },
+    {
+      "id": "health-20261129-paranoja",
+      "name": "Paranoja",
+      "batch": 156,
+      "batches": [
+        156,
+        157
+      ],
+      "tier": "Choroby · dwa warianty A/B · NOE s. 110",
+      "target": "icons/choroby/paranoja.svg",
+      "prospectiveTargets": [
+        "icons/choroby/paranoja.svg",
+        "icons/choroby/paranoja.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "paranoja",
+      "context": "NOE s. 110; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch156-paranoja",
+          "label": "A · Obserwujące oczy",
+          "src": "candidates/batch-156/paranoja.png",
+          "note": "ONE large alert EYE with a natural round pupil, above TWO smaller watchful EYES looking toward it. Three broad eye shapes in a compact triangle, no face, tiny eyelashes, sinister grin, weapon or writing.",
+          "prompt": "candidates/batch-156/prompts.json",
+          "sha256": "6fdf6d0cda1d7294bcf8cba047b7b5708fcda8672de8bd748d0ea10589d95eaf"
+        },
+        {
+          "id": "batch157-paranoja",
+          "label": "B · Poczucie obserwacji",
+          "src": "candidates/batch-157/paranoja.png",
+          "note": "ONE plain neutral ADULT HEAD PROFILE turning slightly back toward ONE large WATCHFUL EYE behind it. Two distinct complete elements, sparse face, broad negative space. Symbolic vigilance, no threatening villain, grin, weapon, split personality, extra face or tiny details.",
+          "prompt": "candidates/batch-157/prompts.json",
+          "sha256": "707f093c7b2ced7efb3da5a9ab0d96cbe36e3333ce6df4eda45123e25c03a7bc"
+        }
+      ]
+    },
+    {
+      "id": "health-20261129-zaburzenia-blednika",
+      "name": "Zaburzenia błędnika",
+      "batch": 156,
+      "batches": [
+        156,
+        157
+      ],
+      "tier": "Choroby · dwa warianty A/B · NOE s. 111",
+      "target": "icons/choroby/zaburzenia-blednika.svg",
+      "prospectiveTargets": [
+        "icons/choroby/zaburzenia-blednika.svg",
+        "icons/choroby/zaburzenia-blednika.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "zaburzeniaBledinka",
+      "context": "NOE s. 111; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch156-zaburzenia-blednika",
+          "label": "A · Błędnik",
+          "src": "candidates/batch-156/zaburzenia-blednika.png",
+          "note": "ONE simple recognisable HUMAN EAR with ONE large broad SPIRAL CUT curling inward. Exactly TWO short stout sway marks beside the ear, broad clean negative space. No tiny inner-ear anatomy, hair, face, letters or arrows.",
+          "prompt": "candidates/batch-156/prompts.json",
+          "sha256": "6f4de016c5a278be53e5875f0c26dd250f7415910421da962f8de7a679ca9dd7"
+        },
+        {
+          "id": "batch157-zaburzenia-blednika",
+          "label": "B · Utrata równowagi",
+          "src": "candidates/batch-157/zaburzenia-blednika.png",
+          "note": "ONE neutral complete HUMAN HEAD tilted slightly above ONE tilted thick BALANCE BAR with one simple central fulcrum. Two short broad sway strokes, sparse face, complete broad shapes. No whole person falling, injury, stars, cartoon dizzy eyes or fine scale ticks.",
+          "prompt": "candidates/batch-157/prompts.json",
+          "sha256": "481680b6cba6a3c9d4d11b9494ae25700c9d72ce225b0a791297b54be5fa5941"
+        }
+      ]
+    },
+    {
+      "id": "health-20261129-popromienna",
+      "name": "Choroba popromienna",
+      "batch": 156,
+      "batches": [
+        156,
+        157
+      ],
+      "tier": "Choroby · dwa warianty A/B · NOE s. 111",
+      "target": "icons/choroby/popromienna.svg",
+      "prospectiveTargets": [
+        "icons/choroby/popromienna.svg",
+        "icons/choroby/popromienna.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "popromienna",
+      "context": "NOE s. 111; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch156-popromienna",
+          "label": "A · Napromieniony organizm",
+          "src": "candidates/batch-156/popromienna.png",
+          "note": "ONE plain generic ADULT UPPER-TORSO silhouette, intact head and shoulders, containing ONE large familiar RADIATION TREFOIL cut into the chest. Broad three-lobed trefoil and centre disc, no face, gore, lesions, text, numbers or thin rays.",
+          "prompt": "candidates/batch-156/prompts.json",
+          "sha256": "6b7be5313779a13b9c0b7f3f3c42356083479bdf8201aa5bc12f243c502f94b1"
+        },
+        {
+          "id": "batch157-popromienna",
+          "label": "B · Kontakt ze skażeniem",
+          "src": "candidates/batch-157/popromienna.png",
+          "note": "ONE natural ADULT HAND cupped beneath ONE large RADIATION TREFOIL. Exactly one coherent thumb and four fingers, a short complete wrist, bold symbol separated from hand by black space. No barrel, labels, injury, gore, extra fingers or tiny veins.",
+          "prompt": "candidates/batch-157/prompts.json",
+          "sha256": "f713ff37bde168813626ad6dbb047ded781b6b245414c00683189ef96989c398"
+        }
+      ]
+    },
+    {
+      "id": "health-20261129-szczurza-goraczka",
+      "name": "Szczurza gorączka",
+      "batch": 158,
+      "batches": [
+        158,
+        159
+      ],
+      "tier": "Choroby · dwa warianty A/B · NOE s. 111",
+      "target": "icons/choroby/szczurza-goraczka.svg",
+      "prospectiveTargets": [
+        "icons/choroby/szczurza-goraczka.svg",
+        "icons/choroby/szczurza-goraczka.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "szczurzaGoraczka",
+      "context": "NOE s. 111; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch158-szczurza-goraczka",
+          "label": "A · Szczur i temperatura",
+          "src": "candidates/batch-158/szczurza-goraczka.png",
+          "note": "ONE naturally proportioned RAT in compact side profile beside ONE complete thick MEDICAL THERMOMETER with a broad bulb and one large inner temperature bar. Rat has one ear, four coherent paws and one complete curling tail. No fine fur, tiny scale ticks, numerals or cute mascot.",
+          "prompt": "candidates/batch-158/prompts.json",
+          "sha256": "78a56c6c53bf35c262c68c2426700bd64522492aad98e5ae9b0ef66f8044f6cc"
+        },
+        {
+          "id": "batch159-szczurza-goraczka",
+          "label": "B · Gorączkowy szczur",
+          "src": "candidates/batch-159/szczurza-goraczka.png",
+          "note": "ONE simple realistic RAT HEAD in side profile beside ONE broad THERMOMETER BULB and stout straight stem, with exactly TWO broad heat strokes above. Natural pointed snout and rounded ear, sparse eye cut. No cute face, fine whiskers, numerals or writing.",
+          "prompt": "candidates/batch-159/prompts.json",
+          "sha256": "9d9fc1cbbe1ee8a10d6d9aeca44e74b9972c088f59b529e73ce55b70db683061"
+        }
+      ]
+    },
+    {
+      "id": "health-20261129-zakazna",
+      "name": "Choroba zakaźna",
+      "batch": 158,
+      "batches": [
+        158,
+        159
+      ],
+      "tier": "Choroby · dwa warianty A/B · NOE s. 111",
+      "target": "icons/choroby/zakazna.svg",
+      "prospectiveTargets": [
+        "icons/choroby/zakazna.svg",
+        "icons/choroby/zakazna.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "zakazna",
+      "context": "NOE s. 111; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch158-zakazna",
+          "label": "A · Droga zakażenia",
+          "src": "candidates/batch-158/zakazna.png",
+          "note": "Exactly TWO plain HUMAN HEAD PROFILES face each other with exactly THREE LARGE separate round transmission DROPLETS between their mouths. Broad neutral heads, minimal face cuts, complete shapes and generous black gaps. No clouds of specks, text, needles, gore or cartoon sneezing.",
+          "prompt": "candidates/batch-158/prompts.json",
+          "sha256": "ea2046e8dabecbaa62aa1992239f7af9bc32f93797d36963537d27f9fe92cbef"
+        },
+        {
+          "id": "batch159-zakazna",
+          "label": "B · Drobnoustrój w kropli",
+          "src": "candidates/batch-159/zakazna.png",
+          "note": "ONE large broad DROP contains ONE simple stout oval BACTERIUM cut in black, with exactly FOUR thick short protrusions and TWO large white internal dots. Bold sparse infection symbol, no labels, tiny spikes, delicate microscope detail, gore or extra droplets.",
+          "prompt": "candidates/batch-159/prompts.json",
+          "sha256": "46198825695e418d3ab718b9abf603926c014f7301a3cb859d149075ed0198be"
+        }
+      ]
+    },
+    {
+      "id": "health-20261129-death-breath",
+      "name": "Death Breath",
+      "batch": 158,
+      "batches": [
+        158,
+        159
+      ],
+      "tier": "Choroby · dwa warianty A/B · NOE s. 111",
+      "target": "icons/choroby/death-breath.svg",
+      "prospectiveTargets": [
+        "icons/choroby/death-breath.svg",
+        "icons/choroby/death-breath.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "deathBreath",
+      "context": "NOE s. 111; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch158-death-breath",
+          "label": "A · Zakaźny oddech",
+          "src": "candidates/batch-158/death-breath.png",
+          "note": "ONE plain HUMAN HEAD PROFILE exhales ONE compact broad THREE-LOBED BREATH CLOUD containing ONE simple BLACK SKULL silhouette with large eye holes. Head and cloud separated clearly. Fictional undead infection badge, no open wound, exposed tissue, blood, smoke texture or tiny droplets.",
+          "prompt": "candidates/batch-158/prompts.json",
+          "sha256": "581edb16c5e804ecfa3467d74ac8b1dbc5ad47cdc731692904425fa739eff1e7"
+        },
+        {
+          "id": "batch159-death-breath",
+          "label": "B · Oddech śmierci",
+          "src": "candidates/batch-159/death-breath.png",
+          "note": "ONE complete simple HUMAN SKULL SYMBOL with broad eye holes and one block jaw beside exactly THREE short thick CURVED BREATH STROKES. Compact sober fictional infection emblem. No teeth detail, gore, severed body, injury, fine smoke, writing or decorative frame.",
+          "prompt": "candidates/batch-159/prompts.json",
+          "sha256": "4e50b2c779684cef54b33679f31dad8a2d6d39f4edc90df4ed35db84d629deeb"
+        }
+      ]
+    },
+    {
+      "id": "health-20261129-schizofrenia-paranoidalna",
+      "name": "Schizofrenia paranoidalna",
+      "batch": 158,
+      "batches": [
+        158,
+        159
+      ],
+      "tier": "Choroby · dwa warianty A/B · WKK · wariant Paranoi",
+      "target": "icons/choroby/schizofrenia-paranoidalna.svg",
+      "prospectiveTargets": [
+        "icons/choroby/schizofrenia-paranoidalna.svg",
+        "icons/choroby/schizofrenia-paranoidalna.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "schizofreniaParanoidalna",
+      "context": "WKK · wariant Paranoi; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch158-schizofrenia-paranoidalna",
+          "label": "A · Echo percepcji",
+          "src": "candidates/batch-158/schizofrenia-paranoidalna.png",
+          "note": "Exactly TWO simple neutral HUMAN HEAD PROFILES overlap with a broad black separating cut, one shifted slightly behind the other like a perceptual ECHO. ONE small simple eye symbol sits in the foreground head. Calm anonymous shapes; no anger, weapon, villain, caricature, violence or fine face detail.",
+          "prompt": "candidates/batch-158/prompts.json",
+          "sha256": "c3a084c3ade50fb7134966806a2ff9c8161e44bd9bd39a1698236ea4438fb788"
+        },
+        {
+          "id": "batch159-schizofrenia-paranoidalna",
+          "label": "B · Echo głosu",
+          "src": "candidates/batch-159/schizofrenia-paranoidalna.png",
+          "note": "ONE simple neutral HUMAN HEAD PROFILE beside ONE broad EMPTY SPEECH BUBBLE whose thick outline has ONE offset ECHO CONTOUR. No letters, words or face in the bubble, restrained neutral posture. Symbolic perception/voice, no split-personality mask, violence, scary grin or tiny detail.",
+          "prompt": "candidates/batch-159/prompts.json",
+          "sha256": "10cd52e119e56fd0b64040e4034b1a55eb10d41947455f1a0097e7aedd4d08b1"
+        }
+      ]
+    },
+    {
+      "id": "health-20261129-akrofobia",
+      "name": "Akrofobia",
+      "batch": 160,
+      "batches": [
+        160,
+        161,
+        162
+      ],
+      "tier": "Fobie · trzy koncepcje A/B/C · NOE s. 112",
+      "target": "icons/fobie/akrofobia.svg",
+      "prospectiveTargets": [
+        "icons/fobie/akrofobia.svg",
+        "icons/fobie/akrofobia.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "akrofobia",
+      "context": "NOE s. 112; panel Choroby/Fobie, krok tworzenia postaci; lęk przed bodźcem; glif fobii, nie stan Przerażenie.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny symbol mózgu; brak osobnej grafiki fobii",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch160-akrofobia",
+          "label": "A · Nad krawędzią",
+          "src": "candidates/batch-160/akrofobia.png",
+          "note": "Exactly TWO complete sturdy BOOTS stand just behind ONE broad CLIFF LEDGE; the ledge drops vertically into a large black void on the right. Two stout short vertical depth marks below the edge. No falling person, danger text, tiny boot laces, scenery or fine lines.",
+          "prompt": "candidates/batch-160/prompts.json",
+          "sha256": "685fee863e07c908e196ed5b6906b2c1837d03995baf52d5e96564cf9ea73089"
+        },
+        {
+          "id": "batch161-akrofobia",
+          "label": "B · Cofnięcie na schodach",
+          "src": "candidates/batch-161/akrofobia.png",
+          "note": "ONE complete generic ADULT leans back cautiously from ONE short flight of exactly THREE steep broad STAIRS. Natural adult proportions, both feet on the lowest level, arms close to body, small featureless head. No falling, injury, rail clutter or tiny stair texture.",
+          "prompt": "candidates/batch-161/prompts.json",
+          "sha256": "93ca827eae3d138abcc3eb73325e2dbf7999e5d46870e773bd2d94eef39eb182"
+        },
+        {
+          "id": "batch162-akrofobia",
+          "label": "C · Spojrzenie w dół",
+          "src": "candidates/batch-162/akrofobia.png",
+          "note": "ONE large alert EYE above ONE simple steep LEDGE with a long vertical DROP and exactly TWO short broad depth strokes. Wide black negative-space void makes the height clear. No person falling, arrow, text, tiny scenery or elaborate eye detail.",
+          "prompt": "candidates/batch-162/prompts.json",
+          "sha256": "e9470f3f945de8f07a9352b7bdf0389b20aa0532957c7ab672ebb88d4ac53efb"
+        }
+      ]
+    },
+    {
+      "id": "health-20261129-arachnofobia",
+      "name": "Arachnofobia",
+      "batch": 160,
+      "batches": [
+        160,
+        161,
+        162
+      ],
+      "tier": "Fobie · trzy koncepcje A/B/C · NOE s. 112",
+      "target": "icons/fobie/arachnofobia.svg",
+      "prospectiveTargets": [
+        "icons/fobie/arachnofobia.svg",
+        "icons/fobie/arachnofobia.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "arachnofobia",
+      "context": "NOE s. 112; panel Choroby/Fobie, krok tworzenia postaci; lęk przed bodźcem; glif fobii, nie stan Przerażenie.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny symbol mózgu; brak osobnej grafiki fobii",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch160-arachnofobia",
+          "label": "A · Pająk",
+          "src": "candidates/batch-160/arachnofobia.png",
+          "note": "ONE recognisable SPIDER seen from above with exactly EIGHT thick jointed legs, one compact abdomen and one smaller body section. TWO broad short alarm strokes outside its body. Broad gaps separate all legs, no web, tiny hairs, cute face, extra legs or fine joints.",
+          "prompt": "candidates/batch-160/prompts.json",
+          "sha256": "ef28f6397a4dffdbb547c3bad3c2b8a414f97d1ffb39d56419bdb17e40e74dc3"
+        },
+        {
+          "id": "batch161-arachnofobia",
+          "label": "B · Dłoń odsunięta od pająka",
+          "src": "candidates/batch-161/arachnofobia.png",
+          "note": "ONE complete natural ADULT HAND recoils away from ONE small recognisable EIGHT-LEGGED SPIDER. Coherent thumb and four fingers, short complete wrist, generous separating gap. Spider has broad leg shapes. No bite, injury, web, tiny hairs or extra fingers.",
+          "prompt": "candidates/batch-161/prompts.json",
+          "sha256": "6c75e212e1920d9605b55994b84972ec1c994481fe2c4f781d4c384b37f804b0"
+        },
+        {
+          "id": "batch162-arachnofobia",
+          "label": "C · Pająk na nici",
+          "src": "candidates/batch-162/arachnofobia.png",
+          "note": "ONE small EIGHT-LEGGED SPIDER hangs from ONE short thick vertical THREAD beside ONE simple neutral HUMAN HEAD PROFILE turning away. Clear broad separation; spare anatomy and natural proportions. No fine web, cute spider face, extra eyes, injury or thin strands.",
+          "prompt": "candidates/batch-162/prompts.json",
+          "sha256": "ec47285d06b868905d8ab57b8198e81cb1f8b36590252c29837bbe9f1cc04861"
+        }
+      ]
+    },
+    {
+      "id": "health-20261129-klaustrofobia",
+      "name": "Klaustrofobia",
+      "batch": 160,
+      "batches": [
+        160,
+        161,
+        162
+      ],
+      "tier": "Fobie · trzy koncepcje A/B/C · NOE s. 112",
+      "target": "icons/fobie/klaustrofobia.svg",
+      "prospectiveTargets": [
+        "icons/fobie/klaustrofobia.svg",
+        "icons/fobie/klaustrofobia.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "klaustrofobia",
+      "context": "NOE s. 112; panel Choroby/Fobie, krok tworzenia postaci; lęk przed bodźcem; glif fobii, nie stan Przerażenie.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny symbol mózgu; brak osobnej grafiki fobii",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch160-klaustrofobia",
+          "label": "A · Ciasne pomieszczenie",
+          "src": "candidates/batch-160/klaustrofobia.png",
+          "note": "ONE complete generic ADULT crouches naturally inside ONE low rectangular CONFINED SPACE outline. Shoulders close to both walls, broad black gaps around intact body, featureless head, both feet visible. No prison bars, chains, injury, tiny facial detail or text.",
+          "prompt": "candidates/batch-160/prompts.json",
+          "sha256": "813006d9c9fa4e6ecb28044c35c9185572c88d4f2eaccd4ca05aac4e8429d5c5"
+        },
+        {
+          "id": "batch161-klaustrofobia",
+          "label": "B · Ściany za blisko",
+          "src": "candidates/batch-161/klaustrofobia.png",
+          "note": "ONE complete generic ADULT stands between TWO thick CLOSE VERTICAL WALLS, forearms bent with palms braced against the walls, elbows and shoulders coherent. Small featureless head and natural adult proportions, broad gaps. No extra limbs, crushed body, bars, chains or injury.",
+          "prompt": "candidates/batch-161/prompts.json",
+          "sha256": "711ce02f403a7942862b2d0830055dde09f890b39cc275f7cfc7c12eabc59603"
+        },
+        {
+          "id": "batch162-klaustrofobia",
+          "label": "C · Wąskie wyjście",
+          "src": "candidates/batch-162/klaustrofobia.png",
+          "note": "ONE broad partly CLOSED INDUSTRIAL DOOR leaves a narrow black opening containing ONE small complete ADULT SILHOUETTE. Full head and feet inside opening, one simple thick door handle. Clear confined-space symbol, no locks, prison bars, writing or fine perspective.",
+          "prompt": "candidates/batch-162/prompts.json",
+          "sha256": "6b16dbdde816156354b979a610a16d555e913d165a4dc1de8aa29c321ae5170e"
+        }
+      ]
+    },
+    {
+      "id": "health-20261129-mutkofobia",
+      "name": "Mutkofobia",
+      "batch": 160,
+      "batches": [
+        160,
+        161,
+        162
+      ],
+      "tier": "Fobie · trzy koncepcje A/B/C · NOE s. 112",
+      "target": "icons/fobie/mutkofobia.svg",
+      "prospectiveTargets": [
+        "icons/fobie/mutkofobia.svg",
+        "icons/fobie/mutkofobia.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "mutkofobia",
+      "context": "NOE s. 112; panel Choroby/Fobie, krok tworzenia postaci; lęk przed bodźcem; glif fobii, nie stan Przerażenie.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny symbol mózgu; brak osobnej grafiki fobii",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch160-mutkofobia",
+          "label": "A · Zmutowana twarz",
+          "src": "candidates/batch-160/mutkofobia.png",
+          "note": "ONE fictional MUTANT HUMANOID HEAD silhouette, natural adult proportions except for ONE clearly enlarged convex CRANIAL DOME and exactly THREE broad eye-shaped cuts across its brow. Closed intact skin, no human diagnosis reference. No wound, gore, horns, grin, beard, anime or tiny wrinkles.",
+          "prompt": "candidates/batch-160/prompts.json",
+          "sha256": "223f97f0d6fe0b8c0be528b821cf08cd4a2678ff769985e0b54b8bc901f4f262"
+        },
+        {
+          "id": "batch161-mutkofobia",
+          "label": "B · Obca dłoń",
+          "src": "candidates/batch-161/mutkofobia.png",
+          "note": "ONE fictional MUTANT CLAWED HAND with exactly FOUR broad fingers and ONE coherent thumb, short complete wrist, stout pointed nails, beside ONE large alert EYE. Two distinct elements with broad black gap. No wound, blood, extra limbs, tiny scales or fantasy ornaments.",
+          "prompt": "candidates/batch-161/prompts.json",
+          "sha256": "b324cff7d834f1f2af154370479e2ab5dd201be08accdcb4966bb313e5084b90"
+        },
+        {
+          "id": "batch162-mutkofobia",
+          "label": "C · Spojrzenie na mutanta",
+          "src": "candidates/batch-162/mutkofobia.png",
+          "note": "ONE large alert HUMAN EYE faces ONE small fictional MUTANT HEAD IN PROFILE with a distinctly BULGING CRANIAL DOME and one broad asymmetrical ear. Clear black separation, restrained sparse cuts, intact skin. No gore, cruel caricature, fangs, tiny texture or horror illustration.",
+          "prompt": "candidates/batch-162/prompts.json",
+          "sha256": "f0f1a49202fd59e762e5281496ec68817d03cd7b3c037e8f81b4ce19b4b170bc"
+        }
+      ]
+    },
+    {
+      "id": "health-20261129-nyktofobia",
+      "name": "Nyktofobia",
+      "batch": 160,
+      "batches": [
+        160,
+        161,
+        162
+      ],
+      "tier": "Fobie · trzy koncepcje A/B/C · NOE s. 112",
+      "target": "icons/fobie/nyktofobia.svg",
+      "prospectiveTargets": [
+        "icons/fobie/nyktofobia.svg",
+        "icons/fobie/nyktofobia.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "nyktofobia",
+      "context": "NOE s. 112; panel Choroby/Fobie, krok tworzenia postaci; lęk przed bodźcem; glif fobii, nie stan Przerażenie.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny symbol mózgu; brak osobnej grafiki fobii",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch160-nyktofobia",
+          "label": "A · W ciemnym przejściu",
+          "src": "candidates/batch-160/nyktofobia.png",
+          "note": "ONE small complete generic ADULT SILHOUETTE stands hesitantly inside ONE thick ARCHWAY OUTLINE surrounding a large EMPTY BLACK VOID. Person is dwarfed by dark opening, arms near chest, featureless head. No stars, moon, scenery, lamps, tiny details or horror face.",
+          "prompt": "candidates/batch-160/prompts.json",
+          "sha256": "1a7a29bfb5e43c758753816dd9acc0c24014065c2360c654969cd5880dbefc5c"
+        },
+        {
+          "id": "batch161-nyktofobia",
+          "label": "B · Oko w mroku",
+          "src": "candidates/batch-161/nyktofobia.png",
+          "note": "ONE large simple alert EYE peers over the lower rim of ONE broad BLACK CIRCULAR VOID indicated by a THICK WHITE CRESCENT RIM. Bold eye and framing darkness, large empty areas. No stars, moon face, extra eyes, delicate rays or fine eyelashes.",
+          "prompt": "candidates/batch-161/prompts.json",
+          "sha256": "144a0914393338142e3b061be794d7b4380ca48ea9197578a5f52bfb1d3bf61c"
+        },
+        {
+          "id": "batch162-nyktofobia",
+          "label": "C · Lęk w ciemności",
+          "src": "candidates/batch-162/nyktofobia.png",
+          "note": "ONE complete generic ADULT sits curled with knees raised inside ONE wide thick ARCH OUTLINE, hands held close to chest and head upright. Natural adult anatomy, large empty black space above and around figure. No chains, injury, stars, lamps, tiny fingers or cartoon expression.",
+          "prompt": "candidates/batch-162/prompts.json",
+          "sha256": "03ca49eac7732e9515ef8ff8b8ab826d4e44f077b80a8c28b8a0055e1317fb23"
+        }
+      ]
+    },
+    {
+      "id": "health-20261129-pirofobia",
+      "name": "Pirofobia",
+      "batch": 160,
+      "batches": [
+        160,
+        161,
+        162
+      ],
+      "tier": "Fobie · trzy koncepcje A/B/C · NOE s. 112",
+      "target": "icons/fobie/pirofobia.svg",
+      "prospectiveTargets": [
+        "icons/fobie/pirofobia.svg",
+        "icons/fobie/pirofobia.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "pirofobia",
+      "context": "NOE s. 112; panel Choroby/Fobie, krok tworzenia postaci; lęk przed bodźcem; glif fobii, nie stan Przerażenie.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny symbol mózgu; brak osobnej grafiki fobii",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch160-pirofobia",
+          "label": "A · Dłoń i płomień",
+          "src": "candidates/batch-160/pirofobia.png",
+          "note": "ONE complete natural ADULT OPEN HAND recoils from ONE large simple THREE-TONGUED FLAME. Coherent thumb and four fingers, short intact wrist, generous black separation. No burns, injury, smoke specks, fine flame tongues or extra hands.",
+          "prompt": "candidates/batch-160/prompts.json",
+          "sha256": "a8d1ec569e9a6bada3a721f67cf4641971d8ecd156215041acbe8ca6e3aa77b6"
+        },
+        {
+          "id": "batch161-pirofobia",
+          "label": "B · Cofnięcie przed ogniem",
+          "src": "candidates/batch-161/pirofobia.png",
+          "note": "ONE complete generic ADULT leans backward away from ONE small open FLAME on a simple low base. Both feet planted and visible, arms held near torso, plain practical clothes and featureless head. No burning body, injury, tiny campfire logs, scenery or extra limbs.",
+          "prompt": "candidates/batch-161/prompts.json",
+          "sha256": "1437373fa9a301a5f997c8484254ecdb0f10309bfbf2f6aa702f745f9a438966"
+        },
+        {
+          "id": "batch162-pirofobia",
+          "label": "C · Spojrzenie na ogień",
+          "src": "candidates/batch-162/pirofobia.png",
+          "note": "ONE complete stout MATCH with ONE broad simple FLAME stands beside ONE large alert EYE. Two distinct broad elements, large negative-space cuts, no text, tiny eye detail, embers, smoke particles or injury.",
+          "prompt": "candidates/batch-162/prompts.json",
+          "sha256": "6b9c9b2110bf952dc2fc282dc6eb7e12a5a929f43dd40abb91d56754d8c6d7ee"
+        }
+      ]
+    },
+    {
+      "id": "health-20261129-robofobia",
+      "name": "Robofobia",
+      "batch": 160,
+      "batches": [
+        160,
+        161,
+        162
+      ],
+      "tier": "Fobie · trzy koncepcje A/B/C · NOE s. 112",
+      "target": "icons/fobie/robofobia.svg",
+      "prospectiveTargets": [
+        "icons/fobie/robofobia.svg",
+        "icons/fobie/robofobia.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "robofobia",
+      "context": "NOE s. 112; panel Choroby/Fobie, krok tworzenia postaci; lęk przed bodźcem; glif fobii, nie stan Przerażenie.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny symbol mózgu; brak osobnej grafiki fobii",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch160-robofobia",
+          "label": "A · Sensor maszyny",
+          "src": "candidates/batch-160/robofobia.png",
+          "note": "ONE boxy functional POST-APOCALYPTIC ROBOT SENSOR HEAD with ONE large round CAMERA LENS, TWO broad vent cuts and one short complete mechanical neck. TWO short broad alarm strokes outside it. No cute mouth, human face, fantasy helmet, tiny wires or circuitry.",
+          "prompt": "candidates/batch-160/prompts.json",
+          "sha256": "c98318ef5179335bea3e829cecbb94242c13419c51c534ff2c7b3c53fddeb457"
+        },
+        {
+          "id": "batch161-robofobia",
+          "label": "B · Maszyna na gąsienicach",
+          "src": "candidates/batch-161/robofobia.png",
+          "note": "ONE complete compact INDUSTRIAL TRACKED ROBOT in side view: ONE broad tracked base, ONE boxy body with one large lens, ONE short coherent jointed arm ending in a two-prong gripper. Broad sparse cuts only. No guns firing, tiny wheels, caterpillar texture, cute face, labels or extra arms.",
+          "prompt": "candidates/batch-161/prompts.json",
+          "sha256": "e1cb9d191b51d4f22684992be044b005d2f98fc3140ff4f58b825336a8843c87"
+        },
+        {
+          "id": "batch162-robofobia",
+          "label": "C · Odruch obronny przed maszyną",
+          "src": "candidates/batch-162/robofobia.png",
+          "note": "ONE complete natural ADULT OPEN PALM held defensively toward ONE large boxy ROBOT CAMERA OPTIC. Coherent thumb and four fingers, short complete wrist, one large round lens and two broad housing cuts. Clear black gap. No injury, weapon, extra fingers, tiny cables or cartoon robot face.",
+          "prompt": "candidates/batch-162/prompts.json",
+          "sha256": "5d36f560b76f1621adb2c64455312f03e01fd27b19f395a25eba23cac7649100"
+        }
+      ]
+    },
+    {
+      "id": "health-20261129-rodentofobia",
+      "name": "Rodentofobia",
+      "batch": 160,
+      "batches": [
+        160,
+        161,
+        162
+      ],
+      "tier": "Fobie · trzy koncepcje A/B/C · NOE s. 112",
+      "target": "icons/fobie/rodentofobia.svg",
+      "prospectiveTargets": [
+        "icons/fobie/rodentofobia.svg",
+        "icons/fobie/rodentofobia.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "rodentofobia",
+      "context": "NOE s. 112; panel Choroby/Fobie, krok tworzenia postaci; lęk przed bodźcem; glif fobii, nie stan Przerażenie.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny symbol mózgu; brak osobnej grafiki fobii",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch160-rodentofobia",
+          "label": "A · Szczur",
+          "src": "candidates/batch-160/rodentofobia.png",
+          "note": "ONE naturally proportioned adult RAT in side profile with rounded ear, pointed muzzle, four complete coherent paws and one complete curved tail. Exactly TWO short stout alarm strokes above its back. No thermometer, disease symbol, cute mascot, fine fur, whiskers or extra tail.",
+          "prompt": "candidates/batch-160/prompts.json",
+          "sha256": "c240092bbc7c53267c20100bf9161807d0c7a50aa7bb75c7d30a9a12edce11d1"
+        },
+        {
+          "id": "batch161-rodentofobia",
+          "label": "B · Cofnięta stopa",
+          "src": "candidates/batch-161/rodentofobia.png",
+          "note": "ONE complete rugged BOOT and short lower trouser leg pulls backward away from ONE small realistic RAT in side profile. The boot does NOT step on the rat; broad clear space separates them. Natural foot and rat proportions, no injury, extra limbs, tiny laces or fur.",
+          "prompt": "candidates/batch-161/prompts.json",
+          "sha256": "e0016de6be2ee9cb13c1dee7c1edd1370fa8218e01dbc467f690a2c509edf684"
+        },
+        {
+          "id": "batch162-rodentofobia",
+          "label": "C · Odruch przed szczurem",
+          "src": "candidates/batch-162/rodentofobia.png",
+          "note": "ONE simple realistic RAT HEAD in side profile faces ONE natural adult OPEN HAND recoiling away. Coherent short wrist, thumb and four fingers, clear black gap. Rat has one rounded ear and pointed muzzle. No injury, bite, thermometer, tiny fur, cute face or extra fingers.",
+          "prompt": "candidates/batch-162/prompts.json",
+          "sha256": "21b1b101713dbeccbf8be8c1faed332b0664a2c1bf8883f4362d4a30fe49a1c1"
+        }
+      ]
+    },
+    {
+      "id": "health-20261129-mizoofobia",
+      "name": "Mizoofobia",
+      "batch": 160,
+      "batches": [
+        160,
+        161,
+        162
+      ],
+      "tier": "Fobie · trzy koncepcje A/B/C · WKK · lęk przed bliskością zwierząt",
+      "target": "icons/fobie/mizoofobia.svg",
+      "prospectiveTargets": [
+        "icons/fobie/mizoofobia.svg",
+        "icons/fobie/mizoofobia.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "mizoofobia",
+      "context": "WKK · lęk przed bliskością zwierząt; panel Choroby/Fobie, krok tworzenia postaci; lęk przed bodźcem; glif fobii, nie stan Przerażenie.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny symbol mózgu; brak osobnej grafiki fobii",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch160-mizoofobia",
+          "label": "A · Bliskość psa",
+          "src": "candidates/batch-160/mizoofobia.png",
+          "note": "ONE ordinary natural DOG in compact side profile, intact body and four coherent legs, beside ONE adult OPEN HAND held defensively away from it. Dog appears calm, not attacking; hand has a coherent thumb and fingers. Broad separate silhouettes, no germ symbols, disinfectant, muzzle injury, fur texture or cute mascot.",
+          "prompt": "candidates/batch-160/prompts.json",
+          "sha256": "5d26e00cc5e741217e51360e3ae79f23b8667d3b465b6dba80834762203d4490"
+        },
+        {
+          "id": "batch161-mizoofobia",
+          "label": "B · Łapa za blisko",
+          "src": "candidates/batch-161/mizoofobia.png",
+          "note": "ONE large simple ANIMAL PAW PRINT with exactly FOUR broad toe pads and one large central pad faces ONE natural adult OPEN PALM. Broad black gap between the two symbols, coherent thumb and four fingers, short complete wrist. Fear of nearby animals, no germs, soap, writing or tiny details.",
+          "prompt": "candidates/batch-161/prompts.json",
+          "sha256": "0e81ff6479f114a27fb15a95900839df3a5b1d5d866fdea7cde67e1f05852121"
+        },
+        {
+          "id": "batch162-mizoofobia",
+          "label": "C · Zwierzęta w pobliżu",
+          "src": "candidates/batch-162/mizoofobia.png",
+          "note": "Exactly TWO ordinary animal HEAD PROFILES, ONE DOG and ONE CAT, beside ONE large alert EYE above them. Calm natural animals, one broad ear per head, sparse eye cuts, no attack, disease, germs, teeth, fine fur, whiskers or cute mascot.",
+          "prompt": "candidates/batch-162/prompts.json",
+          "sha256": "a47ab2657ee7e735301144e2aafea836744873a3ec8f4d79d1f59eec4b777055"
+        }
+      ]
+    }
+  ]
+}

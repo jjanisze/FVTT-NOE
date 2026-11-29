@@ -1,0 +1,134 @@
+{
+  "batch": 129,
+  "date": "2026-11-27",
+  "purpose": "Missing backpack, ability and light-armour glyphs",
+  "variant": "A",
+  "subjects": [
+    {
+      "key": "saperka",
+      "name": "Saperka",
+      "target": "icons/items/loot/saperka.svg",
+      "request": "Compact entrenching shovel, D-shaped grip, short shaft and broad pointed spade, diagonal side view.",
+      "cell": 1,
+      "itemId": "kit-20261127-saperka",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/saperka.svg",
+        "icons/items/loot/saperka.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "scyzoryk",
+      "name": "Scyzoryk",
+      "target": "icons/items/loot/scyzoryk.svg",
+      "request": "Pocket multitool with rounded handle and one open short blade plus one broad screwdriver arm; a practical utility tool.",
+      "cell": 2,
+      "itemId": "kit-20261127-scyzoryk",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/scyzoryk.svg",
+        "icons/items/loot/scyzoryk.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "zestaw_do_rozpalania_ognia",
+      "name": "Zestaw do rozpalania ognia",
+      "target": "icons/items/loot/zestaw_do_rozpalania_ognia.svg",
+      "request": "Small open rectangular tinder tin beside a stout ferro rod and scraper, three broad functional forms; no sparks.",
+      "cell": 3,
+      "itemId": "kit-20261127-zestaw_do_rozpalania_ognia",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/zestaw_do_rozpalania_ognia.svg",
+        "icons/items/loot/zestaw_do_rozpalania_ognia.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "palatka",
+      "name": "Pałatka",
+      "target": "icons/items/loot/palatka.svg",
+      "request": "Empty military rain poncho, broad triangular drape and simple hood opening, front view; no person.",
+      "cell": 4,
+      "itemId": "kit-20261127-palatka",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/palatka.svg",
+        "icons/items/loot/palatka.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "stalowa_linka",
+      "name": "Stalowa linka (3 m)",
+      "target": "icons/items/loot/stalowa_linka.svg",
+      "request": "Coiled thin steel cable, two broad concentric loops and a prominent closed eye at each free end; no wire texture.",
+      "cell": 5,
+      "itemId": "kit-20261127-stalowa_linka",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/stalowa_linka.svg",
+        "icons/items/loot/stalowa_linka.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "butelka_smaru",
+      "name": "Butelka smaru",
+      "target": "icons/items/loot/butelka_smaru.svg",
+      "request": "Wide squat grease squeeze bottle, broad short body and stout pointed dispensing nozzle, one broad label cutout.",
+      "cell": 6,
+      "itemId": "kit-20261127-butelka_smaru",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/butelka_smaru.svg",
+        "icons/items/loot/butelka_smaru.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "flaszka_oliwy",
+      "name": "Flaszka oliwy",
+      "target": "icons/items/loot/flaszka_oliwy.svg",
+      "request": "Tall narrow maintenance-oil bottle with a long tapered precision nozzle, upright; distinct from a round lamp-oil flask.",
+      "cell": 7,
+      "itemId": "kit-20261127-flaszka_oliwy",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/flaszka_oliwy.svg",
+        "icons/items/loot/flaszka_oliwy.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "zylka",
+      "name": "Żyłka (20 m)",
+      "target": "icons/items/loot/zylka.svg",
+      "request": "Fishing-line spool, two broad circular flanges and thick central hub, one short curled line end.",
+      "cell": 8,
+      "itemId": "kit-20261127-zylka",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/zylka.svg",
+        "icons/items/loot/zylka.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "przebranie",
+      "name": "Przebranie",
+      "target": "icons/items/loot/przebranie.svg",
+      "request": "Plain worn cap above large round disguise glasses; no face, moustache or theatrical mask, two bold objects.",
+      "cell": 9,
+      "itemId": "kit-20261127-przebranie",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/przebranie.svg",
+        "icons/items/loot/przebranie.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    }
+  ]
+}

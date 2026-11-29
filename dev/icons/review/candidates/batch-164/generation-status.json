@@ -1,0 +1,7 @@
+{
+  "tool": "OpenAI built-in image_gen",
+  "result": "success",
+  "validatedMasks": 3,
+  "rawSha256": "53c5c6dc2a24b0ae6fd0cd859f92e5f53e40ff124af3869462145a8b2140b9d3",
+  "replacesOriginalSpiderAnatomy": true
+}

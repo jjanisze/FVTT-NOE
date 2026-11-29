@@ -1,0 +1,44 @@
+{
+  "batch": 171,
+  "date": "2026-11-29",
+  "variant": "B",
+  "purpose": "Final short-temper anatomy redraw",
+  "partialAtlas": true,
+  "emptyCells": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "subjects": [
+    {
+      "key": "szalenstwo-bostonskie",
+      "name": "Szaleństwo bostońskie",
+      "cell": 1,
+      "itemId": "health-20261129-szalenstwo-bostonskie",
+      "target": "icons/choroby/szalenstwo-bostonskie.svg",
+      "prospectiveTargets": [
+        "icons/choroby/szalenstwo-bostonskie.svg",
+        "icons/choroby/szalenstwo-bostonskie.webp"
+      ],
+      "deliveryTargets": [],
+      "request": "Natural adult human HEAD IN THREE-QUARTER VIEW, turned slightly right, intact bald rounded cranium and complete short neck. Use believable adult craniofacial proportions: both eyes at one level with the far eye properly foreshortened, natural nose bridge and tip, two small nostrils, closed lips clearly below the nose, substantial chin, coherent cheekbones and jaw, and one visible correctly placed ear. Convey SHORT TEMPER with lowered inward-sloping brows, focused eyes, tense cheek planes and firmly compressed CLOSED lips. Black shapes describe eye sockets and brow tension, ear interior, under-nose plane, lip crease and one restrained cheek/jaw cut. Keep ONE short lit FUSE with a compact three-stroke spark emerging from the upper left crown. Use a natural head shape rather than a round bomb ball; no caricature, grin, oversized muscles, heroic portrait styling or tiny wrinkle networks.",
+      "revisionOf": {
+        "feedback": {
+          "itemId": "health-20261129-szalenstwo-bostonskie",
+          "decision": "pending",
+          "candidateId": "batch167-szalenstwo-bostonskie",
+          "notes": "Too cartoony / simple, and anatomically incorrect. Put a little bit more effort in.",
+          "updatedAt": "2026-11-29T18:50:31.667Z"
+        },
+        "candidateId": "batch167-szalenstwo-bostonskie",
+        "selectedSource": "candidates/batch-167/szalenstwo-bostonskie.png",
+        "sourceSha256": "17225239f53a64e073dde347f39c06a105b9fcb9d4c145ce7b231190441fabdb"
+      }
+    }
+  ]
+}

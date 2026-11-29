@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-29",
+  "world": "poligon",
+  "actorsUpdated": 90,
+  "portraitsUpdated": 90,
+  "prototypeTexturesUpdated": 90,
+  "scenesUpdated": 18,
+  "tokenTexturesUpdated": 90,
+  "actorsVerified": 578,
+  "tokensVerified": 566,
+  "customArtPreserved": true,
+  "tokenPlacementAndTransformsPreserved": true,
+  "remainingLegacyActors": 0,
+  "remainingLegacyTokens": 0,
+  "remainingVisibleOldImages": 0,
+  "newActorDefaultsLoaded": true,
+  "intIconLoaded": true,
+  "decodedDefaultImages": 3,
+  "stationsReseeded": false,
+  "screenshot": "logs/recording-prep/default-artwork-poligon-20261129.png"
+}

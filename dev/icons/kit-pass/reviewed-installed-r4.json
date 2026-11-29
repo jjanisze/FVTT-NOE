@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-28",
+  "round": 4,
+  "installed": [
+    {
+      "itemId": "kit-20261127-kondycja",
+      "candidateId": "batch148-kondycja",
+      "source": "candidates/batch-148/kondycja.png",
+      "feedback": {
+        "itemId": "kit-20261127-kondycja",
+        "decision": "approve",
+        "candidateId": "batch148-kondycja",
+        "notes": "Try giving it an X of sorts where the missing eye is supposed to be.",
+        "updatedAt": "2026-11-28T01:24:54.504Z"
+      },
+      "files": [
+        {
+          "path": "icons/cechy/kondycja.svg",
+          "sha256": "9c453b04932f923e64a3ebf8a8cd654b56ba1bde96c795dd8b19a2105228c489"
+        },
+        {
+          "path": "icons/cechy/kondycja.webp",
+          "sha256": "f8403387f04614cd9324205f84b6ea2bbc357806b9988dabf40e81767e491f75"
+        }
+      ]
+    }
+  ],
+  "feedbackPreserved": true,
+  "feedbackSha256": "4a97cb04ed150fcab387df193b0e2a0724067a3184a628366931ba07e8a39877",
+  "installedTotal": 37,
+  "remainingSubjects": 1
+}

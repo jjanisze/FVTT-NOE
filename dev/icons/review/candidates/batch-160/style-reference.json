@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "source": "icons/defaults/character.webp",
+      "sha256": "ed31994d3eba35c743459b7879d2b52548d8f982c8474af634c694add18390f3"
+    },
+    {
+      "source": "icons/statuses/krwawienie-hemofilia.webp",
+      "sha256": "ee74ccd2e0be72495f504165ac6c5db0073bf73569882602fb4095348ca0e3f4"
+    },
+    {
+      "source": "icons/items/loot/manierka.png",
+      "sha256": "65245927e39b160f027365980989861e68865dbe3f3b5fac5f254fc2a6b90508"
+    }
+  ]
+}

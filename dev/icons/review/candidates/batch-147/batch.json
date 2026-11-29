@@ -1,0 +1,68 @@
+{
+  "batch": 147,
+  "date": "2026-11-28",
+  "purpose": "Fourth GM animal revision",
+  "variant": "A",
+  "subjects": [
+    {
+      "key": "kondycja",
+      "name": "Kondycja (KON)",
+      "target": "icons/cechy/kondycja.svg",
+      "itemId": "kit-20261127-kondycja",
+      "cell": 1,
+      "request": "BEAR: change ONLY the existing smooth healed missing-eye patch on the VIEWER'S LEFT. Put ONE unmistakable broad X-shaped healed scar mark at the former eye position, made from exactly TWO short crossing BLACK diagonal strokes cut into the blank pale SKIN PATCH. The X belongs to exposed healed skin, never to fur. Keep that eye absent and closed, keep the other eye, both ears, forehead, nose, muzzle, fur outline, proportions and expression EXACTLY as selected. No pupil, iris, open socket, eye-patch accessory, stitches, blood or other new scars.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/kondycja.svg",
+        "icons/cechy/kondycja.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-kondycja",
+          "decision": "revise",
+          "candidateId": "batch146-kondycja",
+          "notes": "Try giving it an X of sorts where the missing eye is supposed to be.",
+          "updatedAt": "2026-11-28T01:10:35.118Z"
+        },
+        "candidateId": "batch146-kondycja",
+        "selectedSource": "candidates/batch-146/kondycja.png",
+        "sourceSha256": "cad68b63e2fb36a7af1648b7ed768b8d1373c7162f65c1d14f0be261e3ed3ce5"
+      }
+    },
+    {
+      "key": "inteligencja",
+      "name": "Inteligencja (INT)",
+      "target": "icons/cechy/inteligencja.svg",
+      "itemId": "kit-20261127-inteligencja",
+      "cell": 2,
+      "request": "FOX: add ONLY sparse detail to the enlarged bare FOREHEAD/CRANIAL DOME. Show THREE bold short gently curved skin-fold grooves, following the rounded surface of the large cranium. Broad BLACK negative-space creases separated by large WHITE skin areas, a restrained brainy-mutant forehead. Keep both widely spaced ears, their attachment, skull silhouette, large eyes, brows, nose, muzzle and cheek markings EXACTLY as selected. No exposed brain, thin wrinkles, texture, added fur or changes to anatomy.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/inteligencja.svg",
+        "icons/cechy/inteligencja.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-inteligencja",
+          "decision": "revise",
+          "candidateId": "batch145-inteligencja",
+          "notes": "Not bad - but the head needs some detail. Maybe some folds or vasculature or something.",
+          "updatedAt": "2026-11-28T01:11:02.229Z"
+        },
+        "candidateId": "batch145-inteligencja",
+        "selectedSource": "candidates/batch-145/inteligencja.png",
+        "sourceSha256": "f9a2b4f75ef831edebca48b7bb70a4cf1e904ac7cd05dc2f144d2eb00febd1a8"
+      }
+    }
+  ],
+  "partialAtlas": true,
+  "emptyCells": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ]
+}

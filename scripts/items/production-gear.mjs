@@ -106,9 +106,9 @@ export const PRODUCTION_GEAR = Object.freeze({
   }),
 
   // Zawartość plecaków klas z wierszem w Różnościach (s. 139–141; PLAN_tworzenie_postaci D17). Opisy z podręcznika.
-  // `icon: null` — grafiki jeszcze nie ma (`dev/icons/MISSING.md`), do tego czasu ikona z rdzenia.
+  // Zatwierdzone glify plecaków: `dev/icons/kit-pass/reviewed-installed.json`.
   "lina-15m": Object.freeze({
-    id: "lina-15m", icon: null,
+    id: "lina-15m", icon: "lina_15m.svg",
     description: "W akcji Używanie możesz zawiązać węzeł na linie, jeśli zdasz Test Zręczności (Zwinne Dłonie) o ST 10. "
       + "Lina może zostać zerwana po udanym Teście Siły (Atletyka) o ST 20. Możesz związać liną sąsiadującą z tobą średnią "
       + "lub dużą istotę, tylko jeśli jest Pochwycona, Nieprzytomna, Sparaliżowana lub Unieruchomiona. Jeśli istota ma "
@@ -121,7 +121,7 @@ export const PRODUCTION_GEAR = Object.freeze({
       + "Rzut Obronny przeciwko przemarznięciu."
   }),
   ksiazka: Object.freeze({
-    id: "ksiazka", icon: null,
+    id: "ksiazka", icon: "ksiazka.svg",
     description: "Przedwojenna książka zawierająca fikcję, nuty lub wiedzę specjalistyczną. Jeśli używasz książki "
       + "specjalistycznej zgodnej tematycznie z czynnością, którą wykonujesz, otrzymujesz premię +5 do Testów Inteligencji "
       + "(Historia, Medycyna, Przyroda lub Technika) oraz do pasującego tematycznie Testu narzędzi. Jeśli używasz książki "
@@ -129,14 +129,14 @@ export const PRODUCTION_GEAR = Object.freeze({
       + "(Występy)."
   }),
   "super-klej": Object.freeze({
-    id: "super-klej", icon: null,
+    id: "super-klej", icon: "super_klej.svg",
     description: "Buteleczka lub tubka (100 g), która wystarczy na pokrycie powierzchni 30 cm x 30 cm. Klej schnie przez "
       + "1 minutę, a po tym czasie dwie sklejone powierzchnie są trwale złączone. Połączenie można rozerwać Testem Siły "
       + "(Atletyka) o ST 25, powodując uszkodzenia obu powierzchni (2k6 obrażeń ciętych) lub rozpuścić 1 litrem środków "
       + "czyszczących."
   }),
   "tasma-klejaca": Object.freeze({
-    id: "tasma-klejaca", icon: null,
+    id: "tasma-klejaca", icon: "tasma_klejaca.svg",
     description: "Można nią skleić małe i duże przedmioty lub istoty."
   }),
   zapalki: Object.freeze({
@@ -149,19 +149,19 @@ export const PRODUCTION_GEAR = Object.freeze({
       + "1,5 metra."
   }),
   lusterko: Object.freeze({
-    id: "lusterko", icon: null,
+    id: "lusterko", icon: "lusterko_z_klapka.svg",
     description: "Służy nie tylko do dbania o wygląd, ale pomoże sprawdzić, co znajduje się za rogiem lub posłuży do wysłania "
       + "sygnału za pomocą światła odbitego."
   }),
   "kulki-stalowe": Object.freeze({
-    id: "kulki-stalowe", icon: null,
+    id: "kulki-stalowe", icon: "kulki_stalowe.svg",
     description: "W akcji Używanie możesz wysypać stalowe kulki. Pokrywają sąsiadujący z tobą płaski obszar o rozmiarze "
       + "3 m x 3 m lub 1,5 m x 6 m (jeśli to wąski korytarz). Istota, która wejdzie w ten obszar po raz pierwszy w turze, "
       + "musi zdać Rzut Obronny na Zręczność o ST 10, inaczej zostaje Powalona. Zebranie kulek trwa 10 minut. Kulki "
       + "stalowe nie działają na maszyny gąsienicowe i kroczące."
   }),
   "zapalniczka-plastikowa": Object.freeze({
-    id: "zapalniczka-plastikowa", icon: null,
+    id: "zapalniczka-plastikowa", icon: "zapalniczka_plastikowa.svg",
     description: "Tańsze plastikowe wersje można uzupełnić gazem za kilka gambli. Za każdym razem, gdy jej używasz, rzuć k20. "
       + "Naturalna 1 oznacza, że skończyło się paliwo."
   })

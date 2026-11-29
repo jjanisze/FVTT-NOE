@@ -1,0 +1,112 @@
+{
+  "date": "2026-11-29",
+  "installed": [
+    {
+      "itemId": "default-20261128-character",
+      "candidateId": "batch151-character",
+      "feedback": {
+        "itemId": "default-20261128-character",
+        "decision": "approve",
+        "candidateId": "batch151-character",
+        "notes": "",
+        "updatedAt": "2026-11-29T02:14:45.969Z"
+      },
+      "files": [
+        {
+          "path": "icons/defaults/character.svg",
+          "sha256": "703a2c183fdd11a8957120735a939a60acaf4860480803abd45c6286d6edbf37"
+        },
+        {
+          "path": "icons/defaults/character.webp",
+          "sha256": "ed31994d3eba35c743459b7879d2b52548d8f982c8474af634c694add18390f3"
+        }
+      ]
+    },
+    {
+      "itemId": "default-20261128-npc",
+      "candidateId": "batch152-npc",
+      "feedback": {
+        "itemId": "default-20261128-npc",
+        "decision": "approve",
+        "candidateId": "batch152-npc",
+        "notes": "",
+        "updatedAt": "2026-11-29T02:14:59.868Z"
+      },
+      "files": [
+        {
+          "path": "icons/defaults/npc.svg",
+          "sha256": "087afd1d1ee851469b623c3d8f191a3104774808fdcff9b1827a4de6d4f8bbfb"
+        },
+        {
+          "path": "icons/defaults/npc.webp",
+          "sha256": "fa5fd7cca1c7ba230e109b2c8f876558835af1ba4915d9485b5f88123ea85c02"
+        }
+      ]
+    },
+    {
+      "itemId": "default-20261128-encounter",
+      "candidateId": "batch153-encounter",
+      "feedback": {
+        "itemId": "default-20261128-encounter",
+        "decision": "approve",
+        "candidateId": "batch153-encounter",
+        "notes": "",
+        "updatedAt": "2026-11-29T02:15:19.536Z"
+      },
+      "files": [
+        {
+          "path": "icons/defaults/encounter.svg",
+          "sha256": "f867af4981a11ae1fd4678df1790ecd28d5a75816e26757659f05a5d558a8d1f"
+        },
+        {
+          "path": "icons/defaults/encounter.webp",
+          "sha256": "0d86cf6ecaa22c9b1bd0176f86e5784d67b73a172277dd019d384706d0dafa82"
+        }
+      ]
+    },
+    {
+      "itemId": "default-20261128-class",
+      "candidateId": "batch152-class",
+      "feedback": {
+        "itemId": "default-20261128-class",
+        "decision": "approve",
+        "candidateId": "batch152-class",
+        "notes": "",
+        "updatedAt": "2026-11-29T02:15:26.728Z"
+      },
+      "files": [
+        {
+          "path": "icons/defaults/class.svg",
+          "sha256": "f09d6a6ecb6cf306d7457334495deace5c19957e765d2f9e478708edba35e6b1"
+        },
+        {
+          "path": "icons/defaults/class.webp",
+          "sha256": "5098b1e69be1143a63d6808fb1c5d396e6154c21c17e7519ebdf42274204584c"
+        }
+      ]
+    },
+    {
+      "itemId": "default-20261128-profession",
+      "candidateId": "batch152-profession",
+      "feedback": {
+        "itemId": "default-20261128-profession",
+        "decision": "approve",
+        "candidateId": "batch152-profession",
+        "notes": "",
+        "updatedAt": "2026-11-29T02:15:37.064Z"
+      },
+      "files": [
+        {
+          "path": "icons/defaults/profession.svg",
+          "sha256": "31341dbc3e7c1e528136471db64604fd4aa7eded6b9d043258a03140a540169c"
+        },
+        {
+          "path": "icons/defaults/profession.webp",
+          "sha256": "7464f67dc1c21ce69f2b78d089243b0404fca542360a8c070e70b8f444a8a78a"
+        }
+      ]
+    }
+  ],
+  "exactApprovedPixels": true,
+  "feedbackUnchanged": true
+}

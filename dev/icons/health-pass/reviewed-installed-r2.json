@@ -1,0 +1,133 @@
+{
+  "date": "2026-11-29",
+  "installed": [
+    {
+      "itemId": "health-20261129-syndrom-draculi",
+      "candidateId": "batch165-syndrom-draculi",
+      "feedback": {
+        "itemId": "health-20261129-syndrom-draculi",
+        "decision": "approve",
+        "candidateId": "batch165-syndrom-draculi",
+        "notes": "Make the figure turn directly away from the light - back of the head towards the light, and a hand trying to block it. ",
+        "updatedAt": "2026-11-29T18:25:53.315Z"
+      },
+      "files": [
+        {
+          "path": "icons/choroby/syndrom-draculi.svg",
+          "sha256": "b82723b2a4a24a2f8431c80f31812d94913eff5ff3cf518003bec9c50cd637b9"
+        },
+        {
+          "path": "icons/choroby/syndrom-draculi.webp",
+          "sha256": "e52738c2ee82e4435b3507d1719cd4103cc2f6f1fbe2603a7ae0c251262dfeba"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-syndrom-thurmana",
+      "candidateId": "batch166-syndrom-thurmana",
+      "feedback": {
+        "itemId": "health-20261129-syndrom-thurmana",
+        "decision": "approve",
+        "candidateId": "batch166-syndrom-thurmana",
+        "notes": "Inside the empty head draw a cymbal-banging monkey",
+        "updatedAt": "2026-11-29T18:26:02.118Z"
+      },
+      "files": [
+        {
+          "path": "icons/choroby/syndrom-thurmana.svg",
+          "sha256": "a8c5e25e06d63867b4369dad96c7ede90a240224e228eaf4d321b7d601c8528a"
+        },
+        {
+          "path": "icons/choroby/syndrom-thurmana.webp",
+          "sha256": "f26aeef9b3a6a7e44f4af4a08c0fea5bfd55042c05425819a08b4f8f9d208bb2"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-paranoja",
+      "candidateId": "batch166-paranoja",
+      "feedback": {
+        "itemId": "health-20261129-paranoja",
+        "decision": "approve",
+        "candidateId": "batch166-paranoja",
+        "notes": "There should be eyes where the person ISN'T looking. (They're everywhere except where you look, man!)",
+        "updatedAt": "2026-11-29T18:27:47.258Z"
+      },
+      "files": [
+        {
+          "path": "icons/choroby/paranoja.svg",
+          "sha256": "d9346822ec64f5e2452f620cc196eb73a19b97130e48af7e42ab805ba46f387a"
+        },
+        {
+          "path": "icons/choroby/paranoja.webp",
+          "sha256": "f103d943fa9bb61e6efcfa1d9fd7a0f264b7ba2a5f2bd492e5664752f57a28e0"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-popromienna",
+      "candidateId": "batch165-popromienna",
+      "feedback": {
+        "itemId": "health-20261129-popromienna",
+        "decision": "approve",
+        "candidateId": "batch165-popromienna",
+        "notes": "Add glowing rays",
+        "updatedAt": "2026-11-29T18:27:53.188Z"
+      },
+      "files": [
+        {
+          "path": "icons/choroby/popromienna.svg",
+          "sha256": "67dccd0a79240da4bd6d62528a4baccda79ff61216dd143f379a7c54580257dc"
+        },
+        {
+          "path": "icons/choroby/popromienna.webp",
+          "sha256": "c07e16eae51d874821d762475205fac90ef291b6da2137748ee44d502831253d"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-death-breath",
+      "candidateId": "batch165-death-breath",
+      "feedback": {
+        "itemId": "health-20261129-death-breath",
+        "decision": "approve",
+        "candidateId": "batch165-death-breath",
+        "notes": "Almost. Widen the mouth a bit, and make it look more like a cloud coming out from the mouth than a sharpened speech bubble. ",
+        "updatedAt": "2026-11-29T18:28:03.455Z"
+      },
+      "files": [
+        {
+          "path": "icons/choroby/death-breath.svg",
+          "sha256": "0052ce2605b04f454f690dad112032e1f168e890fd57b015715a00c283520e67"
+        },
+        {
+          "path": "icons/choroby/death-breath.webp",
+          "sha256": "b6856f3403199abe0f4b4200c4e6e795975d2934f72ac43e8ff0a4ab31d94053"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-rodentofobia",
+      "candidateId": "batch166-rodentofobia",
+      "feedback": {
+        "itemId": "health-20261129-rodentofobia",
+        "decision": "approve",
+        "candidateId": "batch166-rodentofobia",
+        "notes": "Make the rat a little bit fiercer, and add a hand that it's biting",
+        "updatedAt": "2026-11-29T18:28:57.851Z"
+      },
+      "files": [
+        {
+          "path": "icons/fobie/rodentofobia.svg",
+          "sha256": "e2f9895b4d265e9f4ebc36f944c049f23af305dcbad6080a91fc9174f4c808f6"
+        },
+        {
+          "path": "icons/fobie/rodentofobia.webp",
+          "sha256": "d15f65f3fc3c60f318ba58ebdaf9f76038d6b10861e83fbc35c755068c1ce37c"
+        }
+      ]
+    }
+  ],
+  "exactApprovedPixels": true,
+  "feedbackUnchanged": true
+}

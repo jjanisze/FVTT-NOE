@@ -1,0 +1,68 @@
+{
+  "batch": 145,
+  "date": "2026-11-28",
+  "purpose": "Third GM animal revision",
+  "variant": "A",
+  "subjects": [
+    {
+      "key": "kondycja",
+      "name": "Kondycja (KON)",
+      "target": "icons/cechy/kondycja.svg",
+      "itemId": "kit-20261127-kondycja",
+      "cell": 1,
+      "request": "ORIGINAL BEAR from reference cell 1: replace ONLY the eye on the VIEWER'S LEFT with a BLANK, FULLY HEALED SKIN PATCH from a long-ago lost eye. This is closed smooth skin, not an open socket. Remove that eye's pupil, iris, eye hole and eyelid opening entirely. One broad smooth pale blank area occupies the left eye position; fur stays outside its boundary. Keep the other eye, both ears, nose, muzzle, expression, original fur outline and head proportions unchanged. No boil, cheek scar, eye patch accessory, blood, fresh wound or bandage.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/kondycja.svg",
+        "icons/cechy/kondycja.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-kondycja",
+          "decision": "revise",
+          "candidateId": "current",
+          "notes": "Let's try a different approach for the bear - poke out it's eye! Give it a blank, healed wound instead of the left eye.",
+          "updatedAt": "2026-11-28T00:46:45.109Z"
+        },
+        "candidateId": "current",
+        "selectedSource": "candidates/batch-137/raw/current-kondycja.svg",
+        "sourceSha256": "5fe464dba74ee02064e55bc3641a5d543613fa9631ac0764ce71fddd0f67f0ab"
+      }
+    },
+    {
+      "key": "inteligencja",
+      "name": "Inteligencja (INT)",
+      "target": "icons/cechy/inteligencja.svg",
+      "itemId": "kit-20261127-inteligencja",
+      "cell": 2,
+      "request": "SELECTED BRAINY FOX from reference cell 2: correct ONLY its skull-and-ear anatomy. Move BOTH pointed ears OUTWARD so each grows naturally from the lateral side of the enlarged skull, with broad integral ear roots placed to either side of the forehead dome. The upper skull is one continuous sensibly shaped rounded cranial vault that tapers smoothly through the temples into the cheeks. Retain the enlarged eyes and small fox muzzle, nose, frontal pose and ragged cheek markings. No disconnected ears, pasted triangles, narrow ear roots, separate balloon on top of the head or human bald scalp.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/inteligencja.svg",
+        "icons/cechy/inteligencja.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-inteligencja",
+          "decision": "revise",
+          "candidateId": "batch143-inteligencja",
+          "notes": "move the ears apart to accomodate the skull, and shape it more sensibly.",
+          "updatedAt": "2026-11-27T23:58:59.890Z"
+        },
+        "candidateId": "batch143-inteligencja",
+        "selectedSource": "candidates/batch-143/inteligencja.png",
+        "sourceSha256": "cf43d71243a5d0797075ce079dc7328609c307d33675bc135c27084c96e32108"
+      }
+    }
+  ],
+  "partialAtlas": true,
+  "emptyCells": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ]
+}

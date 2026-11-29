@@ -1,0 +1,7 @@
+{
+  "tool": "OpenAI built-in image_gen",
+  "model": null,
+  "atlas": "Use case: precise-object-edit. Reference is a square 3x3 atlas containing ONE white long-bone glyph in the TOP LEFT cell. Make a second restrained variation of this SAME COMPLETE BONE. Preserve its diagonal pose, balanced double-lobed rounded ends and narrow white shaft. Keep the fracture SHORT and ACROSS the shaft at its midpoint, like the reference: a single oblique black separation running from ONE SIDE EDGE TO THE OTHER SIDE EDGE, roughly perpendicular to the bone's long axis. Give that short crossing fracture ONE small angular jog. The fracture must occupy only the central quarter of the shaft length. Both bone ends are solid white, no holes or dots anywhere. No longitudinal central slit, no lengthwise zigzag, no extra fissures, debris, detached fragments, blood, texture or shadows. Output ONE SQUARE 3x3 atlas with NINE EQUAL INVISIBLE CELLS. ONLY TOP LEFT CELL contains this one complete bone centred with at least 20 percent black padding on all four sides. The other EIGHT CELLS are completely empty black. Pure solid WHITE #FFFFFF shapes on clean BLACK #000000, broad sparse black cuts legible at 16/24/32 px. No text, labels, grid, frame, gray, gradients, fine detail or extra subjects.",
+  "reference": "raw/selected-reference.png",
+  "targetedCorrections": []
+}

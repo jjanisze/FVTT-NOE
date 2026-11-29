@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-28",
+  "world": "agent-tworzenie-20261127",
+  "component": "dnd5e-icon",
+  "glyphs": 5,
+  "components": 20,
+  "sizes": [
+    64,
+    32,
+    24,
+    16
+  ],
+  "paths": [
+    {
+      "key": "str",
+      "source": "modules/neuroshima-2026-overrides/icons/cechy/sila.svg"
+    },
+    {
+      "key": "dex",
+      "source": "modules/neuroshima-2026-overrides/icons/cechy/zrecznosc.svg"
+    },
+    {
+      "key": "con",
+      "source": "modules/neuroshima-2026-overrides/icons/cechy/kondycja.svg"
+    },
+    {
+      "key": "wis",
+      "source": "modules/neuroshima-2026-overrides/icons/cechy/madrosc.svg"
+    },
+    {
+      "key": "cha",
+      "source": "modules/neuroshima-2026-overrides/icons/cechy/charyzma.svg"
+    }
+  ],
+  "previewOnly": true,
+  "documentsCreated": 0,
+  "screenshot": "logs/recording-prep/kit-cechy-20261128-r4.png"
+}

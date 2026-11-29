@@ -1,0 +1,111 @@
+{
+  "batch": 138,
+  "date": "2026-11-27",
+  "purpose": "Missing backpack, ability and light-armour glyphs",
+  "variant": "B",
+  "subjects": [
+    {
+      "key": "sila",
+      "name": "Siła (SIŁ)",
+      "target": "icons/cechy/sila.svg",
+      "request": "One thick steel rebar visibly bent into a U by force, broad squared-off ends and only two coarse rib cuts; no hand, arrows or gear.",
+      "cell": 1,
+      "itemId": "kit-20261127-sila",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/sila.svg",
+        "icons/cechy/sila.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "zrecznosc",
+      "name": "Zręczność (ZRC)",
+      "target": "icons/cechy/zrecznosc.svg",
+      "request": "One natural adult hand flipping a single coin above the thumb, broad separated thumb and finger shapes, no motion arrows or sparkles.",
+      "cell": 2,
+      "itemId": "kit-20261127-zrecznosc",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/zrecznosc.svg",
+        "icons/cechy/zrecznosc.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "kondycja",
+      "name": "Kondycja (KON)",
+      "target": "icons/cechy/kondycja.svg",
+      "request": "One rugged circular gas-mask respirator filter with thick screw neck and three large broad ventilation slots; no entire mask or tiny holes.",
+      "cell": 3,
+      "itemId": "kit-20261127-kondycja",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/kondycja.svg",
+        "icons/cechy/kondycja.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "inteligencja",
+      "name": "Inteligencja (INT)",
+      "target": "icons/cechy/inteligencja.svg",
+      "request": "One simple side-view human skull schematic with a large brain-shaped negative space and a single broad technical division; no tiny teeth, face detail or fantasy.",
+      "cell": 4,
+      "itemId": "kit-20261127-inteligencja",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/inteligencja.svg",
+        "icons/cechy/inteligencja.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "madrosc",
+      "name": "Mądrość (MDR)",
+      "target": "icons/cechy/madrosc.svg",
+      "request": "One compact pair of field binoculars, two broad connected barrels, large eyepiece openings and stout bridge; no hands, straps or stars.",
+      "cell": 5,
+      "itemId": "kit-20261127-madrosc",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/madrosc.svg",
+        "icons/cechy/madrosc.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "charyzma",
+      "name": "Charyzma (CHA)",
+      "target": "icons/cechy/charyzma.svg",
+      "request": "One plain speaking mouth silhouette in side profile with two broad sound arcs beside it, no face, cigarette, smiley styling or musical notes.",
+      "cell": 6,
+      "itemId": "kit-20261127-charyzma",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/charyzma.svg",
+        "icons/cechy/charyzma.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "pancerz-lekki",
+      "name": "Pancerz lekki",
+      "target": "icons/armor/pancerz-lekki.svg",
+      "request": "EMPTY lightweight reinforced bomber JACKET with full sleeves, broad collar, one shoulder plate and a simple thick ribbed waistband. Asymmetrical practical light protection; no vest, medieval armour, person or tiny studs.",
+      "cell": 7,
+      "itemId": "kit-20261127-pancerz-lekki",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/armor/pancerz-lekki.svg",
+        "icons/armor/pancerz-lekki.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    }
+  ],
+  "partialAtlas": true,
+  "emptyCells": [
+    8,
+    9
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-28",
+  "installedThisRound": 3,
+  "installedTotal": 36,
+  "selected": {"sila": "batch144-sila", "zrecznosc": "batch142-zrecznosc", "madrosc": "batch143-madrosc"},
+  "remainingSubjects": ["kondycja", "inteligencja"],
+  "newCandidates": 4,
+  "batches": [145, 146],
+  "approvedPixelsAndDecisionsPreserved": true,
+  "checks": {
+    "npmTest": "pass",
+    "finishTests": {"passed": 12, "failed": 0},
+    "candidatePairs": 1072,
+    "newExactMasks": 4,
+    "finishManifestSubjects": 827,
+    "finishAssignmentGaps": 0,
+    "earlierFinishApprovals": 782,
+    "plannedFinishes": 45,
+    "finishConsistencyRasters": 787,
+    "sandboxAbilityPathsDecoded": 4,
+    "nativeComponentsRendered": 16,
+    "nativeComponentSizes": [64, 32, 24, 16],
+    "temporaryPreviewClosed": true,
+    "documentsCreated": 0,
+    "reviewPendingCards": 2,
+    "reviewNewCandidates": 4,
+    "reviewBrokenImages": 0
+  },
+  "screenshot": "logs/recording-prep/kit-cechy-20261128-r3.png",
+  "campaignReloadedOrMigrated": false,
+  "poligonResetOrReseed": false,
+  "compendiumContentChanged": false
+}

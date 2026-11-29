@@ -1,0 +1,10 @@
+{
+  "batch": 168,
+  "validatedMasks": 3,
+  "prospectiveDeliveryTargets": 0,
+  "candidateHashes": {
+    "szalenstwo-bostonskie": "a599d1926c921bb9ef612cca516cb6f7673523bc00d4242fb135cfca6868f8fd",
+    "osteoporoza": "32ef06c7ed3bab1632070c01898ce0f7b307ba88b8d097e22f337d5a983134ef",
+    "mutkofobia": "a21ad41a7e8943925562485008224cccb00175d91309a3acb99c78c4bc2dcc56"
+  }
+}

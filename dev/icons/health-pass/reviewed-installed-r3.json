@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-29",
+  "installed": [
+    {
+      "itemId": "health-20261129-osteoporoza",
+      "candidateId": "batch168-osteoporoza",
+      "feedback": {
+        "itemId": "health-20261129-osteoporoza",
+        "decision": "approve",
+        "candidateId": "batch168-osteoporoza",
+        "notes": "Ok, the lendthwise crack does not work. This looks like a cock and balls, especially 166. Let's go with a diagonal crack, and remove the dots. ",
+        "updatedAt": "2026-11-29T18:50:42.539Z"
+      },
+      "files": [
+        {
+          "path": "icons/choroby/osteoporoza.svg",
+          "sha256": "7dad23876ec68b6a924bbe0d0c1d6a3d9b51b8ed5e106eab4f10b3092c3bdbe0"
+        },
+        {
+          "path": "icons/choroby/osteoporoza.webp",
+          "sha256": "4a69e1f99c09311a039163ed239570a6ce4a2457de2d15c875a0367aeaf0d38e"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-mutkofobia",
+      "candidateId": "batch160-mutkofobia",
+      "feedback": {
+        "itemId": "health-20261129-mutkofobia",
+        "decision": "approve",
+        "candidateId": "batch160-mutkofobia",
+        "notes": "And you lost the nose. Restore the nose, move the mouth downwards. ",
+        "updatedAt": "2026-11-29T18:50:49.616Z"
+      },
+      "files": [
+        {
+          "path": "icons/fobie/mutkofobia.svg",
+          "sha256": "f97adbc3fab09b8ebbb438fdec6fbe8cbb686adb325cec1e430d88869adb54bc"
+        },
+        {
+          "path": "icons/fobie/mutkofobia.webp",
+          "sha256": "b8935d17baa4452c416c452bbeaf1641d355507cfc99fdff155f068d4bceaed3"
+        }
+      ]
+    }
+  ],
+  "exactApprovedPixels": true,
+  "feedbackUnchanged": true
+}

@@ -1,0 +1,164 @@
+{
+  "batch": 142,
+  "date": "2026-11-28",
+  "purpose": "GM-requested revisions",
+  "variant": "B",
+  "subjects": [
+    {
+      "key": "sila",
+      "name": "Siła (SIŁ)",
+      "target": "icons/cechy/sila.svg",
+      "cell": 1,
+      "itemId": "kit-20261127-sila",
+      "request": "EDIT ONLY the existing bull/ox head; preserve its frontal head, both sweeping horns, ear positions, eyes and broad muzzle. Add slightly uneven horn-tip growth, a small blunt horn nub beside one horn root, and ragged chin fur. Keep a VERY CLOSE MATCH to the ORIGINAL animal, pose, facial structure and icon design. Do not replace it with a new animal or human symbol.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/sila.svg",
+        "icons/cechy/sila.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-sila",
+          "decision": "revise",
+          "candidateId": "current",
+          "notes": "On second thought, let's keep the animal - but make it post-apo themed. Maybe a little bit mutated and shaggy. Edit the original image from reference - we want a close match.",
+          "updatedAt": "2026-11-27T23:10:19.778Z"
+        },
+        "candidateId": "current",
+        "selectedSource": "candidates/batch-137/raw/current-sila.svg",
+        "sourceSha256": "2f8dc82c0bb7e31ed60455df9b5400fc4773ce4c6ff6c1a5802f4409a842f697"
+      }
+    },
+    {
+      "key": "zrecznosc",
+      "name": "Zręczność (ZRC)",
+      "target": "icons/cechy/zrecznosc.svg",
+      "cell": 2,
+      "itemId": "kit-20261127-zrecznosc",
+      "request": "EDIT ONLY the existing cat head; preserve frontal ears, large watchful eyes, nose, cheek proportions and whisker direction. Add slightly asymmetric ear tuft growth and a broad forehead scar cut; keep normal two eyes and feline face. Keep a VERY CLOSE MATCH to the ORIGINAL animal, pose, facial structure and icon design. Do not replace it with a new animal or human symbol.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/zrecznosc.svg",
+        "icons/cechy/zrecznosc.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-zrecznosc",
+          "decision": "revise",
+          "candidateId": "current",
+          "notes": "On second thought, let's keep the animal - but make it post-apo themed. Maybe a little bit mutated and shaggy. Edit the original image from reference - we want a close match.",
+          "updatedAt": "2026-11-27T23:10:14.854Z"
+        },
+        "candidateId": "current",
+        "selectedSource": "candidates/batch-137/raw/current-zrecznosc.svg",
+        "sourceSha256": "5ec459c8809b0803ac0ac770acdd65a75aa19b634ad6d4c3b2bd8ad754f6aa5c"
+      }
+    },
+    {
+      "key": "kondycja",
+      "name": "Kondycja (KON)",
+      "target": "icons/cechy/kondycja.svg",
+      "cell": 3,
+      "itemId": "kit-20261127-kondycja",
+      "request": "EDIT ONLY the existing bear head; preserve its frontal rounded ears, heavy brow, eye shapes, broad nose and muzzle. Add slightly overgrown asymmetric cheek fur and one small deformed ear rim; retain the familiar broad bear face. Keep a VERY CLOSE MATCH to the ORIGINAL animal, pose, facial structure and icon design. Do not replace it with a new animal or human symbol.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/kondycja.svg",
+        "icons/cechy/kondycja.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-kondycja",
+          "decision": "revise",
+          "candidateId": "current",
+          "notes": "On second thought, let's keep the animal - but make it post-apo themed. Maybe a little bit mutated and shaggy. Edit the original image from reference - we want a close match.",
+          "updatedAt": "2026-11-27T23:10:08.936Z"
+        },
+        "candidateId": "current",
+        "selectedSource": "candidates/batch-137/raw/current-kondycja.svg",
+        "sourceSha256": "5fe464dba74ee02064e55bc3641a5d543613fa9631ac0764ce71fddd0f67f0ab"
+      }
+    },
+    {
+      "key": "inteligencja",
+      "name": "Inteligencja (INT)",
+      "target": "icons/cechy/inteligencja.svg",
+      "cell": 4,
+      "itemId": "kit-20261127-inteligencja",
+      "request": "EDIT ONLY the existing fox head; preserve the frontal long pointed ears, triangular face, inward eyes and small rounded muzzle. Add slightly uneven overgrown ear tufts, one broad scar cut and ragged lower cheek edges. Keep a VERY CLOSE MATCH to the ORIGINAL animal, pose, facial structure and icon design. Do not replace it with a new animal or human symbol.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/inteligencja.svg",
+        "icons/cechy/inteligencja.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-inteligencja",
+          "decision": "revise",
+          "candidateId": "current",
+          "notes": "On second thought, let's keep the animal - but make it post-apo themed. Maybe a little bit mutated and shaggy. Edit the original image from reference - we want a close match.",
+          "updatedAt": "2026-11-27T23:10:04.808Z"
+        },
+        "candidateId": "current",
+        "selectedSource": "candidates/batch-137/raw/current-inteligencja.svg",
+        "sourceSha256": "e454446640dcc8788c24fe75193f876a9c690fe9002edf61c6f9095f6a16f1db"
+      }
+    },
+    {
+      "key": "madrosc",
+      "name": "Mądrość (MDR)",
+      "target": "icons/cechy/madrosc.svg",
+      "cell": 5,
+      "itemId": "kit-20261127-madrosc",
+      "request": "EDIT ONLY the existing owl head; preserve frontal symmetrical eye disks, two angular brow tufts, small central beak and compact tapering feather outline. Add one slightly overgrown asymmetric brow-feather tuft and a sparse broad feather scar; retain both large round eye disks. Keep a VERY CLOSE MATCH to the ORIGINAL animal, pose, facial structure and icon design. Do not replace it with a new animal or human symbol.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/madrosc.svg",
+        "icons/cechy/madrosc.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-madrosc",
+          "decision": "revise",
+          "candidateId": "current",
+          "notes": "On second thought, let's keep the animal - but make it post-apo themed. Maybe a little bit mutated and shaggy. Edit the original image from reference - we want a close match.",
+          "updatedAt": "2026-11-27T23:09:59.188Z"
+        },
+        "candidateId": "current",
+        "selectedSource": "candidates/batch-137/raw/current-madrosc.svg",
+        "sourceSha256": "ee1dbdc9562575491dabd0c664503aca5e53bdfa5c137e456edef5f47de2ee79"
+      }
+    },
+    {
+      "key": "charyzma",
+      "name": "Charyzma (CHA)",
+      "target": "icons/cechy/charyzma.svg",
+      "cell": 6,
+      "itemId": "kit-20261127-charyzma",
+      "request": "EDIT ONLY the existing eagle head; preserve LEFT-facing PROFILE, hooked beak, single watchful eye and sweeping neck-feather mass. Add slightly uneven overgrown neck feathers, one broad scar behind the eye, and one small extra hooked beak-edge growth. Keep a VERY CLOSE MATCH to the ORIGINAL animal, pose, facial structure and icon design. Do not replace it with a new animal or human symbol.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/charyzma.svg",
+        "icons/cechy/charyzma.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-charyzma",
+          "decision": "revise",
+          "candidateId": "current",
+          "notes": "On second thought, let's keep the animal - but make it post-apo themed. Maybe a little bit mutated and shaggy. Edit the original image from reference - we want a close match.",
+          "updatedAt": "2026-11-27T23:09:54.101Z"
+        },
+        "candidateId": "current",
+        "selectedSource": "candidates/batch-137/raw/current-charyzma.svg",
+        "sourceSha256": "9cff3bed7275180578aa6342b0af73cf60974959a78e36e3840bd807509340a7"
+      }
+    }
+  ],
+  "partialAtlas": true,
+  "emptyCells": [
+    7,
+    8,
+    9
+  ]
+}

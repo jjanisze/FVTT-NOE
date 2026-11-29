@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-29",
+  "detailedGlyphs": 19,
+  "stripGlyphs": 19,
+  "decodedImages": 38,
+  "imageSize": 32,
+  "identitiesAligned": true,
+  "ownedEffectsChecked": 10,
+  "creationRolledGlyphs": 4,
+  "creationRolledSources": [
+    "modules/neuroshima-2026-overrides/icons/choroby/syndrom-draculi.svg",
+    "modules/neuroshima-2026-overrides/icons/choroby/syndrom-thurmana.svg",
+    "modules/neuroshima-2026-overrides/icons/fobie/robofobia.svg",
+    "modules/neuroshima-2026-overrides/icons/fobie/rodentofobia.svg"
+  ],
+  "creationSelectedGlyphs": 2,
+  "creationSelectedSources": [
+    "modules/neuroshima-2026-overrides/icons/choroby/paranoja.svg",
+    "modules/neuroshima-2026-overrides/icons/fobie/rodentofobia.svg"
+  ],
+  "disabledEffectPreserved": true,
+  "customEffectArtPreserved": true,
+  "screenshot": "logs/recording-prep/health-icons-20261129-r2.png"
+}

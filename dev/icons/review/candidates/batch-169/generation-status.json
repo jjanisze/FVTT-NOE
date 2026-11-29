@@ -1,0 +1,8 @@
+{
+  "tool": "OpenAI built-in image_gen",
+  "result": "success",
+  "validatedMasks": 1,
+  "rawSha256": "24dc9a64f56eff2f182a55967e34d0ab50eb0fdb56f61927eb31cdc5c9199930",
+  "parentBatch": 168,
+  "replacesLengthwiseFracture": true
+}

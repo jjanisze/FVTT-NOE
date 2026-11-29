@@ -1,0 +1,233 @@
+{
+  "batch": 166,
+  "date": "2026-11-29",
+  "variant": "B",
+  "purpose": "Nine GM-requested health icon revisions",
+  "subjects": [
+    {
+      "key": "syndrom-draculi",
+      "name": "Syndrom Draculi",
+      "cell": 1,
+      "itemId": "health-20261129-syndrom-draculi",
+      "target": "icons/choroby/syndrom-draculi.svg",
+      "prospectiveTargets": [
+        "icons/choroby/syndrom-draculi.svg",
+        "icons/choroby/syndrom-draculi.webp"
+      ],
+      "deliveryTargets": [],
+      "request": "Sun remains at UPPER LEFT, while the human head turns to a clean RIGHT-FACING PROFILE. The back of the head and raised LEFT-SIDE shielding hand face the sun, the nose points RIGHT away from it. One forearm curves naturally behind the skull, palm toward the light, all complete. Preserve simple ordinary adult proportions and existing plain clothes; no face toward the sun, extra arm or vampire.",
+      "revisionOf": {
+        "feedback": {
+          "itemId": "health-20261129-syndrom-draculi",
+          "decision": "revise",
+          "candidateId": "batch157-syndrom-draculi",
+          "notes": "Make the figure turn directly away from the light - back of the head towards the light, and a hand trying to block it. ",
+          "updatedAt": "2026-11-29T17:46:30.415Z"
+        },
+        "candidateId": "batch157-syndrom-draculi",
+        "selectedSource": "candidates/batch-157/syndrom-draculi.png",
+        "sourceSha256": "59d3032a670285ca84eb377321f5d282606ea4c7dde251a3868bfe66f54f32c1"
+      }
+    },
+    {
+      "key": "syndrom-thurmana",
+      "name": "Syndrom Thurmana",
+      "cell": 2,
+      "itemId": "health-20261129-syndrom-thurmana",
+      "target": "icons/choroby/syndrom-thurmana.svg",
+      "prospectiveTargets": [
+        "icons/choroby/syndrom-thurmana.svg",
+        "icons/choroby/syndrom-thurmana.webp"
+      ],
+      "deliveryTargets": [],
+      "request": "Keep the selected plain RIGHT-FACING HUMAN HEAD OUTLINE and black hollow cranial space. Inside place ONE simplified WHITE TOY MONKEY in three-quarter pose CLAPPING TWO LARGE CYMBALS, one in each coherent hand. Two round ears, small head, one torso and two short arms; cymbals are broad separate discs with a gap. Remove the old brain symbol. Readable spare silhouette within head, no text, fur texture, wound or extra limbs.",
+      "revisionOf": {
+        "feedback": {
+          "itemId": "health-20261129-syndrom-thurmana",
+          "decision": "revise",
+          "candidateId": "batch156-syndrom-thurmana",
+          "notes": "Inside the empty head draw a cymbal-banging monkey",
+          "updatedAt": "2026-11-29T17:47:57.736Z"
+        },
+        "candidateId": "batch156-syndrom-thurmana",
+        "selectedSource": "candidates/batch-156/syndrom-thurmana.png",
+        "sourceSha256": "04fb72cd84d7e010aeef7c283fa2772da6e965bc374c59ea0ca4a3496aa15c99"
+      }
+    },
+    {
+      "key": "szalenstwo-bostonskie",
+      "name": "Szaleństwo bostońskie",
+      "cell": 3,
+      "itemId": "health-20261129-szalenstwo-bostonskie",
+      "target": "icons/choroby/szalenstwo-bostonskie.svg",
+      "prospectiveTargets": [
+        "icons/choroby/szalenstwo-bostonskie.svg",
+        "icons/choroby/szalenstwo-bostonskie.webp"
+      ],
+      "deliveryTargets": [],
+      "request": "ONE plain HUMAN HEAD PROFILE with a very ROUND BOMB-LIKE CRANIUM, short recognisable nose, chin and neck, and ONE SHORT STOUT LIT FUSE tilted from the rear crown. A compact three-point spark at its end. Head and round bomb shape are ONE coherent symbol; remove the old fist and bolt. Bold sparse stencil style, no separate explosive object, technical details, fuse text, fine sparks or exaggerated angry face.",
+      "revisionOf": {
+        "feedback": {
+          "itemId": "health-20261129-szalenstwo-bostonskie",
+          "decision": "revise",
+          "candidateId": "batch156-szalenstwo-bostonskie",
+          "notes": "I think more symbollic - a head, shaped kind of like a cartoon bomb, with a short lit fuse ",
+          "updatedAt": "2026-11-29T17:48:38.030Z"
+        },
+        "candidateId": "batch156-szalenstwo-bostonskie",
+        "selectedSource": "candidates/batch-156/szalenstwo-bostonskie.png",
+        "sourceSha256": "3bdb76cc75f116dd4dca9be6ffa55f962dada97acc3cb03e942e1cb7ea8833a1"
+      }
+    },
+    {
+      "key": "osteoporoza",
+      "name": "Osteoporoza",
+      "cell": 4,
+      "itemId": "health-20261129-osteoporoza",
+      "target": "icons/choroby/osteoporoza.svg",
+      "prospectiveTargets": [
+        "icons/choroby/osteoporoza.svg",
+        "icons/choroby/osteoporoza.webp"
+      ],
+      "deliveryTargets": [],
+      "request": "Keep the selected full BONE silhouette, diagonal pose, rounded ends and THREE large holes. Change its fracture to ONE broad uneven LENGTHWISE SPLIT extending along roughly TWO THIRDS of the shaft. Crack runs parallel to the shaft's long axis, with one short branch also angled lengthwise. No crosswise break, disconnected pieces, extra holes, blood or fine cracks.",
+      "revisionOf": {
+        "feedback": {
+          "itemId": "health-20261129-osteoporoza",
+          "decision": "revise",
+          "candidateId": "batch156-osteoporoza",
+          "notes": "Make the crack lengthwise rather than accross. ",
+          "updatedAt": "2026-11-29T17:51:46.819Z"
+        },
+        "candidateId": "batch156-osteoporoza",
+        "selectedSource": "candidates/batch-156/osteoporoza.png",
+        "sourceSha256": "cbaffdace10446d4628fe4a5948625f42c9a935c28b42b9e2f792886113141d9"
+      }
+    },
+    {
+      "key": "paranoja",
+      "name": "Paranoja",
+      "cell": 5,
+      "itemId": "health-20261129-paranoja",
+      "target": "icons/choroby/paranoja.svg",
+      "prospectiveTargets": [
+        "icons/choroby/paranoja.svg",
+        "icons/choroby/paranoja.webp"
+      ],
+      "deliveryTargets": [],
+      "request": "Selected adult bust looks decisively LEFT, nose pointing LEFT. Place exactly TWO large WATCHFUL EYES at DIFFERENT HEIGHTS on the RIGHT, behind the skull and shoulder, where the person IS NOT LOOKING. Keep the entire LEFT gaze direction empty black. Preserve plain clothing and natural head shape, no eyes in front of face, extra face, fine details or villain expression.",
+      "revisionOf": {
+        "feedback": {
+          "itemId": "health-20261129-paranoja",
+          "decision": "revise",
+          "candidateId": "batch157-paranoja",
+          "notes": "There should be eyes where the person ISN'T looking. (They're everywhere except where you look, man!)",
+          "updatedAt": "2026-11-29T17:52:51.631Z"
+        },
+        "candidateId": "batch157-paranoja",
+        "selectedSource": "candidates/batch-157/paranoja.png",
+        "sourceSha256": "707f093c7b2ced7efb3da5a9ab0d96cbe36e3333ce6df4eda45123e25c03a7bc"
+      }
+    },
+    {
+      "key": "popromienna",
+      "name": "Choroba popromienna",
+      "cell": 6,
+      "itemId": "health-20261129-popromienna",
+      "target": "icons/choroby/popromienna.svg",
+      "prospectiveTargets": [
+        "icons/choroby/popromienna.svg",
+        "icons/choroby/popromienna.webp"
+      ],
+      "deliveryTargets": [],
+      "request": "Keep the selected HUMAN TORSO silhouette and large RADIATION TREFOIL on its chest unchanged. Surround the upper body with EIGHT stout clean WHITE GLOW RAYS, four on each side at different heights, all separate from the body. Simple radiant outline notation, pure white only, no halo shading, gradients, thin rays, extra symbols, burns or lesions.",
+      "revisionOf": {
+        "feedback": {
+          "itemId": "health-20261129-popromienna",
+          "decision": "revise",
+          "candidateId": "batch156-popromienna",
+          "notes": "Add glowing rays",
+          "updatedAt": "2026-11-29T17:53:26.728Z"
+        },
+        "candidateId": "batch156-popromienna",
+        "selectedSource": "candidates/batch-156/popromienna.png",
+        "sourceSha256": "6b7be5313779a13b9c0b7f3f3c42356083479bdf8201aa5bc12f243c502f94b1"
+      }
+    },
+    {
+      "key": "death-breath",
+      "name": "Death Breath",
+      "cell": 7,
+      "itemId": "health-20261129-death-breath",
+      "target": "icons/choroby/death-breath.svg",
+      "prospectiveTargets": [
+        "icons/choroby/death-breath.svg",
+        "icons/choroby/death-breath.webp"
+      ],
+      "deliveryTargets": [],
+      "request": "Keep the chosen head profile LEFT and black skull inside the cloud RIGHT. Enlarge the open mouth gap modestly. Make ONE rounded EXHALED BREATH CLOUD flow directly OUT OF THE MOUTH through TWO broad soft rounded vapour lobes, swelling into the large cloud. No angular pointer or speech-bubble tail anywhere. Broad solid white mass, sparse black skull cuts, no gray smoke, thin curls, particles, writing or injury.",
+      "revisionOf": {
+        "feedback": {
+          "itemId": "health-20261129-death-breath",
+          "decision": "revise",
+          "candidateId": "batch158-death-breath",
+          "notes": "Almost. Widen the mouth a bit, and make it look more like a cloud coming out from the mouth than a sharpened speech bubble. ",
+          "updatedAt": "2026-11-29T18:04:01.797Z"
+        },
+        "candidateId": "batch158-death-breath",
+        "selectedSource": "candidates/batch-158/death-breath.png",
+        "sourceSha256": "581edb16c5e804ecfa3467d74ac8b1dbc5ad47cdc731692904425fa739eff1e7"
+      }
+    },
+    {
+      "key": "mutkofobia",
+      "name": "Mutkofobia",
+      "cell": 8,
+      "itemId": "health-20261129-mutkofobia",
+      "target": "icons/fobie/mutkofobia.svg",
+      "prospectiveTargets": [
+        "icons/fobie/mutkofobia.svg",
+        "icons/fobie/mutkofobia.webp"
+      ],
+      "deliveryTargets": [],
+      "request": "Keep the selected bulging mutant skull, three eye positions and natural profile unchanged. Each of the THREE black eyes gains one bold WHITE PUPIL. Add a small restrained CLOSED MOUTH as one black curve, and TWO simple stout Y-shaped BLACK VEINS on the bald upper cranium, following its surface. Broad clean cuts only; no grin, teeth, texture, tiny branches, extra features, exposed organ or injury.",
+      "revisionOf": {
+        "feedback": {
+          "itemId": "health-20261129-mutkofobia",
+          "decision": "revise",
+          "candidateId": "batch160-mutkofobia",
+          "notes": "Add pupils, a small closed mouth, and veins on the head",
+          "updatedAt": "2026-11-29T18:05:26.032Z"
+        },
+        "candidateId": "batch160-mutkofobia",
+        "selectedSource": "candidates/batch-160/mutkofobia.png",
+        "sourceSha256": "223f97f0d6fe0b8c0be528b821cf08cd4a2678ff769985e0b54b8bc901f4f262"
+      }
+    },
+    {
+      "key": "rodentofobia",
+      "name": "Rodentofobia",
+      "cell": 9,
+      "itemId": "health-20261129-rodentofobia",
+      "target": "icons/fobie/rodentofobia.svg",
+      "prospectiveTargets": [
+        "icons/fobie/rodentofobia.svg",
+        "icons/fobie/rodentofobia.webp"
+      ],
+      "deliveryTargets": [],
+      "request": "Keep the selected natural RAT facing RIGHT, full body, four paws and one tail. Add ONE adult HAND from RIGHT in palm-down three-quarter pose, and show the rat's slightly open JAW CLOSING ON THE SIDE OF THAT HAND near the index knuckle. One small visible incisor and a slightly angled alert brow make the rat fiercer; preserve natural proportions. Non-graphic bite contact only, intact skin, no blood, wounds, extra fingers, exaggerated teeth or cartoon grin.",
+      "revisionOf": {
+        "feedback": {
+          "itemId": "health-20261129-rodentofobia",
+          "decision": "revise",
+          "candidateId": "batch160-rodentofobia",
+          "notes": "Make the rat a little bit fiercer, and add a hand that it's biting",
+          "updatedAt": "2026-11-29T18:07:16.927Z"
+        },
+        "candidateId": "batch160-rodentofobia",
+        "selectedSource": "candidates/batch-160/rodentofobia.png",
+        "sourceSha256": "c240092bbc7c53267c20100bf9161807d0c7a50aa7bb75c7d30a9a12edce11d1"
+      }
+    }
+  ]
+}

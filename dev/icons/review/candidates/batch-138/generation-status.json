@@ -1,0 +1,16 @@
+{
+  "tool": "OpenAI built-in image_gen",
+  "model": null,
+  "result": "success",
+  "raw": "raw/batch-138-atlas-a.png",
+  "rawSha256": "4503cc0cd61a8e7d168cb6ee4b738d5f92f9b184447e76fd43c3accec316d680",
+  "variant": "B",
+  "validatedMasks": 7,
+  "sourceAtlasPreserved": true,
+  "targetedCorrections": [
+    {
+      "output": "raw/standalone-sila.png",
+      "sha256": "453023d9587c2f1a9a539f9f5e6161cf68076fc3f5bb5861c250443aa57c94bb"
+    }
+  ]
+}

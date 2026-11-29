@@ -1,0 +1,134 @@
+{
+  "batch": 132,
+  "date": "2026-11-27",
+  "purpose": "Missing backpack, ability and light-armour glyphs",
+  "variant": "B",
+  "subjects": [
+    {
+      "key": "dzwoneczek",
+      "name": "Dzwoneczek",
+      "target": "icons/items/loot/dzwoneczek.svg",
+      "request": "Small hanging alarm bell with thick top loop, broad domed cup and clapper, slightly tilted.",
+      "cell": 1,
+      "itemId": "kit-20261127-dzwoneczek",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/dzwoneczek.svg",
+        "icons/items/loot/dzwoneczek.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "flaszka_oleju",
+      "name": "Flaszka oleju",
+      "target": "icons/items/loot/flaszka_oleju.svg",
+      "request": "Squat oval household-oil jug with short capped neck and broad side handle, distinct from precision maintenance oil.",
+      "cell": 2,
+      "itemId": "kit-20261127-flaszka_oleju",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/flaszka_oleju.svg",
+        "icons/items/loot/flaszka_oleju.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "grzebien",
+      "name": "Grzebień",
+      "target": "icons/items/loot/grzebien.svg",
+      "request": "Handle comb with a short broad grip and six chunky widely separated teeth; no hair.",
+      "cell": 3,
+      "itemId": "kit-20261127-grzebien",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/grzebien.svg",
+        "icons/items/loot/grzebien.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "piersiowka",
+      "name": "Piersiówka",
+      "target": "icons/items/loot/piersiowka.svg",
+      "request": "Curved pocket flask in three-quarter view, broad flat face, short side neck and thick hinged cap; one broad edge cut.",
+      "cell": 4,
+      "itemId": "kit-20261127-piersiowka",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/piersiowka.svg",
+        "icons/items/loot/piersiowka.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "talia_kart",
+      "name": "Talia kart",
+      "target": "icons/items/loot/talia_kart.svg",
+      "request": "Compact overlapping deck of three rectangular poker cards, top card has one large diamond cutout; no text.",
+      "cell": 5,
+      "itemId": "kit-20261127-talia_kart",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/talia_kart.svg",
+        "icons/items/loot/talia_kart.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "linijka",
+      "name": "Linijka",
+      "target": "icons/items/loot/linijka.svg",
+      "request": "Diagonal metal ruler with five broad tick cutouts along one edge and a round end hole; no tiny scale or digits.",
+      "cell": 6,
+      "itemId": "kit-20261127-linijka",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/linijka.svg",
+        "icons/items/loot/linijka.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "miarka",
+      "name": "Miarka",
+      "target": "icons/items/loot/miarka.svg",
+      "request": "Chunky square tape-measure case seen obliquely, short bent tape exits one side and ends in a strong hook; no tiny graduations.",
+      "cell": 7,
+      "itemId": "kit-20261127-miarka",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/miarka.svg",
+        "icons/items/loot/miarka.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "nozyczki",
+      "name": "Nożyczki",
+      "target": "icons/items/loot/nozyczki.svg",
+      "request": "Sturdy closed scissors with unequal broad handle loops and a clearly tapered blade pair, upright diagonal.",
+      "cell": 8,
+      "itemId": "kit-20261127-nozyczki",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/nozyczki.svg",
+        "icons/items/loot/nozyczki.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "piornik",
+      "name": "Piórnik",
+      "target": "icons/items/loot/piornik.svg",
+      "request": "Soft zip pencil pouch, short stout body and two broad writing-tool tips emerging from a wide open top; no zipper teeth.",
+      "cell": 9,
+      "itemId": "kit-20261127-piornik",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/piornik.svg",
+        "icons/items/loot/piornik.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    }
+  ]
+}

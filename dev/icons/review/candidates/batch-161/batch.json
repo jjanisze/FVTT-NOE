@@ -1,0 +1,161 @@
+{
+  "batch": 161,
+  "date": "2026-11-29",
+  "variant": "B",
+  "purpose": "Choroby / Fobie review concepts",
+  "subjects": [
+    {
+      "key": "akrofobia",
+      "name": "Akrofobia",
+      "cell": 1,
+      "target": "icons/fobie/akrofobia.svg",
+      "catalogKey": "akrofobia",
+      "kind": "phobia",
+      "source": "NOE s. 112",
+      "itemId": "health-20261129-akrofobia",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/fobie/akrofobia.svg",
+        "icons/fobie/akrofobia.webp"
+      ],
+      "concept": "Cofnięcie na schodach",
+      "request": "ONE complete generic ADULT leans back cautiously from ONE short flight of exactly THREE steep broad STAIRS. Natural adult proportions, both feet on the lowest level, arms close to body, small featureless head. No falling, injury, rail clutter or tiny stair texture."
+    },
+    {
+      "key": "arachnofobia",
+      "name": "Arachnofobia",
+      "cell": 2,
+      "target": "icons/fobie/arachnofobia.svg",
+      "catalogKey": "arachnofobia",
+      "kind": "phobia",
+      "source": "NOE s. 112",
+      "itemId": "health-20261129-arachnofobia",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/fobie/arachnofobia.svg",
+        "icons/fobie/arachnofobia.webp"
+      ],
+      "concept": "Dłoń odsunięta od pająka",
+      "request": "ONE complete natural ADULT HAND recoils away from ONE small recognisable EIGHT-LEGGED SPIDER. Coherent thumb and four fingers, short complete wrist, generous separating gap. Spider has broad leg shapes. No bite, injury, web, tiny hairs or extra fingers."
+    },
+    {
+      "key": "klaustrofobia",
+      "name": "Klaustrofobia",
+      "cell": 3,
+      "target": "icons/fobie/klaustrofobia.svg",
+      "catalogKey": "klaustrofobia",
+      "kind": "phobia",
+      "source": "NOE s. 112",
+      "itemId": "health-20261129-klaustrofobia",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/fobie/klaustrofobia.svg",
+        "icons/fobie/klaustrofobia.webp"
+      ],
+      "concept": "Ściany za blisko",
+      "request": "ONE complete generic ADULT stands between TWO thick CLOSE VERTICAL WALLS, forearms bent with palms braced against the walls, elbows and shoulders coherent. Small featureless head and natural adult proportions, broad gaps. No extra limbs, crushed body, bars, chains or injury."
+    },
+    {
+      "key": "mutkofobia",
+      "name": "Mutkofobia",
+      "cell": 4,
+      "target": "icons/fobie/mutkofobia.svg",
+      "catalogKey": "mutkofobia",
+      "kind": "phobia",
+      "source": "NOE s. 112",
+      "itemId": "health-20261129-mutkofobia",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/fobie/mutkofobia.svg",
+        "icons/fobie/mutkofobia.webp"
+      ],
+      "concept": "Obca dłoń",
+      "request": "ONE fictional MUTANT CLAWED HAND with exactly FOUR broad fingers and ONE coherent thumb, short complete wrist, stout pointed nails, beside ONE large alert EYE. Two distinct elements with broad black gap. No wound, blood, extra limbs, tiny scales or fantasy ornaments."
+    },
+    {
+      "key": "nyktofobia",
+      "name": "Nyktofobia",
+      "cell": 5,
+      "target": "icons/fobie/nyktofobia.svg",
+      "catalogKey": "nyktofobia",
+      "kind": "phobia",
+      "source": "NOE s. 112",
+      "itemId": "health-20261129-nyktofobia",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/fobie/nyktofobia.svg",
+        "icons/fobie/nyktofobia.webp"
+      ],
+      "concept": "Oko w mroku",
+      "request": "ONE large simple alert EYE peers over the lower rim of ONE broad BLACK CIRCULAR VOID indicated by a THICK WHITE CRESCENT RIM. Bold eye and framing darkness, large empty areas. No stars, moon face, extra eyes, delicate rays or fine eyelashes."
+    },
+    {
+      "key": "pirofobia",
+      "name": "Pirofobia",
+      "cell": 6,
+      "target": "icons/fobie/pirofobia.svg",
+      "catalogKey": "pirofobia",
+      "kind": "phobia",
+      "source": "NOE s. 112",
+      "itemId": "health-20261129-pirofobia",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/fobie/pirofobia.svg",
+        "icons/fobie/pirofobia.webp"
+      ],
+      "concept": "Cofnięcie przed ogniem",
+      "request": "ONE complete generic ADULT leans backward away from ONE small open FLAME on a simple low base. Both feet planted and visible, arms held near torso, plain practical clothes and featureless head. No burning body, injury, tiny campfire logs, scenery or extra limbs."
+    },
+    {
+      "key": "robofobia",
+      "name": "Robofobia",
+      "cell": 7,
+      "target": "icons/fobie/robofobia.svg",
+      "catalogKey": "robofobia",
+      "kind": "phobia",
+      "source": "NOE s. 112",
+      "itemId": "health-20261129-robofobia",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/fobie/robofobia.svg",
+        "icons/fobie/robofobia.webp"
+      ],
+      "concept": "Maszyna na gąsienicach",
+      "request": "ONE complete compact INDUSTRIAL TRACKED ROBOT in side view: ONE broad tracked base, ONE boxy body with one large lens, ONE short coherent jointed arm ending in a two-prong gripper. Broad sparse cuts only. No guns firing, tiny wheels, caterpillar texture, cute face, labels or extra arms."
+    },
+    {
+      "key": "rodentofobia",
+      "name": "Rodentofobia",
+      "cell": 8,
+      "target": "icons/fobie/rodentofobia.svg",
+      "catalogKey": "rodentofobia",
+      "kind": "phobia",
+      "source": "NOE s. 112",
+      "itemId": "health-20261129-rodentofobia",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/fobie/rodentofobia.svg",
+        "icons/fobie/rodentofobia.webp"
+      ],
+      "concept": "Cofnięta stopa",
+      "request": "ONE complete rugged BOOT and short lower trouser leg pulls backward away from ONE small realistic RAT in side profile. The boot does NOT step on the rat; broad clear space separates them. Natural foot and rat proportions, no injury, extra limbs, tiny laces or fur."
+    },
+    {
+      "key": "mizoofobia",
+      "name": "Mizoofobia",
+      "cell": 9,
+      "target": "icons/fobie/mizoofobia.svg",
+      "catalogKey": "mizoofobia",
+      "kind": "phobia",
+      "source": "WKK · lęk przed bliskością zwierząt",
+      "itemId": "health-20261129-mizoofobia",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/fobie/mizoofobia.svg",
+        "icons/fobie/mizoofobia.webp"
+      ],
+      "concept": "Łapa za blisko",
+      "request": "ONE large simple ANIMAL PAW PRINT with exactly FOUR broad toe pads and one large central pad faces ONE natural adult OPEN PALM. Broad black gap between the two symbols, coherent thumb and four fingers, short complete wrist. Fear of nearby animals, no germs, soap, writing or tiny details."
+    }
+  ]
+}

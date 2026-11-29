@@ -1,0 +1,44 @@
+{
+  "batch": 149,
+  "date": "2026-11-28",
+  "purpose": "Final fox ear-length revision",
+  "variant": "A",
+  "subjects": [
+    {
+      "key": "inteligencja",
+      "name": "Inteligencja (INT)",
+      "target": "icons/cechy/inteligencja.svg",
+      "itemId": "kit-20261127-inteligencja",
+      "cell": 1,
+      "request": "Extend BOTH pointed fox ears to about 1.45 times their selected length, growing outward/upward along their existing axes. Keep the same widely spaced ear roots, base widths and natural attachment to the skull; extend the inner black ear cutouts coherently. Keep the enlarged cranium, THREE forehead-fold grooves, large eyes, brows, nose, muzzle, cheek markings and all face proportions unchanged. Long fox ears, not antlers, rabbit tubes or floppy ears.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/inteligencja.svg",
+        "icons/cechy/inteligencja.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-inteligencja",
+          "decision": "revise",
+          "candidateId": "batch147-inteligencja",
+          "notes": "Give it longer ears.",
+          "updatedAt": "2026-11-28T01:26:22.136Z"
+        },
+        "candidateId": "batch147-inteligencja",
+        "selectedSource": "candidates/batch-147/inteligencja.png",
+        "sourceSha256": "ca71414edcc404ecf15fca57aba3524cad23d936094727400189cdd25ad63f77"
+      }
+    }
+  ],
+  "partialAtlas": true,
+  "emptyCells": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ]
+}

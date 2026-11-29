@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-29",
+  "newlyDelivered": 1,
+  "totalDelivered": 22,
+  "receipt": "reviewed-installed-r4.json",
+  "approvedCandidate": "batch170-szalenstwo-bostonskie",
+  "diseaseMappings": 13,
+  "phobiaMappings": 9,
+  "remainingReviewCards": 0,
+  "npmTest": "pass",
+  "finishManifestSubjects": 856,
+  "finishAssignmentGaps": 0,
+  "previousFinishApprovals": 782,
+  "plannedFinishes": 74,
+  "existingFinishRastersChecked": 787,
+  "sandbox": {
+    "detailedGlyphs": 1,
+    "stripGlyphs": 1,
+    "decodedImages": 2,
+    "allApprovedAssetsDecoded": 22,
+    "imageSize": 32,
+    "identitiesAligned": true,
+    "creationSelectedGlyphs": 2,
+    "creationBostonGlyph": true,
+    "ownedEffectsChecked": 1,
+    "ownedEffectArtCorrect": true,
+    "scratchActorDeleted": true
+  },
+  "poligon": {
+    "clientRefreshed": true,
+    "diseaseMappings": 13,
+    "phobiaMappings": 9,
+    "existingOwnedEffectsChecked": 2,
+    "effectImagesUpdated": 0,
+    "stationProbe": "lazaret/ikony-chorob-fobii",
+    "stationReseeded": false
+  },
+  "screenshot": "logs/recording-prep/health-icons-20261129-r4.png",
+  "packBuild": false,
+  "campaignReloadOrMigration": false,
+  "finishProposals": "../review/health-finish-proposals.html",
+  "finishProposalSelected": false
+}

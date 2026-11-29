@@ -3,7 +3,7 @@ const ROOT = "modules/neuroshima-2026-overrides/icons";
 const ability = name => `${ROOT}/abilities/${name}.svg`;
 
 export const ARMOR_PROFICIENCY_ICONS = {
-  lgt: `${ROOT}/armor/pancerz-skorzany.svg`,
+  lgt: `${ROOT}/armor/pancerz-lekki.svg`,
   med: `${ROOT}/armor/kamizelka-taktyczna.svg`,
   hvy: `${ROOT}/armor/pancerz-kompozytowy.svg`,
   shl: `${ROOT}/armor/tarcza.svg`

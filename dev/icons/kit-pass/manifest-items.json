@@ -1,0 +1,1640 @@
+{
+  "title": "38 nowych grafik · po 2 warianty A/B · Batches 129–138",
+  "updated": "2026-11-27",
+  "items": [
+    {
+      "id": "kit-20261127-saperka",
+      "name": "Saperka",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 129,
+      "batches": [
+        129,
+        130
+      ],
+      "target": "icons/items/loot/saperka.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/saperka.svg",
+        "icons/items/loot/saperka.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-129/raw/current-saperka.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch129-saperka",
+          "label": "A · Batch 129",
+          "src": "candidates/batch-129/saperka.png",
+          "note": "Compact entrenching shovel, D-shaped grip, short shaft and broad pointed spade, diagonal side view.",
+          "prompt": "candidates/batch-129/prompts.json",
+          "sha256": "d668fe8baa5a7e37382b4d7ccf50b97fea03ea2668e378a429661f4cdd37df72"
+        },
+        {
+          "id": "batch130-saperka",
+          "label": "B · Batch 130",
+          "src": "candidates/batch-130/saperka.png",
+          "note": "Folding field shovel, triangular open grip, short shaft and broad square-shouldered spade, upright with a slight tilt.",
+          "prompt": "candidates/batch-130/prompts.json",
+          "sha256": "68facd9ff94b171330f446f14cd2f157aa9de57ae9a842777104374dd3417bc3"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-scyzoryk",
+      "name": "Scyzoryk",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 129,
+      "batches": [
+        129,
+        130
+      ],
+      "target": "icons/items/loot/scyzoryk.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/scyzoryk.svg",
+        "icons/items/loot/scyzoryk.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-129/raw/current-scyzoryk.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch129-scyzoryk",
+          "label": "A · Batch 129",
+          "src": "candidates/batch-129/scyzoryk.png",
+          "note": "Pocket multitool with rounded handle and one open short blade plus one broad screwdriver arm; a practical utility tool.",
+          "prompt": "candidates/batch-129/prompts.json",
+          "sha256": "b089438ec7befb7f4708c86fd632b3a45bcce061c09abd0091efde0dd1f697dd"
+        },
+        {
+          "id": "batch130-scyzoryk",
+          "label": "B · Batch 130",
+          "src": "candidates/batch-130/scyzoryk.png",
+          "note": "Folding pocket knife with oval handle, open stubby blade and a single bottle-opener arm, opposite diagonal orientation.",
+          "prompt": "candidates/batch-130/prompts.json",
+          "sha256": "e3ad9b9c8900ce55352145a28242d25f7a674b0667847a6f8ba55b8f3bfa1405"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-zestaw_do_rozpalania_ognia",
+      "name": "Zestaw do rozpalania ognia",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 129,
+      "batches": [
+        129,
+        130
+      ],
+      "target": "icons/items/loot/zestaw_do_rozpalania_ognia.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/zestaw_do_rozpalania_ognia.svg",
+        "icons/items/loot/zestaw_do_rozpalania_ognia.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-129/raw/current-zestaw_do_rozpalania_ognia.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch129-zestaw_do_rozpalania_ognia",
+          "label": "A · Batch 129",
+          "src": "candidates/batch-129/zestaw_do_rozpalania_ognia.png",
+          "note": "Small open rectangular tinder tin beside a stout ferro rod and scraper, three broad functional forms; no sparks.",
+          "prompt": "candidates/batch-129/prompts.json",
+          "sha256": "c6055a23a1fd087e2869ba238ab70fb437611e93d77c051dd1f8b506444bc828"
+        },
+        {
+          "id": "batch130-zestaw_do_rozpalania_ognia",
+          "label": "B · Batch 130",
+          "src": "candidates/batch-130/zestaw_do_rozpalania_ognia.png",
+          "note": "Closed round tinder tin with one broad lid cut, crossed with a short ferro rod and its thick scraper; no sparks.",
+          "prompt": "candidates/batch-130/prompts.json",
+          "sha256": "6e18a5c49dc72812d6fea7527b75eb46d2251b9186d7afa2bd912613646bf25d"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-palatka",
+      "name": "Pałatka",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 129,
+      "batches": [
+        129,
+        130
+      ],
+      "target": "icons/items/loot/palatka.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/palatka.svg",
+        "icons/items/loot/palatka.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-129/raw/current-palatka.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch129-palatka",
+          "label": "A · Batch 129",
+          "src": "candidates/batch-129/palatka.png",
+          "note": "Empty military rain poncho, broad triangular drape and simple hood opening, front view; no person.",
+          "prompt": "candidates/batch-129/prompts.json",
+          "sha256": "3d02b32b8f07293b362509d70e744f393abc9059f63bee8e8e6dbbd091ce981f"
+        },
+        {
+          "id": "batch130-palatka",
+          "label": "B · Batch 130",
+          "src": "candidates/batch-130/palatka.png",
+          "note": "Field shelter-half folded into a broad draped cape with a simple hood, three-quarter view; no person or tent pegs.",
+          "prompt": "candidates/batch-130/prompts.json",
+          "sha256": "02ddf4b82d05ba99724bc2320264385d777f75be3297383033356e728eef9b37"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-stalowa_linka",
+      "name": "Stalowa linka (3 m)",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 129,
+      "batches": [
+        129,
+        130
+      ],
+      "target": "icons/items/loot/stalowa_linka.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/stalowa_linka.svg",
+        "icons/items/loot/stalowa_linka.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-129/raw/current-stalowa_linka.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch129-stalowa_linka",
+          "label": "A · Batch 129",
+          "src": "candidates/batch-129/stalowa_linka.png",
+          "note": "Coiled thin steel cable, two broad concentric loops and a prominent closed eye at each free end; no wire texture.",
+          "prompt": "candidates/batch-129/prompts.json",
+          "sha256": "d7f1b5878c9578747d5a6658318a20050871885fd82dccf0526593617650f9bd"
+        },
+        {
+          "id": "batch130-stalowa_linka",
+          "label": "B · Batch 130",
+          "src": "candidates/batch-130/stalowa_linka.png",
+          "note": "Oval coil of steel cable with two loops and two attached thimble-shaped end eyes, diagonal; no braiding.",
+          "prompt": "candidates/batch-130/prompts.json",
+          "sha256": "34b918aa64875d14501b96f1f59152300e3fb6aff42a92236d50e03d78ca74b1"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-butelka_smaru",
+      "name": "Butelka smaru",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 129,
+      "batches": [
+        129,
+        130
+      ],
+      "target": "icons/items/loot/butelka_smaru.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/butelka_smaru.svg",
+        "icons/items/loot/butelka_smaru.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-129/raw/current-butelka_smaru.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch129-butelka_smaru",
+          "label": "A · Batch 129",
+          "src": "candidates/batch-129/butelka_smaru.png",
+          "note": "Wide squat grease squeeze bottle, broad short body and stout pointed dispensing nozzle, one broad label cutout.",
+          "prompt": "candidates/batch-129/prompts.json",
+          "sha256": "0a90d0d927632a75fc9080ee6686f13045046da4b8f3bc73bdebdb34c898d442"
+        },
+        {
+          "id": "batch130-butelka_smaru",
+          "label": "B · Batch 130",
+          "src": "candidates/batch-130/butelka_smaru.png",
+          "note": "Low round grease bottle with a thick straight spout cap, flattened shoulders and one broad central black cut.",
+          "prompt": "candidates/batch-130/prompts.json",
+          "sha256": "ba7c58f91452140a0c827da99fc9179b2c8fdda369613e3f09b1a4394aead445"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-flaszka_oliwy",
+      "name": "Flaszka oliwy",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 129,
+      "batches": [
+        129,
+        130
+      ],
+      "target": "icons/items/loot/flaszka_oliwy.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/flaszka_oliwy.svg",
+        "icons/items/loot/flaszka_oliwy.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-129/raw/current-flaszka_oliwy.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch129-flaszka_oliwy",
+          "label": "A · Batch 129",
+          "src": "candidates/batch-129/flaszka_oliwy.png",
+          "note": "Tall narrow maintenance-oil bottle with a long tapered precision nozzle, upright; distinct from a round lamp-oil flask.",
+          "prompt": "candidates/batch-129/prompts.json",
+          "sha256": "e3da43b947558c210d969b94bd727d61192a15b3a7baf4d6e5fcc11cbe7fb751"
+        },
+        {
+          "id": "batch130-flaszka_oliwy",
+          "label": "B · Batch 130",
+          "src": "candidates/batch-130/flaszka_oliwy.png",
+          "note": "Angular rectangular gun-and-tool oil squeeze flask with a visibly long bent applicator nozzle, slight diagonal; no weapon.",
+          "prompt": "candidates/batch-130/prompts.json",
+          "sha256": "ec2f6658756db13717ae92735eb41206fa59725693a84e6acafedbabaa2e3fdd"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-zylka",
+      "name": "Żyłka (20 m)",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 129,
+      "batches": [
+        129,
+        130
+      ],
+      "target": "icons/items/loot/zylka.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/zylka.svg",
+        "icons/items/loot/zylka.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-129/raw/current-zylka.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch129-zylka",
+          "label": "A · Batch 129",
+          "src": "candidates/batch-129/zylka.png",
+          "note": "Fishing-line spool, two broad circular flanges and thick central hub, one short curled line end.",
+          "prompt": "candidates/batch-129/prompts.json",
+          "sha256": "e06f3ba1180a1fa69b772dd3e83ab92951a42696a6177a3250c42ea1a1113e6d"
+        },
+        {
+          "id": "batch130-zylka",
+          "label": "B · Batch 130",
+          "src": "candidates/batch-130/zylka.png",
+          "note": "Fishing-line reel bobbin in oblique view, broad top and bottom flanges, open central hole and one thick loop of line.",
+          "prompt": "candidates/batch-130/prompts.json",
+          "sha256": "62ade36cf890617111a25c1a5f384b88645abef00497f0124d15b84eb4da94a4"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-przebranie",
+      "name": "Przebranie",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 129,
+      "batches": [
+        129,
+        130
+      ],
+      "target": "icons/items/loot/przebranie.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/przebranie.svg",
+        "icons/items/loot/przebranie.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-129/raw/current-przebranie.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch129-przebranie",
+          "label": "A · Batch 129",
+          "src": "candidates/batch-129/przebranie.png",
+          "note": "Plain worn cap above large round disguise glasses; no face, moustache or theatrical mask, two bold objects.",
+          "prompt": "candidates/batch-129/prompts.json",
+          "sha256": "f5d91e92bfaeaef4e3381dafd2a6219f7d90b16f9e4e0a3e82f94c3cf783f4f9"
+        },
+        {
+          "id": "batch130-przebranie",
+          "label": "B · Batch 130",
+          "src": "candidates/batch-130/przebranie.png",
+          "note": "Short plain wig silhouette above square disguise glasses, no face or cartoon moustache, broad connected shapes.",
+          "prompt": "candidates/batch-130/prompts.json",
+          "sha256": "4c15b2d841ee40ad7e1bce17cef8660d15f657921fdac7d0115b0e4ba067b630"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-dzwoneczek",
+      "name": "Dzwoneczek",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 131,
+      "batches": [
+        131,
+        132
+      ],
+      "target": "icons/items/loot/dzwoneczek.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/dzwoneczek.svg",
+        "icons/items/loot/dzwoneczek.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-131/raw/current-dzwoneczek.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch131-dzwoneczek",
+          "label": "A · Batch 131",
+          "src": "candidates/batch-131/dzwoneczek.png",
+          "note": "Small hand bell, stout handle and flared brass bell cup with visible clapper, upright.",
+          "prompt": "candidates/batch-131/prompts.json",
+          "sha256": "3159a87bc84b277442d62972e96fe6a6e69c812190006c1721ad1f769bf5d097"
+        },
+        {
+          "id": "batch132-dzwoneczek",
+          "label": "B · Batch 132",
+          "src": "candidates/batch-132/dzwoneczek.png",
+          "note": "Small hanging alarm bell with thick top loop, broad domed cup and clapper, slightly tilted.",
+          "prompt": "candidates/batch-132/prompts.json",
+          "sha256": "0bccbb71d0dc5cf955b748938492f6efe4349a954e9a366a855cf880be7fd05b"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-flaszka_oleju",
+      "name": "Flaszka oleju",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 131,
+      "batches": [
+        131,
+        132
+      ],
+      "target": "icons/items/loot/flaszka_oleju.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/flaszka_oleju.svg",
+        "icons/items/loot/flaszka_oleju.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-131/raw/current-flaszka_oleju.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch131-flaszka_oleju",
+          "label": "A · Batch 131",
+          "src": "candidates/batch-131/flaszka_oleju.png",
+          "note": "Round-bellied lamp-oil flask with short neck, broad round stopper and tiny integral handle; no long nozzle.",
+          "prompt": "candidates/batch-131/prompts.json",
+          "sha256": "baafd904651450f1b126f6c07cdfba88baf0214f4b04c44f35ff65f9b5493a88"
+        },
+        {
+          "id": "batch132-flaszka_oleju",
+          "label": "B · Batch 132",
+          "src": "candidates/batch-132/flaszka_oleju.png",
+          "note": "Squat oval household-oil jug with short capped neck and broad side handle, distinct from precision maintenance oil.",
+          "prompt": "candidates/batch-132/prompts.json",
+          "sha256": "46a785c296bf3557387379c0d0912e2ac162b0ecea545a954d91fbc3c513463e"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-grzebien",
+      "name": "Grzebień",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 131,
+      "batches": [
+        131,
+        132
+      ],
+      "target": "icons/items/loot/grzebien.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/grzebien.svg",
+        "icons/items/loot/grzebien.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-131/raw/current-grzebien.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch131-grzebien",
+          "label": "A · Batch 131",
+          "src": "candidates/batch-131/grzebien.png",
+          "note": "Plain straight pocket comb with a thick spine and only eight broad separated teeth, horizontal diagonal.",
+          "prompt": "candidates/batch-131/prompts.json",
+          "sha256": "c4a750604c2f23f35c26c6fe7d378034e31ed9821959d476fad5161092317c15"
+        },
+        {
+          "id": "batch132-grzebien",
+          "label": "B · Batch 132",
+          "src": "candidates/batch-132/grzebien.png",
+          "note": "Handle comb with a short broad grip and six chunky widely separated teeth; no hair.",
+          "prompt": "candidates/batch-132/prompts.json",
+          "sha256": "04a97f16818dbe71914c26454e338cf3d7f68aac252f6f5ce203ca8ba164a752"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-piersiowka",
+      "name": "Piersiówka",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 131,
+      "batches": [
+        131,
+        132
+      ],
+      "target": "icons/items/loot/piersiowka.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/piersiowka.svg",
+        "icons/items/loot/piersiowka.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-131/raw/current-piersiowka.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch131-piersiowka",
+          "label": "A · Batch 131",
+          "src": "candidates/batch-131/piersiowka.png",
+          "note": "Flat hip flask with rounded rectangular body, curved shoulders and small offset screw cap, upright.",
+          "prompt": "candidates/batch-131/prompts.json",
+          "sha256": "a5960e0eb346ec14f443bf44059e653fb08909f3000126eaf7f95768a39ffc5c"
+        },
+        {
+          "id": "batch132-piersiowka",
+          "label": "B · Batch 132",
+          "src": "candidates/batch-132/piersiowka.png",
+          "note": "Curved pocket flask in three-quarter view, broad flat face, short side neck and thick hinged cap; one broad edge cut.",
+          "prompt": "candidates/batch-132/prompts.json",
+          "sha256": "f732361bdb613113420d340670553a7241f965deee794a9228262e5ce81c9832"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-talia_kart",
+      "name": "Talia kart",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 131,
+      "batches": [
+        131,
+        132
+      ],
+      "target": "icons/items/loot/talia_kart.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/talia_kart.svg",
+        "icons/items/loot/talia_kart.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-131/raw/current-talia_kart.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch131-talia_kart",
+          "label": "A · Batch 131",
+          "src": "candidates/batch-131/talia_kart.png",
+          "note": "Three broad playing cards in a modest fan, front card has one large simple spade cutout; no letters or numbers.",
+          "prompt": "candidates/batch-131/prompts.json",
+          "sha256": "901ad6a82f9bd358405a338ec4e6c7efe4fdf5f31cfae11e7a2ee715e4e5c343"
+        },
+        {
+          "id": "batch132-talia_kart",
+          "label": "B · Batch 132",
+          "src": "candidates/batch-132/talia_kart.png",
+          "note": "Compact overlapping deck of three rectangular poker cards, top card has one large diamond cutout; no text.",
+          "prompt": "candidates/batch-132/prompts.json",
+          "sha256": "22c74a84366b6875c172ca3844ca01a15edc9e2e5a5a59a4060e018e81fca16d"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-linijka",
+      "name": "Linijka",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 131,
+      "batches": [
+        131,
+        132
+      ],
+      "target": "icons/items/loot/linijka.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/linijka.svg",
+        "icons/items/loot/linijka.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-131/raw/current-linijka.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch131-linijka",
+          "label": "A · Batch 131",
+          "src": "candidates/batch-131/linijka.png",
+          "note": "Straight steel ruler, long thick rectangular strip with four widely spaced deep measuring notches and one hanging hole; no numbers.",
+          "prompt": "candidates/batch-131/prompts.json",
+          "sha256": "fd08e5844d5f074738d18ea181a4e52ba38b6312451fbed33a8032672e1e2e6a"
+        },
+        {
+          "id": "batch132-linijka",
+          "label": "B · Batch 132",
+          "src": "candidates/batch-132/linijka.png",
+          "note": "Diagonal metal ruler with five broad tick cutouts along one edge and a round end hole; no tiny scale or digits.",
+          "prompt": "candidates/batch-132/prompts.json",
+          "sha256": "aa6ffcdab9d67194d875a9e0184a7ed6e1d33354b53e14d70711ee7fa2ebf1f5"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-miarka",
+      "name": "Miarka",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 131,
+      "batches": [
+        131,
+        132
+      ],
+      "target": "icons/items/loot/miarka.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/miarka.svg",
+        "icons/items/loot/miarka.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-131/raw/current-miarka.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch131-miarka",
+          "label": "A · Batch 131",
+          "src": "candidates/batch-131/miarka.png",
+          "note": "Retractable tape measure, squat rounded housing with a broad black grip cutout and short extended tape with end hook.",
+          "prompt": "candidates/batch-131/prompts.json",
+          "sha256": "37d53593489e886e9700c8dfbd3a2b085c24ec6587c189e7bb2f8a4451d00426"
+        },
+        {
+          "id": "batch132-miarka",
+          "label": "B · Batch 132",
+          "src": "candidates/batch-132/miarka.png",
+          "note": "Chunky square tape-measure case seen obliquely, short bent tape exits one side and ends in a strong hook; no tiny graduations.",
+          "prompt": "candidates/batch-132/prompts.json",
+          "sha256": "bb41a84e19027354f7b18474412151d120124691e28a317a6b6e1bd82fb05050"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-nozyczki",
+      "name": "Nożyczki",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 131,
+      "batches": [
+        131,
+        132
+      ],
+      "target": "icons/items/loot/nozyczki.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/nozyczki.svg",
+        "icons/items/loot/nozyczki.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-131/raw/current-nozyczki.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch131-nozyczki",
+          "label": "A · Batch 131",
+          "src": "candidates/batch-131/nozyczki.png",
+          "note": "Utility scissors, two broad open finger loops and two short open blades, diagonal, one large pivot gap.",
+          "prompt": "candidates/batch-131/prompts.json",
+          "sha256": "a2d0f0dc67bbac98aed521af11a3005815ce56ca1e684a322108e142e89c1b25"
+        },
+        {
+          "id": "batch132-nozyczki",
+          "label": "B · Batch 132",
+          "src": "candidates/batch-132/nozyczki.png",
+          "note": "Sturdy closed scissors with unequal broad handle loops and a clearly tapered blade pair, upright diagonal.",
+          "prompt": "candidates/batch-132/prompts.json",
+          "sha256": "bb003a7a1f1c95b51cc6b8cf0d590f6355ae96f944cecf1957d312baaea70309"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-piornik",
+      "name": "Piórnik",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 131,
+      "batches": [
+        131,
+        132
+      ],
+      "target": "icons/items/loot/piornik.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/piornik.svg",
+        "icons/items/loot/piornik.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-131/raw/current-piornik.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch131-piornik",
+          "label": "A · Batch 131",
+          "src": "candidates/batch-131/piornik.png",
+          "note": "Open rectangular pencil case with two thick pen ends and a triangular set-square corner visible; one broad opening.",
+          "prompt": "candidates/batch-131/prompts.json",
+          "sha256": "215bcb3d75b4ed3293bc242df75c8625dbbc4c8690f7f3c25272d305dee6e871"
+        },
+        {
+          "id": "batch132-piornik",
+          "label": "B · Batch 132",
+          "src": "candidates/batch-132/piornik.png",
+          "note": "Soft zip pencil pouch, short stout body and two broad writing-tool tips emerging from a wide open top; no zipper teeth.",
+          "prompt": "candidates/batch-132/prompts.json",
+          "sha256": "6fc45b61381bc51804b3a7782a96a94b602f3a52583c797e1a570c22301d008b"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-suwak_logarytmiczny",
+      "name": "Suwak logarytmiczny",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 133,
+      "batches": [
+        133,
+        134
+      ],
+      "target": "icons/items/loot/suwak_logarytmiczny.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/suwak_logarytmiczny.svg",
+        "icons/items/loot/suwak_logarytmiczny.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-133/raw/current-suwak_logarytmiczny.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch133-suwak_logarytmiczny",
+          "label": "A · Batch 133",
+          "src": "candidates/batch-133/suwak_logarytmiczny.png",
+          "note": "Analog slide rule: long rectangular outer ruler, offset central sliding strip and one bold square cursor frame; only three broad ticks, no numbers.",
+          "prompt": "candidates/batch-133/prompts.json",
+          "sha256": "fc3b654e5f3a23cc78d1db1c286d8e8035f9168b287bef65bfe17da07c9a1465"
+        },
+        {
+          "id": "batch134-suwak_logarytmiczny",
+          "label": "B · Batch 134",
+          "src": "candidates/batch-134/suwak_logarytmiczny.png",
+          "note": "Diagonal mechanical slide rule with projecting central slide and oversized transparent-window cursor represented by one broad cutout; no fine scales.",
+          "prompt": "candidates/batch-134/prompts.json",
+          "sha256": "a982a7e75507aebd164acdda014d65a7194ae43d5c4a8c127d42e7f64b785586"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-termometr",
+      "name": "Termometr",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 133,
+      "batches": [
+        133,
+        134
+      ],
+      "target": "icons/items/loot/termometr.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/termometr.svg",
+        "icons/items/loot/termometr.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-133/raw/current-termometr.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch133-termometr",
+          "label": "A · Batch 133",
+          "src": "candidates/batch-133/termometr.png",
+          "note": "Simple glass thermometer silhouette, large rounded bulb and long thick stem with two broad scale cuts, upright.",
+          "prompt": "candidates/batch-133/prompts.json",
+          "sha256": "96a99f2d374597142a5c3f50d6d718a8074d439e50e9936b24cd144a384b9041"
+        },
+        {
+          "id": "batch134-termometr",
+          "label": "B · Batch 134",
+          "src": "candidates/batch-134/termometr.png",
+          "note": "Analog thermometer in a short protective sleeve, unmistakable bulb and tall stem with one thick internal channel, diagonal.",
+          "prompt": "candidates/batch-134/prompts.json",
+          "sha256": "6f09bd07bfa4c8d39c358ca433da2b5db1656f1fc399a0aaf01ba05aeb8a04c0"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-waga_stolowa",
+      "name": "Waga stołowa",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 133,
+      "batches": [
+        133,
+        134
+      ],
+      "target": "icons/items/loot/waga_stolowa.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/waga_stolowa.svg",
+        "icons/items/loot/waga_stolowa.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-133/raw/current-waga_stolowa.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch133-waga_stolowa",
+          "label": "A · Batch 133",
+          "src": "candidates/batch-133/waga_stolowa.png",
+          "note": "Small tabletop balance scale with a stout pedestal, thick horizontal beam and two shallow hanging pans, no decorative scrollwork.",
+          "prompt": "candidates/batch-133/prompts.json",
+          "sha256": "0a9b36a2aad11aae825d2349210d320debc58cb4daaff1297a5a6eb769be7162"
+        },
+        {
+          "id": "batch134-waga_stolowa",
+          "label": "B · Batch 134",
+          "src": "candidates/batch-134/waga_stolowa.png",
+          "note": "Compact laboratory balance with broad base, central upright and two sturdy bowl pans on a wide beam, three-quarter view; no tiny chains.",
+          "prompt": "candidates/batch-134/prompts.json",
+          "sha256": "2a6e70d002de2e67377122e86eceb20075443b521cf510ba81bccf5c9b99d614"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-lina_5m",
+      "name": "Lina (5 m)",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 133,
+      "batches": [
+        133,
+        134
+      ],
+      "target": "icons/items/loot/lina_5m.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/lina_5m.svg",
+        "icons/items/loot/lina_5m.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-133/raw/current-lina_5m.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch133-lina_5m",
+          "label": "A · Batch 133",
+          "src": "candidates/batch-133/lina_5m.png",
+          "note": "Short rope in a compact three-loop coil with one stout loose end and a simple knot, no fine braided texture.",
+          "prompt": "candidates/batch-133/prompts.json",
+          "sha256": "82b169897851a0a52403a46462803dc4ba090d6f5b8bfc491636a15ce3c7d35c"
+        },
+        {
+          "id": "batch134-lina_5m",
+          "label": "B · Batch 134",
+          "src": "candidates/batch-134/lina_5m.png",
+          "note": "Small neatly bundled oval hank of rope, two broad inner openings and one thick binding band, short loose end.",
+          "prompt": "candidates/batch-134/prompts.json",
+          "sha256": "c1225440ec28a64aff0a9487df34128da9bd735c532531a5596fc59aaeb2924c"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-denaturat",
+      "name": "Denaturat (1 l)",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 133,
+      "batches": [
+        133,
+        134
+      ],
+      "target": "icons/items/loot/denaturat.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/denaturat.svg",
+        "icons/items/loot/denaturat.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-133/raw/current-denaturat.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch133-denaturat",
+          "label": "A · Batch 133",
+          "src": "candidates/batch-133/denaturat.png",
+          "note": "Tall rounded-shoulder PLASTIC solvent bottle with screw cap and two wide horizontal rib cutouts; one large blank rectangular label gap.",
+          "prompt": "candidates/batch-133/prompts.json",
+          "sha256": "b32fe2ecee76188abec009a6b0d579c924d2d9bd34df6639be6f462a1dade84f"
+        },
+        {
+          "id": "batch134-denaturat",
+          "label": "B · Batch 134",
+          "src": "candidates/batch-134/denaturat.png",
+          "note": "Tall narrow plastic fuel-alcohol bottle with domed shoulders, chunky screw cap and two broad grip indentations; no hazard symbol or writing.",
+          "prompt": "candidates/batch-134/prompts.json",
+          "sha256": "06644f39ba04e293a5a29d269fb037cd78ff59d6872d5c601082c92976c91bae"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-odrdzewiacz",
+      "name": "Odrdzewiacz (1 l)",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 133,
+      "batches": [
+        133,
+        134
+      ],
+      "target": "icons/items/loot/odrdzewiacz.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/odrdzewiacz.svg",
+        "icons/items/loot/odrdzewiacz.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-133/raw/current-odrdzewiacz.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch133-odrdzewiacz",
+          "label": "A · Batch 133",
+          "src": "candidates/batch-133/odrdzewiacz.png",
+          "note": "Rectangular metal rust-remover can with broad flat shoulders, short offset screw neck and one large square label cutout; distinct from plastic solvent bottle.",
+          "prompt": "candidates/batch-133/prompts.json",
+          "sha256": "74379dec023c66f0cb947f7635f25d838dca673cfec496201d6d11039b2ef628"
+        },
+        {
+          "id": "batch134-odrdzewiacz",
+          "label": "B · Batch 134",
+          "src": "candidates/batch-134/odrdzewiacz.png",
+          "note": "Low industrial rectangular rust-remover tin with broad integral handle and short side spout; chunky angular silhouette, no text.",
+          "prompt": "candidates/batch-134/prompts.json",
+          "sha256": "597bd254ce388aedc27b5084379caca597eea9c657aba1572d82e7c6ed1ad2a8"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-lina_15m",
+      "name": "Lina (15 m)",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 133,
+      "batches": [
+        133,
+        134
+      ],
+      "target": "icons/items/loot/lina_15m.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/lina_15m.svg",
+        "icons/items/loot/lina_15m.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-133/raw/current-lina_15m.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch133-lina_15m",
+          "label": "A · Batch 133",
+          "src": "candidates/batch-133/lina_15m.png",
+          "note": "Long heavy rope in a large five-loop oval coil, stout securing band and two long loose ends; no fine braid.",
+          "prompt": "candidates/batch-133/prompts.json",
+          "sha256": "d8ad08696be08bf4503ff4904bcdc6efb01a7e6da4b7039ddec86eef447a6ae3"
+        },
+        {
+          "id": "batch134-lina_15m",
+          "label": "B · Batch 134",
+          "src": "candidates/batch-134/lina_15m.png",
+          "note": "Bulky long-rope hank in five broad stacked loops, central binding knot and a long hooked tail; distinct from compact short rope.",
+          "prompt": "candidates/batch-134/prompts.json",
+          "sha256": "161ae6fa832f52cf6ba48df3d27d38089161fbbd438580b83423129746cacb9a"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-ksiazka",
+      "name": "Książka",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 133,
+      "batches": [
+        133,
+        134
+      ],
+      "target": "icons/items/loot/ksiazka.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/ksiazka.svg",
+        "icons/items/loot/ksiazka.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-133/raw/current-ksiazka.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch133-ksiazka",
+          "label": "A · Batch 133",
+          "src": "candidates/batch-133/ksiazka.png",
+          "note": "Open practical hardcover book with two broad page blocks and a central gutter, one folded corner; blank pages.",
+          "prompt": "candidates/batch-133/prompts.json",
+          "sha256": "fe866f2bad857d259b8df6f6445c45dd83d6ae6522236be7be150de0983181eb"
+        },
+        {
+          "id": "batch134-ksiazka",
+          "label": "B · Batch 134",
+          "src": "candidates/batch-134/ksiazka.png",
+          "note": "Closed thick pre-war book in three-quarter view, broad spine, one page-block cut and a short integral bookmark; no text.",
+          "prompt": "candidates/batch-134/prompts.json",
+          "sha256": "db5e989257fd95b469a88bfaa5af6775dfcbacb090a380f94313c1f8531a84f8"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-super_klej",
+      "name": "Super klej",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 133,
+      "batches": [
+        133,
+        134
+      ],
+      "target": "icons/items/loot/super_klej.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/super_klej.svg",
+        "icons/items/loot/super_klej.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-133/raw/current-super_klej.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch133-super_klej",
+          "label": "A · Batch 133",
+          "src": "candidates/batch-133/super_klej.png",
+          "note": "Small instant-glue tube with flattened crimped bottom and long narrow capped nozzle, one broad blank label cutout.",
+          "prompt": "candidates/batch-133/prompts.json",
+          "sha256": "91c2065503b6f00d6311ae310d2d1253dfc30351ba750cd40639aac137c075e3"
+        },
+        {
+          "id": "batch134-super_klej",
+          "label": "B · Batch 134",
+          "src": "candidates/batch-134/super_klej.png",
+          "note": "Small squat superglue squeeze bottle with tall pointed applicator cap and a single broad black label panel; no text.",
+          "prompt": "candidates/batch-134/prompts.json",
+          "sha256": "aa2ae01c1729dee10018a75085ca5c269ba52b4cae08b1519f7a00dcffcc1549"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-tasma_klejaca",
+      "name": "Taśma klejąca",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 135,
+      "batches": [
+        135,
+        136
+      ],
+      "target": "icons/items/loot/tasma_klejaca.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/tasma_klejaca.svg",
+        "icons/items/loot/tasma_klejaca.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-135/raw/current-tasma_klejaca.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch135-tasma_klejaca",
+          "label": "A · Batch 135",
+          "src": "candidates/batch-135/tasma_klejaca.png",
+          "note": "Thick duct-tape roll in three-quarter view, large central hole and a short loose peeled strip attached to roll.",
+          "prompt": "candidates/batch-135/prompts.json",
+          "sha256": "c8a6875b57367b49fa36b99c10b4cce19a9f04cd534dffed0f642e9d8aaefd52"
+        },
+        {
+          "id": "batch136-tasma_klejaca",
+          "label": "B · Batch 136",
+          "src": "candidates/batch-136/tasma_klejaca.png",
+          "note": "Broad adhesive-tape roll in side-oblique view with a long bent loose end, one large circular negative space.",
+          "prompt": "candidates/batch-136/prompts.json",
+          "sha256": "57b9793e1d64afd3ff394461c8d2e037d7c5dd16889217e0176f0d520610dc74"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-lusterko_z_klapka",
+      "name": "Lusterko z klapką",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 135,
+      "batches": [
+        135,
+        136
+      ],
+      "target": "icons/items/loot/lusterko_z_klapka.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/lusterko_z_klapka.svg",
+        "icons/items/loot/lusterko_z_klapka.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-135/raw/current-lusterko_z_klapka.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch135-lusterko_z_klapka",
+          "label": "A · Batch 135",
+          "src": "candidates/batch-135/lusterko_z_klapka.png",
+          "note": "Open round folding pocket mirror, two plain circular halves joined by a stout hinge, one half has a single broad diagonal reflection cut.",
+          "prompt": "candidates/batch-135/prompts.json",
+          "sha256": "282b52d4f6d28900aaf7de2bfba59eb781897abfc268cb8f3efb6bc556eadf08"
+        },
+        {
+          "id": "batch136-lusterko_z_klapka",
+          "label": "B · Batch 136",
+          "src": "candidates/batch-136/lusterko_z_klapka.png",
+          "note": "Open square compact mirror with rounded corners, two broad hinged panels at an angle and one simple wide reflection cut; no face.",
+          "prompt": "candidates/batch-136/prompts.json",
+          "sha256": "6d934fb38e588d906d6d14221e706b511a13b9e0659f5a2f05250095f0fdacda"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-kulki_stalowe",
+      "name": "Kulki stalowe",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 135,
+      "batches": [
+        135,
+        136
+      ],
+      "target": "icons/items/loot/kulki_stalowe.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/kulki_stalowe.svg",
+        "icons/items/loot/kulki_stalowe.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-135/raw/current-kulki_stalowe.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch135-kulki_stalowe",
+          "label": "A · Batch 135",
+          "src": "candidates/batch-135/kulki_stalowe.png",
+          "note": "Five solid steel bearing balls in a compact triangular cluster, clean circles separated by wide black gaps; no highlights or shading.",
+          "prompt": "candidates/batch-135/prompts.json",
+          "sha256": "b2be1f308017fbd8c86b14651ff2fc02abe8039ffc124844c562f3c309916642"
+        },
+        {
+          "id": "batch136-kulki_stalowe",
+          "label": "B · Batch 136",
+          "src": "candidates/batch-136/kulki_stalowe.png",
+          "note": "Six steel bearing balls in a shallow irregular pile, clearly separated broad round silhouettes of equal size; no sparkle marks.",
+          "prompt": "candidates/batch-136/prompts.json",
+          "sha256": "f95d6a15e28d8d4bbbb2b3967b68ddabd3f9ef0abb2761cf0b69351ee8b57f23"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-zapalniczka_plastikowa",
+      "name": "Zapalniczka plastikowa",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 135,
+      "batches": [
+        135,
+        136
+      ],
+      "target": "icons/items/loot/zapalniczka_plastikowa.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/zapalniczka_plastikowa.svg",
+        "icons/items/loot/zapalniczka_plastikowa.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-135/raw/current-zapalniczka_plastikowa.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch135-zapalniczka_plastikowa",
+          "label": "A · Batch 135",
+          "src": "candidates/batch-135/zapalniczka_plastikowa.png",
+          "note": "Disposable plastic lighter with rounded tall body, stout metal hood, clearly offset striker wheel and one large thumb notch; no flame.",
+          "prompt": "candidates/batch-135/prompts.json",
+          "sha256": "ab0a63c180e986b8775ef1e4f6523a86a4cb1589cc24f797e10f8cabc36982ac"
+        },
+        {
+          "id": "batch136-zapalniczka_plastikowa",
+          "label": "B · Batch 136",
+          "src": "candidates/batch-136/zapalniczka_plastikowa.png",
+          "note": "Short disposable pocket lighter in slight three-quarter view, broad plastic body, rectangular hood and thick striker-wheel notch; no flame or logo.",
+          "prompt": "candidates/batch-136/prompts.json",
+          "sha256": "c10cb93bc7e7f6d9e25a7e8e568de93d9931759dae53c0e04e4d6ec46e32ee68"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-sila",
+      "name": "Siła (SIŁ)",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 137,
+      "batches": [
+        137,
+        138
+      ],
+      "target": "icons/cechy/sila.svg",
+      "prospectiveTargets": [
+        "icons/cechy/sila.svg",
+        "icons/cechy/sila.webp"
+      ],
+      "context": "Cechy · abilities icon; okno Tworzenie postaci.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-137/raw/current-sila.svg",
+        "note": "Current dnd5e animal heraldry; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "systems/dnd5e/icons/svg/abilities/strength.svg",
+        "sha256": "2f8dc82c0bb7e31ed60455df9b5400fc4773ce4c6ff6c1a5802f4409a842f697"
+      },
+      "candidates": [
+        {
+          "id": "batch137-sila",
+          "label": "A · Batch 137",
+          "src": "candidates/batch-137/sila.png",
+          "note": "One tightly clenched human fist with short broad forearm, three large knuckle separations; strong neutral adult anatomy, no face.",
+          "prompt": "candidates/batch-137/prompts.json",
+          "sha256": "a5d0fe8b6f1fd38afc380d4188744f66cf3673d20d0c50d65c00176d815e911b"
+        },
+        {
+          "id": "batch138-sila",
+          "label": "B · Batch 138",
+          "src": "candidates/batch-138/sila.png",
+          "note": "Bent asymmetric rebar; targeted correction replaces the U-shaped magnet-like first result.",
+          "prompt": "candidates/batch-138/prompts.json",
+          "sha256": "f1acbea926e1a44e7a381e325d50b4734bf4902d488fc41a068a2f8066dd920c"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-zrecznosc",
+      "name": "Zręczność (ZRC)",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 137,
+      "batches": [
+        137,
+        138
+      ],
+      "target": "icons/cechy/zrecznosc.svg",
+      "prospectiveTargets": [
+        "icons/cechy/zrecznosc.svg",
+        "icons/cechy/zrecznosc.webp"
+      ],
+      "context": "Cechy · abilities icon; okno Tworzenie postaci.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-137/raw/current-zrecznosc.svg",
+        "note": "Current dnd5e animal heraldry; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "systems/dnd5e/icons/svg/abilities/dexterity.svg",
+        "sha256": "5ec459c8809b0803ac0ac770acdd65a75aa19b634ad6d4c3b2bd8ad754f6aa5c"
+      },
+      "candidates": [
+        {
+          "id": "batch137-zrecznosc",
+          "label": "A · Batch 137",
+          "src": "candidates/batch-137/zrecznosc.png",
+          "note": "One natural adult hand delicately pinching a large coin between thumb and index finger, three other fingers grouped into a broad silhouette.",
+          "prompt": "candidates/batch-137/prompts.json",
+          "sha256": "c231315a9e1899f1b14b208cdc347e0a05ec3dbab0f420bda130306524f97f78"
+        },
+        {
+          "id": "batch138-zrecznosc",
+          "label": "B · Batch 138",
+          "src": "candidates/batch-138/zrecznosc.png",
+          "note": "One natural adult hand flipping a single coin above the thumb, broad separated thumb and finger shapes, no motion arrows or sparkles.",
+          "prompt": "candidates/batch-138/prompts.json",
+          "sha256": "ff5028c634375fcc283d6784614e58590285b641fe5f5a9d952c93973d6178ee"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-kondycja",
+      "name": "Kondycja (KON)",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 137,
+      "batches": [
+        137,
+        138
+      ],
+      "target": "icons/cechy/kondycja.svg",
+      "prospectiveTargets": [
+        "icons/cechy/kondycja.svg",
+        "icons/cechy/kondycja.webp"
+      ],
+      "context": "Cechy · abilities icon; okno Tworzenie postaci.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-137/raw/current-kondycja.svg",
+        "note": "Current dnd5e animal heraldry; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "systems/dnd5e/icons/svg/abilities/constitution.svg",
+        "sha256": "5fe464dba74ee02064e55bc3641a5d543613fa9631ac0764ce71fddd0f67f0ab"
+      },
+      "candidates": [
+        {
+          "id": "batch137-kondycja",
+          "label": "A · Batch 137",
+          "src": "candidates/batch-137/kondycja.png",
+          "note": "One bold anatomical heart silhouette with two large vessel stubs and a single broad stitched scar, only two chunky stitches.",
+          "prompt": "candidates/batch-137/prompts.json",
+          "sha256": "efc0b728dbdf20624eb5e6ce3000ebbb05ce8a68d8c6a7b65efe3b88e6e8c0f5"
+        },
+        {
+          "id": "batch138-kondycja",
+          "label": "B · Batch 138",
+          "src": "candidates/batch-138/kondycja.png",
+          "note": "One rugged circular gas-mask respirator filter with thick screw neck and three large broad ventilation slots; no entire mask or tiny holes.",
+          "prompt": "candidates/batch-138/prompts.json",
+          "sha256": "4a71911ca304555d0c56bbb2c3ac56d3250de49dbde5676e6a63d81ffc0796cd"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-inteligencja",
+      "name": "Inteligencja (INT)",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 137,
+      "batches": [
+        137,
+        138
+      ],
+      "target": "icons/cechy/inteligencja.svg",
+      "prospectiveTargets": [
+        "icons/cechy/inteligencja.svg",
+        "icons/cechy/inteligencja.webp"
+      ],
+      "context": "Cechy · abilities icon; okno Tworzenie postaci.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-137/raw/current-inteligencja.svg",
+        "note": "Current dnd5e animal heraldry; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "systems/dnd5e/icons/svg/abilities/intelligence.svg",
+        "sha256": "e454446640dcc8788c24fe75193f876a9c690fe9002edf61c6f9095f6a16f1db"
+      },
+      "candidates": [
+        {
+          "id": "batch137-inteligencja",
+          "label": "A · Batch 137",
+          "src": "candidates/batch-137/inteligencja.png",
+          "note": "One stout screwdriver crossed with a compact spanner, recognizable working tools with broad open-ended jaw; no generic cog.",
+          "prompt": "candidates/batch-137/prompts.json",
+          "sha256": "99316f3a68e8092ca1aa409870e8ede4020b7b8dc91fbbdb1b5f1aee794daf70"
+        },
+        {
+          "id": "batch138-inteligencja",
+          "label": "B · Batch 138",
+          "src": "candidates/batch-138/inteligencja.png",
+          "note": "One simple side-view human skull schematic with a large brain-shaped negative space and a single broad technical division; no tiny teeth, face detail or fantasy.",
+          "prompt": "candidates/batch-138/prompts.json",
+          "sha256": "da39ae8b81e3e5590cff41a4f9bddf4c3445537f97920b5e351d747edd7f9a10"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-madrosc",
+      "name": "Mądrość (MDR)",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 137,
+      "batches": [
+        137,
+        138
+      ],
+      "target": "icons/cechy/madrosc.svg",
+      "prospectiveTargets": [
+        "icons/cechy/madrosc.svg",
+        "icons/cechy/madrosc.webp"
+      ],
+      "context": "Cechy · abilities icon; okno Tworzenie postaci.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-137/raw/current-madrosc.svg",
+        "note": "Current dnd5e animal heraldry; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "systems/dnd5e/icons/svg/abilities/wisdom.svg",
+        "sha256": "ee1dbdc9562575491dabd0c664503aca5e53bdfa5c137e456edef5f47de2ee79"
+      },
+      "candidates": [
+        {
+          "id": "batch137-madrosc",
+          "label": "A · Batch 137",
+          "src": "candidates/batch-137/madrosc.png",
+          "note": "One calm watchful human eye, broad almond silhouette, large pupil cutout and one thick upper lid, no lashes or mystical rays.",
+          "prompt": "candidates/batch-137/prompts.json",
+          "sha256": "f1b808beb13de9374a24a6c2347bf3fd783983300cf4945f53860e8918c75bc5"
+        },
+        {
+          "id": "batch138-madrosc",
+          "label": "B · Batch 138",
+          "src": "candidates/batch-138/madrosc.png",
+          "note": "One compact pair of field binoculars, two broad connected barrels, large eyepiece openings and stout bridge; no hands, straps or stars.",
+          "prompt": "candidates/batch-138/prompts.json",
+          "sha256": "35a3b24c1c536fafe5cf1c14f1d45f992df2c1d7027a6ac1a814c3ff1ea262aa"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-charyzma",
+      "name": "Charyzma (CHA)",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 137,
+      "batches": [
+        137,
+        138
+      ],
+      "target": "icons/cechy/charyzma.svg",
+      "prospectiveTargets": [
+        "icons/cechy/charyzma.svg",
+        "icons/cechy/charyzma.webp"
+      ],
+      "context": "Cechy · abilities icon; okno Tworzenie postaci.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-137/raw/current-charyzma.svg",
+        "note": "Current dnd5e animal heraldry; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "systems/dnd5e/icons/svg/abilities/charisma.svg",
+        "sha256": "9cff3bed7275180578aa6342b0af73cf60974959a78e36e3840bd807509340a7"
+      },
+      "candidates": [
+        {
+          "id": "batch137-charyzma",
+          "label": "A · Batch 137",
+          "src": "candidates/batch-137/charyzma.png",
+          "note": "Two natural adult hands in a firm handshake, broad simplified fingers and wrists, one clear central separation; no sleeves with tiny details.",
+          "prompt": "candidates/batch-137/prompts.json",
+          "sha256": "fcb4719f58154f3342695605feba5aaaadad07898ebc35d3d5c98b3e744de425"
+        },
+        {
+          "id": "batch138-charyzma",
+          "label": "B · Batch 138",
+          "src": "candidates/batch-138/charyzma.png",
+          "note": "One plain speaking mouth silhouette in side profile with two broad sound arcs beside it, no face, cigarette, smiley styling or musical notes.",
+          "prompt": "candidates/batch-138/prompts.json",
+          "sha256": "26d6a5282638eb16a007daa5b99160d530787ec5b0ed2aca8926758e6a02e964"
+        }
+      ]
+    },
+    {
+      "id": "kit-20261127-pancerz-lekki",
+      "name": "Pancerz lekki",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 137,
+      "batches": [
+        137,
+        138
+      ],
+      "target": "icons/armor/pancerz-lekki.svg",
+      "prospectiveTargets": [
+        "icons/armor/pancerz-lekki.svg",
+        "icons/armor/pancerz-lekki.webp"
+      ],
+      "context": "Biegłości · wiersz Pancerz lekki.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-137/raw/current-pancerz-lekki.svg",
+        "note": "Current leather-armour item reused for light proficiency."
+      },
+      "currentSource": {
+        "source": "icons/armor/pancerz-skorzany.svg",
+        "sha256": "1b5756d9acbda0d7a1612edee757b87e4097a9eae1a004b61209c3682076cd28"
+      },
+      "candidates": [
+        {
+          "id": "batch137-pancerz-lekki",
+          "label": "A · Batch 137",
+          "src": "candidates/batch-137/pancerz-lekki.png",
+          "note": "EMPTY modern padded motorcycle JACKET with full sleeves, short waist, broad lapels and two simple shoulder pads; one large front zip gap. No medieval cuirass, stitched leather, tactical vest, body or head.",
+          "prompt": "candidates/batch-137/prompts.json",
+          "sha256": "47c2cd839e9847f5b1122362a5d20095260eb191b6ddea3fa4a60b87b8fa0b94"
+        },
+        {
+          "id": "batch138-pancerz-lekki",
+          "label": "B · Batch 138",
+          "src": "candidates/batch-138/pancerz-lekki.png",
+          "note": "EMPTY lightweight reinforced bomber JACKET with full sleeves, broad collar, one shoulder plate and a simple thick ribbed waistband. Asymmetrical practical light protection; no vest, medieval armour, person or tiny studs.",
+          "prompt": "candidates/batch-138/prompts.json",
+          "sha256": "67310c039f687a1ff799e4bf3d70d4faf64216b7d828054597c6afc65c96e2a9"
+        }
+      ]
+    }
+  ]
+}

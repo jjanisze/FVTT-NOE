@@ -1,0 +1,126 @@
+{
+  "date": "2026-11-29",
+  "selectedDirection": "2 · Patient tag / fractured enclosure",
+  "choroby": {
+    "status": "accepted-as-shown",
+    "treatmentChanged": false,
+    "glyphInsetPercent": 8
+  },
+  "fobie": {
+    "status": "revision-ready",
+    "note": "Fobie do not work - there's a broken line on the top right and bottom left, and it doesn't appear intentional. Additionally, all the icons of Fobie seem crowded, with klaustrofobia being particularly bad and the outline touching the icon itself.",
+    "changes": [
+      "Continuous solid octagonal border; removed diagonal transparency band",
+      "Glyph inset increased from 8% to 16% on all sides",
+      "All nine phobias displayed on selected-direction board"
+    ],
+    "glyphShapesChanged": false
+  },
+  "verification": {
+    "phobiasChecked": 9,
+    "sizes": [
+      16,
+      24,
+      32,
+      44,
+      64
+    ],
+    "outlineContinuous": true,
+    "minimumClearanceCssPx": 0.76,
+    "results": [
+      {
+        "subject": "fobie/akrofobia",
+        "clearanceCssPx": {
+          "16": 0.76,
+          "24": 1.74,
+          "32": 2.63,
+          "44": 3.97,
+          "64": 6.2
+        }
+      },
+      {
+        "subject": "fobie/arachnofobia",
+        "clearanceCssPx": {
+          "16": 1.65,
+          "24": 2.98,
+          "32": 4.22,
+          "44": 6.27,
+          "64": 9.56
+        }
+      },
+      {
+        "subject": "fobie/klaustrofobia",
+        "clearanceCssPx": {
+          "16": 0.76,
+          "24": 1.65,
+          "32": 2.46,
+          "44": 3.79,
+          "64": 5.93
+        }
+      },
+      {
+        "subject": "fobie/mutkofobia",
+        "clearanceCssPx": {
+          "16": 1.21,
+          "24": 2.27,
+          "32": 3.34,
+          "44": 5.03,
+          "64": 7.7
+        }
+      },
+      {
+        "subject": "fobie/nyktofobia",
+        "clearanceCssPx": {
+          "16": 0.85,
+          "24": 1.74,
+          "32": 2.63,
+          "44": 3.97,
+          "64": 6.2
+        }
+      },
+      {
+        "subject": "fobie/pirofobia",
+        "clearanceCssPx": {
+          "16": 1.21,
+          "24": 2.27,
+          "32": 3.34,
+          "44": 4.94,
+          "64": 7.7
+        }
+      },
+      {
+        "subject": "fobie/robofobia",
+        "clearanceCssPx": {
+          "16": 1.91,
+          "24": 3.33,
+          "32": 4.76,
+          "44": 6.98,
+          "64": 10.53
+        }
+      },
+      {
+        "subject": "fobie/rodentofobia",
+        "clearanceCssPx": {
+          "16": 2.35,
+          "24": 4.04,
+          "32": 5.73,
+          "44": 8.21,
+          "64": 12.38
+        }
+      },
+      {
+        "subject": "fobie/mizoofobia",
+        "clearanceCssPx": {
+          "16": 1.47,
+          "24": 2.72,
+          "32": 3.87,
+          "44": 5.74,
+          "64": 8.76
+        }
+      }
+    ]
+  },
+  "whiteMasterApprovals": 22,
+  "runtimeFinishChanged": false,
+  "preview": "../review/health-finish-proposals.html"
+}

@@ -880,6 +880,62 @@ Exact source licenses, safe original URLs, trims and source/output hashes:
 
 ## AI-assisted development
 
+<!-- kit-glyph-credits:start -->
+24 GM-selected backpack glyphs from Batches 129–138 were delivered on 2026-11-28
+as exact approved SVG/WEBP pairs in `icons/items/loot/`. Generated with OpenAI's
+built-in image tool (model identifier not exposed); normalized through the existing
+white-mask pipeline without redrawing the approved pixels. Selections, exact delivery
+hashes and prompts: `dev/icons/kit-pass/reviewed-installed.json` and the corresponding
+`dev/icons/review/candidates/batch-<number>/prompts.json`.
+Nine further approved selections were delivered in round two: seven remaining backpack
+objects, the one-sleeved light-armour jacket and the Charyzma eagle. Exact selected bytes:
+`dev/icons/kit-pass/reviewed-installed-r2.json`. The eagle is an AI-assisted modification
+of dnd5e's original `icons/svg/abilities/charisma.svg`, whose pose and main graphic
+structure were retained at the GM's request; original source hash and edit prompt are
+frozen in `dev/icons/review/candidates/batch-141/`. Other animal edits remain candidates.
+The approved bull (Batch 144), cat (Batch 142) and owl (Batch 143) were delivered
+in round three as exact masks: `dev/icons/kit-pass/reviewed-installed-r3.json`.
+They are AI-assisted edits of dnd5e's original strength, dexterity and wisdom
+animal glyphs. Original source hashes, selected references and exact prompts are
+preserved in the batch history. Bear and fox revisions remain uninstalled candidates.
+The GM then selected the X-marked bear from Batch 148 for Kondycja; its exact mask
+was delivered in `dev/icons/kit-pass/reviewed-installed-r4.json`. This is an
+AI-assisted edit of the original dnd5e constitution bear, preserving its face
+while replacing one eye with a healed marked skin patch. Only the fox remains
+in the artwork review queue.
+The GM's final saved selection for Inteligencja was the earlier long-eared fox A
+from Batch 149. Its exact mask was delivered on 2026-11-29 in
+`dev/icons/kit-pass/reviewed-installed-r5.json`, completing all 38 subjects.
+This remains an AI-assisted derivative of dnd5e's intelligence fox. Subsequent
+bulging-cranium edits (Batches 154–155) remain in the review history and were not
+substituted for the exact approved choice.
+<!-- kit-glyph-credits:end -->
+
+<!-- default-glyph-credits:start -->
+Five GM-approved default-document glyphs were delivered on 2026-11-29 as exact SVG/WEBP
+pairs in `icons/defaults/`: traveller (Batch 151 A), civilian NPC (Batch 152 B),
+sandbag encounter (Batch 153 C), generic class manual/tag (Batch 152 B), and
+profession credential/pencil (Batch 152 B). Generated with OpenAI's built-in image tool;
+the model identifier is not exposed. Existing module glyphs were used only as style
+references. Prompts, source atlases, selections and exact delivery hashes:
+`dev/icons/default-pass/` and `dev/icons/review/candidates/batch-{151,152,153}/`.
+<!-- default-glyph-credits:end -->
+
+<!-- health-glyph-credits:start -->
+Twenty-two GM-approved Choroba/Fobia glyphs were delivered on 2026-11-29 as exact
+SVG/WEBP masks: thirteen disease identities and nine phobia triggers. OpenAI's built-in
+image generator produced the artwork; the model identifier is not exposed. Existing
+module glyphs were used only as style references. The selected Arachnofobia uses
+the successful eight-legged replacement from Batch 164 within its Batch 162 option.
+Exact prompts, GM decisions, selected candidate ids and delivered file hashes:
+`dev/icons/health-pass/reviewed-installed.json`, `reviewed-installed-r2.json` and
+`reviewed-installed-r3.json` and `reviewed-installed-r4.json` in that
+same directory and batch-local metadata in
+`dev/icons/review/candidates/batch-{156,157,158,159,160,161,162,164,165,166,168,169,170}/`.
+The selected Osteoporoza B168 uses the successful crossing-fracture correction from B169.
+Szaleństwo bostońskie A170 closes the approved artwork set. Family-finish proposals are separate.
+<!-- health-glyph-credits:end -->
+
 <!-- m9-cleanup-credits:start -->
 Nine GM-approved M9 cleanup glyphs from Batch 124 were delivered on 2026-11-17:
 six armour icons, premium/cheap alcohol and Anestix. Artwork was generated with OpenAI's

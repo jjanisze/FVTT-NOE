@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-29",
+  "subjects": 22,
+  "diseases": 13,
+  "diseaseVariants": 2,
+  "phobias": 9,
+  "phobiaVariants": 3,
+  "candidates": 53,
+  "pendingCardsAtCheck": 22,
+  "renderedCards": 22,
+  "loadedImageElements": 212,
+  "brokenImages": 0,
+  "fullValidatorPairs": 1151,
+  "inventoryInspectionSizes": [64, 32, 24, 16],
+  "correctedSpiderLegs": 8,
+  "priorFeedbackPreserved": true,
+  "reviewDecisionsSubmitted": false,
+  "installed": 0
+}

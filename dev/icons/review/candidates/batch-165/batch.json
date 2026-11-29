@@ -1,0 +1,233 @@
+{
+  "batch": 165,
+  "date": "2026-11-29",
+  "variant": "A",
+  "purpose": "Nine GM-requested health icon revisions",
+  "subjects": [
+    {
+      "key": "syndrom-draculi",
+      "name": "Syndrom Draculi",
+      "cell": 1,
+      "itemId": "health-20261129-syndrom-draculi",
+      "target": "icons/choroby/syndrom-draculi.svg",
+      "prospectiveTargets": [
+        "icons/choroby/syndrom-draculi.svg",
+        "icons/choroby/syndrom-draculi.webp"
+      ],
+      "deliveryTargets": [],
+      "request": "Keep the selected sun at UPPER LEFT. Turn the HUMAN FACE to the RIGHT, looking DIRECTLY AWAY from the sun: the BACK OF THE HEAD faces LEFT toward the light. Raise ONE coherent hand behind the left/back side of the head to block sunlight. Sun behind skull, nose points RIGHT, shielding palm at LEFT. Preserve plain adult bust and sparse stencil detail; no second hand, vampire or fang.",
+      "revisionOf": {
+        "feedback": {
+          "itemId": "health-20261129-syndrom-draculi",
+          "decision": "revise",
+          "candidateId": "batch157-syndrom-draculi",
+          "notes": "Make the figure turn directly away from the light - back of the head towards the light, and a hand trying to block it. ",
+          "updatedAt": "2026-11-29T17:46:30.415Z"
+        },
+        "candidateId": "batch157-syndrom-draculi",
+        "selectedSource": "candidates/batch-157/syndrom-draculi.png",
+        "sourceSha256": "59d3032a670285ca84eb377321f5d282606ea4c7dde251a3868bfe66f54f32c1"
+      }
+    },
+    {
+      "key": "syndrom-thurmana",
+      "name": "Syndrom Thurmana",
+      "cell": 2,
+      "itemId": "health-20261129-syndrom-thurmana",
+      "target": "icons/choroby/syndrom-thurmana.svg",
+      "prospectiveTargets": [
+        "icons/choroby/syndrom-thurmana.svg",
+        "icons/choroby/syndrom-thurmana.webp"
+      ],
+      "deliveryTargets": [],
+      "request": "Preserve the selected neutral RIGHT-FACING HUMAN HEAD OUTLINE, but make its upper cranium one large BLACK EMPTY CAVITY. Replace the old brain symbol entirely with ONE small WHITE CYMBAL-BANGING TOY MONKEY INSIDE that cavity: round ears, one round head, simple torso, two coherent bent arms, ONE broad CYMBAL in each hand nearly meeting in front. Exactly two cymbals and one monkey, large gaps and very spare cuts; no writing, gruff face, detailed fur, extra arms or exposed organ. The toy-monkey shorthand is explicitly requested.",
+      "revisionOf": {
+        "feedback": {
+          "itemId": "health-20261129-syndrom-thurmana",
+          "decision": "revise",
+          "candidateId": "batch156-syndrom-thurmana",
+          "notes": "Inside the empty head draw a cymbal-banging monkey",
+          "updatedAt": "2026-11-29T17:47:57.736Z"
+        },
+        "candidateId": "batch156-syndrom-thurmana",
+        "selectedSource": "candidates/batch-156/syndrom-thurmana.png",
+        "sourceSha256": "04fb72cd84d7e010aeef7c283fa2772da6e965bc374c59ea0ca4a3496aa15c99"
+      }
+    },
+    {
+      "key": "szalenstwo-bostonskie",
+      "name": "Szaleństwo bostońskie",
+      "cell": 3,
+      "itemId": "health-20261129-szalenstwo-bostonskie",
+      "target": "icons/choroby/szalenstwo-bostonskie.svg",
+      "prospectiveTargets": [
+        "icons/choroby/szalenstwo-bostonskie.svg",
+        "icons/choroby/szalenstwo-bostonskie.webp"
+      ],
+      "deliveryTargets": [],
+      "request": "RECONCEPTUALIZE as ONE HUMAN HEAD IN PROFILE whose ROUND DOMED CRANIUM is shaped like a simple classic cartoon BOMB. Retain a short ordinary nose, chin and complete neck so it clearly remains a head. ONE SHORT CURVED LIT FUSE sprouts from the crown, ending in exactly THREE broad short white spark rays. Remove the fist and lightning bolt entirely. Symbolic head-bomb silhouette explicitly requested by GM, no separate bomb object, weapon mechanism, text, flame cloud or tiny sparks.",
+      "revisionOf": {
+        "feedback": {
+          "itemId": "health-20261129-szalenstwo-bostonskie",
+          "decision": "revise",
+          "candidateId": "batch156-szalenstwo-bostonskie",
+          "notes": "I think more symbollic - a head, shaped kind of like a cartoon bomb, with a short lit fuse ",
+          "updatedAt": "2026-11-29T17:48:38.030Z"
+        },
+        "candidateId": "batch156-szalenstwo-bostonskie",
+        "selectedSource": "candidates/batch-156/szalenstwo-bostonskie.png",
+        "sourceSha256": "3bdb76cc75f116dd4dca9be6ffa55f962dada97acc3cb03e942e1cb7ea8833a1"
+      }
+    },
+    {
+      "key": "osteoporoza",
+      "name": "Osteoporoza",
+      "cell": 4,
+      "itemId": "health-20261129-osteoporoza",
+      "target": "icons/choroby/osteoporoza.svg",
+      "prospectiveTargets": [
+        "icons/choroby/osteoporoza.svg",
+        "icons/choroby/osteoporoza.webp"
+      ],
+      "deliveryTargets": [],
+      "request": "Preserve the selected diagonal BONE, its rounded ends, THREE porosity holes, pose and complete outline. Replace ONLY the transverse crack with ONE LONGITUDINAL CRACK running LENGTHWISE along the bone shaft from near one end toward the other, following the bone's long diagonal axis. Broad black zigzag fissure, not crossing sideways and not severing the bone. No extra fragments, wound or texture.",
+      "revisionOf": {
+        "feedback": {
+          "itemId": "health-20261129-osteoporoza",
+          "decision": "revise",
+          "candidateId": "batch156-osteoporoza",
+          "notes": "Make the crack lengthwise rather than accross. ",
+          "updatedAt": "2026-11-29T17:51:46.819Z"
+        },
+        "candidateId": "batch156-osteoporoza",
+        "selectedSource": "candidates/batch-156/osteoporoza.png",
+        "sourceSha256": "cbaffdace10446d4628fe4a5948625f42c9a935c28b42b9e2f792886113141d9"
+      }
+    },
+    {
+      "key": "paranoja",
+      "name": "Paranoja",
+      "cell": 5,
+      "itemId": "health-20261129-paranoja",
+      "target": "icons/choroby/paranoja.svg",
+      "prospectiveTargets": [
+        "icons/choroby/paranoja.svg",
+        "icons/choroby/paranoja.webp"
+      ],
+      "deliveryTargets": [],
+      "request": "Preserve the selected ordinary adult head-and-shoulders bust, but ensure the FACE AND NOSE POINT LEFT. Put ONE large watchful EYE at UPPER RIGHT BEHIND the back of the head, outside the person's line of sight. There are NO eyes in the empty area to the LEFT where the person looks. Head looks LEFT, observer eye is RIGHT. Sparse neutral face and plain jacket, no grin, text or extra head.",
+      "revisionOf": {
+        "feedback": {
+          "itemId": "health-20261129-paranoja",
+          "decision": "revise",
+          "candidateId": "batch157-paranoja",
+          "notes": "There should be eyes where the person ISN'T looking. (They're everywhere except where you look, man!)",
+          "updatedAt": "2026-11-29T17:52:51.631Z"
+        },
+        "candidateId": "batch157-paranoja",
+        "selectedSource": "candidates/batch-157/paranoja.png",
+        "sourceSha256": "707f093c7b2ced7efb3da5a9ab0d96cbe36e3333ce6df4eda45123e25c03a7bc"
+      }
+    },
+    {
+      "key": "popromienna",
+      "name": "Choroba popromienna",
+      "cell": 6,
+      "itemId": "health-20261129-popromienna",
+      "target": "icons/choroby/popromienna.svg",
+      "prospectiveTargets": [
+        "icons/choroby/popromienna.svg",
+        "icons/choroby/popromienna.webp"
+      ],
+      "deliveryTargets": [],
+      "request": "Preserve the selected intact front-facing HUMAN UPPER TORSO and exact chest RADIATION TREFOIL. Add exactly SIX broad short WHITE RADIATING LIGHT STROKES around the outside of the head/shoulders/torso, separated by clear black gaps, making the person appear to GLOW. Only solid white ray shapes, no blur, gray glow, gradients, change to face or trefoil, injury or tiny sparks.",
+      "revisionOf": {
+        "feedback": {
+          "itemId": "health-20261129-popromienna",
+          "decision": "revise",
+          "candidateId": "batch156-popromienna",
+          "notes": "Add glowing rays",
+          "updatedAt": "2026-11-29T17:53:26.728Z"
+        },
+        "candidateId": "batch156-popromienna",
+        "selectedSource": "candidates/batch-156/popromienna.png",
+        "sourceSha256": "6b7be5313779a13b9c0b7f3f3c42356083479bdf8201aa5bc12f243c502f94b1"
+      }
+    },
+    {
+      "key": "death-breath",
+      "name": "Death Breath",
+      "cell": 7,
+      "itemId": "health-20261129-death-breath",
+      "target": "icons/choroby/death-breath.svg",
+      "prospectiveTargets": [
+        "icons/choroby/death-breath.svg",
+        "icons/choroby/death-breath.webp"
+      ],
+      "deliveryTargets": [],
+      "request": "Preserve the selected HEAD at LEFT facing RIGHT and the BLACK SKULL inside the white cloud at RIGHT. WIDEN the mouth opening slightly. Replace the triangular speech-bubble pointer entirely with a SOFT ROUND BREATH PLUME emerging naturally from the open mouth and expanding into the broad THREE-LOBED CLOUD. Rounded neck of vapour, no pointed corner, arrow, straight speech-bubble tail, text, smoke texture or gore.",
+      "revisionOf": {
+        "feedback": {
+          "itemId": "health-20261129-death-breath",
+          "decision": "revise",
+          "candidateId": "batch158-death-breath",
+          "notes": "Almost. Widen the mouth a bit, and make it look more like a cloud coming out from the mouth than a sharpened speech bubble. ",
+          "updatedAt": "2026-11-29T18:04:01.797Z"
+        },
+        "candidateId": "batch158-death-breath",
+        "selectedSource": "candidates/batch-158/death-breath.png",
+        "sourceSha256": "581edb16c5e804ecfa3467d74ac8b1dbc5ad47cdc731692904425fa739eff1e7"
+      }
+    },
+    {
+      "key": "mutkofobia",
+      "name": "Mutkofobia",
+      "cell": 8,
+      "itemId": "health-20261129-mutkofobia",
+      "target": "icons/fobie/mutkofobia.svg",
+      "prospectiveTargets": [
+        "icons/fobie/mutkofobia.svg",
+        "icons/fobie/mutkofobia.webp"
+      ],
+      "deliveryTargets": [],
+      "request": "Preserve the selected mutant's large rounded CRANIAL DOME, exact THREE eye openings, profile and neck. Add ONE simple WHITE ROUND PUPIL INSIDE EACH of the THREE BLACK EYE HOLES. Add ONE short BLACK CLOSED-MOUTH LINE and exactly TWO broad branching BLACK VEIN CUTS following the upper skull. Keep all new marks large and sparse for 16 pixels; no teeth, open mouth, tiny veins, hair, extra eyes, exposed brain, wound or gore.",
+      "revisionOf": {
+        "feedback": {
+          "itemId": "health-20261129-mutkofobia",
+          "decision": "revise",
+          "candidateId": "batch160-mutkofobia",
+          "notes": "Add pupils, a small closed mouth, and veins on the head",
+          "updatedAt": "2026-11-29T18:05:26.032Z"
+        },
+        "candidateId": "batch160-mutkofobia",
+        "selectedSource": "candidates/batch-160/mutkofobia.png",
+        "sourceSha256": "223f97f0d6fe0b8c0be528b821cf08cd4a2678ff769985e0b54b8bc901f4f262"
+      }
+    },
+    {
+      "key": "rodentofobia",
+      "name": "Rodentofobia",
+      "cell": 9,
+      "itemId": "health-20261129-rodentofobia",
+      "target": "icons/fobie/rodentofobia.svg",
+      "prospectiveTargets": [
+        "icons/fobie/rodentofobia.svg",
+        "icons/fobie/rodentofobia.webp"
+      ],
+      "deliveryTargets": [],
+      "request": "Preserve the chosen RAT'S complete side-profile body, four natural paws and long curved tail, facing RIGHT. Make it slightly FIERCER with a more alert sloping brow and modestly open jaw. Add ONE complete adult HAND entering from RIGHT, its INDEX FINGERTIP gently CLAMPED IN THE RAT'S MOUTH to clearly show a bite. Coherent thumb and other three fingers curled safely back, short complete wrist. Clear black separation at contact, NO blood, puncture, wound, severing, gore, cute grin, giant fangs or extra fingers.",
+      "revisionOf": {
+        "feedback": {
+          "itemId": "health-20261129-rodentofobia",
+          "decision": "revise",
+          "candidateId": "batch160-rodentofobia",
+          "notes": "Make the rat a little bit fiercer, and add a hand that it's biting",
+          "updatedAt": "2026-11-29T18:07:16.927Z"
+        },
+        "candidateId": "batch160-rodentofobia",
+        "selectedSource": "candidates/batch-160/rodentofobia.png",
+        "sourceSha256": "c240092bbc7c53267c20100bf9161807d0c7a50aa7bb75c7d30a9a12edce11d1"
+      }
+    }
+  ]
+}

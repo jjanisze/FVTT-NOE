@@ -1,0 +1,140 @@
+{
+  "batch": 143,
+  "date": "2026-11-28",
+  "purpose": "Second GM animal revision",
+  "variant": "A",
+  "subjects": [
+    {
+      "key": "sila",
+      "name": "Siła (SIŁ)",
+      "target": "icons/cechy/sila.svg",
+      "itemId": "kit-20261127-sila",
+      "cell": 1,
+      "request": "BULL: make the fur conspicuously ASYMMETRIC and PATCHY. Keep the frontal face, horns, eyes and muzzle. One cheek has long coarse drooping ragged tufts, the opposite cheek is visibly shorter with a broad SMOOTH BALD patch and one missing-fur notch. Uneven patchy forehead coat, no mirrored fur arrangement and no scar slashes drawn across fur.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/sila.svg",
+        "icons/cechy/sila.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-sila",
+          "decision": "revise",
+          "candidateId": "batch141-sila",
+          "notes": "Give it asymmetric, patchy fur.",
+          "updatedAt": "2026-11-27T23:37:13.603Z"
+        },
+        "candidateId": "batch141-sila",
+        "selectedSource": "candidates/batch-141/sila.png",
+        "sourceSha256": "b6c151059ee6d96833a4fc9fe48af962fb52a4c4cb5a2efdea560b1b062b3280"
+      }
+    },
+    {
+      "key": "zrecznosc",
+      "name": "Zręczność (ZRC)",
+      "target": "icons/cechy/zrecznosc.svg",
+      "itemId": "kit-20261127-zrecznosc",
+      "cell": 2,
+      "request": "CAT: markedly more RAGGED, unkempt survivor appearance. Keep the selected frontal cat face, ears, nose and eye locations. Make the cheek tufts coarse, uneven and clumped, one ear edge torn and notched, and remove a broad patch of fur on one lower cheek. No neat symmetrical barbered beard, scars over fur or extra eyes.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/zrecznosc.svg",
+        "icons/cechy/zrecznosc.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-zrecznosc",
+          "decision": "revise",
+          "candidateId": "batch141-zrecznosc",
+          "notes": "Give it a more ragged appearance",
+          "updatedAt": "2026-11-27T23:37:51.779Z"
+        },
+        "candidateId": "batch141-zrecznosc",
+        "selectedSource": "candidates/batch-141/zrecznosc.png",
+        "sourceSha256": "4a86b1b93fa0eb0484cb8cd1bf54c5e62dfcfd6da00b399a3a75cfff44d730f8"
+      }
+    },
+    {
+      "key": "kondycja",
+      "name": "Kondycja (KON)",
+      "target": "icons/cechy/kondycja.svg",
+      "itemId": "kit-20261127-kondycja",
+      "cell": 3,
+      "request": "BEAR: REMOVE the straight SCAR SLASH THROUGH FUR entirely. Scars are hidden by fur. Replace that area with ONE unmistakable LARGE SMOOTH BALD SKIN PATCH on the cheek: a rounded broad exposed-skin region outlined by one wide curved black cut, surrounded by coarse fur tips. ONE small rounded BOIL sits on this bare patch, no blood or open wound. Keep the original bear face, eyes, ears, nose and muzzle.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/kondycja.svg",
+        "icons/cechy/kondycja.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-kondycja",
+          "decision": "revise",
+          "candidateId": "batch141-kondycja",
+          "notes": "The image generator placed a scar mark across the fur. Obviously that doesn't work, as any scars are covered by fur and fur itself can't scar - needs bald patches, maybe a boil.",
+          "updatedAt": "2026-11-27T23:39:04.032Z"
+        },
+        "candidateId": "batch141-kondycja",
+        "selectedSource": "candidates/batch-141/kondycja.png",
+        "sourceSha256": "847090bc13afb4f069d9a1d1a34e1bf23e988dd2edffc5ff2db8e91504b48039"
+      }
+    },
+    {
+      "key": "inteligencja",
+      "name": "Inteligencja (INT)",
+      "target": "icons/cechy/inteligencja.svg",
+      "itemId": "kit-20261127-inteligencja",
+      "cell": 4,
+      "request": "FOX: lean into the BRAINY MUTANT trope while preserving the original frontal fox identity, pointed ears, nose and small muzzle. Make the UPPER CRANIUM visibly BULGING, about one third wider and taller above the brows, and make BOTH EYES noticeably LARGER, about 40 percent larger. Wide rounded forehead dome between the ears, eyes sit clearly below it. Serious natural mutated animal, broad stencil cutouts; no exposed brain, glasses, human face or anime glints.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/inteligencja.svg",
+        "icons/cechy/inteligencja.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-inteligencja",
+          "decision": "revise",
+          "candidateId": "batch141-inteligencja",
+          "notes": "Give it a more bulging cranium and bigger eyes. Lean into the brainy mutant trope a bit.",
+          "updatedAt": "2026-11-27T23:39:34.696Z"
+        },
+        "candidateId": "batch141-inteligencja",
+        "selectedSource": "candidates/batch-141/inteligencja.png",
+        "sourceSha256": "e094c0f80fc7ff349534da9ebabe825d9011ff06758bb725b8651651ed4f595d"
+      }
+    },
+    {
+      "key": "madrosc",
+      "name": "Mądrość (MDR)",
+      "target": "icons/cechy/madrosc.svg",
+      "itemId": "kit-20261127-madrosc",
+      "cell": 5,
+      "request": "OWL: make the selected owl markedly MORE RAGGED. Keep both large circular eye disks, angular brows and central beak in their existing positions. Break the smooth feather outline into several broad uneven torn feather clumps, one long drooping side tuft and a conspicuous missing-feather gap on the other side. A lopsided battered feather coat, no clean mirrored ornamental fringe and no scar symbol on feathers.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/madrosc.svg",
+        "icons/cechy/madrosc.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-madrosc",
+          "decision": "revise",
+          "candidateId": "batch141-madrosc",
+          "notes": "Give it a more ragged appearance",
+          "updatedAt": "2026-11-27T23:40:07.983Z"
+        },
+        "candidateId": "batch141-madrosc",
+        "selectedSource": "candidates/batch-141/madrosc.png",
+        "sourceSha256": "e910af39cd87e9311a12efecec89a75369c6eb01ada01941a25fc77e34875290"
+      }
+    }
+  ],
+  "partialAtlas": true,
+  "emptyCells": [
+    6,
+    7,
+    8,
+    9
+  ]
+}

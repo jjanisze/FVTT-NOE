@@ -1,0 +1,68 @@
+{
+  "batch": 148,
+  "date": "2026-11-28",
+  "purpose": "Fourth GM animal revision",
+  "variant": "B",
+  "subjects": [
+    {
+      "key": "kondycja",
+      "name": "Kondycja (KON)",
+      "target": "icons/cechy/kondycja.svg",
+      "itemId": "kit-20261127-kondycja",
+      "cell": 1,
+      "request": "BEAR: change ONLY the blank fully healed missing-eye patch on the VIEWER'S LEFT. Add ONE slightly asymmetric X-like healed skin crease, TWO stout gently curved crossing BLACK strokes, centred where the eye used to be. Broad enough to read at 16-24 pixels, no extra marks. Preserve the smooth bald patch around it and all remaining selected bear pixels and facial shapes. No eye opening, pupil, accessory, fresh wound, blood or scars drawn on fur.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/kondycja.svg",
+        "icons/cechy/kondycja.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-kondycja",
+          "decision": "revise",
+          "candidateId": "batch146-kondycja",
+          "notes": "Try giving it an X of sorts where the missing eye is supposed to be.",
+          "updatedAt": "2026-11-28T01:10:35.118Z"
+        },
+        "candidateId": "batch146-kondycja",
+        "selectedSource": "candidates/batch-146/kondycja.png",
+        "sourceSha256": "cad68b63e2fb36a7af1648b7ed768b8d1373c7162f65c1d14f0be261e3ed3ce5"
+      }
+    },
+    {
+      "key": "inteligencja",
+      "name": "Inteligencja (INT)",
+      "target": "icons/cechy/inteligencja.svg",
+      "itemId": "kit-20261127-inteligencja",
+      "cell": 2,
+      "request": "FOX: add ONLY sparse visible VASCULATURE to the enlarged bare cranial dome. TWO thick simple branching vein motifs represented by broad BLACK curved Y-shaped cuts, one on either upper side of the forehead, with a large clean WHITE middle. The veins follow the skull curvature and remain readable at 24 and 16 pixels. Preserve the selected skull shape, wide ear spacing, ear bases, eyes and entire lower face. No exposed brain, gore, lightning bolts, thin vein networks, text or extra facial features.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/inteligencja.svg",
+        "icons/cechy/inteligencja.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-inteligencja",
+          "decision": "revise",
+          "candidateId": "batch145-inteligencja",
+          "notes": "Not bad - but the head needs some detail. Maybe some folds or vasculature or something.",
+          "updatedAt": "2026-11-28T01:11:02.229Z"
+        },
+        "candidateId": "batch145-inteligencja",
+        "selectedSource": "candidates/batch-145/inteligencja.png",
+        "sourceSha256": "f9a2b4f75ef831edebca48b7bb70a4cf1e904ac7cd05dc2f144d2eb00febd1a8"
+      }
+    }
+  ],
+  "partialAtlas": true,
+  "emptyCells": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ]
+}

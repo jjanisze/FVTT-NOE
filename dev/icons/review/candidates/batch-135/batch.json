@@ -1,0 +1,72 @@
+{
+  "batch": 135,
+  "date": "2026-11-27",
+  "purpose": "Missing backpack, ability and light-armour glyphs",
+  "variant": "A",
+  "subjects": [
+    {
+      "key": "tasma_klejaca",
+      "name": "Taśma klejąca",
+      "target": "icons/items/loot/tasma_klejaca.svg",
+      "request": "Thick duct-tape roll in three-quarter view, large central hole and a short loose peeled strip attached to roll.",
+      "cell": 1,
+      "itemId": "kit-20261127-tasma_klejaca",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/tasma_klejaca.svg",
+        "icons/items/loot/tasma_klejaca.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "lusterko_z_klapka",
+      "name": "Lusterko z klapką",
+      "target": "icons/items/loot/lusterko_z_klapka.svg",
+      "request": "Open round folding pocket mirror, two plain circular halves joined by a stout hinge, one half has a single broad diagonal reflection cut.",
+      "cell": 2,
+      "itemId": "kit-20261127-lusterko_z_klapka",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/lusterko_z_klapka.svg",
+        "icons/items/loot/lusterko_z_klapka.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "kulki_stalowe",
+      "name": "Kulki stalowe",
+      "target": "icons/items/loot/kulki_stalowe.svg",
+      "request": "Five solid steel bearing balls in a compact triangular cluster, clean circles separated by wide black gaps; no highlights or shading.",
+      "cell": 3,
+      "itemId": "kit-20261127-kulki_stalowe",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/kulki_stalowe.svg",
+        "icons/items/loot/kulki_stalowe.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "zapalniczka_plastikowa",
+      "name": "Zapalniczka plastikowa",
+      "target": "icons/items/loot/zapalniczka_plastikowa.svg",
+      "request": "Disposable plastic lighter with rounded tall body, stout metal hood, clearly offset striker wheel and one large thumb notch; no flame.",
+      "cell": 4,
+      "itemId": "kit-20261127-zapalniczka_plastikowa",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/zapalniczka_plastikowa.svg",
+        "icons/items/loot/zapalniczka_plastikowa.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    }
+  ],
+  "partialAtlas": true,
+  "emptyCells": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ]
+}

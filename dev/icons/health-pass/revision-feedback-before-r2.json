@@ -1,0 +1,23 @@
+{
+  "health-20261129-szalenstwo-bostonskie": {
+    "itemId": "health-20261129-szalenstwo-bostonskie",
+    "decision": "revise",
+    "candidateId": "batch166-szalenstwo-bostonskie",
+    "notes": "Add a mean expression on the face. This is basically \"short temper - the illness\"",
+    "updatedAt": "2026-11-29T18:26:34.990Z"
+  },
+  "health-20261129-osteoporoza": {
+    "itemId": "health-20261129-osteoporoza",
+    "decision": "revise",
+    "candidateId": "batch165-osteoporoza",
+    "notes": "Ok, the lendthwise crack does not work. This looks like a cock and balls, especially 166. Let's go with a diagonal crack, and remove the dots. ",
+    "updatedAt": "2026-11-29T18:27:35.640Z"
+  },
+  "health-20261129-mutkofobia": {
+    "itemId": "health-20261129-mutkofobia",
+    "decision": "revise",
+    "candidateId": "batch166-mutkofobia",
+    "notes": "And you lost the nose. Restore the nose, move the mouth downwards. ",
+    "updatedAt": "2026-11-29T18:28:49.158Z"
+  }
+}

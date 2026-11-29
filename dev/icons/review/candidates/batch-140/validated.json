@@ -1,0 +1,15 @@
+{
+  "batch": 140,
+  "validatedMasks": 8,
+  "prospectiveDeliveryTargets": 0,
+  "candidateHashes": {
+    "butelka_smaru": "bb1ab1a7bd567436a1887119c51fa193fe110e2bc988ffccb7d278f2ec64dbf2",
+    "flaszka_oleju": "df2b697b31c19d620795d9bc0d827d8540859dc0f178e976e6fdd893da070b7b",
+    "nozyczki": "33d00cb5adc693b3e7445d5d7feb485d8e01317e9cf9e41206581be2fb15604e",
+    "suwak_logarytmiczny": "e0cd779857641d7596848f9ab9e54d533270524fcab9bcecbe9591e679c03ab2",
+    "termometr": "baf7398bb86be445f7f19bada93b6ec020b00b82ae563da93d3d0dea1ab813e8",
+    "waga_stolowa": "feabd1fc8d89be4cadd0477ae87325344fcae4df863823191e067ebbec5b8e51",
+    "odrdzewiacz": "d89def25d2022b3debcc92e031e6b3794fdee0cdff667296b68addc99b7747f1",
+    "pancerz-lekki": "5cc9f38d2a9ece2a4a9ce39212ede95710662df47675ed3bf0f19ec475b4cfb7"
+  }
+}

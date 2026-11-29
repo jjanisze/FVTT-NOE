@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-28",
+  "world": "agent-tworzenie-20261127",
+  "approvedItems": 24,
+  "inventoryGlyphs": 24,
+  "glyphWidths": [
+    44
+  ],
+  "inventoryTab": "inventory",
+  "sandboxOnly": true,
+  "screenshot": "logs/recording-prep/kit-icons-20261128-sandbox.png"
+}

@@ -1,0 +1,16 @@
+{
+  "batch": 166,
+  "validatedMasks": 9,
+  "prospectiveDeliveryTargets": 0,
+  "candidateHashes": {
+    "syndrom-draculi": "176aedb5696b0e3ad72d96bde946bf45dc5634c208a524f2843cdb0dbcc6e106",
+    "syndrom-thurmana": "fbf2368b77ee08b98e19462b57487252a3f135e5d51ddc18bf6611f93a631ef9",
+    "szalenstwo-bostonskie": "211e2897310b0dda3e2b21583c11d1639745f858e8f38e0ebf21b33f792cba7c",
+    "osteoporoza": "dc967f67af72ad6d7f47dbc7948c46abb342d8fd7858375da472d108ba5648b7",
+    "paranoja": "87ddbefa9702b45ded5e7f8b748da218160403d9f30a5a11e12f393b92920245",
+    "popromienna": "7bae36032f300e1f6fb24c728fe48e494f67df4f4d2c8644c6afcf1f33afd307",
+    "death-breath": "478ca55bbb2d239bd2255242c771cd7d1fc5597396812619298759caa629a2ce",
+    "mutkofobia": "ea3f467ca45e09292940ec0c66689a001d4a0aed6a0743dd06a4e5711d0a759b",
+    "rodentofobia": "24c47e693a49e36edecda34c34bbd7449a4c06727c08685ace4f5c1c3e49e3e3"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "title": "M9 · nine approved cleanup glyphs delivered",
-  "updated": "2026-11-17",
+  "title": "Choroby i Fobie · wszystkie 22 grafiki zatwierdzone i dostarczone",
+  "updated": "2026-11-29",
   "items": [
     {
       "id": "batch90-brutal",
@@ -17308,6 +17308,3561 @@
           "note": "New clean silhouette; inspect shape and spacing at 64/32/16 px."
         }
       ]
+    },
+    {
+      "id": "kit-20261127-saperka",
+      "name": "Saperka",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 129,
+      "batches": [
+        129,
+        130
+      ],
+      "target": "icons/items/loot/saperka.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/saperka.svg",
+        "icons/items/loot/saperka.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-129/raw/current-saperka.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch129-saperka",
+          "label": "A · Batch 129",
+          "src": "candidates/batch-129/saperka.png",
+          "note": "Compact entrenching shovel, D-shaped grip, short shaft and broad pointed spade, diagonal side view.",
+          "prompt": "candidates/batch-129/prompts.json",
+          "sha256": "d668fe8baa5a7e37382b4d7ccf50b97fea03ea2668e378a429661f4cdd37df72"
+        },
+        {
+          "id": "batch130-saperka",
+          "label": "B · Batch 130",
+          "src": "candidates/batch-130/saperka.png",
+          "note": "Folding field shovel, triangular open grip, short shaft and broad square-shouldered spade, upright with a slight tilt.",
+          "prompt": "candidates/batch-130/prompts.json",
+          "sha256": "68facd9ff94b171330f446f14cd2f157aa9de57ae9a842777104374dd3417bc3"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-scyzoryk",
+      "name": "Scyzoryk",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 129,
+      "batches": [
+        129,
+        130
+      ],
+      "target": "icons/items/loot/scyzoryk.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/scyzoryk.svg",
+        "icons/items/loot/scyzoryk.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-129/raw/current-scyzoryk.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch129-scyzoryk",
+          "label": "A · Batch 129",
+          "src": "candidates/batch-129/scyzoryk.png",
+          "note": "Pocket multitool with rounded handle and one open short blade plus one broad screwdriver arm; a practical utility tool.",
+          "prompt": "candidates/batch-129/prompts.json",
+          "sha256": "b089438ec7befb7f4708c86fd632b3a45bcce061c09abd0091efde0dd1f697dd"
+        },
+        {
+          "id": "batch130-scyzoryk",
+          "label": "B · Batch 130",
+          "src": "candidates/batch-130/scyzoryk.png",
+          "note": "Folding pocket knife with oval handle, open stubby blade and a single bottle-opener arm, opposite diagonal orientation.",
+          "prompt": "candidates/batch-130/prompts.json",
+          "sha256": "e3ad9b9c8900ce55352145a28242d25f7a674b0667847a6f8ba55b8f3bfa1405"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-zestaw_do_rozpalania_ognia",
+      "name": "Zestaw do rozpalania ognia",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 129,
+      "batches": [
+        129,
+        130
+      ],
+      "target": "icons/items/loot/zestaw_do_rozpalania_ognia.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/zestaw_do_rozpalania_ognia.svg",
+        "icons/items/loot/zestaw_do_rozpalania_ognia.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-129/raw/current-zestaw_do_rozpalania_ognia.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch129-zestaw_do_rozpalania_ognia",
+          "label": "A · Batch 129",
+          "src": "candidates/batch-129/zestaw_do_rozpalania_ognia.png",
+          "note": "Small open rectangular tinder tin beside a stout ferro rod and scraper, three broad functional forms; no sparks.",
+          "prompt": "candidates/batch-129/prompts.json",
+          "sha256": "c6055a23a1fd087e2869ba238ab70fb437611e93d77c051dd1f8b506444bc828"
+        },
+        {
+          "id": "batch130-zestaw_do_rozpalania_ognia",
+          "label": "B · Batch 130",
+          "src": "candidates/batch-130/zestaw_do_rozpalania_ognia.png",
+          "note": "Closed round tinder tin with one broad lid cut, crossed with a short ferro rod and its thick scraper; no sparks.",
+          "prompt": "candidates/batch-130/prompts.json",
+          "sha256": "6e18a5c49dc72812d6fea7527b75eb46d2251b9186d7afa2bd912613646bf25d"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-palatka",
+      "name": "Pałatka",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 129,
+      "batches": [
+        129,
+        130
+      ],
+      "target": "icons/items/loot/palatka.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/palatka.svg",
+        "icons/items/loot/palatka.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-129/raw/current-palatka.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch129-palatka",
+          "label": "A · Batch 129",
+          "src": "candidates/batch-129/palatka.png",
+          "note": "Empty military rain poncho, broad triangular drape and simple hood opening, front view; no person.",
+          "prompt": "candidates/batch-129/prompts.json",
+          "sha256": "3d02b32b8f07293b362509d70e744f393abc9059f63bee8e8e6dbbd091ce981f"
+        },
+        {
+          "id": "batch130-palatka",
+          "label": "B · Batch 130",
+          "src": "candidates/batch-130/palatka.png",
+          "note": "Field shelter-half folded into a broad draped cape with a simple hood, three-quarter view; no person or tent pegs.",
+          "prompt": "candidates/batch-130/prompts.json",
+          "sha256": "02ddf4b82d05ba99724bc2320264385d777f75be3297383033356e728eef9b37"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-stalowa_linka",
+      "name": "Stalowa linka (3 m)",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 129,
+      "batches": [
+        129,
+        130
+      ],
+      "target": "icons/items/loot/stalowa_linka.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/stalowa_linka.svg",
+        "icons/items/loot/stalowa_linka.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-129/raw/current-stalowa_linka.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch129-stalowa_linka",
+          "label": "A · Batch 129",
+          "src": "candidates/batch-129/stalowa_linka.png",
+          "note": "Coiled thin steel cable, two broad concentric loops and a prominent closed eye at each free end; no wire texture.",
+          "prompt": "candidates/batch-129/prompts.json",
+          "sha256": "d7f1b5878c9578747d5a6658318a20050871885fd82dccf0526593617650f9bd"
+        },
+        {
+          "id": "batch130-stalowa_linka",
+          "label": "B · Batch 130",
+          "src": "candidates/batch-130/stalowa_linka.png",
+          "note": "Oval coil of steel cable with two loops and two attached thimble-shaped end eyes, diagonal; no braiding.",
+          "prompt": "candidates/batch-130/prompts.json",
+          "sha256": "34b918aa64875d14501b96f1f59152300e3fb6aff42a92236d50e03d78ca74b1"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-butelka_smaru",
+      "name": "Butelka smaru",
+      "tier": "Poprawki MG · dwa nowe warianty A/B",
+      "batch": 139,
+      "batches": [
+        129,
+        130
+      ],
+      "target": "icons/items/loot/butelka_smaru.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/butelka_smaru.svg",
+        "icons/items/loot/butelka_smaru.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Not clear it's a solid grease lubricant. Stylize it as a polish TOWOT can. ",
+      "current": {
+        "src": "candidates/batch-129/raw/current-butelka_smaru.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch139-butelka_smaru",
+          "label": "Nowy A · Batch 139",
+          "src": "candidates/batch-139/butelka_smaru.png",
+          "note": "Polish TOWOT-style solid grease in a WIDE CYLINDRICAL TIN with a thick rolled rim, OPEN top and one broad mound of heavy paste visible. Tin height roughly equals width. A single plain label cut. No nozzle, bottle, liquid drops or text.",
+          "prompt": "candidates/batch-139/prompts.json",
+          "sha256": "fc44392742eed79173ba7c0a02713e9f81f5383b80a21a526b6b9bb2ebc84142"
+        },
+        {
+          "id": "batch140-butelka_smaru",
+          "label": "Nowy B · Batch 140",
+          "src": "candidates/batch-140/butelka_smaru.png",
+          "note": "Polish workshop TOWOT solid-grease can: squat wide metal tub, its thick round lid propped against its side, open top with one broad peak of stiff grease. Bold physical forms, no text or logo, nozzle or squeeze bottle.",
+          "prompt": "candidates/batch-140/prompts.json",
+          "sha256": "bb1ab1a7bd567436a1887119c51fa193fe110e2bc988ffccb7d278f2ec64dbf2"
+        },
+        {
+          "id": "batch129-butelka_smaru",
+          "label": "A · Batch 129",
+          "src": "candidates/batch-129/butelka_smaru.png",
+          "note": "Wide squat grease squeeze bottle, broad short body and stout pointed dispensing nozzle, one broad label cutout.",
+          "prompt": "candidates/batch-129/prompts.json",
+          "sha256": "0a90d0d927632a75fc9080ee6686f13045046da4b8f3bc73bdebdb34c898d442"
+        },
+        {
+          "id": "batch130-butelka_smaru",
+          "label": "B · Batch 130",
+          "src": "candidates/batch-130/butelka_smaru.png",
+          "note": "Low round grease bottle with a thick straight spout cap, flattened shoulders and one broad central black cut.",
+          "prompt": "candidates/batch-130/prompts.json",
+          "sha256": "ba7c58f91452140a0c827da99fc9179b2c8fdda369613e3f09b1a4394aead445"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-flaszka_oliwy",
+      "name": "Flaszka oliwy",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 129,
+      "batches": [
+        129,
+        130
+      ],
+      "target": "icons/items/loot/flaszka_oliwy.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/flaszka_oliwy.svg",
+        "icons/items/loot/flaszka_oliwy.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-129/raw/current-flaszka_oliwy.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch129-flaszka_oliwy",
+          "label": "A · Batch 129",
+          "src": "candidates/batch-129/flaszka_oliwy.png",
+          "note": "Tall narrow maintenance-oil bottle with a long tapered precision nozzle, upright; distinct from a round lamp-oil flask.",
+          "prompt": "candidates/batch-129/prompts.json",
+          "sha256": "e3da43b947558c210d969b94bd727d61192a15b3a7baf4d6e5fcc11cbe7fb751"
+        },
+        {
+          "id": "batch130-flaszka_oliwy",
+          "label": "B · Batch 130",
+          "src": "candidates/batch-130/flaszka_oliwy.png",
+          "note": "Angular rectangular gun-and-tool oil squeeze flask with a visibly long bent applicator nozzle, slight diagonal; no weapon.",
+          "prompt": "candidates/batch-130/prompts.json",
+          "sha256": "ec2f6658756db13717ae92735eb41206fa59725693a84e6acafedbabaa2e3fdd"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-zylka",
+      "name": "Żyłka (20 m)",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 129,
+      "batches": [
+        129,
+        130
+      ],
+      "target": "icons/items/loot/zylka.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/zylka.svg",
+        "icons/items/loot/zylka.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-129/raw/current-zylka.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch129-zylka",
+          "label": "A · Batch 129",
+          "src": "candidates/batch-129/zylka.png",
+          "note": "Fishing-line spool, two broad circular flanges and thick central hub, one short curled line end.",
+          "prompt": "candidates/batch-129/prompts.json",
+          "sha256": "e06f3ba1180a1fa69b772dd3e83ab92951a42696a6177a3250c42ea1a1113e6d"
+        },
+        {
+          "id": "batch130-zylka",
+          "label": "B · Batch 130",
+          "src": "candidates/batch-130/zylka.png",
+          "note": "Fishing-line reel bobbin in oblique view, broad top and bottom flanges, open central hole and one thick loop of line.",
+          "prompt": "candidates/batch-130/prompts.json",
+          "sha256": "62ade36cf890617111a25c1a5f384b88645abef00497f0124d15b84eb4da94a4"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-przebranie",
+      "name": "Przebranie",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 129,
+      "batches": [
+        129,
+        130
+      ],
+      "target": "icons/items/loot/przebranie.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/przebranie.svg",
+        "icons/items/loot/przebranie.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-129/raw/current-przebranie.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch129-przebranie",
+          "label": "A · Batch 129",
+          "src": "candidates/batch-129/przebranie.png",
+          "note": "Plain worn cap above large round disguise glasses; no face, moustache or theatrical mask, two bold objects.",
+          "prompt": "candidates/batch-129/prompts.json",
+          "sha256": "f5d91e92bfaeaef4e3381dafd2a6219f7d90b16f9e4e0a3e82f94c3cf783f4f9"
+        },
+        {
+          "id": "batch130-przebranie",
+          "label": "B · Batch 130",
+          "src": "candidates/batch-130/przebranie.png",
+          "note": "Short plain wig silhouette above square disguise glasses, no face or cartoon moustache, broad connected shapes.",
+          "prompt": "candidates/batch-130/prompts.json",
+          "sha256": "4c15b2d841ee40ad7e1bce17cef8660d15f657921fdac7d0115b0e4ba067b630"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-dzwoneczek",
+      "name": "Dzwoneczek",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 131,
+      "batches": [
+        131,
+        132
+      ],
+      "target": "icons/items/loot/dzwoneczek.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/dzwoneczek.svg",
+        "icons/items/loot/dzwoneczek.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-131/raw/current-dzwoneczek.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch131-dzwoneczek",
+          "label": "A · Batch 131",
+          "src": "candidates/batch-131/dzwoneczek.png",
+          "note": "Small hand bell, stout handle and flared brass bell cup with visible clapper, upright.",
+          "prompt": "candidates/batch-131/prompts.json",
+          "sha256": "3159a87bc84b277442d62972e96fe6a6e69c812190006c1721ad1f769bf5d097"
+        },
+        {
+          "id": "batch132-dzwoneczek",
+          "label": "B · Batch 132",
+          "src": "candidates/batch-132/dzwoneczek.png",
+          "note": "Small hanging alarm bell with thick top loop, broad domed cup and clapper, slightly tilted.",
+          "prompt": "candidates/batch-132/prompts.json",
+          "sha256": "0bccbb71d0dc5cf955b748938492f6efe4349a954e9a366a855cf880be7fd05b"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-flaszka_oleju",
+      "name": "Flaszka oleju",
+      "tier": "Poprawki MG · dwa nowe warianty A/B",
+      "batch": 139,
+      "batches": [
+        131,
+        132
+      ],
+      "target": "icons/items/loot/flaszka_oleju.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/flaszka_oleju.svg",
+        "icons/items/loot/flaszka_oleju.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Too medieval-ish. Make it contemporary.",
+      "current": {
+        "src": "candidates/batch-131/raw/current-flaszka_oleju.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch139-flaszka_oleju",
+          "label": "Nowy A · Batch 139",
+          "src": "candidates/batch-139/flaszka_oleju.png",
+          "note": "CONTEMPORARY household-oil bottle: tall rectangular supermarket plastic bottle, short threaded screw cap, broad shoulders and two thick grip ribs. No round belly, handle, cork, antique flask or precision nozzle.",
+          "prompt": "candidates/batch-139/prompts.json",
+          "sha256": "b8c92c62cbe64579d841ad0b5d45d27ee37ad66869b1d8b4cf5b25f13ba5a6a9"
+        },
+        {
+          "id": "batch140-flaszka_oleju",
+          "label": "Nowy B · Batch 140",
+          "src": "candidates/batch-140/flaszka_oleju.png",
+          "note": "CONTEMPORARY oil container: flattened oval plastic bottle with a short screw cap and a clearly moulded side grip indentation, one large blank label panel. No pottery jug, stopper, long applicator nozzle or antique outline.",
+          "prompt": "candidates/batch-140/prompts.json",
+          "sha256": "df2b697b31c19d620795d9bc0d827d8540859dc0f178e976e6fdd893da070b7b"
+        },
+        {
+          "id": "batch131-flaszka_oleju",
+          "label": "A · Batch 131",
+          "src": "candidates/batch-131/flaszka_oleju.png",
+          "note": "Round-bellied lamp-oil flask with short neck, broad round stopper and tiny integral handle; no long nozzle.",
+          "prompt": "candidates/batch-131/prompts.json",
+          "sha256": "baafd904651450f1b126f6c07cdfba88baf0214f4b04c44f35ff65f9b5493a88"
+        },
+        {
+          "id": "batch132-flaszka_oleju",
+          "label": "B · Batch 132",
+          "src": "candidates/batch-132/flaszka_oleju.png",
+          "note": "Squat oval household-oil jug with short capped neck and broad side handle, distinct from precision maintenance oil.",
+          "prompt": "candidates/batch-132/prompts.json",
+          "sha256": "46a785c296bf3557387379c0d0912e2ac162b0ecea545a954d91fbc3c513463e"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-grzebien",
+      "name": "Grzebień",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 131,
+      "batches": [
+        131,
+        132
+      ],
+      "target": "icons/items/loot/grzebien.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/grzebien.svg",
+        "icons/items/loot/grzebien.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-131/raw/current-grzebien.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch131-grzebien",
+          "label": "A · Batch 131",
+          "src": "candidates/batch-131/grzebien.png",
+          "note": "Plain straight pocket comb with a thick spine and only eight broad separated teeth, horizontal diagonal.",
+          "prompt": "candidates/batch-131/prompts.json",
+          "sha256": "c4a750604c2f23f35c26c6fe7d378034e31ed9821959d476fad5161092317c15"
+        },
+        {
+          "id": "batch132-grzebien",
+          "label": "B · Batch 132",
+          "src": "candidates/batch-132/grzebien.png",
+          "note": "Handle comb with a short broad grip and six chunky widely separated teeth; no hair.",
+          "prompt": "candidates/batch-132/prompts.json",
+          "sha256": "04a97f16818dbe71914c26454e338cf3d7f68aac252f6f5ce203ca8ba164a752"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-piersiowka",
+      "name": "Piersiówka",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 131,
+      "batches": [
+        131,
+        132
+      ],
+      "target": "icons/items/loot/piersiowka.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/piersiowka.svg",
+        "icons/items/loot/piersiowka.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-131/raw/current-piersiowka.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch131-piersiowka",
+          "label": "A · Batch 131",
+          "src": "candidates/batch-131/piersiowka.png",
+          "note": "Flat hip flask with rounded rectangular body, curved shoulders and small offset screw cap, upright.",
+          "prompt": "candidates/batch-131/prompts.json",
+          "sha256": "a5960e0eb346ec14f443bf44059e653fb08909f3000126eaf7f95768a39ffc5c"
+        },
+        {
+          "id": "batch132-piersiowka",
+          "label": "B · Batch 132",
+          "src": "candidates/batch-132/piersiowka.png",
+          "note": "Curved pocket flask in three-quarter view, broad flat face, short side neck and thick hinged cap; one broad edge cut.",
+          "prompt": "candidates/batch-132/prompts.json",
+          "sha256": "f732361bdb613113420d340670553a7241f965deee794a9228262e5ce81c9832"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-talia_kart",
+      "name": "Talia kart",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 131,
+      "batches": [
+        131,
+        132
+      ],
+      "target": "icons/items/loot/talia_kart.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/talia_kart.svg",
+        "icons/items/loot/talia_kart.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-131/raw/current-talia_kart.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch131-talia_kart",
+          "label": "A · Batch 131",
+          "src": "candidates/batch-131/talia_kart.png",
+          "note": "Three broad playing cards in a modest fan, front card has one large simple spade cutout; no letters or numbers.",
+          "prompt": "candidates/batch-131/prompts.json",
+          "sha256": "901ad6a82f9bd358405a338ec4e6c7efe4fdf5f31cfae11e7a2ee715e4e5c343"
+        },
+        {
+          "id": "batch132-talia_kart",
+          "label": "B · Batch 132",
+          "src": "candidates/batch-132/talia_kart.png",
+          "note": "Compact overlapping deck of three rectangular poker cards, top card has one large diamond cutout; no text.",
+          "prompt": "candidates/batch-132/prompts.json",
+          "sha256": "22c74a84366b6875c172ca3844ca01a15edc9e2e5a5a59a4060e018e81fca16d"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-linijka",
+      "name": "Linijka",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 131,
+      "batches": [
+        131,
+        132
+      ],
+      "target": "icons/items/loot/linijka.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/linijka.svg",
+        "icons/items/loot/linijka.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-131/raw/current-linijka.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch131-linijka",
+          "label": "A · Batch 131",
+          "src": "candidates/batch-131/linijka.png",
+          "note": "Straight steel ruler, long thick rectangular strip with four widely spaced deep measuring notches and one hanging hole; no numbers.",
+          "prompt": "candidates/batch-131/prompts.json",
+          "sha256": "fd08e5844d5f074738d18ea181a4e52ba38b6312451fbed33a8032672e1e2e6a"
+        },
+        {
+          "id": "batch132-linijka",
+          "label": "B · Batch 132",
+          "src": "candidates/batch-132/linijka.png",
+          "note": "Diagonal metal ruler with five broad tick cutouts along one edge and a round end hole; no tiny scale or digits.",
+          "prompt": "candidates/batch-132/prompts.json",
+          "sha256": "aa6ffcdab9d67194d875a9e0184a7ed6e1d33354b53e14d70711ee7fa2ebf1f5"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-miarka",
+      "name": "Miarka",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 131,
+      "batches": [
+        131,
+        132
+      ],
+      "target": "icons/items/loot/miarka.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/miarka.svg",
+        "icons/items/loot/miarka.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-131/raw/current-miarka.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch131-miarka",
+          "label": "A · Batch 131",
+          "src": "candidates/batch-131/miarka.png",
+          "note": "Retractable tape measure, squat rounded housing with a broad black grip cutout and short extended tape with end hook.",
+          "prompt": "candidates/batch-131/prompts.json",
+          "sha256": "37d53593489e886e9700c8dfbd3a2b085c24ec6587c189e7bb2f8a4451d00426"
+        },
+        {
+          "id": "batch132-miarka",
+          "label": "B · Batch 132",
+          "src": "candidates/batch-132/miarka.png",
+          "note": "Chunky square tape-measure case seen obliquely, short bent tape exits one side and ends in a strong hook; no tiny graduations.",
+          "prompt": "candidates/batch-132/prompts.json",
+          "sha256": "bb41a84e19027354f7b18474412151d120124691e28a317a6b6e1bd82fb05050"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-nozyczki",
+      "name": "Nożyczki",
+      "tier": "Poprawki MG · dwa nowe warianty A/B",
+      "batch": 139,
+      "batches": [
+        131,
+        132
+      ],
+      "target": "icons/items/loot/nozyczki.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/nozyczki.svg",
+        "icons/items/loot/nozyczki.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Nowe, czytelniejsze nożyczki z poprawną geometrią uchwytów i ostrzy.",
+      "current": {
+        "src": "candidates/batch-131/raw/current-nozyczki.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch139-nozyczki",
+          "label": "Nowy A · Batch 139",
+          "src": "candidates/batch-139/nozyczki.png",
+          "note": "Real contemporary utility SCISSORS, two visibly separate natural finger holes and two straight short sharp blades open about 35 degrees around ONE central pivot. Stable balanced silhouette, thick handles, no merged or extra blades.",
+          "prompt": "candidates/batch-139/prompts.json",
+          "sha256": "3e7309d91e9fc7681816db3c1baff791b06bcc282f2b15b03d2b0a6d36b2da40"
+        },
+        {
+          "id": "batch140-nozyczki",
+          "label": "Nowy B · Batch 140",
+          "src": "candidates/batch-140/nozyczki.png",
+          "note": "Sturdy contemporary SCISSORS in side view, one larger oval finger loop and one smaller round thumb loop, two broad sharp blades slightly open with a clear pivot. Natural tool geometry, no extra holes, tangled handles or decorative form.",
+          "prompt": "candidates/batch-140/prompts.json",
+          "sha256": "33d00cb5adc693b3e7445d5d7feb485d8e01317e9cf9e41206581be2fb15604e"
+        },
+        {
+          "id": "batch131-nozyczki",
+          "label": "A · Batch 131",
+          "src": "candidates/batch-131/nozyczki.png",
+          "note": "Utility scissors, two broad open finger loops and two short open blades, diagonal, one large pivot gap.",
+          "prompt": "candidates/batch-131/prompts.json",
+          "sha256": "a2d0f0dc67bbac98aed521af11a3005815ce56ca1e684a322108e142e89c1b25"
+        },
+        {
+          "id": "batch132-nozyczki",
+          "label": "B · Batch 132",
+          "src": "candidates/batch-132/nozyczki.png",
+          "note": "Sturdy closed scissors with unequal broad handle loops and a clearly tapered blade pair, upright diagonal.",
+          "prompt": "candidates/batch-132/prompts.json",
+          "sha256": "bb003a7a1f1c95b51cc6b8cf0d590f6355ae96f944cecf1957d312baaea70309"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-piornik",
+      "name": "Piórnik",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 131,
+      "batches": [
+        131,
+        132
+      ],
+      "target": "icons/items/loot/piornik.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/piornik.svg",
+        "icons/items/loot/piornik.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-131/raw/current-piornik.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch131-piornik",
+          "label": "A · Batch 131",
+          "src": "candidates/batch-131/piornik.png",
+          "note": "Open rectangular pencil case with two thick pen ends and a triangular set-square corner visible; one broad opening.",
+          "prompt": "candidates/batch-131/prompts.json",
+          "sha256": "215bcb3d75b4ed3293bc242df75c8625dbbc4c8690f7f3c25272d305dee6e871"
+        },
+        {
+          "id": "batch132-piornik",
+          "label": "B · Batch 132",
+          "src": "candidates/batch-132/piornik.png",
+          "note": "Soft zip pencil pouch, short stout body and two broad writing-tool tips emerging from a wide open top; no zipper teeth.",
+          "prompt": "candidates/batch-132/prompts.json",
+          "sha256": "6fc45b61381bc51804b3a7782a96a94b602f3a52583c797e1a570c22301d008b"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-suwak_logarytmiczny",
+      "name": "Suwak logarytmiczny",
+      "tier": "Poprawki MG · dwa nowe warianty A/B",
+      "batch": 139,
+      "batches": [
+        133,
+        134
+      ],
+      "target": "icons/items/loot/suwak_logarytmiczny.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/suwak_logarytmiczny.svg",
+        "icons/items/loot/suwak_logarytmiczny.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Try to make it more readable.",
+      "current": {
+        "src": "candidates/batch-133/raw/current-suwak_logarytmiczny.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch139-suwak_logarytmiczny",
+          "label": "Nowy A · Batch 139",
+          "src": "candidates/batch-139/suwak_logarytmiczny.png",
+          "note": "READABLE analog SLIDE RULE, HORIZONTAL: one long broad rectangular ruler body, central sliding strip projects noticeably from the RIGHT end, ONE oversized rectangular cursor frame over the LEFT-middle. Three chunky scale notches; no fine ticks, digits or abstract stacked rectangles.",
+          "prompt": "candidates/batch-139/prompts.json",
+          "sha256": "ce83c3f20a35cbf89e4ff7ea8e42b4f83330450447b579c2ede1d6126c4cb14e"
+        },
+        {
+          "id": "batch140-suwak_logarytmiczny",
+          "label": "Nowy B · Batch 140",
+          "src": "candidates/batch-140/suwak_logarytmiczny.png",
+          "note": "Mechanical SLIDE RULE at a shallow 15-degree diagonal: broad double-rail body, a long central slide clearly projects from the LEFT end and ONE large square cursor window sits near the RIGHT. Only four wide edge ticks, broad separations, no fine engraving or numbers.",
+          "prompt": "candidates/batch-140/prompts.json",
+          "sha256": "e0cd779857641d7596848f9ab9e54d533270524fcab9bcecbe9591e679c03ab2"
+        },
+        {
+          "id": "batch133-suwak_logarytmiczny",
+          "label": "A · Batch 133",
+          "src": "candidates/batch-133/suwak_logarytmiczny.png",
+          "note": "Analog slide rule: long rectangular outer ruler, offset central sliding strip and one bold square cursor frame; only three broad ticks, no numbers.",
+          "prompt": "candidates/batch-133/prompts.json",
+          "sha256": "fc3b654e5f3a23cc78d1db1c286d8e8035f9168b287bef65bfe17da07c9a1465"
+        },
+        {
+          "id": "batch134-suwak_logarytmiczny",
+          "label": "B · Batch 134",
+          "src": "candidates/batch-134/suwak_logarytmiczny.png",
+          "note": "Diagonal mechanical slide rule with projecting central slide and oversized transparent-window cursor represented by one broad cutout; no fine scales.",
+          "prompt": "candidates/batch-134/prompts.json",
+          "sha256": "a982a7e75507aebd164acdda014d65a7194ae43d5c4a8c127d42e7f64b785586"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-termometr",
+      "name": "Termometr",
+      "tier": "Poprawki MG · dwa nowe warianty A/B",
+      "batch": 139,
+      "batches": [
+        133,
+        134
+      ],
+      "target": "icons/items/loot/termometr.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/termometr.svg",
+        "icons/items/loot/termometr.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Add a scale, increase the readability.",
+      "current": {
+        "src": "candidates/batch-133/raw/current-termometr.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch139-termometr",
+          "label": "Nowy A · Batch 139",
+          "src": "candidates/batch-139/termometr.png",
+          "note": "READABLE THERMOMETER: upright broad stem and round bulb, continuous thick black inner liquid channel from bulb up stem, FOUR large clear horizontal scale marks on the RIGHT side, well separated. Not a blank capsule. No digits or fine ticks.",
+          "prompt": "candidates/batch-139/prompts.json",
+          "sha256": "94453b89b0bbc713541a5db2a6e517df8c88816fd636137535199331858127ac"
+        },
+        {
+          "id": "batch140-termometr",
+          "label": "Nowy B · Batch 140",
+          "src": "candidates/batch-140/termometr.png",
+          "note": "Analog THERMOMETER in slight diagonal view: large round bulb, stout glass stem, one thick continuous inner channel and FIVE bold widely separated scale notches along one side. Strong distinction between liquid column and scale, no small numerals.",
+          "prompt": "candidates/batch-140/prompts.json",
+          "sha256": "baf7398bb86be445f7f19bada93b6ec020b00b82ae563da93d3d0dea1ab813e8"
+        },
+        {
+          "id": "batch133-termometr",
+          "label": "A · Batch 133",
+          "src": "candidates/batch-133/termometr.png",
+          "note": "Simple glass thermometer silhouette, large rounded bulb and long thick stem with two broad scale cuts, upright.",
+          "prompt": "candidates/batch-133/prompts.json",
+          "sha256": "96a99f2d374597142a5c3f50d6d718a8074d439e50e9936b24cd144a384b9041"
+        },
+        {
+          "id": "batch134-termometr",
+          "label": "B · Batch 134",
+          "src": "candidates/batch-134/termometr.png",
+          "note": "Analog thermometer in a short protective sleeve, unmistakable bulb and tall stem with one thick internal channel, diagonal.",
+          "prompt": "candidates/batch-134/prompts.json",
+          "sha256": "6f09bd07bfa4c8d39c358ca433da2b5db1656f1fc399a0aaf01ba05aeb8a04c0"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-waga_stolowa",
+      "name": "Waga stołowa",
+      "tier": "Poprawki MG · dwa nowe warianty A/B",
+      "batch": 139,
+      "batches": [
+        133,
+        134
+      ],
+      "target": "icons/items/loot/waga_stolowa.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/waga_stolowa.svg",
+        "icons/items/loot/waga_stolowa.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Remember - contemporary, not old fashioned. Think drug dealer's pocket electric scale, not an old timey one.",
+      "current": {
+        "src": "candidates/batch-133/raw/current-waga_stolowa.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch139-waga_stolowa",
+          "label": "Nowy A · Batch 139",
+          "src": "candidates/batch-139/waga_stolowa.png",
+          "note": "CONTEMPORARY DIGITAL POCKET SCALE, shallow three-quarter view, squat rectangular slab, ONE broad weighing platform occupies the top two-thirds, ONE large black LCD window and TWO chunky buttons on the lower edge. Portable modern electric scale; no balance beam, hanging pans, pedestal or weighing weights.",
+          "prompt": "candidates/batch-139/prompts.json",
+          "sha256": "8ac4e7518b0d7d63e64eb2caa3ab35252a0d2b642b700841f97c8de9e2139afc"
+        },
+        {
+          "id": "batch140-waga_stolowa",
+          "label": "Nowy B · Batch 140",
+          "src": "candidates/batch-140/waga_stolowa.png",
+          "note": "MODERN compact ELECTRONIC POCKET SCALE in three-quarter view, rectangular hinged cover open behind the flat weighing platform, one broad LCD window and two large buttons at the front. Low thin body, broad plain forms; no balance pans, chains or antique apparatus.",
+          "prompt": "candidates/batch-140/prompts.json",
+          "sha256": "feabd1fc8d89be4cadd0477ae87325344fcae4df863823191e067ebbec5b8e51"
+        },
+        {
+          "id": "batch133-waga_stolowa",
+          "label": "A · Batch 133",
+          "src": "candidates/batch-133/waga_stolowa.png",
+          "note": "Small tabletop balance scale with a stout pedestal, thick horizontal beam and two shallow hanging pans, no decorative scrollwork.",
+          "prompt": "candidates/batch-133/prompts.json",
+          "sha256": "0a9b36a2aad11aae825d2349210d320debc58cb4daaff1297a5a6eb769be7162"
+        },
+        {
+          "id": "batch134-waga_stolowa",
+          "label": "B · Batch 134",
+          "src": "candidates/batch-134/waga_stolowa.png",
+          "note": "Compact laboratory balance with broad base, central upright and two sturdy bowl pans on a wide beam, three-quarter view; no tiny chains.",
+          "prompt": "candidates/batch-134/prompts.json",
+          "sha256": "2a6e70d002de2e67377122e86eceb20075443b521cf510ba81bccf5c9b99d614"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-lina_5m",
+      "name": "Lina (5 m)",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 133,
+      "batches": [
+        133,
+        134
+      ],
+      "target": "icons/items/loot/lina_5m.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/lina_5m.svg",
+        "icons/items/loot/lina_5m.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-133/raw/current-lina_5m.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch133-lina_5m",
+          "label": "A · Batch 133",
+          "src": "candidates/batch-133/lina_5m.png",
+          "note": "Short rope in a compact three-loop coil with one stout loose end and a simple knot, no fine braided texture.",
+          "prompt": "candidates/batch-133/prompts.json",
+          "sha256": "82b169897851a0a52403a46462803dc4ba090d6f5b8bfc491636a15ce3c7d35c"
+        },
+        {
+          "id": "batch134-lina_5m",
+          "label": "B · Batch 134",
+          "src": "candidates/batch-134/lina_5m.png",
+          "note": "Small neatly bundled oval hank of rope, two broad inner openings and one thick binding band, short loose end.",
+          "prompt": "candidates/batch-134/prompts.json",
+          "sha256": "c1225440ec28a64aff0a9487df34128da9bd735c532531a5596fc59aaeb2924c"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-denaturat",
+      "name": "Denaturat (1 l)",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 133,
+      "batches": [
+        133,
+        134
+      ],
+      "target": "icons/items/loot/denaturat.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/denaturat.svg",
+        "icons/items/loot/denaturat.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-133/raw/current-denaturat.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch133-denaturat",
+          "label": "A · Batch 133",
+          "src": "candidates/batch-133/denaturat.png",
+          "note": "Tall rounded-shoulder PLASTIC solvent bottle with screw cap and two wide horizontal rib cutouts; one large blank rectangular label gap.",
+          "prompt": "candidates/batch-133/prompts.json",
+          "sha256": "b32fe2ecee76188abec009a6b0d579c924d2d9bd34df6639be6f462a1dade84f"
+        },
+        {
+          "id": "batch134-denaturat",
+          "label": "B · Batch 134",
+          "src": "candidates/batch-134/denaturat.png",
+          "note": "Tall narrow plastic fuel-alcohol bottle with domed shoulders, chunky screw cap and two broad grip indentations; no hazard symbol or writing.",
+          "prompt": "candidates/batch-134/prompts.json",
+          "sha256": "06644f39ba04e293a5a29d269fb037cd78ff59d6872d5c601082c92976c91bae"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-odrdzewiacz",
+      "name": "Odrdzewiacz (1 l)",
+      "tier": "Poprawki MG · dwa nowe warianty A/B",
+      "batch": 139,
+      "batches": [
+        133,
+        134
+      ],
+      "target": "icons/items/loot/odrdzewiacz.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/odrdzewiacz.svg",
+        "icons/items/loot/odrdzewiacz.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "The icon mixes a 2d with 3d view. Go with the slightly angled 3d view, correct the flat handle and connect the spout and redo.",
+      "current": {
+        "src": "candidates/batch-133/raw/current-odrdzewiacz.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch139-odrdzewiacz",
+          "label": "Nowy A · Batch 139",
+          "src": "candidates/batch-139/odrdzewiacz.png",
+          "note": "Correct the selected rectangular RUST-REMOVER CAN to ONE coherent shallow THREE-QUARTER perspective: top and right side planes visible, integral thick HANDLE has a visible top surface and side thickness, short angled screw spout is ATTACHED continuously to the can shoulder. No disconnected cap, flat pasted handle or mixed perspectives. Broad simple cuts only.",
+          "prompt": "candidates/batch-139/prompts.json",
+          "sha256": "44dd3156ff3023fa3bb3f93a454b5b8b7ca6cbf6c8924c7c4d5ba0a0ce11d491"
+        },
+        {
+          "id": "batch140-odrdzewiacz",
+          "label": "Nowy B · Batch 140",
+          "src": "candidates/batch-140/odrdzewiacz.png",
+          "note": "Rectangular rust-remover can in consistent THREE-QUARTER view from the opposite side, stout integral moulded handle has matching perspective and thickness, short capped pouring neck joins the shoulder with an uninterrupted solid base. ONE large plain label cut. No floating spout or flat side-view handle.",
+          "prompt": "candidates/batch-140/prompts.json",
+          "sha256": "d89def25d2022b3debcc92e031e6b3794fdee0cdff667296b68addc99b7747f1"
+        },
+        {
+          "id": "batch133-odrdzewiacz",
+          "label": "A · Batch 133",
+          "src": "candidates/batch-133/odrdzewiacz.png",
+          "note": "Rectangular metal rust-remover can with broad flat shoulders, short offset screw neck and one large square label cutout; distinct from plastic solvent bottle.",
+          "prompt": "candidates/batch-133/prompts.json",
+          "sha256": "74379dec023c66f0cb947f7635f25d838dca673cfec496201d6d11039b2ef628"
+        },
+        {
+          "id": "batch134-odrdzewiacz",
+          "label": "B · Batch 134",
+          "src": "candidates/batch-134/odrdzewiacz.png",
+          "note": "Low industrial rectangular rust-remover tin with broad integral handle and short side spout; chunky angular silhouette, no text.",
+          "prompt": "candidates/batch-134/prompts.json",
+          "sha256": "597bd254ce388aedc27b5084379caca597eea9c657aba1572d82e7c6ed1ad2a8"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-lina_15m",
+      "name": "Lina (15 m)",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 133,
+      "batches": [
+        133,
+        134
+      ],
+      "target": "icons/items/loot/lina_15m.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/lina_15m.svg",
+        "icons/items/loot/lina_15m.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-133/raw/current-lina_15m.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch133-lina_15m",
+          "label": "A · Batch 133",
+          "src": "candidates/batch-133/lina_15m.png",
+          "note": "Long heavy rope in a large five-loop oval coil, stout securing band and two long loose ends; no fine braid.",
+          "prompt": "candidates/batch-133/prompts.json",
+          "sha256": "d8ad08696be08bf4503ff4904bcdc6efb01a7e6da4b7039ddec86eef447a6ae3"
+        },
+        {
+          "id": "batch134-lina_15m",
+          "label": "B · Batch 134",
+          "src": "candidates/batch-134/lina_15m.png",
+          "note": "Bulky long-rope hank in five broad stacked loops, central binding knot and a long hooked tail; distinct from compact short rope.",
+          "prompt": "candidates/batch-134/prompts.json",
+          "sha256": "161ae6fa832f52cf6ba48df3d27d38089161fbbd438580b83423129746cacb9a"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-ksiazka",
+      "name": "Książka",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 133,
+      "batches": [
+        133,
+        134
+      ],
+      "target": "icons/items/loot/ksiazka.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/ksiazka.svg",
+        "icons/items/loot/ksiazka.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-133/raw/current-ksiazka.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch133-ksiazka",
+          "label": "A · Batch 133",
+          "src": "candidates/batch-133/ksiazka.png",
+          "note": "Open practical hardcover book with two broad page blocks and a central gutter, one folded corner; blank pages.",
+          "prompt": "candidates/batch-133/prompts.json",
+          "sha256": "fe866f2bad857d259b8df6f6445c45dd83d6ae6522236be7be150de0983181eb"
+        },
+        {
+          "id": "batch134-ksiazka",
+          "label": "B · Batch 134",
+          "src": "candidates/batch-134/ksiazka.png",
+          "note": "Closed thick pre-war book in three-quarter view, broad spine, one page-block cut and a short integral bookmark; no text.",
+          "prompt": "candidates/batch-134/prompts.json",
+          "sha256": "db5e989257fd95b469a88bfaa5af6775dfcbacb090a380f94313c1f8531a84f8"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-super_klej",
+      "name": "Super klej",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 133,
+      "batches": [
+        133,
+        134
+      ],
+      "target": "icons/items/loot/super_klej.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/super_klej.svg",
+        "icons/items/loot/super_klej.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-133/raw/current-super_klej.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch133-super_klej",
+          "label": "A · Batch 133",
+          "src": "candidates/batch-133/super_klej.png",
+          "note": "Small instant-glue tube with flattened crimped bottom and long narrow capped nozzle, one broad blank label cutout.",
+          "prompt": "candidates/batch-133/prompts.json",
+          "sha256": "91c2065503b6f00d6311ae310d2d1253dfc30351ba750cd40639aac137c075e3"
+        },
+        {
+          "id": "batch134-super_klej",
+          "label": "B · Batch 134",
+          "src": "candidates/batch-134/super_klej.png",
+          "note": "Small squat superglue squeeze bottle with tall pointed applicator cap and a single broad black label panel; no text.",
+          "prompt": "candidates/batch-134/prompts.json",
+          "sha256": "aa2ae01c1729dee10018a75085ca5c269ba52b4cae08b1519f7a00dcffcc1549"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-tasma_klejaca",
+      "name": "Taśma klejąca",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 135,
+      "batches": [
+        135,
+        136
+      ],
+      "target": "icons/items/loot/tasma_klejaca.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/tasma_klejaca.svg",
+        "icons/items/loot/tasma_klejaca.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-135/raw/current-tasma_klejaca.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch135-tasma_klejaca",
+          "label": "A · Batch 135",
+          "src": "candidates/batch-135/tasma_klejaca.png",
+          "note": "Thick duct-tape roll in three-quarter view, large central hole and a short loose peeled strip attached to roll.",
+          "prompt": "candidates/batch-135/prompts.json",
+          "sha256": "c8a6875b57367b49fa36b99c10b4cce19a9f04cd534dffed0f642e9d8aaefd52"
+        },
+        {
+          "id": "batch136-tasma_klejaca",
+          "label": "B · Batch 136",
+          "src": "candidates/batch-136/tasma_klejaca.png",
+          "note": "Broad adhesive-tape roll in side-oblique view with a long bent loose end, one large circular negative space.",
+          "prompt": "candidates/batch-136/prompts.json",
+          "sha256": "57b9793e1d64afd3ff394461c8d2e037d7c5dd16889217e0176f0d520610dc74"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-lusterko_z_klapka",
+      "name": "Lusterko z klapką",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 135,
+      "batches": [
+        135,
+        136
+      ],
+      "target": "icons/items/loot/lusterko_z_klapka.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/lusterko_z_klapka.svg",
+        "icons/items/loot/lusterko_z_klapka.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-135/raw/current-lusterko_z_klapka.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch135-lusterko_z_klapka",
+          "label": "A · Batch 135",
+          "src": "candidates/batch-135/lusterko_z_klapka.png",
+          "note": "Open round folding pocket mirror, two plain circular halves joined by a stout hinge, one half has a single broad diagonal reflection cut.",
+          "prompt": "candidates/batch-135/prompts.json",
+          "sha256": "282b52d4f6d28900aaf7de2bfba59eb781897abfc268cb8f3efb6bc556eadf08"
+        },
+        {
+          "id": "batch136-lusterko_z_klapka",
+          "label": "B · Batch 136",
+          "src": "candidates/batch-136/lusterko_z_klapka.png",
+          "note": "Open square compact mirror with rounded corners, two broad hinged panels at an angle and one simple wide reflection cut; no face.",
+          "prompt": "candidates/batch-136/prompts.json",
+          "sha256": "6d934fb38e588d906d6d14221e706b511a13b9e0659f5a2f05250095f0fdacda"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-kulki_stalowe",
+      "name": "Kulki stalowe",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 135,
+      "batches": [
+        135,
+        136
+      ],
+      "target": "icons/items/loot/kulki_stalowe.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/kulki_stalowe.svg",
+        "icons/items/loot/kulki_stalowe.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-135/raw/current-kulki_stalowe.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch135-kulki_stalowe",
+          "label": "A · Batch 135",
+          "src": "candidates/batch-135/kulki_stalowe.png",
+          "note": "Five solid steel bearing balls in a compact triangular cluster, clean circles separated by wide black gaps; no highlights or shading.",
+          "prompt": "candidates/batch-135/prompts.json",
+          "sha256": "b2be1f308017fbd8c86b14651ff2fc02abe8039ffc124844c562f3c309916642"
+        },
+        {
+          "id": "batch136-kulki_stalowe",
+          "label": "B · Batch 136",
+          "src": "candidates/batch-136/kulki_stalowe.png",
+          "note": "Six steel bearing balls in a shallow irregular pile, clearly separated broad round silhouettes of equal size; no sparkle marks.",
+          "prompt": "candidates/batch-136/prompts.json",
+          "sha256": "f95d6a15e28d8d4bbbb2b3967b68ddabd3f9ef0abb2761cf0b69351ee8b57f23"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-zapalniczka_plastikowa",
+      "name": "Zapalniczka plastikowa",
+      "tier": "Nowe braki · plecaki / Cechy / pancerz lekki · A i B",
+      "batch": 135,
+      "batches": [
+        135,
+        136
+      ],
+      "target": "icons/items/loot/zapalniczka_plastikowa.svg",
+      "prospectiveTargets": [
+        "icons/items/loot/zapalniczka_plastikowa.svg",
+        "icons/items/loot/zapalniczka_plastikowa.webp"
+      ],
+      "context": "Sprzęt · Zawartość plecaków / Różności; inventory row at 24 px.",
+      "request": "Wybierz A albo B; oba warianty przedstawiają ten sam brakujący element w stylu istniejących białych glifów.",
+      "current": {
+        "src": "candidates/batch-135/raw/current-zapalniczka_plastikowa.svg",
+        "note": "Current core item-bag fallback; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "icons/svg/item-bag.svg",
+        "sha256": "f408ab4e09a8961f34ad99a9488d4912a01ff44b53917c13775d93c28b650ff9"
+      },
+      "candidates": [
+        {
+          "id": "batch135-zapalniczka_plastikowa",
+          "label": "A · Batch 135",
+          "src": "candidates/batch-135/zapalniczka_plastikowa.png",
+          "note": "Disposable plastic lighter with rounded tall body, stout metal hood, clearly offset striker wheel and one large thumb notch; no flame.",
+          "prompt": "candidates/batch-135/prompts.json",
+          "sha256": "ab0a63c180e986b8775ef1e4f6523a86a4cb1589cc24f797e10f8cabc36982ac"
+        },
+        {
+          "id": "batch136-zapalniczka_plastikowa",
+          "label": "B · Batch 136",
+          "src": "candidates/batch-136/zapalniczka_plastikowa.png",
+          "note": "Short disposable pocket lighter in slight three-quarter view, broad plastic body, rectangular hood and thick striker-wheel notch; no flame or logo.",
+          "prompt": "candidates/batch-136/prompts.json",
+          "sha256": "c10cb93bc7e7f6d9e25a7e8e568de93d9931759dae53c0e04e4d6ec46e32ee68"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-sila",
+      "name": "Siła (SIŁ)",
+      "tier": "Poprawki MG · dwa nowe warianty A/B",
+      "batch": 143,
+      "batches": [
+        137,
+        138
+      ],
+      "target": "icons/cechy/sila.svg",
+      "prospectiveTargets": [
+        "icons/cechy/sila.svg",
+        "icons/cechy/sila.webp"
+      ],
+      "context": "Cechy · abilities icon; okno Tworzenie postaci.",
+      "request": "Give it asymmetric, patchy fur.",
+      "current": {
+        "src": "candidates/batch-137/raw/current-sila.svg",
+        "note": "Current dnd5e animal heraldry; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "systems/dnd5e/icons/svg/abilities/strength.svg",
+        "sha256": "2f8dc82c0bb7e31ed60455df9b5400fc4773ce4c6ff6c1a5802f4409a842f697"
+      },
+      "candidates": [
+        {
+          "id": "batch143-sila",
+          "label": "Nowy A · Batch 143",
+          "src": "candidates/batch-143/sila.png",
+          "note": "BULL: make the fur conspicuously ASYMMETRIC and PATCHY. Keep the frontal face, horns, eyes and muzzle. One cheek has long coarse drooping ragged tufts, the opposite cheek is visibly shorter with a broad SMOOTH BALD patch and one missing-fur notch. Uneven patchy forehead coat, no mirrored fur arrangement and no scar slashes drawn across fur.",
+          "prompt": "candidates/batch-143/prompts.json",
+          "sha256": "8636580edb14ad3951f96a451f12576c97f8f0b29fac4c980f7dab62c02e00b4"
+        },
+        {
+          "id": "batch144-sila",
+          "label": "Nowy B · Batch 144",
+          "src": "candidates/batch-144/sila.png",
+          "note": "BULL: same recognizable horns and face, but one side of the forehead and jaw has sparse exposed smooth skin, the opposite side has a much longer uneven tangled fur fringe. Broad bare-skin contour cuts and coarse asymmetric tufts, no symmetrical mane or cuts pretending fur can scar.",
+          "prompt": "candidates/batch-144/prompts.json",
+          "sha256": "87672936c3fea0365b7a6315ef994e17a3ea689400c6e150f4127ab721b7aee6"
+        },
+        {
+          "id": "batch141-sila",
+          "label": "Nowy A · Batch 141",
+          "src": "candidates/batch-141/sila.png",
+          "note": "EDIT ONLY the existing bull/ox head; preserve its frontal head, both sweeping horns, ear positions, eyes and broad muzzle. Add slightly shaggy forehead and jaw edges; one small chipped horn edge and a restrained broad scar cut. Keep a VERY CLOSE MATCH to the ORIGINAL animal, pose, facial structure and icon design. Do not replace it with a new animal or human symbol.",
+          "prompt": "candidates/batch-141/prompts.json",
+          "sha256": "b6c151059ee6d96833a4fc9fe48af962fb52a4c4cb5a2efdea560b1b062b3280"
+        },
+        {
+          "id": "batch142-sila",
+          "label": "Nowy B · Batch 142",
+          "src": "candidates/batch-142/sila.png",
+          "note": "EDIT ONLY the existing bull/ox head; preserve its frontal head, both sweeping horns, ear positions, eyes and broad muzzle. Add slightly uneven horn-tip growth, a small blunt horn nub beside one horn root, and ragged chin fur. Keep a VERY CLOSE MATCH to the ORIGINAL animal, pose, facial structure and icon design. Do not replace it with a new animal or human symbol.",
+          "prompt": "candidates/batch-142/prompts.json",
+          "sha256": "3f4171f5e866ec39264348327e6f4dda335e383dfc213ec71d5c0b1d38ebc236"
+        },
+        {
+          "id": "batch137-sila",
+          "label": "A · Batch 137",
+          "src": "candidates/batch-137/sila.png",
+          "note": "One tightly clenched human fist with short broad forearm, three large knuckle separations; strong neutral adult anatomy, no face.",
+          "prompt": "candidates/batch-137/prompts.json",
+          "sha256": "a5d0fe8b6f1fd38afc380d4188744f66cf3673d20d0c50d65c00176d815e911b"
+        },
+        {
+          "id": "batch138-sila",
+          "label": "B · Batch 138",
+          "src": "candidates/batch-138/sila.png",
+          "note": "Bent asymmetric rebar; targeted correction replaces the U-shaped magnet-like first result.",
+          "prompt": "candidates/batch-138/prompts.json",
+          "sha256": "f1acbea926e1a44e7a381e325d50b4734bf4902d488fc41a068a2f8066dd920c"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-zrecznosc",
+      "name": "Zręczność (ZRC)",
+      "tier": "Poprawki MG · dwa nowe warianty A/B",
+      "batch": 143,
+      "batches": [
+        137,
+        138
+      ],
+      "target": "icons/cechy/zrecznosc.svg",
+      "prospectiveTargets": [
+        "icons/cechy/zrecznosc.svg",
+        "icons/cechy/zrecznosc.webp"
+      ],
+      "context": "Cechy · abilities icon; okno Tworzenie postaci.",
+      "request": "Give it a more ragged appearance",
+      "current": {
+        "src": "candidates/batch-137/raw/current-zrecznosc.svg",
+        "note": "Current dnd5e animal heraldry; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "systems/dnd5e/icons/svg/abilities/dexterity.svg",
+        "sha256": "5ec459c8809b0803ac0ac770acdd65a75aa19b634ad6d4c3b2bd8ad754f6aa5c"
+      },
+      "candidates": [
+        {
+          "id": "batch143-zrecznosc",
+          "label": "Nowy A · Batch 143",
+          "src": "candidates/batch-143/zrecznosc.png",
+          "note": "CAT: markedly more RAGGED, unkempt survivor appearance. Keep the selected frontal cat face, ears, nose and eye locations. Make the cheek tufts coarse, uneven and clumped, one ear edge torn and notched, and remove a broad patch of fur on one lower cheek. No neat symmetrical barbered beard, scars over fur or extra eyes.",
+          "prompt": "candidates/batch-143/prompts.json",
+          "sha256": "e97b4d4eea50797708367be8af8abcfd498feb4c783eca545ea2858114541970"
+        },
+        {
+          "id": "batch144-zrecznosc",
+          "label": "Nowy B · Batch 144",
+          "src": "candidates/batch-144/zrecznosc.png",
+          "note": "CAT: preserve the selected facial proportions and two ears, but add a longer ragged fringe on one cheek, a short bald notch on the opposite jaw, a crooked forehead tuft and two broad missing-fur gaps. Rough, matted and asymmetrical rather than fluffy or cartoon-cute.",
+          "prompt": "candidates/batch-144/prompts.json",
+          "sha256": "be878703ed64f1f944ee303d88525fe8bf188dcbc04cf32355ef499c0e63c4a2"
+        },
+        {
+          "id": "batch141-zrecznosc",
+          "label": "Nowy A · Batch 141",
+          "src": "candidates/batch-141/zrecznosc.png",
+          "note": "EDIT ONLY the existing cat head; preserve frontal ears, large watchful eyes, nose, cheek proportions and whisker direction. Add coarse shaggy cheek and chin tufts, one subtly notched ear. Keep a VERY CLOSE MATCH to the ORIGINAL animal, pose, facial structure and icon design. Do not replace it with a new animal or human symbol.",
+          "prompt": "candidates/batch-141/prompts.json",
+          "sha256": "4a86b1b93fa0eb0484cb8cd1bf54c5e62dfcfd6da00b399a3a75cfff44d730f8"
+        },
+        {
+          "id": "batch142-zrecznosc",
+          "label": "Nowy B · Batch 142",
+          "src": "candidates/batch-142/zrecznosc.png",
+          "note": "EDIT ONLY the existing cat head; preserve frontal ears, large watchful eyes, nose, cheek proportions and whisker direction. Add slightly asymmetric ear tuft growth and a broad forehead scar cut; keep normal two eyes and feline face. Keep a VERY CLOSE MATCH to the ORIGINAL animal, pose, facial structure and icon design. Do not replace it with a new animal or human symbol.",
+          "prompt": "candidates/batch-142/prompts.json",
+          "sha256": "3b110f7d342b1331f1253a8251ef6e1b768c9b4b83e47399d68d47d56242b697"
+        },
+        {
+          "id": "batch137-zrecznosc",
+          "label": "A · Batch 137",
+          "src": "candidates/batch-137/zrecznosc.png",
+          "note": "One natural adult hand delicately pinching a large coin between thumb and index finger, three other fingers grouped into a broad silhouette.",
+          "prompt": "candidates/batch-137/prompts.json",
+          "sha256": "c231315a9e1899f1b14b208cdc347e0a05ec3dbab0f420bda130306524f97f78"
+        },
+        {
+          "id": "batch138-zrecznosc",
+          "label": "B · Batch 138",
+          "src": "candidates/batch-138/zrecznosc.png",
+          "note": "One natural adult hand flipping a single coin above the thumb, broad separated thumb and finger shapes, no motion arrows or sparkles.",
+          "prompt": "candidates/batch-138/prompts.json",
+          "sha256": "ff5028c634375fcc283d6784614e58590285b641fe5f5a9d952c93973d6178ee"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-kondycja",
+      "name": "Kondycja (KON)",
+      "tier": "Poprawki MG · dwa nowe warianty A/B",
+      "batch": 147,
+      "batches": [
+        137,
+        138
+      ],
+      "target": "icons/cechy/kondycja.svg",
+      "prospectiveTargets": [
+        "icons/cechy/kondycja.svg",
+        "icons/cechy/kondycja.webp"
+      ],
+      "context": "Cechy · abilities icon; okno Tworzenie postaci.",
+      "request": "Try giving it an X of sorts where the missing eye is supposed to be.",
+      "current": {
+        "src": "candidates/batch-137/raw/current-kondycja.svg",
+        "note": "Current dnd5e animal heraldry; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "systems/dnd5e/icons/svg/abilities/constitution.svg",
+        "sha256": "5fe464dba74ee02064e55bc3641a5d543613fa9631ac0764ce71fddd0f67f0ab"
+      },
+      "candidates": [
+        {
+          "id": "batch147-kondycja",
+          "label": "Nowy A · Batch 147",
+          "src": "candidates/batch-147/kondycja.png",
+          "note": "BEAR: change ONLY the existing smooth healed missing-eye patch on the VIEWER'S LEFT. Put ONE unmistakable broad X-shaped healed scar mark at the former eye position, made from exactly TWO short crossing BLACK diagonal strokes cut into the blank pale SKIN PATCH. The X belongs to exposed healed skin, never to fur. Keep that eye absent and closed, keep the other eye, both ears, forehead, nose, muzzle, fur outline, proportions and expression EXACTLY as selected. No pupil, iris, open socket, eye-patch accessory, stitches, blood or other new scars.",
+          "prompt": "candidates/batch-147/prompts.json",
+          "sha256": "8a47ab138bae00ce005a6514e164c85ce3397e9766feb9eff898d16970d3039b"
+        },
+        {
+          "id": "batch148-kondycja",
+          "label": "Nowy B · Batch 148",
+          "src": "candidates/batch-148/kondycja.png",
+          "note": "BEAR: change ONLY the blank fully healed missing-eye patch on the VIEWER'S LEFT. Add ONE slightly asymmetric X-like healed skin crease, TWO stout gently curved crossing BLACK strokes, centred where the eye used to be. Broad enough to read at 16-24 pixels, no extra marks. Preserve the smooth bald patch around it and all remaining selected bear pixels and facial shapes. No eye opening, pupil, accessory, fresh wound, blood or scars drawn on fur.",
+          "prompt": "candidates/batch-148/prompts.json",
+          "sha256": "0b6fb10d7172c56b405fb2dff7b995e688492474509d1d1e272260af2ec479e8"
+        },
+        {
+          "id": "batch145-kondycja",
+          "label": "Nowy A · Batch 145",
+          "src": "candidates/batch-145/kondycja.png",
+          "note": "ORIGINAL BEAR from reference cell 1: replace ONLY the eye on the VIEWER'S LEFT with a BLANK, FULLY HEALED SKIN PATCH from a long-ago lost eye. This is closed smooth skin, not an open socket. Remove that eye's pupil, iris, eye hole and eyelid opening entirely. One broad smooth pale blank area occupies the left eye position; fur stays outside its boundary. Keep the other eye, both ears, nose, muzzle, expression, original fur outline and head proportions unchanged. No boil, cheek scar, eye patch accessory, blood, fresh wound or bandage.",
+          "prompt": "candidates/batch-145/prompts.json",
+          "sha256": "3ee53be65439f941fefd20a352650a3a3f743faf5671bfd9dee28adee945e00a"
+        },
+        {
+          "id": "batch146-kondycja",
+          "label": "Nowy B · Batch 146",
+          "src": "candidates/batch-146/kondycja.png",
+          "note": "ORIGINAL BEAR from reference cell 1: the eye on the VIEWER'S LEFT is absent and covered by OLD COMPLETELY CLOSED HEALED SKIN. Use a slightly broader smooth bare-skin region replacing the entire left eye and socket detail, with at most one broad curved boundary contour. The region itself is BLANK: no black pupil, iris, hole, stitch, wink or eyelid slit. Preserve the right eye and all other original facial features and outline. No eye-patch accessory, boils, scar across fur, blood or open wound.",
+          "prompt": "candidates/batch-146/prompts.json",
+          "sha256": "cad68b63e2fb36a7af1648b7ed768b8d1373c7162f65c1d14f0be261e3ed3ce5"
+        },
+        {
+          "id": "batch143-kondycja",
+          "label": "Nowy A · Batch 143",
+          "src": "candidates/batch-143/kondycja.png",
+          "note": "BEAR: REMOVE the straight SCAR SLASH THROUGH FUR entirely. Scars are hidden by fur. Replace that area with ONE unmistakable LARGE SMOOTH BALD SKIN PATCH on the cheek: a rounded broad exposed-skin region outlined by one wide curved black cut, surrounded by coarse fur tips. ONE small rounded BOIL sits on this bare patch, no blood or open wound. Keep the original bear face, eyes, ears, nose and muzzle.",
+          "prompt": "candidates/batch-143/prompts.json",
+          "sha256": "a2d01c3d2acd89bb904a1a4de933b59a0cb1044ec02fe55e7908b2572a5897a9"
+        },
+        {
+          "id": "batch144-kondycja",
+          "label": "Nowy B · Batch 144",
+          "src": "candidates/batch-144/kondycja.png",
+          "note": "BEAR: remove ALL scars drawn across hair. Show TWO asymmetric smooth hairless patches interrupting the cheek and forehead fur, using broad curved negative-space borders. Add one small blunt raised boil on the exposed cheek skin. Keep the same recognisable rounded-ear bear face and two eyes; ragged fur surrounds bare skin, no slash marks or gore.",
+          "prompt": "candidates/batch-144/prompts.json",
+          "sha256": "a52d38fee9aa9f52a7433a5b5c602b7484383494ccbfdf0bf3aa93bb09102bcb"
+        },
+        {
+          "id": "batch141-kondycja",
+          "label": "Nowy A · Batch 141",
+          "src": "candidates/batch-141/kondycja.png",
+          "note": "EDIT ONLY the existing bear head; preserve its frontal rounded ears, heavy brow, eye shapes, broad nose and muzzle. Add ragged jaw fur and one notched ear edge, one broad restrained scar. Keep a VERY CLOSE MATCH to the ORIGINAL animal, pose, facial structure and icon design. Do not replace it with a new animal or human symbol.",
+          "prompt": "candidates/batch-141/prompts.json",
+          "sha256": "847090bc13afb4f069d9a1d1a34e1bf23e988dd2edffc5ff2db8e91504b48039"
+        },
+        {
+          "id": "batch142-kondycja",
+          "label": "Nowy B · Batch 142",
+          "src": "candidates/batch-142/kondycja.png",
+          "note": "EDIT ONLY the existing bear head; preserve its frontal rounded ears, heavy brow, eye shapes, broad nose and muzzle. Add slightly overgrown asymmetric cheek fur and one small deformed ear rim; retain the familiar broad bear face. Keep a VERY CLOSE MATCH to the ORIGINAL animal, pose, facial structure and icon design. Do not replace it with a new animal or human symbol.",
+          "prompt": "candidates/batch-142/prompts.json",
+          "sha256": "559726332509f96cfc064660807ff3e6f8d2aacf0d87dea32dbcab16b371e216"
+        },
+        {
+          "id": "batch137-kondycja",
+          "label": "A · Batch 137",
+          "src": "candidates/batch-137/kondycja.png",
+          "note": "One bold anatomical heart silhouette with two large vessel stubs and a single broad stitched scar, only two chunky stitches.",
+          "prompt": "candidates/batch-137/prompts.json",
+          "sha256": "efc0b728dbdf20624eb5e6ce3000ebbb05ce8a68d8c6a7b65efe3b88e6e8c0f5"
+        },
+        {
+          "id": "batch138-kondycja",
+          "label": "B · Batch 138",
+          "src": "candidates/batch-138/kondycja.png",
+          "note": "One rugged circular gas-mask respirator filter with thick screw neck and three large broad ventilation slots; no entire mask or tiny holes.",
+          "prompt": "candidates/batch-138/prompts.json",
+          "sha256": "4a71911ca304555d0c56bbb2c3ac56d3250de49dbde5676e6a63d81ffc0796cd"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-inteligencja",
+      "name": "Inteligencja (INT)",
+      "tier": "Poprawki MG · dwa nowe warianty A/B",
+      "batch": 154,
+      "batches": [
+        137,
+        138
+      ],
+      "target": "icons/cechy/inteligencja.svg",
+      "prospectiveTargets": [
+        "icons/cechy/inteligencja.svg",
+        "icons/cechy/inteligencja.webp"
+      ],
+      "context": "Cechy · abilities icon; okno Tworzenie postaci.",
+      "request": "Try to lean into the protruding bulging mutated cranium a little bit more. ",
+      "current": {
+        "src": "candidates/batch-137/raw/current-inteligencja.svg",
+        "note": "Current dnd5e animal heraldry; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "systems/dnd5e/icons/svg/abilities/intelligence.svg",
+        "sha256": "e454446640dcc8788c24fe75193f876a9c690fe9002edf61c6f9095f6a16f1db"
+      },
+      "candidates": [
+        {
+          "id": "batch154-inteligencja",
+          "label": "Nowy A · Batch 154",
+          "src": "candidates/batch-154/inteligencja.png",
+          "note": "Make the FOX'S BARE CRANIUM unmistakably MUTATED AND BULGING. Enlarge ONLY the forehead and upper cranial vault: a HIGH CONVEX BALD DOME protrudes strongly upward BETWEEN the long ears, about 1.4 times the selected forehead height and 1.25 times its width, rounded swollen temples bulging behind the brows. Preserve THREE broad curved black skin-fold grooves following the larger dome. The eyes, brows, muzzle, nose and cheek markings stay the same size and shape and now sit visibly LOW beneath the enlarged cranium. Keep BOTH selected long pointed ears, their outward angle, widths, black inner cutouts and natural attachment; move their roots outward only as much as the swollen skull needs. A brainy mutated FOX, not a rabbit, cat, human or cartoon mascot. Skin remains closed and intact: no exposed brain, wound or gore.",
+          "prompt": "candidates/batch-154/prompts.json",
+          "sha256": "f82dd3b60aeb0f95c6547e7fc7e79f7edfcac4df954a96c743e57791a4e3a634"
+        },
+        {
+          "id": "batch155-inteligencja",
+          "label": "Nowy B · Batch 155",
+          "src": "candidates/batch-155/inteligencja.png",
+          "note": "Push the FOX'S MUTANT CRANIUM further: ONE prominently SWOLLEN ROUNDED CRANIAL VAULT, with a tall broad bald forehead and TWO gently bulging upper-temple contours. Forehead height about 1.6 times the selected source, large convex dome projects above the brow and ear-root line, THREE broad curved black skin-fold cuts follow the distended skin. Make the oversized braincase the dominant head mass while retaining EXACTLY the selected fox eyes, brows, nose, narrow muzzle, cheek markings and their relative facial arrangement. Keep the selected LONG pointed fox ears, outward angles and inner-ear shapes; attach them naturally beside the expanded dome. Broad simple closed-skin mutation, no exposed brain, thin veins, texture, injury, gore, antlers, extra ears or cutesy caricature.",
+          "prompt": "candidates/batch-155/prompts.json",
+          "sha256": "291f30c2c40cb860151a5e885b80d164e713166ec6849fe783b9e133950113b0"
+        },
+        {
+          "id": "batch149-inteligencja",
+          "label": "Nowy A · Batch 149",
+          "src": "candidates/batch-149/inteligencja.png",
+          "note": "Extend BOTH pointed fox ears to about 1.45 times their selected length, growing outward/upward along their existing axes. Keep the same widely spaced ear roots, base widths and natural attachment to the skull; extend the inner black ear cutouts coherently. Keep the enlarged cranium, THREE forehead-fold grooves, large eyes, brows, nose, muzzle, cheek markings and all face proportions unchanged. Long fox ears, not antlers, rabbit tubes or floppy ears.",
+          "prompt": "candidates/batch-149/prompts.json",
+          "sha256": "eb2b78763c5ee61da221950c040bbdb8db470debfd7f3f03626a8c969447f003"
+        },
+        {
+          "id": "batch150-inteligencja",
+          "label": "Nowy B · Batch 150",
+          "src": "candidates/batch-150/inteligencja.png",
+          "note": "Extend BOTH pointed fox ears to about 1.65 times their selected length, preserving their outward angle and wide-set broad bases. The ears remain slim tapered FOX ears with natural elongated black inner-ear cutouts. Preserve the entire selected forehead dome and its THREE folds, eyes, eyebrows, muzzle, nose and cheek markings exactly. No enlargement or shrinking of the skull or eyes, no added fur, veins or other details.",
+          "prompt": "candidates/batch-150/prompts.json",
+          "sha256": "7faf54fa762d8b2c3df3d7446236c8dec2a8ddd36e7144921ed233ac09d8255e"
+        },
+        {
+          "id": "batch147-inteligencja",
+          "label": "Nowy A · Batch 147",
+          "src": "candidates/batch-147/inteligencja.png",
+          "note": "FOX: add ONLY sparse detail to the enlarged bare FOREHEAD/CRANIAL DOME. Show THREE bold short gently curved skin-fold grooves, following the rounded surface of the large cranium. Broad BLACK negative-space creases separated by large WHITE skin areas, a restrained brainy-mutant forehead. Keep both widely spaced ears, their attachment, skull silhouette, large eyes, brows, nose, muzzle and cheek markings EXACTLY as selected. No exposed brain, thin wrinkles, texture, added fur or changes to anatomy.",
+          "prompt": "candidates/batch-147/prompts.json",
+          "sha256": "ca71414edcc404ecf15fca57aba3524cad23d936094727400189cdd25ad63f77"
+        },
+        {
+          "id": "batch148-inteligencja",
+          "label": "Nowy B · Batch 148",
+          "src": "candidates/batch-148/inteligencja.png",
+          "note": "FOX: add ONLY sparse visible VASCULATURE to the enlarged bare cranial dome. TWO thick simple branching vein motifs represented by broad BLACK curved Y-shaped cuts, one on either upper side of the forehead, with a large clean WHITE middle. The veins follow the skull curvature and remain readable at 24 and 16 pixels. Preserve the selected skull shape, wide ear spacing, ear bases, eyes and entire lower face. No exposed brain, gore, lightning bolts, thin vein networks, text or extra facial features.",
+          "prompt": "candidates/batch-148/prompts.json",
+          "sha256": "8781b970e48de8a054928748f3e2e4a484b8458abc46bc4fb75521edfc98db62"
+        },
+        {
+          "id": "batch145-inteligencja",
+          "label": "Nowy A · Batch 145",
+          "src": "candidates/batch-145/inteligencja.png",
+          "note": "SELECTED BRAINY FOX from reference cell 2: correct ONLY its skull-and-ear anatomy. Move BOTH pointed ears OUTWARD so each grows naturally from the lateral side of the enlarged skull, with broad integral ear roots placed to either side of the forehead dome. The upper skull is one continuous sensibly shaped rounded cranial vault that tapers smoothly through the temples into the cheeks. Retain the enlarged eyes and small fox muzzle, nose, frontal pose and ragged cheek markings. No disconnected ears, pasted triangles, narrow ear roots, separate balloon on top of the head or human bald scalp.",
+          "prompt": "candidates/batch-145/prompts.json",
+          "sha256": "f9a2b4f75ef831edebca48b7bb70a4cf1e904ac7cd05dc2f144d2eb00febd1a8"
+        },
+        {
+          "id": "batch146-inteligencja",
+          "label": "Nowy B · Batch 146",
+          "src": "candidates/batch-146/inteligencja.png",
+          "note": "SELECTED BRAINY FOX from reference cell 2: keep the large eyes, original fox muzzle and enlarged brain case, but spread both ears farther apart and angle them slightly outward. Attach each ear by a broad anatomically coherent base at the outer temples. Give the cranial vault a wider gently flattened oval dome with natural sloping transitions to the sides of the head. It must look like ONE integrated mutant fox skull, not a separate round lump squeezed between close-set ears. Preserve the frontal face and broad graphic cutouts; no extra face details or human anatomy.",
+          "prompt": "candidates/batch-146/prompts.json",
+          "sha256": "91073c6d6b8f6d2e83b63dab94f21026beae4f0cef01db0d61281293160a1a38"
+        },
+        {
+          "id": "batch143-inteligencja",
+          "label": "Nowy A · Batch 143",
+          "src": "candidates/batch-143/inteligencja.png",
+          "note": "FOX: lean into the BRAINY MUTANT trope while preserving the original frontal fox identity, pointed ears, nose and small muzzle. Make the UPPER CRANIUM visibly BULGING, about one third wider and taller above the brows, and make BOTH EYES noticeably LARGER, about 40 percent larger. Wide rounded forehead dome between the ears, eyes sit clearly below it. Serious natural mutated animal, broad stencil cutouts; no exposed brain, glasses, human face or anime glints.",
+          "prompt": "candidates/batch-143/prompts.json",
+          "sha256": "cf43d71243a5d0797075ce079dc7328609c307d33675bc135c27084c96e32108"
+        },
+        {
+          "id": "batch144-inteligencja",
+          "label": "Nowy B · Batch 144",
+          "src": "candidates/batch-144/inteligencja.png",
+          "note": "FOX: same selected fox face, but an exaggerated smoothly domed swollen cranium rises prominently between the long pointed ears; enlarge the two watchful eyes and eye sockets substantially while keeping the fox nose and muzzle small. Clearly intelligent megacephalic mutant silhouette, still recognisably a fox. Sparse broad cuts only; no glasses, extra eyes, brain texture or cartoon sparkle.",
+          "prompt": "candidates/batch-144/prompts.json",
+          "sha256": "923269738e98a48d2b5b1a005decf26328583b925a36955527ea16db142c4ead"
+        },
+        {
+          "id": "batch141-inteligencja",
+          "label": "Nowy A · Batch 141",
+          "src": "candidates/batch-141/inteligencja.png",
+          "note": "EDIT ONLY the existing fox head; preserve the frontal long pointed ears, triangular face, inward eyes and small rounded muzzle. Add shaggy cheek outline and a subtle notch in one ear. Keep a VERY CLOSE MATCH to the ORIGINAL animal, pose, facial structure and icon design. Do not replace it with a new animal or human symbol.",
+          "prompt": "candidates/batch-141/prompts.json",
+          "sha256": "e094c0f80fc7ff349534da9ebabe825d9011ff06758bb725b8651651ed4f595d"
+        },
+        {
+          "id": "batch142-inteligencja",
+          "label": "Nowy B · Batch 142",
+          "src": "candidates/batch-142/inteligencja.png",
+          "note": "EDIT ONLY the existing fox head; preserve the frontal long pointed ears, triangular face, inward eyes and small rounded muzzle. Add slightly uneven overgrown ear tufts, one broad scar cut and ragged lower cheek edges. Keep a VERY CLOSE MATCH to the ORIGINAL animal, pose, facial structure and icon design. Do not replace it with a new animal or human symbol.",
+          "prompt": "candidates/batch-142/prompts.json",
+          "sha256": "58e5b93d1e794a2e69de7f57903fe52561eb0bf61cc9a2b8840072f2723bd05b"
+        },
+        {
+          "id": "batch137-inteligencja",
+          "label": "A · Batch 137",
+          "src": "candidates/batch-137/inteligencja.png",
+          "note": "One stout screwdriver crossed with a compact spanner, recognizable working tools with broad open-ended jaw; no generic cog.",
+          "prompt": "candidates/batch-137/prompts.json",
+          "sha256": "99316f3a68e8092ca1aa409870e8ede4020b7b8dc91fbbdb1b5f1aee794daf70"
+        },
+        {
+          "id": "batch138-inteligencja",
+          "label": "B · Batch 138",
+          "src": "candidates/batch-138/inteligencja.png",
+          "note": "One simple side-view human skull schematic with a large brain-shaped negative space and a single broad technical division; no tiny teeth, face detail or fantasy.",
+          "prompt": "candidates/batch-138/prompts.json",
+          "sha256": "da39ae8b81e3e5590cff41a4f9bddf4c3445537f97920b5e351d747edd7f9a10"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-madrosc",
+      "name": "Mądrość (MDR)",
+      "tier": "Poprawki MG · dwa nowe warianty A/B",
+      "batch": 143,
+      "batches": [
+        137,
+        138
+      ],
+      "target": "icons/cechy/madrosc.svg",
+      "prospectiveTargets": [
+        "icons/cechy/madrosc.svg",
+        "icons/cechy/madrosc.webp"
+      ],
+      "context": "Cechy · abilities icon; okno Tworzenie postaci.",
+      "request": "Give it a more ragged appearance",
+      "current": {
+        "src": "candidates/batch-137/raw/current-madrosc.svg",
+        "note": "Current dnd5e animal heraldry; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "systems/dnd5e/icons/svg/abilities/wisdom.svg",
+        "sha256": "ee1dbdc9562575491dabd0c664503aca5e53bdfa5c137e456edef5f47de2ee79"
+      },
+      "candidates": [
+        {
+          "id": "batch143-madrosc",
+          "label": "Nowy A · Batch 143",
+          "src": "candidates/batch-143/madrosc.png",
+          "note": "OWL: make the selected owl markedly MORE RAGGED. Keep both large circular eye disks, angular brows and central beak in their existing positions. Break the smooth feather outline into several broad uneven torn feather clumps, one long drooping side tuft and a conspicuous missing-feather gap on the other side. A lopsided battered feather coat, no clean mirrored ornamental fringe and no scar symbol on feathers.",
+          "prompt": "candidates/batch-143/prompts.json",
+          "sha256": "9dd5cf6153b617b6d066061758932a3acf9260147337b9d8a3481990158f0cc5"
+        },
+        {
+          "id": "batch144-madrosc",
+          "label": "Nowy B · Batch 144",
+          "src": "candidates/batch-144/madrosc.png",
+          "note": "OWL: same original frontal owl face and two big eye disks, but severe asymmetrical ragged plumage: chipped irregular brow tufts, one partly bare side of the head bounded by a broad negative-space notch, and several coarse broken neck-feather tips of unequal lengths. Rugged survivor, sparse large shapes, no extra eyes or decorative scars.",
+          "prompt": "candidates/batch-144/prompts.json",
+          "sha256": "d75c2bf84eaf7be7d9dcdab004105011c6d8d46b84026cba153964987527d19e"
+        },
+        {
+          "id": "batch141-madrosc",
+          "label": "Nowy A · Batch 141",
+          "src": "candidates/batch-141/madrosc.png",
+          "note": "EDIT ONLY the existing owl head; preserve frontal symmetrical eye disks, two angular brow tufts, small central beak and compact tapering feather outline. Add a few coarser ragged feather tips and a subtle nick in one brow tuft. Keep a VERY CLOSE MATCH to the ORIGINAL animal, pose, facial structure and icon design. Do not replace it with a new animal or human symbol.",
+          "prompt": "candidates/batch-141/prompts.json",
+          "sha256": "e910af39cd87e9311a12efecec89a75369c6eb01ada01941a25fc77e34875290"
+        },
+        {
+          "id": "batch142-madrosc",
+          "label": "Nowy B · Batch 142",
+          "src": "candidates/batch-142/madrosc.png",
+          "note": "EDIT ONLY the existing owl head; preserve frontal symmetrical eye disks, two angular brow tufts, small central beak and compact tapering feather outline. Add one slightly overgrown asymmetric brow-feather tuft and a sparse broad feather scar; retain both large round eye disks. Keep a VERY CLOSE MATCH to the ORIGINAL animal, pose, facial structure and icon design. Do not replace it with a new animal or human symbol.",
+          "prompt": "candidates/batch-142/prompts.json",
+          "sha256": "f7e1df1cf909105c9428b291ddc14b53188e89042bd4282a3053532fd1d0bbe8"
+        },
+        {
+          "id": "batch137-madrosc",
+          "label": "A · Batch 137",
+          "src": "candidates/batch-137/madrosc.png",
+          "note": "One calm watchful human eye, broad almond silhouette, large pupil cutout and one thick upper lid, no lashes or mystical rays.",
+          "prompt": "candidates/batch-137/prompts.json",
+          "sha256": "f1b808beb13de9374a24a6c2347bf3fd783983300cf4945f53860e8918c75bc5"
+        },
+        {
+          "id": "batch138-madrosc",
+          "label": "B · Batch 138",
+          "src": "candidates/batch-138/madrosc.png",
+          "note": "One compact pair of field binoculars, two broad connected barrels, large eyepiece openings and stout bridge; no hands, straps or stars.",
+          "prompt": "candidates/batch-138/prompts.json",
+          "sha256": "35a3b24c1c536fafe5cf1c14f1d45f992df2c1d7027a6ac1a814c3ff1ea262aa"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-charyzma",
+      "name": "Charyzma (CHA)",
+      "tier": "Poprawki MG · dwa nowe warianty A/B",
+      "batch": 141,
+      "batches": [
+        137,
+        138
+      ],
+      "target": "icons/cechy/charyzma.svg",
+      "prospectiveTargets": [
+        "icons/cechy/charyzma.svg",
+        "icons/cechy/charyzma.webp"
+      ],
+      "context": "Cechy · abilities icon; okno Tworzenie postaci.",
+      "request": "On second thought, let's keep the animal - but make it post-apo themed. Maybe a little bit mutated and shaggy. Edit the original image from reference - we want a close match.",
+      "current": {
+        "src": "candidates/batch-137/raw/current-charyzma.svg",
+        "note": "Current dnd5e animal heraldry; copied unchanged for comparison."
+      },
+      "currentSource": {
+        "source": "systems/dnd5e/icons/svg/abilities/charisma.svg",
+        "sha256": "9cff3bed7275180578aa6342b0af73cf60974959a78e36e3840bd807509340a7"
+      },
+      "candidates": [
+        {
+          "id": "batch141-charyzma",
+          "label": "Nowy A · Batch 141",
+          "src": "candidates/batch-141/charyzma.png",
+          "note": "EDIT ONLY the existing eagle head; preserve LEFT-facing PROFILE, hooked beak, single watchful eye and sweeping neck-feather mass. Add coarser shaggy neck-feather edges and one small nick on the beak edge. Keep a VERY CLOSE MATCH to the ORIGINAL animal, pose, facial structure and icon design. Do not replace it with a new animal or human symbol.",
+          "prompt": "candidates/batch-141/prompts.json",
+          "sha256": "2b0f0305b8e216f15350bb9035aa84542f3f978cdbd0ad7074300de185219404"
+        },
+        {
+          "id": "batch142-charyzma",
+          "label": "Nowy B · Batch 142",
+          "src": "candidates/batch-142/charyzma.png",
+          "note": "EDIT ONLY the existing eagle head; preserve LEFT-facing PROFILE, hooked beak, single watchful eye and sweeping neck-feather mass. Add slightly uneven overgrown neck feathers, one broad scar behind the eye, and one small extra hooked beak-edge growth. Keep a VERY CLOSE MATCH to the ORIGINAL animal, pose, facial structure and icon design. Do not replace it with a new animal or human symbol.",
+          "prompt": "candidates/batch-142/prompts.json",
+          "sha256": "db66c9d362ef45de187832d290d5e44a18a5519f23a3c7d7c31d0ff29c60c4fb"
+        },
+        {
+          "id": "batch137-charyzma",
+          "label": "A · Batch 137",
+          "src": "candidates/batch-137/charyzma.png",
+          "note": "Two natural adult hands in a firm handshake, broad simplified fingers and wrists, one clear central separation; no sleeves with tiny details.",
+          "prompt": "candidates/batch-137/prompts.json",
+          "sha256": "fcb4719f58154f3342695605feba5aaaadad07898ebc35d3d5c98b3e744de425"
+        },
+        {
+          "id": "batch138-charyzma",
+          "label": "B · Batch 138",
+          "src": "candidates/batch-138/charyzma.png",
+          "note": "One plain speaking mouth silhouette in side profile with two broad sound arcs beside it, no face, cigarette, smiley styling or musical notes.",
+          "prompt": "candidates/batch-138/prompts.json",
+          "sha256": "26d6a5282638eb16a007daa5b99160d530787ec5b0ed2aca8926758e6a02e964"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "kit-20261127-pancerz-lekki",
+      "name": "Pancerz lekki",
+      "tier": "Poprawki MG · dwa nowe warianty A/B",
+      "batch": 139,
+      "batches": [
+        137,
+        138
+      ],
+      "target": "icons/armor/pancerz-lekki.svg",
+      "prospectiveTargets": [
+        "icons/armor/pancerz-lekki.svg",
+        "icons/armor/pancerz-lekki.webp"
+      ],
+      "context": "Biegłości · wiersz Pancerz lekki.",
+      "request": "One sleeve and make it SLIGHTLY more like a motorcycle armored jacket (elbow guard).",
+      "current": {
+        "src": "candidates/batch-137/raw/current-pancerz-lekki.svg",
+        "note": "Current leather-armour item reused for light proficiency."
+      },
+      "currentSource": {
+        "source": "icons/armor/pancerz-skorzany.svg",
+        "sha256": "1b5756d9acbda0d7a1612edee757b87e4097a9eae1a004b61209c3682076cd28"
+      },
+      "candidates": [
+        {
+          "id": "batch139-pancerz-lekki",
+          "label": "Nowy A · Batch 139",
+          "src": "candidates/batch-139/pancerz-lekki.png",
+          "note": "Edit the selected MODERN padded JACKET only slightly: KEEP collar, body, waist and broad shoulder pads. Exactly ONE attached LONG SLEEVE on image LEFT with ONE broad ELBOW GUARD. Opposite side ends in a clearly empty sleeveless armhole. Restrained motorcycle armour, no person, medieval stitching, extra sleeve or tactical vest.",
+          "prompt": "candidates/batch-139/prompts.json",
+          "sha256": "f6381fd88b13d54cb8210dbbe21b33492713d4356a29e2528029cd2077e73977"
+        },
+        {
+          "id": "batch140-pancerz-lekki",
+          "label": "Nowy B · Batch 140",
+          "src": "candidates/batch-140/pancerz-lekki.png",
+          "note": "Close variation of selected modern motorcycle JACKET: retain collar, body and padded shoulder silhouette. Exactly ONE long sleeve on image RIGHT with a clear broad elbow-protection patch; other arm is absent, ending at one open sleeveless shoulder. Only slight armour reinforcement, no head, body, two sleeves or medieval ornament.",
+          "prompt": "candidates/batch-140/prompts.json",
+          "sha256": "5cc9f38d2a9ece2a4a9ce39212ede95710662df47675ed3bf0f19ec475b4cfb7"
+        },
+        {
+          "id": "batch137-pancerz-lekki",
+          "label": "A · Batch 137",
+          "src": "candidates/batch-137/pancerz-lekki.png",
+          "note": "EMPTY modern padded motorcycle JACKET with full sleeves, short waist, broad lapels and two simple shoulder pads; one large front zip gap. No medieval cuirass, stitched leather, tactical vest, body or head.",
+          "prompt": "candidates/batch-137/prompts.json",
+          "sha256": "47c2cd839e9847f5b1122362a5d20095260eb191b6ddea3fa4a60b87b8fa0b94"
+        },
+        {
+          "id": "batch138-pancerz-lekki",
+          "label": "B · Batch 138",
+          "src": "candidates/batch-138/pancerz-lekki.png",
+          "note": "EMPTY lightweight reinforced bomber JACKET with full sleeves, broad collar, one shoulder plate and a simple thick ribbed waistband. Asymmetrical practical light protection; no vest, medieval armour, person or tiny studs.",
+          "prompt": "candidates/batch-138/prompts.json",
+          "sha256": "67310c039f687a1ff799e4bf3d70d4faf64216b7d828054597c6afc65c96e2a9"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "default-20261128-character",
+      "name": "Domyślna postać · wędrowiec",
+      "tier": "Domyślne grafiki · trzy koncepcje A/B/C",
+      "batch": 151,
+      "batches": [
+        151,
+        152,
+        153
+      ],
+      "target": "icons/defaults/character.svg",
+      "prospectiveTargets": [
+        "icons/defaults/character.svg",
+        "icons/defaults/character.webp"
+      ],
+      "deliveryTargets": [],
+      "context": "CONFIG.DND5E.defaultArtwork.Actor.character; domyślna grafika dokumentu; 16–64 px.",
+      "request": "Wybierz jedną z trzech koncepcji lub zapisz uwagi do poprawy. Integracja po zatwierdzeniu.",
+      "current": {
+        "src": "candidates/batch-151/raw/current-character.svg",
+        "note": "Obecna domyślna grafika dnd5e, skopiowana bez zmian."
+      },
+      "currentSource": {
+        "source": "systems/dnd5e/icons/svg/actors/character.svg",
+        "sha256": "6c9187963c8fc1bd33b11e5d5b08286a1842590a340f694385d6be9a40dd8e8e"
+      },
+      "candidates": [
+        {
+          "id": "batch151-character",
+          "label": "A · Wędrowiec z plecakiem",
+          "src": "candidates/batch-151/character.png",
+          "note": "ONE generic adult WASTELAND TRAVELLER as a three-quarter HEAD-AND-SHOULDERS BUST. Plain unarmoured field jacket, ONE compact backpack visible behind one shoulder and ONE broad diagonal equipment strap. Small neutral face with just a nose cut, smooth short hair, natural adult proportions. No weapon, walking staff, rolled bedroll, beard, anime face or tiny buckles.",
+          "prompt": "candidates/batch-151/prompts.json",
+          "sha256": "3b3df013a546bf48d4dadbda87a533812dcd52ab8defa08fb7b1e957bff77a42"
+        },
+        {
+          "id": "batch152-character",
+          "label": "B · W drodze",
+          "src": "candidates/batch-152/character.png",
+          "note": "ONE complete generic adult WASTELAND TRAVELLER walking calmly to the right, full natural body and both complete boots visible. Plain knee-length practical coat, ONE compact rectangular backpack, one arm resting naturally on a broad shoulder strap, other arm loose. Small featureless head, no weapon, staff, cloak, fantasy hood, beard, scenery, detailed hands or tiny straps.",
+          "prompt": "candidates/batch-152/prompts.json",
+          "sha256": "77a14fc020eec858d3b373ebc676363011c17c8f985c84d23923e379ce042897"
+        },
+        {
+          "id": "batch153-character",
+          "label": "C · Szlak i szal",
+          "src": "candidates/batch-153/character.png",
+          "note": "ONE generic adult WASTELAND TRAVELLER as a frontal upper-torso BUST, plain short scarf around the neck, a pair of simple protective GOGGLES resting ON THE FOREHEAD, ONE broad pack strap over each shoulder. Ordinary close-cropped hair and featureless calm face, practical jacket with two large collar cuts. No face mask, armour, weapon, beard, spiky hair, fantasy styling or tiny details.",
+          "prompt": "candidates/batch-153/prompts.json",
+          "sha256": "1b1c67098ab412dc42070efb12bafe876a317eeadbadd91b9bf7fe477270b637"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "default-20261128-npc",
+      "name": "Domyślny BN · mieszkaniec pustkowi",
+      "tier": "Domyślne grafiki · trzy koncepcje A/B/C",
+      "batch": 151,
+      "batches": [
+        151,
+        152,
+        153
+      ],
+      "target": "icons/defaults/npc.svg",
+      "prospectiveTargets": [
+        "icons/defaults/npc.svg",
+        "icons/defaults/npc.webp"
+      ],
+      "deliveryTargets": [],
+      "context": "CONFIG.DND5E.defaultArtwork.Actor.npc; domyślna grafika dokumentu; 16–64 px.",
+      "request": "Wybierz jedną z trzech koncepcji lub zapisz uwagi do poprawy. Integracja po zatwierdzeniu.",
+      "current": {
+        "src": "candidates/batch-151/raw/current-npc.svg",
+        "note": "Obecna domyślna grafika dnd5e, skopiowana bez zmian."
+      },
+      "currentSource": {
+        "source": "systems/dnd5e/icons/svg/actors/npc.svg",
+        "sha256": "2359fe905f1f5e2fb6de24dec60458a60a96ee5f5723ad42a4cfa299366062c0"
+      },
+      "candidates": [
+        {
+          "id": "batch151-npc",
+          "label": "A · Robocza czapka",
+          "src": "candidates/batch-151/npc.png",
+          "note": "ONE anonymous ordinary adult WASTELAND INHABITANT as a frontal head-and-shoulders BUST, plain soft WORK CAP with a short natural brim and a simple broad work-jacket collar. Gender-neutral face shown only by a nose cut and one brow gap, no beard. No backpack, weapon, uniform insignia, rank, peaked officer cap, dragon, fantasy race or tiny face detail.",
+          "prompt": "candidates/batch-151/prompts.json",
+          "sha256": "bf0ec19d00ebb05a12054bb48cb2dfe347c1b48d847d5ab90a6678ff35d0f48f"
+        },
+        {
+          "id": "batch152-npc",
+          "label": "B · Cywil w kurtce",
+          "src": "candidates/batch-152/npc.png",
+          "note": "ONE anonymous ordinary adult WASTELAND CIVILIAN as a three-quarter head-and-shoulders BUST looking left, smooth short ordinary hair, plain zip-front jacket with broad turned collar and one large diagonal seam cut. Neutral adult proportions, sparse face with a simple nose. No backpack, weapon, cap, scarf, beard, spiky hair, fantasy race or detailed portrait.",
+          "prompt": "candidates/batch-152/prompts.json",
+          "sha256": "6c38f8ac44a66d2084a2a633c35bdcce3af755a5e5e25d96d0eabbebbb0621d4"
+        },
+        {
+          "id": "batch153-npc",
+          "label": "C · Kaptur przeciwdeszczowy",
+          "src": "candidates/batch-153/npc.png",
+          "note": "ONE anonymous ordinary adult WASTELAND INHABITANT as a frontal head-and-shoulders BUST wearing a plain practical rounded RAIN HOOD attached to a short jacket. Open face is a single calm featureless oval with one nose cut, broad hood opening and one large jacket fastening cut. Clearly ordinary rainwear, no pointed hood, assassin mask, cloak, weapon, backpack, fantasy species, beard or sinister cartoon eyes.",
+          "prompt": "candidates/batch-153/prompts.json",
+          "sha256": "31017149906d2709f41a1a346467bc9fbbbae3d61f7d997543f65d82844216b5"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "default-20261128-encounter",
+      "name": "Domyślne spotkanie · zasadzka",
+      "tier": "Domyślne grafiki · trzy koncepcje A/B/C",
+      "batch": 151,
+      "batches": [
+        151,
+        152,
+        153
+      ],
+      "target": "icons/defaults/encounter.svg",
+      "prospectiveTargets": [
+        "icons/defaults/encounter.svg",
+        "icons/defaults/encounter.webp"
+      ],
+      "deliveryTargets": [],
+      "context": "CONFIG.DND5E.defaultArtwork.Actor.encounter; domyślna grafika dokumentu; 16–64 px.",
+      "request": "Wybierz jedną z trzech koncepcji lub zapisz uwagi do poprawy. Integracja po zatwierdzeniu.",
+      "current": {
+        "src": "candidates/batch-151/raw/current-encounter.svg",
+        "note": "Obecna domyślna grafika dnd5e, skopiowana bez zmian."
+      },
+      "currentSource": {
+        "source": "systems/dnd5e/icons/svg/actors/encounter.svg",
+        "sha256": "ed7ac9cddf7905c8bc8c1f7ed21de315e36b14189740426b310e55b567f9b4ed"
+      },
+      "candidates": [
+        {
+          "id": "batch151-encounter",
+          "label": "A · Blokada drogi",
+          "src": "candidates/batch-151/encounter.png",
+          "note": "ONE stout salvaged ROAD BARRIER on two stable feet, a broad plain horizontal plank with TWO large diagonal black cuts. ONE complete compact modern RIFLE leans diagonally against its right side, recognisable intact stock, barrel and broad empty trigger guard. Barrier and rifle remain clearly distinct. No people, firing, bullets, swords, text, road scenery, tiny weapon controls or debris.",
+          "prompt": "candidates/batch-151/prompts.json",
+          "sha256": "ed562b10e76916d8b1e60e529029ded77093bf20ff4bc4c8585239b6d8c6ae22"
+        },
+        {
+          "id": "batch152-encounter",
+          "label": "B · Barykada z opon",
+          "src": "candidates/batch-152/encounter.png",
+          "note": "ONE compact BARRICADE made from exactly TWO broad salvaged CAR TYRES stacked slightly offset, each with one large black centre hole, beside ONE complete plain PUMP SHOTGUN standing diagonally with full stock and barrel visible. Two broad pump cuts only. Clear gaps separate weapon from tyre holes. No people, firing, ammunition, swords, spikes, rubble, text, tiny tread or fine weapon parts.",
+          "prompt": "candidates/batch-152/prompts.json",
+          "sha256": "781af96425dabb727b911b72c2e8bd6ef730f4c47faf2b88b034af596a07171d"
+        },
+        {
+          "id": "batch153-encounter",
+          "label": "C · Punkt oporu",
+          "src": "candidates/batch-153/encounter.png",
+          "note": "ONE low improvised ROAD BARRICADE of exactly THREE broad SANDBAGS, two at the base and one above. ONE complete simple modern CARBINE lies diagonally along the top, intact stock and barrel extend beyond the bags but remain inside the cell, clear broad negative-space separation. Sparse broad silhouettes only. No people, firing, bullets, swords, flag, text, tiny stitching, sand texture or scenery.",
+          "prompt": "candidates/batch-153/prompts.json",
+          "sha256": "d0656330a62991756a70795966111989d7a7e5ab42eb3a2f4387b7fdebc84f5c"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "default-20261128-class",
+      "name": "Domyślna Klasa · rola ocaleńca",
+      "tier": "Domyślne grafiki · trzy koncepcje A/B/C",
+      "batch": 151,
+      "batches": [
+        151,
+        152,
+        153
+      ],
+      "target": "icons/defaults/class.svg",
+      "prospectiveTargets": [
+        "icons/defaults/class.svg",
+        "icons/defaults/class.webp"
+      ],
+      "deliveryTargets": [],
+      "context": "CONFIG.DND5E.defaultArtwork.Item.class; domyślna grafika dokumentu; 16–64 px.",
+      "request": "Wybierz jedną z trzech koncepcji lub zapisz uwagi do poprawy. Integracja po zatwierdzeniu.",
+      "current": {
+        "src": "candidates/batch-151/raw/current-class.svg",
+        "note": "Obecna domyślna grafika dnd5e, skopiowana bez zmian."
+      },
+      "currentSource": {
+        "source": "systems/dnd5e/icons/svg/items/class.svg",
+        "sha256": "6ac057bca54da7e78262d493bbc577a2242252c85fbdc2794f0ec6a966eaef36"
+      },
+      "candidates": [
+        {
+          "id": "batch151-class",
+          "label": "A · Kurtka i nieśmiertelnik",
+          "src": "candidates/batch-151/class.png",
+          "note": "ONE plain HEADLESS UPPER-TORSO FIELD JACKET with natural shoulders and only two broad lapel cuts, beside ONE large BLANK IDENTIFICATION DOG TAG with a single broad hole and short thick chain loop. Jacket and tag are TWO distinct elements separated by black space. Generic survivor role, no armour plates, weapon, head, military rank, letters, numerals, emblem or tiny chain links.",
+          "prompt": "candidates/batch-151/prompts.json",
+          "sha256": "a5d9d6317260e764e51c2d69fb8bb20ca19dd10d885bacc141f3014a2108e1df"
+        },
+        {
+          "id": "batch152-class",
+          "label": "B · Wiedza i tożsamość",
+          "src": "candidates/batch-152/class.png",
+          "note": "ONE broad OPEN FIELD MANUAL with exactly TWO blank page blocks and a thick central spine, beside ONE large BLANK IDENTIFICATION DOG TAG with one clear hole and a short stout loop. Two complete distinct objects with a broad black gap. Manual represents any survivor career, no writing, numbers, magic, quill, weapon, class-specific tools or tiny page lines.",
+          "prompt": "candidates/batch-152/prompts.json",
+          "sha256": "0d986a8ff0df035464f053f6904c40dabf518c1dbd70130a3c4490bdc1bec5b7"
+        },
+        {
+          "id": "batch153-class",
+          "label": "C · Uprząż ocaleńca",
+          "src": "candidates/batch-153/class.png",
+          "note": "ONE simple complete UPPER-TORSO UTILITY SHOULDER HARNESS shown frontally WITHOUT a body: exactly TWO broad vertical straps join ONE broad horizontal chest strap, one large plain RECTANGULAR BLANK ROLE PATCH centered on the chest strap. ONE large blank DOG TAG hangs below on a short stout loop. Broad empty black interior and at most two large strap cuts. No armour, tactical plate, weapon, head, uniform rank, letters, numbers, tiny buckles or chain links.",
+          "prompt": "candidates/batch-153/prompts.json",
+          "sha256": "d4a0e9e7d316ef49ace05beeea5d5cf2cd4bd0f5d4a4f9f4379a368be4faf7b3"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "default-20261128-profession",
+      "name": "Domyślna Profesja · fach",
+      "tier": "Domyślne grafiki · trzy koncepcje A/B/C",
+      "batch": 151,
+      "batches": [
+        151,
+        152,
+        153
+      ],
+      "target": "icons/defaults/profession.svg",
+      "prospectiveTargets": [
+        "icons/defaults/profession.svg",
+        "icons/defaults/profession.webp"
+      ],
+      "deliveryTargets": [],
+      "context": "CONFIG.DND5E.defaultArtwork.Item.subclass; domyślna grafika dokumentu; 16–64 px.",
+      "request": "Wybierz jedną z trzech koncepcji lub zapisz uwagi do poprawy. Integracja po zatwierdzeniu.",
+      "current": {
+        "src": "candidates/batch-151/raw/current-profession.svg",
+        "note": "Obecna domyślna grafika dnd5e, skopiowana bez zmian."
+      },
+      "currentSource": {
+        "source": "systems/dnd5e/icons/svg/items/subclass.svg",
+        "sha256": "e390883b0e56bbc6dd55fe497dcd5f015ed75c039a45989f9d6bd2e5354f6b33"
+      },
+      "candidates": [
+        {
+          "id": "batch151-profession",
+          "label": "A · Identyfikator na kieszeni",
+          "src": "candidates/batch-151/profession.png",
+          "note": "ONE broad WORK-JACKET POCKET with a simple pointed bottom and ONE plain rectangular OCCUPATIONAL ID BADGE clipped to its top edge. Badge has ONE large blank black name bar and ONE broad clip, no portrait and no text. Pocket has one broad flap seam only. Distinct compact profession credential, no dog tag, full torso, helmet, letters, numbers, insignia or tiny stitching.",
+          "prompt": "candidates/batch-151/prompts.json",
+          "sha256": "1c55a49e90d0fd9592cd0143a03c278d988686344eb487028bf28e3064e5b94b"
+        },
+        {
+          "id": "batch152-profession",
+          "label": "B · Karta fachowca",
+          "src": "candidates/batch-152/profession.png",
+          "note": "ONE stout rectangular OCCUPATIONAL ID CARD on ONE short broad LANYARD LOOP, with ONE complete plain thick CARPENTER PENCIL diagonally beside it. Card contains ONE large blank black name bar and no other markings. Two objects separated clearly, ordinary practical credential suggesting any learned trade, no person, dog tag, helmet, letters, numbers, tiny details or fine lanyard braid.",
+          "prompt": "candidates/batch-152/prompts.json",
+          "sha256": "d55e904bfacc09680264b2d0b96707e247efbeba3236a37af76aa18953b0632e"
+        },
+        {
+          "id": "batch153-profession",
+          "label": "C · Fach w ręku",
+          "src": "candidates/batch-153/profession.png",
+          "note": "ONE natural ADULT HAND with one short complete rolled work-shirt cuff holds ONE plain rectangular OCCUPATIONAL ID CARD between a coherent thumb and four fingers. Show only hand, cuff and card, simple broad anatomy, card has ONE large blank black name bar and one broad corner cut. No portrait, letters, numbers, rank, dog tag, helmet, full person, fine fingernails or extra fingers.",
+          "prompt": "candidates/batch-153/prompts.json",
+          "sha256": "744f42a9410f848c087ce939cea1d5a8e4dba030f4dd07b33edf5d6308da1800"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "health-20261129-hemofilia",
+      "name": "Hemofilia",
+      "batch": 156,
+      "batches": [
+        156,
+        157
+      ],
+      "tier": "Choroby · dwa warianty A/B · NOE s. 109",
+      "target": "icons/choroby/hemofilia.svg",
+      "prospectiveTargets": [
+        "icons/choroby/hemofilia.svg",
+        "icons/choroby/hemofilia.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "hemofilia",
+      "context": "NOE s. 109; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch156-hemofilia",
+          "label": "A · Kropla i przerwany skrzep",
+          "src": "candidates/batch-156/hemofilia.png",
+          "note": "ONE broad BLOOD DROP beside ONE thick CIRCULAR CLOT RING with a single obvious open break. Two complete simple white masses, large black centre and gap; symbolic failure to clot, no body, wound, needle, blood spray or fine texture.",
+          "prompt": "candidates/batch-156/prompts.json",
+          "sha256": "d5284b96cf445050ef5d6a217a8f706d810ee1e5bf82a7595af765d31a0b2a4e"
+        },
+        {
+          "id": "batch157-hemofilia",
+          "label": "B · Opatrunek i krople",
+          "src": "candidates/batch-157/hemofilia.png",
+          "note": "ONE thick simple PRESSURE BANDAGE strip crossing a short complete abstract forearm segment, beside exactly TWO large falling BLOOD DROPS. Broad bandage overlap cut, intact skin, no wound, gore, cut, needle or tiny fabric lines.",
+          "prompt": "candidates/batch-157/prompts.json",
+          "sha256": "3eb1e9aede9a31d28ce272f17996c02c3d85b2f5f61658e2acb95fb5d56fac69"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "health-20261129-niewydolnosc-krazenia",
+      "name": "Niewydolność krążenia",
+      "batch": 156,
+      "batches": [
+        156,
+        157
+      ],
+      "tier": "Choroby · dwa warianty A/B · NOE s. 109",
+      "target": "icons/choroby/niewydolnosc-krazenia.svg",
+      "prospectiveTargets": [
+        "icons/choroby/niewydolnosc-krazenia.svg",
+        "icons/choroby/niewydolnosc-krazenia.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "niewydolnoscKrazenia",
+      "context": "NOE s. 109; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch156-niewydolnosc-krazenia",
+          "label": "A · Serce i przerwany obieg",
+          "src": "candidates/batch-156/niewydolnosc-krazenia.png",
+          "note": "ONE bold familiar HEART SYMBOL inside ONE thick incomplete CIRCULAR CIRCULATION RING with a broad gap at upper right. Clear black space separates heart and ring, no arrows, anatomical organ, writing or fine vessels.",
+          "prompt": "candidates/batch-156/prompts.json",
+          "sha256": "46103e05e63cba93902242ed13480248858cd2846bf6faa8290feb9019efefdc"
+        },
+        {
+          "id": "batch157-niewydolnosc-krazenia",
+          "label": "B · Słaby rytm serca",
+          "src": "candidates/batch-157/niewydolnosc-krazenia.png",
+          "note": "ONE bold familiar HEART SYMBOL with ONE thick interrupted ECG zigzag cut across its centre: two broad line segments stop either side of one clear black gap. Strong complete heart outline, no numerals, thin pulse grid, gore or anatomy.",
+          "prompt": "candidates/batch-157/prompts.json",
+          "sha256": "1740548990058ac3fd3bfe59a75711d29f1f5948065b65a2e93ba69c9a99ec23"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "health-20261129-syndrom-draculi",
+      "name": "Syndrom Draculi",
+      "batch": 165,
+      "batches": [
+        156,
+        157
+      ],
+      "tier": "Poprawki MG · dwa nowe warianty A/B",
+      "target": "icons/choroby/syndrom-draculi.svg",
+      "prospectiveTargets": [
+        "icons/choroby/syndrom-draculi.svg",
+        "icons/choroby/syndrom-draculi.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "syndromDraculi",
+      "context": "NOE s. 109; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "Make the figure turn directly away from the light - back of the head towards the light, and a hand trying to block it. ",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch165-syndrom-draculi",
+          "label": "Nowy A · Batch 165",
+          "src": "candidates/batch-165/syndrom-draculi.png",
+          "note": "Keep the selected sun at UPPER LEFT. Turn the HUMAN FACE to the RIGHT, looking DIRECTLY AWAY from the sun: the BACK OF THE HEAD faces LEFT toward the light. Raise ONE coherent hand behind the left/back side of the head to block sunlight. Sun behind skull, nose points RIGHT, shielding palm at LEFT. Preserve plain adult bust and sparse stencil detail; no second hand, vampire or fang.",
+          "prompt": "candidates/batch-165/prompts.json",
+          "sha256": "cf8d36df797b61e2966281aa341b49a2634d57c8b44e9a971b523e5257b455aa"
+        },
+        {
+          "id": "batch166-syndrom-draculi",
+          "label": "Nowy B · Batch 166",
+          "src": "candidates/batch-166/syndrom-draculi.png",
+          "note": "Sun remains at UPPER LEFT, while the human head turns to a clean RIGHT-FACING PROFILE. The back of the head and raised LEFT-SIDE shielding hand face the sun, the nose points RIGHT away from it. One forearm curves naturally behind the skull, palm toward the light, all complete. Preserve simple ordinary adult proportions and existing plain clothes; no face toward the sun, extra arm or vampire.",
+          "prompt": "candidates/batch-166/prompts.json",
+          "sha256": "176aedb5696b0e3ad72d96bde946bf45dc5634c208a524f2843cdb0dbcc6e106"
+        },
+        {
+          "id": "batch156-syndrom-draculi",
+          "label": "A · Dłoń przed słońcem",
+          "src": "candidates/batch-156/syndrom-draculi.png",
+          "note": "ONE complete natural ADULT OPEN HAND raised protectively before ONE small SUN DISC with exactly FOUR broad short rays. One coherent thumb and four fingers, broad gaps, short complete wrist. Light sensitivity, no injury, vampire, fangs, bat or fantasy cloak.",
+          "prompt": "candidates/batch-156/prompts.json",
+          "sha256": "dfd1d5e452e4dc64e6527875be830f2766c3f1020420852e9aa9e69ca1111b4e"
+        },
+        {
+          "id": "batch157-syndrom-draculi",
+          "label": "B · Twarz chroniona przed światłem",
+          "src": "candidates/batch-157/syndrom-draculi.png",
+          "note": "ONE plain neutral ADULT HEAD IN SIDE PROFILE facing away from ONE SUN DISC with FOUR broad rays; ONE raised forearm shields the brow. Minimal face and natural adult proportions, broad clear gaps. No vampire, bat, fangs, heroic hood, injury or tiny rays.",
+          "prompt": "candidates/batch-157/prompts.json",
+          "sha256": "59d3032a670285ca84eb377321f5d282606ea4c7dde251a3868bfe66f54f32c1"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "health-20261129-syndrom-thurmana",
+      "name": "Syndrom Thurmana",
+      "batch": 165,
+      "batches": [
+        156,
+        157
+      ],
+      "tier": "Poprawki MG · dwa nowe warianty A/B",
+      "target": "icons/choroby/syndrom-thurmana.svg",
+      "prospectiveTargets": [
+        "icons/choroby/syndrom-thurmana.svg",
+        "icons/choroby/syndrom-thurmana.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "syndromThurmana",
+      "context": "NOE s. 110; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "Inside the empty head draw a cymbal-banging monkey",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch165-syndrom-thurmana",
+          "label": "Nowy A · Batch 165",
+          "src": "candidates/batch-165/syndrom-thurmana.png",
+          "note": "Preserve the selected neutral RIGHT-FACING HUMAN HEAD OUTLINE, but make its upper cranium one large BLACK EMPTY CAVITY. Replace the old brain symbol entirely with ONE small WHITE CYMBAL-BANGING TOY MONKEY INSIDE that cavity: round ears, one round head, simple torso, two coherent bent arms, ONE broad CYMBAL in each hand nearly meeting in front. Exactly two cymbals and one monkey, large gaps and very spare cuts; no writing, gruff face, detailed fur, extra arms or exposed organ. The toy-monkey shorthand is explicitly requested.",
+          "prompt": "candidates/batch-165/prompts.json",
+          "sha256": "d70ba3994b1ac8017d3163b9ba836031b45481942a1c7bdc8e2e407d2d3371f3"
+        },
+        {
+          "id": "batch166-syndrom-thurmana",
+          "label": "Nowy B · Batch 166",
+          "src": "candidates/batch-166/syndrom-thurmana.png",
+          "note": "Keep the selected plain RIGHT-FACING HUMAN HEAD OUTLINE and black hollow cranial space. Inside place ONE simplified WHITE TOY MONKEY in three-quarter pose CLAPPING TWO LARGE CYMBALS, one in each coherent hand. Two round ears, small head, one torso and two short arms; cymbals are broad separate discs with a gap. Remove the old brain symbol. Readable spare silhouette within head, no text, fur texture, wound or extra limbs.",
+          "prompt": "candidates/batch-166/prompts.json",
+          "sha256": "fbf2368b77ee08b98e19462b57487252a3f135e5d51ddc18bf6611f93a631ef9"
+        },
+        {
+          "id": "batch156-syndrom-thurmana",
+          "label": "A · Przerwane myślenie",
+          "src": "candidates/batch-156/syndrom-thurmana.png",
+          "note": "ONE simple neutral HUMAN HEAD PROFILE containing a large simple BRAIN SYMBOL split by ONE broad black vertical discontinuity. Only TWO broad rounded brain lobes, no tiny wrinkles. Symbolic fictional cognitive decline, no caricature, caveman, wound, exposed brain or violence.",
+          "prompt": "candidates/batch-156/prompts.json",
+          "sha256": "04fb72cd84d7e010aeef7c283fa2772da6e965bc374c59ea0ca4a3496aa15c99"
+        },
+        {
+          "id": "batch157-syndrom-thurmana",
+          "label": "B · Niepełny wzór myślenia",
+          "src": "candidates/batch-157/syndrom-thurmana.png",
+          "note": "ONE neutral HUMAN HEAD PROFILE containing exactly THREE thick simple interconnected neural NODES, with ONE link visibly interrupted by a broad gap. Large circles and stout links, sparse diagram within intact head. No letters, puzzle-piece logo, fine circuitry, exposed brain or cartoon expression.",
+          "prompt": "candidates/batch-157/prompts.json",
+          "sha256": "6d0652e0a7777d2e9e9b4b5cf1ddaa36557ba93a8db7a4bf667ca797e4fcb762"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "health-20261129-szalenstwo-bostonskie",
+      "name": "Szaleństwo bostońskie",
+      "batch": 170,
+      "batches": [
+        156,
+        157
+      ],
+      "tier": "Poprawki MG · dwa nowe warianty A/B",
+      "target": "icons/choroby/szalenstwo-bostonskie.svg",
+      "prospectiveTargets": [
+        "icons/choroby/szalenstwo-bostonskie.svg",
+        "icons/choroby/szalenstwo-bostonskie.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "szalenstwoBostonskie",
+      "context": "NOE s. 110; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "Too cartoony / simple, and anatomically incorrect. Put a little bit more effort in.",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch170-szalenstwo-bostonskie",
+          "label": "Nowy A · Batch 170",
+          "src": "candidates/batch-170/szalenstwo-bostonskie.png",
+          "note": "Natural adult human HEAD IN TRUE SIDE PROFILE facing right, bald rounded skull, a realistic forehead slope, brow ridge, correctly set single eye, proportional projecting nose, upper lip, lower lip, chin, jaw angle, visible ear at eye-to-nose height and complete neck. Make the expression unmistakably IRRITABLE AND MEAN through a heavy lowered brow, narrow naturally positioned eye, tense cheek and compressed downturned CLOSED lips. Use a few substantial BLACK anatomical cuts: eye and brow region, ear bowl, nostril, closed lip crease and one jaw/cheek plane. The facial features belong to the head rather than floating on a circle. Keep ONE short curved lit FUSE at the crown with a compact three-stroke spark, signifying a short temper. The skull is a HUMAN SKULL shape, not a spherical ball with an attached nose. No exaggerated hooked nose, tiny receding chin or cartoon proportions.",
+          "prompt": "candidates/batch-170/prompts.json",
+          "sha256": "d3bbf50830f2059af449c3a61ffa0d35f2ec578e6f40ac88fb5361596515290f"
+        },
+        {
+          "id": "batch171-szalenstwo-bostonskie",
+          "label": "Nowy B · Batch 171",
+          "src": "candidates/batch-171/szalenstwo-bostonskie.png",
+          "note": "Natural adult human HEAD IN THREE-QUARTER VIEW, turned slightly right, intact bald rounded cranium and complete short neck. Use believable adult craniofacial proportions: both eyes at one level with the far eye properly foreshortened, natural nose bridge and tip, two small nostrils, closed lips clearly below the nose, substantial chin, coherent cheekbones and jaw, and one visible correctly placed ear. Convey SHORT TEMPER with lowered inward-sloping brows, focused eyes, tense cheek planes and firmly compressed CLOSED lips. Black shapes describe eye sockets and brow tension, ear interior, under-nose plane, lip crease and one restrained cheek/jaw cut. Keep ONE short lit FUSE with a compact three-stroke spark emerging from the upper left crown. Use a natural head shape rather than a round bomb ball; no caricature, grin, oversized muscles, heroic portrait styling or tiny wrinkle networks.",
+          "prompt": "candidates/batch-171/prompts.json",
+          "sha256": "71e2b1cdf16934f1fd8641118d2386eccdfa2150e9f859e3645a683e85d1628a"
+        },
+        {
+          "id": "batch167-szalenstwo-bostonskie",
+          "label": "Nowy A · Batch 167",
+          "src": "candidates/batch-167/szalenstwo-bostonskie.png",
+          "note": "Preserve the selected ROUND BOMB-SHAPED HUMAN HEAD profile, nose, chin, neck and SHORT LIT FUSE with its spark. Add ONLY a clearly MEAN, SHORT-TEMPERED EXPRESSION: ONE narrow BLACK EYE under ONE heavy downward-angled BLACK BROW, and ONE short downturned CLOSED MOUTH on the lower face. All three marks broad enough for 16 pixels. The profile still has only one visible eye. No grin, teeth, open mouth, beard, hair, extra face, weapon, injury or thin wrinkles.",
+          "prompt": "candidates/batch-167/prompts.json",
+          "sha256": "17225239f53a64e073dde347f39c06a105b9fcb9d4c145ce7b231190441fabdb"
+        },
+        {
+          "id": "batch168-szalenstwo-bostonskie",
+          "label": "Nowy B · Batch 168",
+          "src": "candidates/batch-168/szalenstwo-bostonskie.png",
+          "note": "Keep the selected round human fuse-head silhouette and lit fuse EXACTLY. Add an IRRITABLE SCOWL using ONE stout sharply tilted EYEBROW above ONE small narrow BLACK EYE, and ONE short BLACK CLOSED-LIP FROWN low on the face. Face looks mean and impatient, symbolic short temper, not a smile. Exactly three broad facial marks, no teeth, tongue, second eye, beard, extra head, flame cloud or fine details.",
+          "prompt": "candidates/batch-168/prompts.json",
+          "sha256": "a599d1926c921bb9ef612cca516cb6f7673523bc00d4242fb135cfca6868f8fd"
+        },
+        {
+          "id": "batch165-szalenstwo-bostonskie",
+          "label": "Nowy A · Batch 165",
+          "src": "candidates/batch-165/szalenstwo-bostonskie.png",
+          "note": "RECONCEPTUALIZE as ONE HUMAN HEAD IN PROFILE whose ROUND DOMED CRANIUM is shaped like a simple classic cartoon BOMB. Retain a short ordinary nose, chin and complete neck so it clearly remains a head. ONE SHORT CURVED LIT FUSE sprouts from the crown, ending in exactly THREE broad short white spark rays. Remove the fist and lightning bolt entirely. Symbolic head-bomb silhouette explicitly requested by GM, no separate bomb object, weapon mechanism, text, flame cloud or tiny sparks.",
+          "prompt": "candidates/batch-165/prompts.json",
+          "sha256": "e9f49d9fa5d258459f70c7c47399bb698ffdfa75473f887f79e5f871960113ff"
+        },
+        {
+          "id": "batch166-szalenstwo-bostonskie",
+          "label": "Nowy B · Batch 166",
+          "src": "candidates/batch-166/szalenstwo-bostonskie.png",
+          "note": "ONE plain HUMAN HEAD PROFILE with a very ROUND BOMB-LIKE CRANIUM, short recognisable nose, chin and neck, and ONE SHORT STOUT LIT FUSE tilted from the rear crown. A compact three-point spark at its end. Head and round bomb shape are ONE coherent symbol; remove the old fist and bolt. Bold sparse stencil style, no separate explosive object, technical details, fuse text, fine sparks or exaggerated angry face.",
+          "prompt": "candidates/batch-166/prompts.json",
+          "sha256": "211e2897310b0dda3e2b21583c11d1639745f858e8f38e0ebf21b33f792cba7c"
+        },
+        {
+          "id": "batch156-szalenstwo-bostonskie",
+          "label": "A · Impuls furii",
+          "src": "candidates/batch-156/szalenstwo-bostonskie.png",
+          "note": "ONE neutral HUMAN HEAD PROFILE containing ONE large broad LIGHTNING-BOLT cut. ONE stout CLENCHED FIST beside the head, separate by generous black space. Restrained symbolic frustration, natural anatomy. No attack victim, weapon, blood, snarling face, beard, stigmatizing caricature or tiny detail.",
+          "prompt": "candidates/batch-156/prompts.json",
+          "sha256": "3bdb76cc75f116dd4dca9be6ffa55f962dada97acc3cb03e942e1cb7ea8833a1"
+        },
+        {
+          "id": "batch157-szalenstwo-bostonskie",
+          "label": "B · Napięcie i pięść",
+          "src": "candidates/batch-157/szalenstwo-bostonskie.png",
+          "note": "ONE complete natural adult CLENCHED FIST with short intact wrist inside ONE thick CIRCULAR TENSION ARC, with a single broad jagged break above the knuckles. Coherent thumb over four folded fingers, sparse cuts, no head, weapon, target, injury, blood or fine knuckles.",
+          "prompt": "candidates/batch-157/prompts.json",
+          "sha256": "7ccdc75957fbcc8a60d4593d2a02fe7426ee927ddcb339dfcb305bae03448454"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "health-20261129-osteoporoza",
+      "name": "Osteoporoza",
+      "batch": 167,
+      "batches": [
+        156,
+        157
+      ],
+      "tier": "Poprawki MG · dwa nowe warianty A/B",
+      "target": "icons/choroby/osteoporoza.svg",
+      "prospectiveTargets": [
+        "icons/choroby/osteoporoza.svg",
+        "icons/choroby/osteoporoza.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "osteoporoza",
+      "context": "NOE s. 110; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "Ok, the lendthwise crack does not work. This looks like a cock and balls, especially 166. Let's go with a diagonal crack, and remove the dots. ",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch167-osteoporoza",
+          "label": "Nowy A · Batch 167",
+          "src": "candidates/batch-167/osteoporoza.png",
+          "note": "Preserve the selected complete recognisable DIAGONAL LONG BONE with equal broad double-lobed rounded ends and a narrow shaft. REMOVE ALL THREE ROUND DOT/HOLE CUTOUTS and fill them solid WHITE. Replace the lengthwise crack with ONE broad short DIAGONAL FRACTURE CROSSING THE MIDDLE OF THE SHAFT obliquely at about 45 degrees to its long axis. No central longitudinal slit, no dots or holes, no detached fragments, no extra lobes, no wound or texture.",
+          "prompt": "candidates/batch-167/prompts.json",
+          "sha256": "220df4b07e1662db287d51a552c4f1ea5659d75d926faa8529bca2b9a7390aff"
+        },
+        {
+          "id": "batch168-osteoporoza",
+          "label": "Nowy B · Batch 168",
+          "src": "candidates/batch-168/osteoporoza.png",
+          "note": "Keep the selected complete long BONE, both broad symmetrical double-lobed ends, narrow shaft and diagonal pose. Fill EVERY former circular hole solid WHITE: absolutely NO DOTS OR HOLES remain. Put ONE clean broad DIAGONAL ZIGZAG CRACK ACROSS the central shaft at an oblique angle, never running lengthwise. Plain balanced medical bone symbol, no central vertical slit, disconnected pieces, extra shapes, blood or fine cracks.",
+          "prompt": "candidates/batch-168/prompts.json",
+          "sha256": "32ef06c7ed3bab1632070c01898ce0f7b307ba88b8d097e22f337d5a983134ef"
+        },
+        {
+          "id": "batch165-osteoporoza",
+          "label": "Nowy A · Batch 165",
+          "src": "candidates/batch-165/osteoporoza.png",
+          "note": "Preserve the selected diagonal BONE, its rounded ends, THREE porosity holes, pose and complete outline. Replace ONLY the transverse crack with ONE LONGITUDINAL CRACK running LENGTHWISE along the bone shaft from near one end toward the other, following the bone's long diagonal axis. Broad black zigzag fissure, not crossing sideways and not severing the bone. No extra fragments, wound or texture.",
+          "prompt": "candidates/batch-165/prompts.json",
+          "sha256": "6d26493cee641bfe716fdc9143edb11a6abab6c194aa8cfbb78cbc20298617e5"
+        },
+        {
+          "id": "batch166-osteoporoza",
+          "label": "Nowy B · Batch 166",
+          "src": "candidates/batch-166/osteoporoza.png",
+          "note": "Keep the selected full BONE silhouette, diagonal pose, rounded ends and THREE large holes. Change its fracture to ONE broad uneven LENGTHWISE SPLIT extending along roughly TWO THIRDS of the shaft. Crack runs parallel to the shaft's long axis, with one short branch also angled lengthwise. No crosswise break, disconnected pieces, extra holes, blood or fine cracks.",
+          "prompt": "candidates/batch-166/prompts.json",
+          "sha256": "dc967f67af72ad6d7f47dbc7948c46abb342d8fd7858375da472d108ba5648b7"
+        },
+        {
+          "id": "batch156-osteoporoza",
+          "label": "A · Krucha kość",
+          "src": "candidates/batch-156/osteoporoza.png",
+          "note": "ONE complete stout LONG BONE SYMBOL with two rounded ends and ONE broad ZIGZAG FRACTURE cut across the middle. Exactly THREE large round porosity holes distributed in the broad ends. Simple flat medical symbol, no skin, wound, blood, gore or bone texture.",
+          "prompt": "candidates/batch-156/prompts.json",
+          "sha256": "cbaffdace10446d4628fe4a5948625f42c9a935c28b42b9e2f792886113141d9"
+        },
+        {
+          "id": "batch157-osteoporoza",
+          "label": "B · Pęknięta kość",
+          "src": "candidates/batch-157/osteoporoza.png",
+          "note": "ONE stout LONG BONE SYMBOL broken cleanly into TWO complete large pieces separated by a broad diagonal black gap. Two broad round voids indicate fragility. No splinters, skin, blood, gore, fine cracks or texture.",
+          "prompt": "candidates/batch-157/prompts.json",
+          "sha256": "9324885a78cc072d359935013825b3e8075c40e0d7612532aa8b56c506b8ef29"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "health-20261129-paranoja",
+      "name": "Paranoja",
+      "batch": 165,
+      "batches": [
+        156,
+        157
+      ],
+      "tier": "Poprawki MG · dwa nowe warianty A/B",
+      "target": "icons/choroby/paranoja.svg",
+      "prospectiveTargets": [
+        "icons/choroby/paranoja.svg",
+        "icons/choroby/paranoja.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "paranoja",
+      "context": "NOE s. 110; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "There should be eyes where the person ISN'T looking. (They're everywhere except where you look, man!)",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch165-paranoja",
+          "label": "Nowy A · Batch 165",
+          "src": "candidates/batch-165/paranoja.png",
+          "note": "Preserve the selected ordinary adult head-and-shoulders bust, but ensure the FACE AND NOSE POINT LEFT. Put ONE large watchful EYE at UPPER RIGHT BEHIND the back of the head, outside the person's line of sight. There are NO eyes in the empty area to the LEFT where the person looks. Head looks LEFT, observer eye is RIGHT. Sparse neutral face and plain jacket, no grin, text or extra head.",
+          "prompt": "candidates/batch-165/prompts.json",
+          "sha256": "f33461a7292e4dfea8e52ebadfefbbd29c35e210ff30c80ba35dd5c81e5a55c3"
+        },
+        {
+          "id": "batch166-paranoja",
+          "label": "Nowy B · Batch 166",
+          "src": "candidates/batch-166/paranoja.png",
+          "note": "Selected adult bust looks decisively LEFT, nose pointing LEFT. Place exactly TWO large WATCHFUL EYES at DIFFERENT HEIGHTS on the RIGHT, behind the skull and shoulder, where the person IS NOT LOOKING. Keep the entire LEFT gaze direction empty black. Preserve plain clothing and natural head shape, no eyes in front of face, extra face, fine details or villain expression.",
+          "prompt": "candidates/batch-166/prompts.json",
+          "sha256": "87ddbefa9702b45ded5e7f8b748da218160403d9f30a5a11e12f393b92920245"
+        },
+        {
+          "id": "batch156-paranoja",
+          "label": "A · Obserwujące oczy",
+          "src": "candidates/batch-156/paranoja.png",
+          "note": "ONE large alert EYE with a natural round pupil, above TWO smaller watchful EYES looking toward it. Three broad eye shapes in a compact triangle, no face, tiny eyelashes, sinister grin, weapon or writing.",
+          "prompt": "candidates/batch-156/prompts.json",
+          "sha256": "6fdf6d0cda1d7294bcf8cba047b7b5708fcda8672de8bd748d0ea10589d95eaf"
+        },
+        {
+          "id": "batch157-paranoja",
+          "label": "B · Poczucie obserwacji",
+          "src": "candidates/batch-157/paranoja.png",
+          "note": "ONE plain neutral ADULT HEAD PROFILE turning slightly back toward ONE large WATCHFUL EYE behind it. Two distinct complete elements, sparse face, broad negative space. Symbolic vigilance, no threatening villain, grin, weapon, split personality, extra face or tiny details.",
+          "prompt": "candidates/batch-157/prompts.json",
+          "sha256": "707f093c7b2ced7efb3da5a9ab0d96cbe36e3333ce6df4eda45123e25c03a7bc"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "health-20261129-zaburzenia-blednika",
+      "name": "Zaburzenia błędnika",
+      "batch": 156,
+      "batches": [
+        156,
+        157
+      ],
+      "tier": "Choroby · dwa warianty A/B · NOE s. 111",
+      "target": "icons/choroby/zaburzenia-blednika.svg",
+      "prospectiveTargets": [
+        "icons/choroby/zaburzenia-blednika.svg",
+        "icons/choroby/zaburzenia-blednika.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "zaburzeniaBledinka",
+      "context": "NOE s. 111; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch156-zaburzenia-blednika",
+          "label": "A · Błędnik",
+          "src": "candidates/batch-156/zaburzenia-blednika.png",
+          "note": "ONE simple recognisable HUMAN EAR with ONE large broad SPIRAL CUT curling inward. Exactly TWO short stout sway marks beside the ear, broad clean negative space. No tiny inner-ear anatomy, hair, face, letters or arrows.",
+          "prompt": "candidates/batch-156/prompts.json",
+          "sha256": "6f4de016c5a278be53e5875f0c26dd250f7415910421da962f8de7a679ca9dd7"
+        },
+        {
+          "id": "batch157-zaburzenia-blednika",
+          "label": "B · Utrata równowagi",
+          "src": "candidates/batch-157/zaburzenia-blednika.png",
+          "note": "ONE neutral complete HUMAN HEAD tilted slightly above ONE tilted thick BALANCE BAR with one simple central fulcrum. Two short broad sway strokes, sparse face, complete broad shapes. No whole person falling, injury, stars, cartoon dizzy eyes or fine scale ticks.",
+          "prompt": "candidates/batch-157/prompts.json",
+          "sha256": "481680b6cba6a3c9d4d11b9494ae25700c9d72ce225b0a791297b54be5fa5941"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "health-20261129-popromienna",
+      "name": "Choroba popromienna",
+      "batch": 165,
+      "batches": [
+        156,
+        157
+      ],
+      "tier": "Poprawki MG · dwa nowe warianty A/B",
+      "target": "icons/choroby/popromienna.svg",
+      "prospectiveTargets": [
+        "icons/choroby/popromienna.svg",
+        "icons/choroby/popromienna.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "popromienna",
+      "context": "NOE s. 111; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "Add glowing rays",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch165-popromienna",
+          "label": "Nowy A · Batch 165",
+          "src": "candidates/batch-165/popromienna.png",
+          "note": "Preserve the selected intact front-facing HUMAN UPPER TORSO and exact chest RADIATION TREFOIL. Add exactly SIX broad short WHITE RADIATING LIGHT STROKES around the outside of the head/shoulders/torso, separated by clear black gaps, making the person appear to GLOW. Only solid white ray shapes, no blur, gray glow, gradients, change to face or trefoil, injury or tiny sparks.",
+          "prompt": "candidates/batch-165/prompts.json",
+          "sha256": "e8646e9f3d2bdce36cea73813044e0e2558e1426a495fd58fff18911d79490ce"
+        },
+        {
+          "id": "batch166-popromienna",
+          "label": "Nowy B · Batch 166",
+          "src": "candidates/batch-166/popromienna.png",
+          "note": "Keep the selected HUMAN TORSO silhouette and large RADIATION TREFOIL on its chest unchanged. Surround the upper body with EIGHT stout clean WHITE GLOW RAYS, four on each side at different heights, all separate from the body. Simple radiant outline notation, pure white only, no halo shading, gradients, thin rays, extra symbols, burns or lesions.",
+          "prompt": "candidates/batch-166/prompts.json",
+          "sha256": "7bae36032f300e1f6fb24c728fe48e494f67df4f4d2c8644c6afcf1f33afd307"
+        },
+        {
+          "id": "batch156-popromienna",
+          "label": "A · Napromieniony organizm",
+          "src": "candidates/batch-156/popromienna.png",
+          "note": "ONE plain generic ADULT UPPER-TORSO silhouette, intact head and shoulders, containing ONE large familiar RADIATION TREFOIL cut into the chest. Broad three-lobed trefoil and centre disc, no face, gore, lesions, text, numbers or thin rays.",
+          "prompt": "candidates/batch-156/prompts.json",
+          "sha256": "6b7be5313779a13b9c0b7f3f3c42356083479bdf8201aa5bc12f243c502f94b1"
+        },
+        {
+          "id": "batch157-popromienna",
+          "label": "B · Kontakt ze skażeniem",
+          "src": "candidates/batch-157/popromienna.png",
+          "note": "ONE natural ADULT HAND cupped beneath ONE large RADIATION TREFOIL. Exactly one coherent thumb and four fingers, a short complete wrist, bold symbol separated from hand by black space. No barrel, labels, injury, gore, extra fingers or tiny veins.",
+          "prompt": "candidates/batch-157/prompts.json",
+          "sha256": "f713ff37bde168813626ad6dbb047ded781b6b245414c00683189ef96989c398"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "health-20261129-szczurza-goraczka",
+      "name": "Szczurza gorączka",
+      "batch": 158,
+      "batches": [
+        158,
+        159
+      ],
+      "tier": "Choroby · dwa warianty A/B · NOE s. 111",
+      "target": "icons/choroby/szczurza-goraczka.svg",
+      "prospectiveTargets": [
+        "icons/choroby/szczurza-goraczka.svg",
+        "icons/choroby/szczurza-goraczka.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "szczurzaGoraczka",
+      "context": "NOE s. 111; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch158-szczurza-goraczka",
+          "label": "A · Szczur i temperatura",
+          "src": "candidates/batch-158/szczurza-goraczka.png",
+          "note": "ONE naturally proportioned RAT in compact side profile beside ONE complete thick MEDICAL THERMOMETER with a broad bulb and one large inner temperature bar. Rat has one ear, four coherent paws and one complete curling tail. No fine fur, tiny scale ticks, numerals or cute mascot.",
+          "prompt": "candidates/batch-158/prompts.json",
+          "sha256": "78a56c6c53bf35c262c68c2426700bd64522492aad98e5ae9b0ef66f8044f6cc"
+        },
+        {
+          "id": "batch159-szczurza-goraczka",
+          "label": "B · Gorączkowy szczur",
+          "src": "candidates/batch-159/szczurza-goraczka.png",
+          "note": "ONE simple realistic RAT HEAD in side profile beside ONE broad THERMOMETER BULB and stout straight stem, with exactly TWO broad heat strokes above. Natural pointed snout and rounded ear, sparse eye cut. No cute face, fine whiskers, numerals or writing.",
+          "prompt": "candidates/batch-159/prompts.json",
+          "sha256": "9d9fc1cbbe1ee8a10d6d9aeca44e74b9972c088f59b529e73ce55b70db683061"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "health-20261129-zakazna",
+      "name": "Choroba zakaźna",
+      "batch": 158,
+      "batches": [
+        158,
+        159
+      ],
+      "tier": "Choroby · dwa warianty A/B · NOE s. 111",
+      "target": "icons/choroby/zakazna.svg",
+      "prospectiveTargets": [
+        "icons/choroby/zakazna.svg",
+        "icons/choroby/zakazna.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "zakazna",
+      "context": "NOE s. 111; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch158-zakazna",
+          "label": "A · Droga zakażenia",
+          "src": "candidates/batch-158/zakazna.png",
+          "note": "Exactly TWO plain HUMAN HEAD PROFILES face each other with exactly THREE LARGE separate round transmission DROPLETS between their mouths. Broad neutral heads, minimal face cuts, complete shapes and generous black gaps. No clouds of specks, text, needles, gore or cartoon sneezing.",
+          "prompt": "candidates/batch-158/prompts.json",
+          "sha256": "ea2046e8dabecbaa62aa1992239f7af9bc32f93797d36963537d27f9fe92cbef"
+        },
+        {
+          "id": "batch159-zakazna",
+          "label": "B · Drobnoustrój w kropli",
+          "src": "candidates/batch-159/zakazna.png",
+          "note": "ONE large broad DROP contains ONE simple stout oval BACTERIUM cut in black, with exactly FOUR thick short protrusions and TWO large white internal dots. Bold sparse infection symbol, no labels, tiny spikes, delicate microscope detail, gore or extra droplets.",
+          "prompt": "candidates/batch-159/prompts.json",
+          "sha256": "46198825695e418d3ab718b9abf603926c014f7301a3cb859d149075ed0198be"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "health-20261129-death-breath",
+      "name": "Death Breath",
+      "batch": 165,
+      "batches": [
+        158,
+        159
+      ],
+      "tier": "Poprawki MG · dwa nowe warianty A/B",
+      "target": "icons/choroby/death-breath.svg",
+      "prospectiveTargets": [
+        "icons/choroby/death-breath.svg",
+        "icons/choroby/death-breath.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "deathBreath",
+      "context": "NOE s. 111; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "Almost. Widen the mouth a bit, and make it look more like a cloud coming out from the mouth than a sharpened speech bubble. ",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch165-death-breath",
+          "label": "Nowy A · Batch 165",
+          "src": "candidates/batch-165/death-breath.png",
+          "note": "Preserve the selected HEAD at LEFT facing RIGHT and the BLACK SKULL inside the white cloud at RIGHT. WIDEN the mouth opening slightly. Replace the triangular speech-bubble pointer entirely with a SOFT ROUND BREATH PLUME emerging naturally from the open mouth and expanding into the broad THREE-LOBED CLOUD. Rounded neck of vapour, no pointed corner, arrow, straight speech-bubble tail, text, smoke texture or gore.",
+          "prompt": "candidates/batch-165/prompts.json",
+          "sha256": "7f7b94c288bec3ca0d36967cf9af77c91b98fda3e4fadb014ac8382fa99b99c2"
+        },
+        {
+          "id": "batch166-death-breath",
+          "label": "Nowy B · Batch 166",
+          "src": "candidates/batch-166/death-breath.png",
+          "note": "Keep the chosen head profile LEFT and black skull inside the cloud RIGHT. Enlarge the open mouth gap modestly. Make ONE rounded EXHALED BREATH CLOUD flow directly OUT OF THE MOUTH through TWO broad soft rounded vapour lobes, swelling into the large cloud. No angular pointer or speech-bubble tail anywhere. Broad solid white mass, sparse black skull cuts, no gray smoke, thin curls, particles, writing or injury.",
+          "prompt": "candidates/batch-166/prompts.json",
+          "sha256": "478ca55bbb2d239bd2255242c771cd7d1fc5597396812619298759caa629a2ce"
+        },
+        {
+          "id": "batch158-death-breath",
+          "label": "A · Zakaźny oddech",
+          "src": "candidates/batch-158/death-breath.png",
+          "note": "ONE plain HUMAN HEAD PROFILE exhales ONE compact broad THREE-LOBED BREATH CLOUD containing ONE simple BLACK SKULL silhouette with large eye holes. Head and cloud separated clearly. Fictional undead infection badge, no open wound, exposed tissue, blood, smoke texture or tiny droplets.",
+          "prompt": "candidates/batch-158/prompts.json",
+          "sha256": "581edb16c5e804ecfa3467d74ac8b1dbc5ad47cdc731692904425fa739eff1e7"
+        },
+        {
+          "id": "batch159-death-breath",
+          "label": "B · Oddech śmierci",
+          "src": "candidates/batch-159/death-breath.png",
+          "note": "ONE complete simple HUMAN SKULL SYMBOL with broad eye holes and one block jaw beside exactly THREE short thick CURVED BREATH STROKES. Compact sober fictional infection emblem. No teeth detail, gore, severed body, injury, fine smoke, writing or decorative frame.",
+          "prompt": "candidates/batch-159/prompts.json",
+          "sha256": "4e50b2c779684cef54b33679f31dad8a2d6d39f4edc90df4ed35db84d629deeb"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "health-20261129-schizofrenia-paranoidalna",
+      "name": "Schizofrenia paranoidalna",
+      "batch": 158,
+      "batches": [
+        158,
+        159
+      ],
+      "tier": "Choroby · dwa warianty A/B · WKK · wariant Paranoi",
+      "target": "icons/choroby/schizofrenia-paranoidalna.svg",
+      "prospectiveTargets": [
+        "icons/choroby/schizofrenia-paranoidalna.svg",
+        "icons/choroby/schizofrenia-paranoidalna.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "schizofreniaParanoidalna",
+      "context": "WKK · wariant Paranoi; panel Choroby/Fobie, krok tworzenia postaci; znacznik choroby i jej efektów, nie ikona leku.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny biohazard; brak osobnej grafiki choroby",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch158-schizofrenia-paranoidalna",
+          "label": "A · Echo percepcji",
+          "src": "candidates/batch-158/schizofrenia-paranoidalna.png",
+          "note": "Exactly TWO simple neutral HUMAN HEAD PROFILES overlap with a broad black separating cut, one shifted slightly behind the other like a perceptual ECHO. ONE small simple eye symbol sits in the foreground head. Calm anonymous shapes; no anger, weapon, villain, caricature, violence or fine face detail.",
+          "prompt": "candidates/batch-158/prompts.json",
+          "sha256": "c3a084c3ade50fb7134966806a2ff9c8161e44bd9bd39a1698236ea4438fb788"
+        },
+        {
+          "id": "batch159-schizofrenia-paranoidalna",
+          "label": "B · Echo głosu",
+          "src": "candidates/batch-159/schizofrenia-paranoidalna.png",
+          "note": "ONE simple neutral HUMAN HEAD PROFILE beside ONE broad EMPTY SPEECH BUBBLE whose thick outline has ONE offset ECHO CONTOUR. No letters, words or face in the bubble, restrained neutral posture. Symbolic perception/voice, no split-personality mask, violence, scary grin or tiny detail.",
+          "prompt": "candidates/batch-159/prompts.json",
+          "sha256": "10cd52e119e56fd0b64040e4034b1a55eb10d41947455f1a0097e7aedd4d08b1"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "health-20261129-akrofobia",
+      "name": "Akrofobia",
+      "batch": 160,
+      "batches": [
+        160,
+        161,
+        162
+      ],
+      "tier": "Fobie · trzy koncepcje A/B/C · NOE s. 112",
+      "target": "icons/fobie/akrofobia.svg",
+      "prospectiveTargets": [
+        "icons/fobie/akrofobia.svg",
+        "icons/fobie/akrofobia.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "akrofobia",
+      "context": "NOE s. 112; panel Choroby/Fobie, krok tworzenia postaci; lęk przed bodźcem; glif fobii, nie stan Przerażenie.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny symbol mózgu; brak osobnej grafiki fobii",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch160-akrofobia",
+          "label": "A · Nad krawędzią",
+          "src": "candidates/batch-160/akrofobia.png",
+          "note": "Exactly TWO complete sturdy BOOTS stand just behind ONE broad CLIFF LEDGE; the ledge drops vertically into a large black void on the right. Two stout short vertical depth marks below the edge. No falling person, danger text, tiny boot laces, scenery or fine lines.",
+          "prompt": "candidates/batch-160/prompts.json",
+          "sha256": "685fee863e07c908e196ed5b6906b2c1837d03995baf52d5e96564cf9ea73089"
+        },
+        {
+          "id": "batch161-akrofobia",
+          "label": "B · Cofnięcie na schodach",
+          "src": "candidates/batch-161/akrofobia.png",
+          "note": "ONE complete generic ADULT leans back cautiously from ONE short flight of exactly THREE steep broad STAIRS. Natural adult proportions, both feet on the lowest level, arms close to body, small featureless head. No falling, injury, rail clutter or tiny stair texture.",
+          "prompt": "candidates/batch-161/prompts.json",
+          "sha256": "93ca827eae3d138abcc3eb73325e2dbf7999e5d46870e773bd2d94eef39eb182"
+        },
+        {
+          "id": "batch162-akrofobia",
+          "label": "C · Spojrzenie w dół",
+          "src": "candidates/batch-162/akrofobia.png",
+          "note": "ONE large alert EYE above ONE simple steep LEDGE with a long vertical DROP and exactly TWO short broad depth strokes. Wide black negative-space void makes the height clear. No person falling, arrow, text, tiny scenery or elaborate eye detail.",
+          "prompt": "candidates/batch-162/prompts.json",
+          "sha256": "e9470f3f945de8f07a9352b7bdf0389b20aa0532957c7ab672ebb88d4ac53efb"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "health-20261129-arachnofobia",
+      "name": "Arachnofobia",
+      "batch": 160,
+      "batches": [
+        160,
+        161,
+        162
+      ],
+      "tier": "Fobie · trzy koncepcje A/B/C · NOE s. 112",
+      "target": "icons/fobie/arachnofobia.svg",
+      "prospectiveTargets": [
+        "icons/fobie/arachnofobia.svg",
+        "icons/fobie/arachnofobia.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "arachnofobia",
+      "context": "NOE s. 112; panel Choroby/Fobie, krok tworzenia postaci; lęk przed bodźcem; glif fobii, nie stan Przerażenie.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny symbol mózgu; brak osobnej grafiki fobii",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch160-arachnofobia",
+          "label": "A · Pająk",
+          "src": "candidates/batch-160/arachnofobia.png",
+          "note": "ONE recognisable SPIDER seen from above with exactly EIGHT thick jointed legs, one compact abdomen and one smaller body section. TWO broad short alarm strokes outside its body. Broad gaps separate all legs, no web, tiny hairs, cute face, extra legs or fine joints.",
+          "prompt": "candidates/batch-160/prompts.json",
+          "sha256": "ef28f6397a4dffdbb547c3bad3c2b8a414f97d1ffb39d56419bdb17e40e74dc3"
+        },
+        {
+          "id": "batch161-arachnofobia",
+          "label": "B · Dłoń odsunięta od pająka",
+          "src": "candidates/batch-161/arachnofobia.png",
+          "note": "ONE complete natural ADULT HAND recoils away from ONE small recognisable EIGHT-LEGGED SPIDER. Coherent thumb and four fingers, short complete wrist, generous separating gap. Spider has broad leg shapes. No bite, injury, web, tiny hairs or extra fingers.",
+          "prompt": "candidates/batch-161/prompts.json",
+          "sha256": "6c75e212e1920d9605b55994b84972ec1c994481fe2c4f781d4c384b37f804b0"
+        },
+        {
+          "id": "batch162-arachnofobia",
+          "label": "C · Pająk na nici",
+          "src": "candidates/batch-162/arachnofobia.png",
+          "note": "ONE small EIGHT-LEGGED SPIDER hangs from ONE short thick vertical THREAD beside ONE simple neutral HUMAN HEAD PROFILE turning away. Clear broad separation; spare anatomy and natural proportions. No fine web, cute spider face, extra eyes, injury or thin strands.",
+          "prompt": "candidates/batch-162/prompts.json",
+          "sha256": "ec47285d06b868905d8ab57b8198e81cb1f8b36590252c29837bbe9f1cc04861"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "health-20261129-klaustrofobia",
+      "name": "Klaustrofobia",
+      "batch": 160,
+      "batches": [
+        160,
+        161,
+        162
+      ],
+      "tier": "Fobie · trzy koncepcje A/B/C · NOE s. 112",
+      "target": "icons/fobie/klaustrofobia.svg",
+      "prospectiveTargets": [
+        "icons/fobie/klaustrofobia.svg",
+        "icons/fobie/klaustrofobia.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "klaustrofobia",
+      "context": "NOE s. 112; panel Choroby/Fobie, krok tworzenia postaci; lęk przed bodźcem; glif fobii, nie stan Przerażenie.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny symbol mózgu; brak osobnej grafiki fobii",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch160-klaustrofobia",
+          "label": "A · Ciasne pomieszczenie",
+          "src": "candidates/batch-160/klaustrofobia.png",
+          "note": "ONE complete generic ADULT crouches naturally inside ONE low rectangular CONFINED SPACE outline. Shoulders close to both walls, broad black gaps around intact body, featureless head, both feet visible. No prison bars, chains, injury, tiny facial detail or text.",
+          "prompt": "candidates/batch-160/prompts.json",
+          "sha256": "813006d9c9fa4e6ecb28044c35c9185572c88d4f2eaccd4ca05aac4e8429d5c5"
+        },
+        {
+          "id": "batch161-klaustrofobia",
+          "label": "B · Ściany za blisko",
+          "src": "candidates/batch-161/klaustrofobia.png",
+          "note": "ONE complete generic ADULT stands between TWO thick CLOSE VERTICAL WALLS, forearms bent with palms braced against the walls, elbows and shoulders coherent. Small featureless head and natural adult proportions, broad gaps. No extra limbs, crushed body, bars, chains or injury.",
+          "prompt": "candidates/batch-161/prompts.json",
+          "sha256": "711ce02f403a7942862b2d0830055dde09f890b39cc275f7cfc7c12eabc59603"
+        },
+        {
+          "id": "batch162-klaustrofobia",
+          "label": "C · Wąskie wyjście",
+          "src": "candidates/batch-162/klaustrofobia.png",
+          "note": "ONE broad partly CLOSED INDUSTRIAL DOOR leaves a narrow black opening containing ONE small complete ADULT SILHOUETTE. Full head and feet inside opening, one simple thick door handle. Clear confined-space symbol, no locks, prison bars, writing or fine perspective.",
+          "prompt": "candidates/batch-162/prompts.json",
+          "sha256": "6b16dbdde816156354b979a610a16d555e913d165a4dc1de8aa29c321ae5170e"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "health-20261129-mutkofobia",
+      "name": "Mutkofobia",
+      "batch": 167,
+      "batches": [
+        160,
+        161,
+        162
+      ],
+      "tier": "Poprawki MG · dwa nowe warianty A/B",
+      "target": "icons/fobie/mutkofobia.svg",
+      "prospectiveTargets": [
+        "icons/fobie/mutkofobia.svg",
+        "icons/fobie/mutkofobia.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "mutkofobia",
+      "context": "NOE s. 112; panel Choroby/Fobie, krok tworzenia postaci; lęk przed bodźcem; glif fobii, nie stan Przerażenie.",
+      "request": "And you lost the nose. Restore the nose, move the mouth downwards. ",
+      "current": {
+        "emptyLabel": "Wspólny symbol mózgu; brak osobnej grafiki fobii",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch167-mutkofobia",
+          "label": "Nowy A · Batch 167",
+          "src": "candidates/batch-167/mutkofobia.png",
+          "note": "Preserve the selected bulging mutant cranium, THREE eyes with WHITE PUPILS, TWO broad black forehead veins, ear, neck and profile. RESTORE the recognisable projecting NOSE from supporting Image 2: a short natural nose protrudes from the face contour BELOW the eyes, with one broad black under-nose cut. MOVE the small CLOSED MOUTH DOWN, clearly below the nose and above the chin. Nose and mouth must be two separate features with a visible white skin gap. Keep the mouth short and restrained, no teeth, grin, extra eyes, tiny veins, injury or changes to the dome.",
+          "prompt": "candidates/batch-167/prompts.json",
+          "sha256": "ebc6dc8dc15f20e45cdb84bd33af89df883899e4c5eb4f17385dec9812acb989"
+        },
+        {
+          "id": "batch168-mutkofobia",
+          "label": "Nowy B · Batch 168",
+          "src": "candidates/batch-168/mutkofobia.png",
+          "note": "Keep the selected three-pupilled mutant face, enlarged bald dome and two broad Y-shaped veins. Restore the ORIGINAL NOSE from Image 2 as a clear small protruding profile shape and one simple black nostril/under-nose cut BELOW the three eyes. Place the CLOSED MOUTH noticeably LOWER on the lower face, leaving ample white space between nose and mouth and a small chin below. Preserve all other proportions, eye positions, pupils, veins and ear. No open mouth, teeth, smile, fine wrinkles or extra features.",
+          "prompt": "candidates/batch-168/prompts.json",
+          "sha256": "a21ad41a7e8943925562485008224cccb00175d91309a3acb99c78c4bc2dcc56"
+        },
+        {
+          "id": "batch165-mutkofobia",
+          "label": "Nowy A · Batch 165",
+          "src": "candidates/batch-165/mutkofobia.png",
+          "note": "Preserve the selected mutant's large rounded CRANIAL DOME, exact THREE eye openings, profile and neck. Add ONE simple WHITE ROUND PUPIL INSIDE EACH of the THREE BLACK EYE HOLES. Add ONE short BLACK CLOSED-MOUTH LINE and exactly TWO broad branching BLACK VEIN CUTS following the upper skull. Keep all new marks large and sparse for 16 pixels; no teeth, open mouth, tiny veins, hair, extra eyes, exposed brain, wound or gore.",
+          "prompt": "candidates/batch-165/prompts.json",
+          "sha256": "c9715cf141d56b636e86dbd5776e1e5f5fffaff16e62c0b613f3a897af07efdb"
+        },
+        {
+          "id": "batch166-mutkofobia",
+          "label": "Nowy B · Batch 166",
+          "src": "candidates/batch-166/mutkofobia.png",
+          "note": "Keep the selected bulging mutant skull, three eye positions and natural profile unchanged. Each of the THREE black eyes gains one bold WHITE PUPIL. Add a small restrained CLOSED MOUTH as one black curve, and TWO simple stout Y-shaped BLACK VEINS on the bald upper cranium, following its surface. Broad clean cuts only; no grin, teeth, texture, tiny branches, extra features, exposed organ or injury.",
+          "prompt": "candidates/batch-166/prompts.json",
+          "sha256": "ea3f467ca45e09292940ec0c66689a001d4a0aed6a0743dd06a4e5711d0a759b"
+        },
+        {
+          "id": "batch160-mutkofobia",
+          "label": "A · Zmutowana twarz",
+          "src": "candidates/batch-160/mutkofobia.png",
+          "note": "ONE fictional MUTANT HUMANOID HEAD silhouette, natural adult proportions except for ONE clearly enlarged convex CRANIAL DOME and exactly THREE broad eye-shaped cuts across its brow. Closed intact skin, no human diagnosis reference. No wound, gore, horns, grin, beard, anime or tiny wrinkles.",
+          "prompt": "candidates/batch-160/prompts.json",
+          "sha256": "223f97f0d6fe0b8c0be528b821cf08cd4a2678ff769985e0b54b8bc901f4f262"
+        },
+        {
+          "id": "batch161-mutkofobia",
+          "label": "B · Obca dłoń",
+          "src": "candidates/batch-161/mutkofobia.png",
+          "note": "ONE fictional MUTANT CLAWED HAND with exactly FOUR broad fingers and ONE coherent thumb, short complete wrist, stout pointed nails, beside ONE large alert EYE. Two distinct elements with broad black gap. No wound, blood, extra limbs, tiny scales or fantasy ornaments.",
+          "prompt": "candidates/batch-161/prompts.json",
+          "sha256": "b324cff7d834f1f2af154370479e2ab5dd201be08accdcb4966bb313e5084b90"
+        },
+        {
+          "id": "batch162-mutkofobia",
+          "label": "C · Spojrzenie na mutanta",
+          "src": "candidates/batch-162/mutkofobia.png",
+          "note": "ONE large alert HUMAN EYE faces ONE small fictional MUTANT HEAD IN PROFILE with a distinctly BULGING CRANIAL DOME and one broad asymmetrical ear. Clear black separation, restrained sparse cuts, intact skin. No gore, cruel caricature, fangs, tiny texture or horror illustration.",
+          "prompt": "candidates/batch-162/prompts.json",
+          "sha256": "f0f1a49202fd59e762e5281496ec68817d03cd7b3c037e8f81b4ce19b4b170bc"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "health-20261129-nyktofobia",
+      "name": "Nyktofobia",
+      "batch": 160,
+      "batches": [
+        160,
+        161,
+        162
+      ],
+      "tier": "Fobie · trzy koncepcje A/B/C · NOE s. 112",
+      "target": "icons/fobie/nyktofobia.svg",
+      "prospectiveTargets": [
+        "icons/fobie/nyktofobia.svg",
+        "icons/fobie/nyktofobia.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "nyktofobia",
+      "context": "NOE s. 112; panel Choroby/Fobie, krok tworzenia postaci; lęk przed bodźcem; glif fobii, nie stan Przerażenie.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny symbol mózgu; brak osobnej grafiki fobii",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch160-nyktofobia",
+          "label": "A · W ciemnym przejściu",
+          "src": "candidates/batch-160/nyktofobia.png",
+          "note": "ONE small complete generic ADULT SILHOUETTE stands hesitantly inside ONE thick ARCHWAY OUTLINE surrounding a large EMPTY BLACK VOID. Person is dwarfed by dark opening, arms near chest, featureless head. No stars, moon, scenery, lamps, tiny details or horror face.",
+          "prompt": "candidates/batch-160/prompts.json",
+          "sha256": "1a7a29bfb5e43c758753816dd9acc0c24014065c2360c654969cd5880dbefc5c"
+        },
+        {
+          "id": "batch161-nyktofobia",
+          "label": "B · Oko w mroku",
+          "src": "candidates/batch-161/nyktofobia.png",
+          "note": "ONE large simple alert EYE peers over the lower rim of ONE broad BLACK CIRCULAR VOID indicated by a THICK WHITE CRESCENT RIM. Bold eye and framing darkness, large empty areas. No stars, moon face, extra eyes, delicate rays or fine eyelashes.",
+          "prompt": "candidates/batch-161/prompts.json",
+          "sha256": "144a0914393338142e3b061be794d7b4380ca48ea9197578a5f52bfb1d3bf61c"
+        },
+        {
+          "id": "batch162-nyktofobia",
+          "label": "C · Lęk w ciemności",
+          "src": "candidates/batch-162/nyktofobia.png",
+          "note": "ONE complete generic ADULT sits curled with knees raised inside ONE wide thick ARCH OUTLINE, hands held close to chest and head upright. Natural adult anatomy, large empty black space above and around figure. No chains, injury, stars, lamps, tiny fingers or cartoon expression.",
+          "prompt": "candidates/batch-162/prompts.json",
+          "sha256": "03ca49eac7732e9515ef8ff8b8ab826d4e44f077b80a8c28b8a0055e1317fb23"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "health-20261129-pirofobia",
+      "name": "Pirofobia",
+      "batch": 160,
+      "batches": [
+        160,
+        161,
+        162
+      ],
+      "tier": "Fobie · trzy koncepcje A/B/C · NOE s. 112",
+      "target": "icons/fobie/pirofobia.svg",
+      "prospectiveTargets": [
+        "icons/fobie/pirofobia.svg",
+        "icons/fobie/pirofobia.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "pirofobia",
+      "context": "NOE s. 112; panel Choroby/Fobie, krok tworzenia postaci; lęk przed bodźcem; glif fobii, nie stan Przerażenie.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny symbol mózgu; brak osobnej grafiki fobii",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch160-pirofobia",
+          "label": "A · Dłoń i płomień",
+          "src": "candidates/batch-160/pirofobia.png",
+          "note": "ONE complete natural ADULT OPEN HAND recoils from ONE large simple THREE-TONGUED FLAME. Coherent thumb and four fingers, short intact wrist, generous black separation. No burns, injury, smoke specks, fine flame tongues or extra hands.",
+          "prompt": "candidates/batch-160/prompts.json",
+          "sha256": "a8d1ec569e9a6bada3a721f67cf4641971d8ecd156215041acbe8ca6e3aa77b6"
+        },
+        {
+          "id": "batch161-pirofobia",
+          "label": "B · Cofnięcie przed ogniem",
+          "src": "candidates/batch-161/pirofobia.png",
+          "note": "ONE complete generic ADULT leans backward away from ONE small open FLAME on a simple low base. Both feet planted and visible, arms held near torso, plain practical clothes and featureless head. No burning body, injury, tiny campfire logs, scenery or extra limbs.",
+          "prompt": "candidates/batch-161/prompts.json",
+          "sha256": "1437373fa9a301a5f997c8484254ecdb0f10309bfbf2f6aa702f745f9a438966"
+        },
+        {
+          "id": "batch162-pirofobia",
+          "label": "C · Spojrzenie na ogień",
+          "src": "candidates/batch-162/pirofobia.png",
+          "note": "ONE complete stout MATCH with ONE broad simple FLAME stands beside ONE large alert EYE. Two distinct broad elements, large negative-space cuts, no text, tiny eye detail, embers, smoke particles or injury.",
+          "prompt": "candidates/batch-162/prompts.json",
+          "sha256": "6b9c9b2110bf952dc2fc282dc6eb7e12a5a929f43dd40abb91d56754d8c6d7ee"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "health-20261129-robofobia",
+      "name": "Robofobia",
+      "batch": 160,
+      "batches": [
+        160,
+        161,
+        162
+      ],
+      "tier": "Fobie · trzy koncepcje A/B/C · NOE s. 112",
+      "target": "icons/fobie/robofobia.svg",
+      "prospectiveTargets": [
+        "icons/fobie/robofobia.svg",
+        "icons/fobie/robofobia.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "robofobia",
+      "context": "NOE s. 112; panel Choroby/Fobie, krok tworzenia postaci; lęk przed bodźcem; glif fobii, nie stan Przerażenie.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny symbol mózgu; brak osobnej grafiki fobii",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch160-robofobia",
+          "label": "A · Sensor maszyny",
+          "src": "candidates/batch-160/robofobia.png",
+          "note": "ONE boxy functional POST-APOCALYPTIC ROBOT SENSOR HEAD with ONE large round CAMERA LENS, TWO broad vent cuts and one short complete mechanical neck. TWO short broad alarm strokes outside it. No cute mouth, human face, fantasy helmet, tiny wires or circuitry.",
+          "prompt": "candidates/batch-160/prompts.json",
+          "sha256": "c98318ef5179335bea3e829cecbb94242c13419c51c534ff2c7b3c53fddeb457"
+        },
+        {
+          "id": "batch161-robofobia",
+          "label": "B · Maszyna na gąsienicach",
+          "src": "candidates/batch-161/robofobia.png",
+          "note": "ONE complete compact INDUSTRIAL TRACKED ROBOT in side view: ONE broad tracked base, ONE boxy body with one large lens, ONE short coherent jointed arm ending in a two-prong gripper. Broad sparse cuts only. No guns firing, tiny wheels, caterpillar texture, cute face, labels or extra arms.",
+          "prompt": "candidates/batch-161/prompts.json",
+          "sha256": "e1cb9d191b51d4f22684992be044b005d2f98fc3140ff4f58b825336a8843c87"
+        },
+        {
+          "id": "batch162-robofobia",
+          "label": "C · Odruch obronny przed maszyną",
+          "src": "candidates/batch-162/robofobia.png",
+          "note": "ONE complete natural ADULT OPEN PALM held defensively toward ONE large boxy ROBOT CAMERA OPTIC. Coherent thumb and four fingers, short complete wrist, one large round lens and two broad housing cuts. Clear black gap. No injury, weapon, extra fingers, tiny cables or cartoon robot face.",
+          "prompt": "candidates/batch-162/prompts.json",
+          "sha256": "5d36f560b76f1621adb2c64455312f03e01fd27b19f395a25eba23cac7649100"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "health-20261129-rodentofobia",
+      "name": "Rodentofobia",
+      "batch": 165,
+      "batches": [
+        160,
+        161,
+        162
+      ],
+      "tier": "Poprawki MG · dwa nowe warianty A/B",
+      "target": "icons/fobie/rodentofobia.svg",
+      "prospectiveTargets": [
+        "icons/fobie/rodentofobia.svg",
+        "icons/fobie/rodentofobia.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "rodentofobia",
+      "context": "NOE s. 112; panel Choroby/Fobie, krok tworzenia postaci; lęk przed bodźcem; glif fobii, nie stan Przerażenie.",
+      "request": "Make the rat a little bit fiercer, and add a hand that it's biting",
+      "current": {
+        "emptyLabel": "Wspólny symbol mózgu; brak osobnej grafiki fobii",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch165-rodentofobia",
+          "label": "Nowy A · Batch 165",
+          "src": "candidates/batch-165/rodentofobia.png",
+          "note": "Preserve the chosen RAT'S complete side-profile body, four natural paws and long curved tail, facing RIGHT. Make it slightly FIERCER with a more alert sloping brow and modestly open jaw. Add ONE complete adult HAND entering from RIGHT, its INDEX FINGERTIP gently CLAMPED IN THE RAT'S MOUTH to clearly show a bite. Coherent thumb and other three fingers curled safely back, short complete wrist. Clear black separation at contact, NO blood, puncture, wound, severing, gore, cute grin, giant fangs or extra fingers.",
+          "prompt": "candidates/batch-165/prompts.json",
+          "sha256": "46c0d3223f1522084a822d1eef0d9f8f752d96845a7c08520737730e302a2692"
+        },
+        {
+          "id": "batch166-rodentofobia",
+          "label": "Nowy B · Batch 166",
+          "src": "candidates/batch-166/rodentofobia.png",
+          "note": "Keep the selected natural RAT facing RIGHT, full body, four paws and one tail. Add ONE adult HAND from RIGHT in palm-down three-quarter pose, and show the rat's slightly open JAW CLOSING ON THE SIDE OF THAT HAND near the index knuckle. One small visible incisor and a slightly angled alert brow make the rat fiercer; preserve natural proportions. Non-graphic bite contact only, intact skin, no blood, wounds, extra fingers, exaggerated teeth or cartoon grin.",
+          "prompt": "candidates/batch-166/prompts.json",
+          "sha256": "24c47e693a49e36edecda34c34bbd7449a4c06727c08685ace4f5c1c3e49e3e3"
+        },
+        {
+          "id": "batch160-rodentofobia",
+          "label": "A · Szczur",
+          "src": "candidates/batch-160/rodentofobia.png",
+          "note": "ONE naturally proportioned adult RAT in side profile with rounded ear, pointed muzzle, four complete coherent paws and one complete curved tail. Exactly TWO short stout alarm strokes above its back. No thermometer, disease symbol, cute mascot, fine fur, whiskers or extra tail.",
+          "prompt": "candidates/batch-160/prompts.json",
+          "sha256": "c240092bbc7c53267c20100bf9161807d0c7a50aa7bb75c7d30a9a12edce11d1"
+        },
+        {
+          "id": "batch161-rodentofobia",
+          "label": "B · Cofnięta stopa",
+          "src": "candidates/batch-161/rodentofobia.png",
+          "note": "ONE complete rugged BOOT and short lower trouser leg pulls backward away from ONE small realistic RAT in side profile. The boot does NOT step on the rat; broad clear space separates them. Natural foot and rat proportions, no injury, extra limbs, tiny laces or fur.",
+          "prompt": "candidates/batch-161/prompts.json",
+          "sha256": "e0016de6be2ee9cb13c1dee7c1edd1370fa8218e01dbc467f690a2c509edf684"
+        },
+        {
+          "id": "batch162-rodentofobia",
+          "label": "C · Odruch przed szczurem",
+          "src": "candidates/batch-162/rodentofobia.png",
+          "note": "ONE simple realistic RAT HEAD in side profile faces ONE natural adult OPEN HAND recoiling away. Coherent short wrist, thumb and four fingers, clear black gap. Rat has one rounded ear and pointed muzzle. No injury, bite, thermometer, tiny fur, cute face or extra fingers.",
+          "prompt": "candidates/batch-162/prompts.json",
+          "sha256": "21b1b101713dbeccbf8be8c1faed332b0664a2c1bf8883f4362d4a30fe49a1c1"
+        }
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "health-20261129-mizoofobia",
+      "name": "Mizoofobia",
+      "batch": 160,
+      "batches": [
+        160,
+        161,
+        162
+      ],
+      "tier": "Fobie · trzy koncepcje A/B/C · WKK · lęk przed bliskością zwierząt",
+      "target": "icons/fobie/mizoofobia.svg",
+      "prospectiveTargets": [
+        "icons/fobie/mizoofobia.svg",
+        "icons/fobie/mizoofobia.webp"
+      ],
+      "deliveryTargets": [],
+      "catalogKey": "mizoofobia",
+      "context": "WKK · lęk przed bliskością zwierząt; panel Choroby/Fobie, krok tworzenia postaci; lęk przed bodźcem; glif fobii, nie stan Przerażenie.",
+      "request": "Wybierz koncepcję albo zapisz uwagi. Ocena w 64/32/16 px; integracja po zatwierdzeniu.",
+      "current": {
+        "emptyLabel": "Wspólny symbol mózgu; brak osobnej grafiki fobii",
+        "note": "Obecny panel używa symboli ogólnych i etykiet tekstowych."
+      },
+      "candidates": [
+        {
+          "id": "batch160-mizoofobia",
+          "label": "A · Bliskość psa",
+          "src": "candidates/batch-160/mizoofobia.png",
+          "note": "ONE ordinary natural DOG in compact side profile, intact body and four coherent legs, beside ONE adult OPEN HAND held defensively away from it. Dog appears calm, not attacking; hand has a coherent thumb and fingers. Broad separate silhouettes, no germ symbols, disinfectant, muzzle injury, fur texture or cute mascot.",
+          "prompt": "candidates/batch-160/prompts.json",
+          "sha256": "5d26e00cc5e741217e51360e3ae79f23b8667d3b465b6dba80834762203d4490"
+        },
+        {
+          "id": "batch161-mizoofobia",
+          "label": "B · Łapa za blisko",
+          "src": "candidates/batch-161/mizoofobia.png",
+          "note": "ONE large simple ANIMAL PAW PRINT with exactly FOUR broad toe pads and one large central pad faces ONE natural adult OPEN PALM. Broad black gap between the two symbols, coherent thumb and four fingers, short complete wrist. Fear of nearby animals, no germs, soap, writing or tiny details.",
+          "prompt": "candidates/batch-161/prompts.json",
+          "sha256": "0e81ff6479f114a27fb15a95900839df3a5b1d5d866fdea7cde67e1f05852121"
+        },
+        {
+          "id": "batch162-mizoofobia",
+          "label": "C · Zwierzęta w pobliżu",
+          "src": "candidates/batch-162/mizoofobia.png",
+          "note": "Exactly TWO ordinary animal HEAD PROFILES, ONE DOG and ONE CAT, beside ONE large alert EYE above them. Calm natural animals, one broad ear per head, sparse eye cuts, no attack, disease, germs, teeth, fine fur, whiskers or cute mascot.",
+          "prompt": "candidates/batch-162/prompts.json",
+          "sha256": "a47ab2657ee7e735301144e2aafea836744873a3ec8f4d79d1f59eec4b777055"
+        }
+      ],
+      "status": "resolved"
     }
   ]
 }

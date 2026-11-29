@@ -1,0 +1,12 @@
+{
+  "batch": 143,
+  "validatedMasks": 5,
+  "prospectiveDeliveryTargets": 0,
+  "candidateHashes": {
+    "sila": "8636580edb14ad3951f96a451f12576c97f8f0b29fac4c980f7dab62c02e00b4",
+    "zrecznosc": "e97b4d4eea50797708367be8af8abcfd498feb4c783eca545ea2858114541970",
+    "kondycja": "a2d01c3d2acd89bb904a1a4de933b59a0cb1044ec02fe55e7908b2572a5897a9",
+    "inteligencja": "cf43d71243a5d0797075ce079dc7328609c307d33675bc135c27084c96e32108",
+    "madrosc": "9dd5cf6153b617b6d066061758932a3acf9260147337b9d8a3481990158f0cc5"
+  }
+}

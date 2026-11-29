@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Choroby / Fobie — finish proposals</title>
+<style>
+  :root { color-scheme: dark; --surface:#191e23; --panel:#232b32; --text:#edf0f2; --muted:#b2bdc6; --line:#454f58; --size:44px; }
+  * { box-sizing:border-box; }
+  body { margin:0 auto; padding:26px; max-width:1280px; color:var(--text); background:var(--surface); font:15px/1.45 system-ui,sans-serif; }
+  body.light { color-scheme:light; --surface:#e9edef; --panel:#f7f8f9; --text:#192128; --muted:#4c5963; --line:#bdc7ce; }
+  body.gray .tile { filter:grayscale(1); }
+  h1 { margin:0 0 6px; font-size:27px; }
+  h2 { font-size:19px; margin:0 0 5px; }
+  h3 { font-size:13px; letter-spacing:.06em; margin:0 0 14px; text-transform:uppercase; }
+  p { margin:0 0 12px; }
+  .muted,.note { color:var(--muted); }
+  .controls { display:flex; gap:22px; flex-wrap:wrap; margin:20px 0; align-items:center; }
+  select { color:var(--text); background:var(--panel); padding:5px; border:1px solid var(--line); }
+  label { cursor:pointer; }
+  .baseline { display:flex; gap:22px; align-items:center; flex-wrap:wrap; border-block:1px solid var(--line); padding:14px 0; margin-bottom:24px; }
+  .baseline figure { display:flex; gap:9px; align-items:center; margin:0; font-size:12px; color:var(--muted); }
+  .existing { width:38px; height:38px; padding:3px; display:grid; place-items:center; border-radius:3px; }
+  .existing .ink { width:100%;height:100%;background:var(--colour);mask:var(--image) center/contain no-repeat; }
+  .route { margin:0 0 26px; padding:20px; background:var(--panel); border:1px solid var(--line); border-radius:7px; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:18px; }
+  .samples { display:flex; gap:20px; flex-wrap:wrap; align-items:flex-end; }
+  .sample { text-align:center; display:grid; gap:8px; justify-items:center; }
+  .sample small { font-size:11px; max-width:105px; color:var(--muted); }
+  .sizes { display:flex; gap:8px; align-items:center; min-height:24px; }
+  .tile { position:relative; display:inline-block; width:var(--size); height:var(--size); flex-shrink:0; isolation:isolate; }
+  .tile::before,.tile::after { content:""; position:absolute; pointer-events:none; }
+  .glyph { position:absolute; inset:8%; z-index:2; background:var(--ink); mask:var(--image) center/contain no-repeat; }
+  .disease { --ink:#dedaa6; --edge:#a8ab75; --well:#24271f; }
+  .phobia { --ink:#e1b5cb; --edge:#b87b9c; --well:#30202d; }
+  body.light .disease { --ink:#5d6025; --edge:#777a42; --well:#ececda; }
+  body.light .phobia { --ink:#713854; --edge:#98617d; --well:#f2e5ef; }
+  .a.disease::before { inset:1%; background:linear-gradient(var(--edge),var(--edge)) left top/26% 1px no-repeat,linear-gradient(var(--edge),var(--edge)) left top/1px 26% no-repeat,linear-gradient(var(--edge),var(--edge)) right bottom/26% 1px no-repeat,linear-gradient(var(--edge),var(--edge)) right bottom/1px 26% no-repeat; }
+  .a.phobia::before { inset:1%; border:1px solid var(--edge); border-right-color:transparent; border-bottom-color:transparent; border-radius:50%; transform:rotate(-15deg); }
+  .a.phobia::after { inset:9%; border:1px solid var(--edge); border-left-color:transparent; border-top-color:transparent; border-radius:50%; transform:rotate(-15deg); }
+  .b.disease::before { inset:0; background:var(--edge); clip-path:polygon(17% 0,100% 0,100% 83%,83% 100%,0 100%,0 17%); }
+  .b.disease::after { inset:1px; background:var(--well); clip-path:polygon(17% 0,100% 0,100% 83%,83% 100%,0 100%,0 17%); }
+  .b.phobia::before { inset:0; background:var(--edge); clip-path:polygon(0 0,83% 0,100% 17%,100% 100%,17% 100%,0 83%); }
+  .b.phobia::after { inset:1px; background:var(--well); clip-path:polygon(0 0,83% 0,100% 17%,100% 100%,17% 100%,0 83%); }
+  .route[data-route="b"] [data-kind="phobia"] .samples { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px 16px; align-items:start; }
+  .route[data-route="b"] [data-kind="phobia"] .sample small { min-height:2.9em; }
+  details { margin-bottom:24px; }
+  summary { cursor:pointer; margin-bottom:16px; color:var(--muted); }
+  .c.disease { background:linear-gradient(145deg,#484a36,#24271f 65%,#1b1d19); border-radius:18%; box-shadow:inset 0 1px 0 #777a58,inset 0 -1px 0 #101510; --ink:#e8e4bd; }
+  .c.phobia { background:radial-gradient(ellipse at 44% 38%,#68455c 0,#342533 46%,#161d26 90%); border-radius:50%; box-shadow:inset 0 0 0 1px #765c71,inset 0 0 0 3px #161d2655; --ink:#f1d8e7; }
+  body.light .c { --ink:#fff5ea; }
+  .note { font-size:12px; margin:15px 0 0; }
+  footer { color:var(--muted); font-size:12px; }
+  @media(max-width:760px) { body{padding:16px}.pair{grid-template-columns:1fr}.samples{gap:14px} }
+</style>
+<h1>Choroby / Fobie — selected direction 2</h1>
+<p class="muted">Matching icon scale, opposite clipped corners. Choroby keep their selected treatment; Fobie keep the pink palette. All nine phobias are shown below.</p>
+<div class="controls">
+  <label>Working size <select id="size"><option>32</option><option selected>44</option><option>64</option></select> px</label>
+  <label><input type="checkbox" id="gray"> Grayscale</label>
+  <label><input type="checkbox" id="light"> Light surface</label>
+</div>
+<div class="baseline" id="baseline"><strong>Existing language</strong></div>
+<main id="board"></main>
+<details><summary>Earlier directions 1 and 3</summary><div id="alternatives"></div></details>
+<footer>Direction 2 approved. Finish exports and live-game routing are handed off to the character-creation agent. Small samples show 16 and 24 px. Both families use the same icon scale; every approved silhouette and its proportions remain unchanged.</footer>
+<script>
+  const root='../../../';
+  const images={disease:['choroby/hemofilia','choroby/osteoporoza','choroby/szalenstwo-bostonskie'],phobia:['fobie/arachnofobia','fobie/mutkofobia','fobie/klaustrofobia']};
+  const names={disease:['Hemofilia','Osteoporoza','Szaleństwo bostońskie'],phobia:['Arachnofobia','Mutkofobia','Klaustrofobia']};
+  const allPhobias=[
+    ['fobie/akrofobia','Akrofobia'],
+    ['fobie/arachnofobia','Arachnofobia'],
+    ['fobie/klaustrofobia','Klaustrofobia'],
+    ['fobie/mutkofobia','Mutkofobia'],
+    ['fobie/nyktofobia','Nyktofobia'],
+    ['fobie/pirofobia','Pirofobia'],
+    ['fobie/robofobia','Robofobia'],
+    ['fobie/rodentofobia','Rodentofobia'],
+    ['fobie/mizoofobia','Mizoofobia']
+  ];
+  function tile(route,kind,src,size){const el=document.createElement('span');el.className=`tile ${route} ${kind}`;el.style.setProperty('--image',`url("${root}icons/${src}.svg")`);if(size)el.style.setProperty('--size',`${size}px`);el.innerHTML='<span class="glyph"></span>';return el;}
+  const routes=[
+    {id:'a',title:'1 · Registration marks / broken perception',description:'The lightest direction: bare tinted glyphs, with a different outer grammar for each family.',disease:'Choroby · opposing clinical corner brackets',phobia:'Fobie · two interrupted perceptual arcs',note:'Recommended starting point. Colour plus geometry distinguish the families without introducing a solid class-style ground. At 16 px the outer marks simplify.'},
+    {id:'b',title:'2 · Patient tags — opposite clipped corners',description:'Selected direction. Both families use rectangular plates and matching icon scale, distinguished by corner direction and colour.',disease:'Choroby · top-left and bottom-right corners clipped',phobia:'Fobie · top-right and bottom-left corners clipped',note:'Both families use 8% inset on each side: the icon box is 84% of the badge, giving a 1:1 scale match. Fobie retain their pink ink, rim and plum ground. All outlines are continuous.'},
+    {id:'c',title:'3 · Matte enamel / smoked lens',description:'Material and depth distinguish physical illness from psychological pressure.',disease:'Choroby · olive enamel, shallow bevel',phobia:'Fobie · plum lens, radial vignette',note:'The strongest departure from the flat finish language. Shading remains on the ground; the approved glyph stays solid. The material effect loses detail at 16 px.'}
+  ];
+  for(const route of routes){
+    const card=document.createElement('section');card.className='route';card.dataset.route=route.id;
+    const title=document.createElement('h2');title.textContent=route.title;card.append(title);
+    const p=document.createElement('p');p.className='muted';p.textContent=route.description;card.append(p);
+    const pair=document.createElement('div');pair.className='pair';
+    for(const kind of ['disease','phobia']){
+      const group=document.createElement('div');group.dataset.kind=kind;
+      const h=document.createElement('h3');h.textContent=route[kind];group.append(h);
+      const samples=document.createElement('div');samples.className='samples';
+      const subjects=route.id==='b'&&kind==='phobia'?allPhobias:images[kind].map((src,i)=>[src,names[kind][i]]);
+      for(const [src,name] of subjects){
+        const sample=document.createElement('div');sample.className='sample';sample.dataset.subject=src;
+        sample.append(tile(route.id,kind,src));
+        const label=document.createElement('small');label.textContent=name;sample.append(label);
+        const small=document.createElement('div');small.className='sizes';small.append(tile(route.id,kind,src,16),tile(route.id,kind,src,24));sample.append(small);
+        samples.append(sample);
+      }
+      group.append(samples);pair.append(group);
+    }
+    card.append(pair);
+    const note=document.createElement('p');note.className='note';note.textContent=route.note;card.append(note);
+    document.querySelector(route.id==='b'?'#board':'#alternatives').append(card);
+  }
+  const existing=[['Class ground','#4e2b6d','#ffffff'],['Generic ground','#383e45','#ffffff'],['Medical ink','transparent','#a7c6ad'],['Chemical ink','transparent','#b8abc6']];
+  for(const [label,ground,colour]of existing){const f=document.createElement('figure');const t=document.createElement('span');t.className='existing';t.style.background=ground;t.style.setProperty('--colour',colour);t.style.setProperty('--image',`url("${root}icons/choroby/hemofilia.svg")`);t.innerHTML='<span class="ink"></span>';const text=document.createElement('figcaption');text.textContent=label;f.append(t,text);document.querySelector('#baseline').append(f);}
+  document.querySelector('#size').onchange=e=>document.documentElement.style.setProperty('--size',`${e.target.value}px`);
+  document.querySelector('#gray').onchange=e=>document.body.classList.toggle('gray',e.target.checked);
+  document.querySelector('#light').onchange=e=>document.body.classList.toggle('light',e.target.checked);
+  // Decode the real sources as well as displaying their alpha masks, so missing images are detectable.
+  const unique=[...new Set([...Object.values(images).flat(),...allPhobias.map(([src])=>src)])];
+  window.previewReady=Promise.all(unique.map(async src=>{const img=new Image();img.src=`${root}icons/${src}.svg`;await img.decode();return img.naturalWidth>0;}));
+</script>
+</html>

@@ -1,0 +1,537 @@
+{
+  "date": "2026-11-28",
+  "installed": [
+    {
+      "itemId": "kit-20261127-saperka",
+      "candidateId": "batch129-saperka",
+      "source": "candidates/batch-129/saperka.png",
+      "feedback": {
+        "itemId": "kit-20261127-saperka",
+        "decision": "approve",
+        "candidateId": "batch129-saperka",
+        "notes": "",
+        "updatedAt": "2026-11-27T22:48:14.440Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/saperka.svg",
+          "sha256": "2ebc7fa67d938eeb4cc9a5407cd94973b9a8aa2432ec9eff14ffb5669f5a2433"
+        },
+        {
+          "path": "icons/items/loot/saperka.webp",
+          "sha256": "e716c37240907dfe15bcfc378bc081dae03f1bc8bda2c62e61bf30242acd2f99"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-scyzoryk",
+      "candidateId": "batch129-scyzoryk",
+      "source": "candidates/batch-129/scyzoryk.png",
+      "feedback": {
+        "itemId": "kit-20261127-scyzoryk",
+        "decision": "approve",
+        "candidateId": "batch129-scyzoryk",
+        "notes": "",
+        "updatedAt": "2026-11-27T22:48:20.335Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/scyzoryk.svg",
+          "sha256": "44a67d6ab8419fe994cafd15e5a40af7ce9e43fa456443595a39579489c11b44"
+        },
+        {
+          "path": "icons/items/loot/scyzoryk.webp",
+          "sha256": "08f021e76f7e56e1a32efc3c17e04b134f50c3c54135db329196a495b16b0c7d"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-zestaw_do_rozpalania_ognia",
+      "candidateId": "batch129-zestaw_do_rozpalania_ognia",
+      "source": "candidates/batch-129/zestaw_do_rozpalania_ognia.png",
+      "feedback": {
+        "itemId": "kit-20261127-zestaw_do_rozpalania_ognia",
+        "decision": "approve",
+        "candidateId": "batch129-zestaw_do_rozpalania_ognia",
+        "notes": "",
+        "updatedAt": "2026-11-27T22:48:30.729Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/zestaw_do_rozpalania_ognia.svg",
+          "sha256": "09478c5592ccaffda049a8a280adc487ddfa70fae290ab6c7258bed9016afd46"
+        },
+        {
+          "path": "icons/items/loot/zestaw_do_rozpalania_ognia.webp",
+          "sha256": "74c77fd96030cc2ea28bf3ba5d6d86ff50cbb857ad4e27296162920726613957"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-palatka",
+      "candidateId": "batch129-palatka",
+      "source": "candidates/batch-129/palatka.png",
+      "feedback": {
+        "itemId": "kit-20261127-palatka",
+        "decision": "approve",
+        "candidateId": "batch129-palatka",
+        "notes": "",
+        "updatedAt": "2026-11-27T22:48:35.576Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/palatka.svg",
+          "sha256": "0296061429a6ec51aacd185a4712572dc648710612ef7b76b735c86d3acbb2db"
+        },
+        {
+          "path": "icons/items/loot/palatka.webp",
+          "sha256": "9571307fe1fe4e4d73d239c2c618468d8529de1b586b2f57bdf5ddaceaa33a95"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-stalowa_linka",
+      "candidateId": "batch130-stalowa_linka",
+      "source": "candidates/batch-130/stalowa_linka.png",
+      "feedback": {
+        "itemId": "kit-20261127-stalowa_linka",
+        "decision": "approve",
+        "candidateId": "batch130-stalowa_linka",
+        "notes": "",
+        "updatedAt": "2026-11-27T22:48:42.130Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/stalowa_linka.svg",
+          "sha256": "3cd29e4ca8ec57cadab21430fd5269fe87bfecb8be838748e9437859fbca610f"
+        },
+        {
+          "path": "icons/items/loot/stalowa_linka.webp",
+          "sha256": "5995a5abfa9d4ec4747ed0904f94cf49f9bed10e47b3e9758b2aa4ca9077f7b8"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-flaszka_oliwy",
+      "candidateId": "batch130-flaszka_oliwy",
+      "source": "candidates/batch-130/flaszka_oliwy.png",
+      "feedback": {
+        "itemId": "kit-20261127-flaszka_oliwy",
+        "decision": "approve",
+        "candidateId": "batch130-flaszka_oliwy",
+        "notes": "",
+        "updatedAt": "2026-11-27T22:49:27.849Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/flaszka_oliwy.svg",
+          "sha256": "f1f522d0738b3a7c84ed62c51f664b2b818852c47c9eaef6160738f225ee55fb"
+        },
+        {
+          "path": "icons/items/loot/flaszka_oliwy.webp",
+          "sha256": "366095690d1e2a0743696b8845196b714e4e8c4346ebab1c0db2c85672e273f5"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-zylka",
+      "candidateId": "batch130-zylka",
+      "source": "candidates/batch-130/zylka.png",
+      "feedback": {
+        "itemId": "kit-20261127-zylka",
+        "decision": "approve",
+        "candidateId": "batch130-zylka",
+        "notes": "",
+        "updatedAt": "2026-11-27T22:49:34.924Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/zylka.svg",
+          "sha256": "380b0f8d1214f9110870ad65d046e3c6cb0edde8615b5c7d1cdb1a123d66882d"
+        },
+        {
+          "path": "icons/items/loot/zylka.webp",
+          "sha256": "addb743b197e6e47522b4d84982bc7d6eb5a1e3593761726f5637eca46684c38"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-przebranie",
+      "candidateId": "batch129-przebranie",
+      "source": "candidates/batch-129/przebranie.png",
+      "feedback": {
+        "itemId": "kit-20261127-przebranie",
+        "decision": "approve",
+        "candidateId": "batch129-przebranie",
+        "notes": "",
+        "updatedAt": "2026-11-27T22:49:52.677Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/przebranie.svg",
+          "sha256": "2d82257868b9ac41b62c284e1109d051f9f235173708d3cf4de960afeeff8733"
+        },
+        {
+          "path": "icons/items/loot/przebranie.webp",
+          "sha256": "2a4fbcbe95ea1a9e83aa67f2e5fb413cf83c25f7e06199d894e867bb0078573e"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-dzwoneczek",
+      "candidateId": "batch132-dzwoneczek",
+      "source": "candidates/batch-132/dzwoneczek.png",
+      "feedback": {
+        "itemId": "kit-20261127-dzwoneczek",
+        "decision": "approve",
+        "candidateId": "batch132-dzwoneczek",
+        "notes": "",
+        "updatedAt": "2026-11-27T22:50:01.646Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/dzwoneczek.svg",
+          "sha256": "18108b61fdc4efcc172672a1a7f713938a1ec1d44420e2e11068df2077823000"
+        },
+        {
+          "path": "icons/items/loot/dzwoneczek.webp",
+          "sha256": "0083dcc536c1b511080e1d83d575b08baf205dcd0eb560948215fdee2b8059f1"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-grzebien",
+      "candidateId": "batch131-grzebien",
+      "source": "candidates/batch-131/grzebien.png",
+      "feedback": {
+        "itemId": "kit-20261127-grzebien",
+        "decision": "approve",
+        "candidateId": "batch131-grzebien",
+        "notes": "",
+        "updatedAt": "2026-11-27T22:54:23.419Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/grzebien.svg",
+          "sha256": "3beecd12dc3c8b7c174ac76de41e8fcfa22d17eb444ddd6ac1c88df5e7d1f425"
+        },
+        {
+          "path": "icons/items/loot/grzebien.webp",
+          "sha256": "cfc0be62dca90fd5b4b6a01e63353c83b17926bb1781277071dfc06c5aba52d7"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-piersiowka",
+      "candidateId": "batch132-piersiowka",
+      "source": "candidates/batch-132/piersiowka.png",
+      "feedback": {
+        "itemId": "kit-20261127-piersiowka",
+        "decision": "approve",
+        "candidateId": "batch132-piersiowka",
+        "notes": "",
+        "updatedAt": "2026-11-27T22:54:28.463Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/piersiowka.svg",
+          "sha256": "b2288489b647ebe61ccaf15513e3bfdbde8e57b086afc7181b447a8d1e208837"
+        },
+        {
+          "path": "icons/items/loot/piersiowka.webp",
+          "sha256": "8ae4130770d5c0436d2a468734094263c91afdfbe491dfa56ce5253818e9aa45"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-talia_kart",
+      "candidateId": "batch132-talia_kart",
+      "source": "candidates/batch-132/talia_kart.png",
+      "feedback": {
+        "itemId": "kit-20261127-talia_kart",
+        "decision": "approve",
+        "candidateId": "batch132-talia_kart",
+        "notes": "",
+        "updatedAt": "2026-11-27T22:54:34.737Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/talia_kart.svg",
+          "sha256": "8c1c5c3d38f900fb167a8316b9a59b34edd5e589e4453842dac8a02944d6e772"
+        },
+        {
+          "path": "icons/items/loot/talia_kart.webp",
+          "sha256": "e0a1cff62db91e53c3932a70c195c0e1d6f7091b4c70e516c4b19fee56ad0f17"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-linijka",
+      "candidateId": "batch131-linijka",
+      "source": "candidates/batch-131/linijka.png",
+      "feedback": {
+        "itemId": "kit-20261127-linijka",
+        "decision": "approve",
+        "candidateId": "batch131-linijka",
+        "notes": "",
+        "updatedAt": "2026-11-27T22:54:41.483Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/linijka.svg",
+          "sha256": "be030393528ed8b0fcf342c904c56882988e01edf0b2c84a6de95e06ee68ead2"
+        },
+        {
+          "path": "icons/items/loot/linijka.webp",
+          "sha256": "1295ea215a721711f0a0c9a6563e24bd218cef169e4ee9dcc531c21f528b3908"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-miarka",
+      "candidateId": "batch132-miarka",
+      "source": "candidates/batch-132/miarka.png",
+      "feedback": {
+        "itemId": "kit-20261127-miarka",
+        "decision": "approve",
+        "candidateId": "batch132-miarka",
+        "notes": "",
+        "updatedAt": "2026-11-27T22:54:46.391Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/miarka.svg",
+          "sha256": "a2154bc9870f2bafe2d984cb3df283b86d29e07d256103ef27a63e2201a43b8d"
+        },
+        {
+          "path": "icons/items/loot/miarka.webp",
+          "sha256": "f6289d9c23b56c00351b5a1c3f7c34855bbe13e407a578ecb20962acbc16c016"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-piornik",
+      "candidateId": "batch131-piornik",
+      "source": "candidates/batch-131/piornik.png",
+      "feedback": {
+        "itemId": "kit-20261127-piornik",
+        "decision": "approve",
+        "candidateId": "batch131-piornik",
+        "notes": "",
+        "updatedAt": "2026-11-27T22:55:03.097Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/piornik.svg",
+          "sha256": "e6bbdf42cbc2e5468fe432d33c42623ae1304f97eea0cde9588e72ac29f2be7b"
+        },
+        {
+          "path": "icons/items/loot/piornik.webp",
+          "sha256": "b7d3fd098e20b9393b3d774b62f4228743bb7adc2d496222731dd4c8d49ad741"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-lina_5m",
+      "candidateId": "batch134-lina_5m",
+      "source": "candidates/batch-134/lina_5m.png",
+      "feedback": {
+        "itemId": "kit-20261127-lina_5m",
+        "decision": "approve",
+        "candidateId": "batch134-lina_5m",
+        "notes": "",
+        "updatedAt": "2026-11-27T22:56:34.014Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/lina_5m.svg",
+          "sha256": "0812c6999ce7c83470001c56253328f1aef9b83c59d6f2aaebb178afa8d1399b"
+        },
+        {
+          "path": "icons/items/loot/lina_5m.webp",
+          "sha256": "2ca878a178cf91a05f50aa0ffd85032eab533549c061692d48c4a54d9eb86b57"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-denaturat",
+      "candidateId": "batch133-denaturat",
+      "source": "candidates/batch-133/denaturat.png",
+      "feedback": {
+        "itemId": "kit-20261127-denaturat",
+        "decision": "approve",
+        "candidateId": "batch133-denaturat",
+        "notes": "",
+        "updatedAt": "2026-11-27T22:56:53.929Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/denaturat.svg",
+          "sha256": "cd9ee9b96035ae059a627a581c9690d0777e59807a116307616ec86164f6cd21"
+        },
+        {
+          "path": "icons/items/loot/denaturat.webp",
+          "sha256": "85b0d3c95aa0551427a27c6a4ba1e67cfc5ebef16af2207b92e1624e7204ad1f"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-lina_15m",
+      "candidateId": "batch134-lina_15m",
+      "source": "candidates/batch-134/lina_15m.png",
+      "feedback": {
+        "itemId": "kit-20261127-lina_15m",
+        "decision": "approve",
+        "candidateId": "batch134-lina_15m",
+        "notes": "",
+        "updatedAt": "2026-11-27T22:58:17.641Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/lina_15m.svg",
+          "sha256": "9995b5615e3cd1b2fc703d9d55f2256690f5331157fa55b8eaa022b8e38a4ca6"
+        },
+        {
+          "path": "icons/items/loot/lina_15m.webp",
+          "sha256": "1c6f01e443053d3bcba7a0b3484751fe4d0072b2c00db52ac66af350dfd6c53d"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-ksiazka",
+      "candidateId": "batch134-ksiazka",
+      "source": "candidates/batch-134/ksiazka.png",
+      "feedback": {
+        "itemId": "kit-20261127-ksiazka",
+        "decision": "approve",
+        "candidateId": "batch134-ksiazka",
+        "notes": "",
+        "updatedAt": "2026-11-27T22:58:24.702Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/ksiazka.svg",
+          "sha256": "4c4100b70df7c8469b44034e05fd773592e2ef1d247c015de5952e13728a67ef"
+        },
+        {
+          "path": "icons/items/loot/ksiazka.webp",
+          "sha256": "99b3da81fd9080bfe371fb288b67ead41b5389e717e16746644290725c001793"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-super_klej",
+      "candidateId": "batch133-super_klej",
+      "source": "candidates/batch-133/super_klej.png",
+      "feedback": {
+        "itemId": "kit-20261127-super_klej",
+        "decision": "approve",
+        "candidateId": "batch133-super_klej",
+        "notes": "",
+        "updatedAt": "2026-11-27T22:58:31.690Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/super_klej.svg",
+          "sha256": "4151e1c3bd764ca60bfdf1b5d03d360245ee851769f253d507c873e5466068de"
+        },
+        {
+          "path": "icons/items/loot/super_klej.webp",
+          "sha256": "b480081732db7ae66458a8d487b410cd9660790ba804a2e56eb4fb95282d3c2b"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-tasma_klejaca",
+      "candidateId": "batch136-tasma_klejaca",
+      "source": "candidates/batch-136/tasma_klejaca.png",
+      "feedback": {
+        "itemId": "kit-20261127-tasma_klejaca",
+        "decision": "approve",
+        "candidateId": "batch136-tasma_klejaca",
+        "notes": "",
+        "updatedAt": "2026-11-27T22:58:36.610Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/tasma_klejaca.svg",
+          "sha256": "254f8ac256c340aa5cd42123f26c2421113c6e90ffff9212369cc2d3d7bf968b"
+        },
+        {
+          "path": "icons/items/loot/tasma_klejaca.webp",
+          "sha256": "4449371beb03eebbf1ba1dd3fd1ca118467f55e4e38ec870b47fb6e8ece5bc3f"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-lusterko_z_klapka",
+      "candidateId": "batch136-lusterko_z_klapka",
+      "source": "candidates/batch-136/lusterko_z_klapka.png",
+      "feedback": {
+        "itemId": "kit-20261127-lusterko_z_klapka",
+        "decision": "approve",
+        "candidateId": "batch136-lusterko_z_klapka",
+        "notes": "",
+        "updatedAt": "2026-11-27T22:58:44.833Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/lusterko_z_klapka.svg",
+          "sha256": "12cb571588b3242cb70c782bef20c8cc8ac92b045e77d34a208e8fa26746af70"
+        },
+        {
+          "path": "icons/items/loot/lusterko_z_klapka.webp",
+          "sha256": "0177b9f7fec6835a90a87a1846b22b990b4b2d7e2950f648c42f08bb139be20c"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-kulki_stalowe",
+      "candidateId": "batch135-kulki_stalowe",
+      "source": "candidates/batch-135/kulki_stalowe.png",
+      "feedback": {
+        "itemId": "kit-20261127-kulki_stalowe",
+        "decision": "approve",
+        "candidateId": "batch135-kulki_stalowe",
+        "notes": "",
+        "updatedAt": "2026-11-27T22:58:51.173Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/kulki_stalowe.svg",
+          "sha256": "5515ea159aacd847d04620f4b738eb8d0a66ca54112a1a28b400c43d4c90a25b"
+        },
+        {
+          "path": "icons/items/loot/kulki_stalowe.webp",
+          "sha256": "c33ace571f3e82a65217b815d364cf9581e746d05af61f7304c2bf1f27fc7c6c"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-zapalniczka_plastikowa",
+      "candidateId": "batch135-zapalniczka_plastikowa",
+      "source": "candidates/batch-135/zapalniczka_plastikowa.png",
+      "feedback": {
+        "itemId": "kit-20261127-zapalniczka_plastikowa",
+        "decision": "approve",
+        "candidateId": "batch135-zapalniczka_plastikowa",
+        "notes": "",
+        "updatedAt": "2026-11-27T22:59:09.722Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/zapalniczka_plastikowa.svg",
+          "sha256": "f9c3fa9d8504ee13a62e5cc79c7530672ff14f6067b9f74d09d43d5ea6e86587"
+        },
+        {
+          "path": "icons/items/loot/zapalniczka_plastikowa.webp",
+          "sha256": "d4a94327ec2c13544f4412e710f9be01791b24ae94533c6e23faf3b0c6d38f0b"
+        }
+      ]
+    }
+  ],
+  "feedbackPreserved": true,
+  "feedbackSha256": "40ed89121ef10cc380e8ff3b4a73adf1442b329bec90ad9f7bed84b676bf6a3b",
+  "revisions": 14,
+  "generatedWith": "OpenAI built-in image_gen"
+}

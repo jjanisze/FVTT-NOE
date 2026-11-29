@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-29",
+  "purpose": "Actual main-sheet integration status at finish handoff",
+  "finish": "white masters; approved coloured frames not yet routed at runtime",
+  "detailedGlyphs": 6,
+  "stripGlyphs": 6,
+  "decodedImages": 12,
+  "allApprovedAssetsDecoded": 22,
+  "imageSize": 32,
+  "identitiesAligned": true,
+  "ownedEffectsChecked": 2,
+  "effectImages": [
+    "modules/neuroshima-2026-overrides/icons/choroby/osteoporoza.svg",
+    "modules/neuroshima-2026-overrides/icons/choroby/szalenstwo-bostonskie.svg"
+  ],
+  "imageSources": [
+    "modules/neuroshima-2026-overrides/icons/choroby/hemofilia.svg",
+    "modules/neuroshima-2026-overrides/icons/choroby/osteoporoza.svg",
+    "modules/neuroshima-2026-overrides/icons/choroby/szalenstwo-bostonskie.svg",
+    "modules/neuroshima-2026-overrides/icons/fobie/arachnofobia.svg",
+    "modules/neuroshima-2026-overrides/icons/fobie/klaustrofobia.svg",
+    "modules/neuroshima-2026-overrides/icons/fobie/mutkofobia.svg"
+  ],
+  "screenshot": "logs/recording-prep/health-icons-20261129-r5.png"
+}

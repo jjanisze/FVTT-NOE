@@ -1,0 +1,18 @@
+{
+  "tool": "OpenAI built-in image_gen",
+  "model": null,
+  "atlas": "Use case: precise-object-edit. Image 1 is the EXACT THREE SELECTED WHITE GLYPHS in the TOP ROW of a square 3x3 atlas. Image 2 is a SUPPORTING ORIGINAL MUTANT NOSE reference ONLY for cell 3: copy its nose feature, not the older eyes or forehead. EDIT only the requested face expression, bone fracture/holes and mutant nose/mouth positions. Preserve everything else. Output ONE SQUARE 3x3 atlas with NINE EQUAL INVISIBLE CELLS. ONLY CELLS 1, 2 and 3 contain the corresponding edited glyphs; CELLS 4 THROUGH 9 COMPLETELY EMPTY BLACK. Pure solid WHITE #FFFFFF on clean BLACK #000000, broad sparse negative-space cuts legible at 16/24/32 px. Every complete subject stays centred in its own cell with at least 20 percent black padding on ALL sides. No cell crossing, clipping or extra filler. No text, labels, numbers, grid, frame, gradient, gray, shading, tiny texture, speckles, hatching, hair strands, extra eyes, teeth, gore or wounds.\nTOP ROW:\n1. szalenstwo-bostonskie: Preserve the selected ROUND BOMB-SHAPED HUMAN HEAD profile, nose, chin, neck and SHORT LIT FUSE with its spark. Add ONLY a clearly MEAN, SHORT-TEMPERED EXPRESSION: ONE narrow BLACK EYE under ONE heavy downward-angled BLACK BROW, and ONE short downturned CLOSED MOUTH on the lower face. All three marks broad enough for 16 pixels. The profile still has only one visible eye. No grin, teeth, open mouth, beard, hair, extra face, weapon, injury or thin wrinkles.\n2. osteoporoza: Preserve the selected complete recognisable DIAGONAL LONG BONE with equal broad double-lobed rounded ends and a narrow shaft. REMOVE ALL THREE ROUND DOT/HOLE CUTOUTS and fill them solid WHITE. Replace the lengthwise crack with ONE broad short DIAGONAL FRACTURE CROSSING THE MIDDLE OF THE SHAFT obliquely at about 45 degrees to its long axis. No central longitudinal slit, no dots or holes, no detached fragments, no extra lobes, no wound or texture.\n3. mutkofobia: Preserve the selected bulging mutant cranium, THREE eyes with WHITE PUPILS, TWO broad black forehead veins, ear, neck and profile. RESTORE the recognisable projecting NOSE from supporting Image 2: a short natural nose protrudes from the face contour BELOW the eyes, with one broad black under-nose cut. MOVE the small CLOSED MOUTH DOWN, clearly below the nose and above the chin. Nose and mouth must be two separate features with a visible white skin gap. Keep the mouth short and restrained, no teeth, grin, extra eyes, tiny veins, injury or changes to the dome.",
+  "reference": "raw/selected-reference.png",
+  "additionalReferences": [
+    "raw/original-nose-reference.png"
+  ],
+  "referenceRoles": [
+    "Exact selected targets",
+    "Original mutant nose only; preserve new pupils and veins"
+  ],
+  "supportingSource": {
+    "path": "dev/icons/review/candidates/batch-160/mutkofobia.png",
+    "sha256": "223f97f0d6fe0b8c0be528b821cf08cd4a2678ff769985e0b54b8bc901f4f262"
+  },
+  "targetedCorrections": []
+}

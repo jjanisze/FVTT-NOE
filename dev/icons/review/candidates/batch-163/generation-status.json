@@ -1,0 +1,5 @@
+{
+  "result": "rejected-anatomy",
+  "tool": "OpenAI built-in image_gen",
+  "reason": "Generated spiders still have six legs; not used as corrections"
+}

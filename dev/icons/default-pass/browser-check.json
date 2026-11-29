@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-28",
+  "newCards": 5,
+  "candidatesPerNewCard": 3,
+  "newCandidates": 15,
+  "newDecisions": {"pending": 5},
+  "loadedImageElements": 132,
+  "brokenImageElements": 0,
+  "inspectionSizes": [64, 32, 24, 16],
+  "fullValidatorPairs": 1093,
+  "previousFoxApprovalPreserved": "batch150-inteligencja",
+  "feedbackSubmitted": false,
+  "installed": 0
+}

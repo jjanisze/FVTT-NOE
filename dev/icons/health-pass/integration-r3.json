@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-29",
+  "newlyDelivered": 2,
+  "totalDelivered": 21,
+  "receipt": "reviewed-installed-r3.json",
+  "approvedCandidates": [
+    "batch168-osteoporoza",
+    "batch160-mutkofobia"
+  ],
+  "diseaseMappings": 12,
+  "phobiaMappings": 9,
+  "revisedSubjects": 1,
+  "newRevisionCandidates": 2,
+  "revisionBatches": [
+    170,
+    171
+  ],
+  "remainingReviewCards": 1,
+  "candidateValidatorPairs": 1178,
+  "reviewLoadedImages": 32,
+  "reviewBrokenImages": 0,
+  "npmTest": "pass",
+  "finishManifestSubjects": 855,
+  "finishAssignmentGaps": 0,
+  "previousFinishApprovals": 782,
+  "plannedFinishes": 73,
+  "existingFinishRastersChecked": 787,
+  "sandbox": {
+    "detailedGlyphs": 2,
+    "stripGlyphs": 2,
+    "decodedImages": 4,
+    "allApprovedAssetsDecoded": 21,
+    "imageSize": 32,
+    "identitiesAligned": true,
+    "creationRolledGlyphs": 4,
+    "creationSelectedGlyphs": 2,
+    "ownedEffectsChecked": 1,
+    "ownedEffectArtCorrect": true,
+    "pendingDiseaseKeepsFallback": true,
+    "scratchActorDeleted": true
+  },
+  "poligon": {
+    "clientRefreshed": true,
+    "diseaseMappings": 12,
+    "phobiaMappings": 9,
+    "existingOwnedEffectsChecked": 2,
+    "effectImagesUpdated": 0,
+    "existingEffectSourcesUnchanged": true,
+    "stationProbe": "lazaret/ikony-chorob-fobii",
+    "stationReseeded": false
+  },
+  "screenshot": "logs/recording-prep/health-icons-20261129-r3.png",
+  "packBuild": false,
+  "campaignReloadOrMigration": false
+}

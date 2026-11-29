@@ -3,7 +3,7 @@
 Generowane przez `node dev/finish/build-manifest.mjs` — nie edytuj ręcznie. Źródło reguł:
 [families.mjs](families.mjs). Rodzina pochodzi z danych (paczka, typ, flagi modułu), nigdy z nazwy pliku.
 
-Profil: `noe-m9-r07-v2`. Tematów z rodziną: **782** (biały master × rodzina). Stan przeglądu: approved 782.
+Profil: `noe-m9-r07-v2`. Tematów z rodziną: **856** (biały master × rodzina). Stan przeglądu: approved 782, planned 74.
 
 | Rodzina | Rola | Tematów |
 | --- | --- | ---: |
@@ -15,7 +15,7 @@ Profil: `noe-m9-r07-v2`. Tematów z rodziną: **782** (biały master × rodzina)
 | zwiadowca | character | 30 |
 | origin | character | 48 |
 | feat | character | 53 |
-| shared | character | 5 |
+| shared | character | 38 |
 | weapon | equipment | 86 |
 | ammo | equipment | 28 |
 | armor | equipment | 18 |
@@ -27,7 +27,7 @@ Profil: `noe-m9-r07-v2`. Tematów z rodziną: **782** (biały master × rodzina)
 | salvage | equipment | 16 |
 | utility | operation | 61 |
 | creature | character | 189 |
-| devices | equipment | 26 |
+| devices | equipment | 67 |
 | documents | equipment | 3 |
 
 ## Braki — bez przypisania
@@ -101,6 +101,8 @@ Poprawne: tło mówi, skąd zdolność pochodzi, więc jeden glif dostaje osobny
 - `icons/items/drugs/wd_tabs.svg` → medical, utility
 - `icons/items/loot/komputer_gamingowy.svg` → devices, salvage
 - `icons/items/loot/kontroler_zdalnego_sterowania.svg` → devices, utility
+- `icons/items/loot/manierka.svg` → devices, survival
+- `icons/items/loot/notatka.svg` → devices, salvage
 - `icons/tools/medyka.svg` → tools, utility
 - `icons/weapons/armalite_carbine.svg` → creature, weapon
 - `icons/weapons/bow.svg` → creature, weapon
@@ -142,8 +144,8 @@ Komplet 24 tematów pilota ma wpis.
 
 ## Pliki biblioteki bez konsumenta w paczkach i kodzie
 
-215 ścieżek (bez rozszerzenia; stany pominięte — mają własny kontrakt kolorów). To kandydaci na ikony przypisywane dopiero w świecie
+208 ścieżek (bez rozszerzenia; stany pominięte — mają własny kontrakt kolorów). To kandydaci na ikony przypisywane dopiero w świecie
 (embedded items aktorów, ręczne przedmioty) albo nieużywane warianty; rozstrzyga E5.
 
-`icons/abilities/aktywny-system-obrony`, `icons/abilities/aura-pogardy`, `icons/abilities/berserk_active`, `icons/abilities/kondycha_active`, `icons/abilities/kuchenny-terror`, `icons/abilities/logika-roznoboczna`, `icons/abilities/mistrz-taktyki`, `icons/abilities/mlynek`, `icons/abilities/prog-awarii`, `icons/abilities/rozkaz-likwidacji`, `icons/abilities/szara-eminencja`, `icons/abilities/taca-i-w-nogi`, `icons/abilities/tchorzliwosc`, `icons/abilities/tryb-turbo`, `icons/abilities/trzeba-dobic`, `icons/abilities/twierdzenie-kata-prostego`, `icons/abilities/tylko-jedno-w-glowie-mam`, `icons/abilities/tylko-zwarcie`, `icons/abilities/wielonozny`, `icons/abilities/zasloniecie-helmu`, `icons/abilities/zimna-krew`, `icons/abilities/zywa-tarcza`, `icons/actions/bebeszenie`, `icons/actions/doba`, `icons/actions/odstapienie`, `icons/actions/przyspieszenie`, `icons/actions/rozbiorka`, `icons/actions/szabrowanie`, `icons/actions/ukrywanie-sie`, `icons/actions/unikanie`, `icons/activities/activity_melee`, `icons/addons/celownik-optyczny`, `icons/addons/celownik-trytowy`, `icons/addons/chwyt-przedni`, `icons/addons/dociazenie`, `icons/addons/dozownik`, `icons/addons/dwojnog`, `icons/addons/kolba-dostawna`, `icons/addons/kolba-skladana`, `icons/addons/kolimator` … (+175)
+`icons/abilities/aktywny-system-obrony`, `icons/abilities/aura-pogardy`, `icons/abilities/berserk_active`, `icons/abilities/kondycha_active`, `icons/abilities/kuchenny-terror`, `icons/abilities/logika-roznoboczna`, `icons/abilities/mistrz-taktyki`, `icons/abilities/mlynek`, `icons/abilities/prog-awarii`, `icons/abilities/rozkaz-likwidacji`, `icons/abilities/szara-eminencja`, `icons/abilities/taca-i-w-nogi`, `icons/abilities/tchorzliwosc`, `icons/abilities/tryb-turbo`, `icons/abilities/trzeba-dobic`, `icons/abilities/twierdzenie-kata-prostego`, `icons/abilities/tylko-jedno-w-glowie-mam`, `icons/abilities/tylko-zwarcie`, `icons/abilities/wielonozny`, `icons/abilities/zasloniecie-helmu`, `icons/abilities/zimna-krew`, `icons/abilities/zywa-tarcza`, `icons/actions/bebeszenie`, `icons/actions/doba`, `icons/actions/odstapienie`, `icons/actions/przyspieszenie`, `icons/actions/rozbiorka`, `icons/actions/szabrowanie`, `icons/actions/ukrywanie-sie`, `icons/actions/unikanie`, `icons/activities/activity_melee`, `icons/addons/celownik-optyczny`, `icons/addons/celownik-trytowy`, `icons/addons/chwyt-przedni`, `icons/addons/dociazenie`, `icons/addons/dozownik`, `icons/addons/dwojnog`, `icons/addons/kolba-dostawna`, `icons/addons/kolba-skladana`, `icons/addons/kolimator` … (+168)
 

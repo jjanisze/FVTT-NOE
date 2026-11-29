@@ -30,6 +30,7 @@
  */
 
 import { effectsFor } from "../config/disease-effects.mjs";
+import { diseaseEffectIcon, isManagedDiseaseIcon } from "../config/health-icons.mjs";
 import { normalizeChanges } from "../config/effect-changes.mjs";
 import { getChoroby } from "./health-panel.mjs";
 import { DISEASE_STAGES, NO_REST_FLAG, getDisease, diseaseStages, isBaselineChronic } from "../config/diseases-data.mjs";
@@ -183,7 +184,7 @@ function _buildEffect(entry, spec, conditional) {
     name: conditional
       ? `${entry.name} — ${source.label}`
       : `${entry.name}${staged && stageLabel ? ` — ${stageLabel}` : ""}`,
-    img: "icons/svg/biohazard.svg",
+    img: diseaseEffectIcon(entry.key),
     system: { changes: changes.map(c => ({ ...c })) },
     statuses: [...statuses],
     // FVTT v14: `isTemporary` liczy tylko czas trwania, a domyślne `CONDITIONAL`
@@ -243,12 +244,14 @@ async function syncDiseaseEffects(actor) {
     // `changes` has to go through `normalizeChanges` — a stored effect never
     // matches freshly built data literally (see that function's own note).
     const current = effect.toObject();
+    if (!isManagedDiseaseIcon(current.img)) target.img = current.img;
     const differs = current.name !== target.name
       || current.showIcon !== target.showIcon
       || normalizeChanges(current.system?.changes) !== normalizeChanges(target.system.changes)
       || JSON.stringify([...(current.statuses ?? [])].sort())
          !== JSON.stringify([...target.statuses].sort());
     if (differs) toUpdate.push({ _id: effect.id, ...target });
+    else if (current.img !== target.img) toUpdate.push({ _id: effect.id, img: target.img });
   }
 
   if (toDelete.length) await actor.deleteEmbeddedDocuments("ActiveEffect", toDelete);

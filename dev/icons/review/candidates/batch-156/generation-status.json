@@ -1,0 +1,7 @@
+{
+  "tool": "OpenAI built-in image_gen",
+  "result": "success",
+  "raw": "raw/batch-156-atlas-a.png",
+  "rawSha256": "78d8dfbc31b4c962b03dee01e40adaf4e0f797e076c1e6c73ea5529cdb548299",
+  "validatedMasks": 9
+}

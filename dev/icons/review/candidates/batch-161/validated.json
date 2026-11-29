@@ -1,0 +1,16 @@
+{
+  "batch": 161,
+  "validatedMasks": 9,
+  "prospectiveDeliveryTargets": 0,
+  "candidateHashes": {
+    "akrofobia": "93ca827eae3d138abcc3eb73325e2dbf7999e5d46870e773bd2d94eef39eb182",
+    "arachnofobia": "6c75e212e1920d9605b55994b84972ec1c994481fe2c4f781d4c384b37f804b0",
+    "klaustrofobia": "711ce02f403a7942862b2d0830055dde09f890b39cc275f7cfc7c12eabc59603",
+    "mutkofobia": "b324cff7d834f1f2af154370479e2ab5dd201be08accdcb4966bb313e5084b90",
+    "nyktofobia": "144a0914393338142e3b061be794d7b4380ca48ea9197578a5f52bfb1d3bf61c",
+    "pirofobia": "1437373fa9a301a5f997c8484254ecdb0f10309bfbf2f6aa702f745f9a438966",
+    "robofobia": "e1cb9d191b51d4f22684992be044b005d2f98fc3140ff4f58b825336a8843c87",
+    "rodentofobia": "e0016de6be2ee9cb13c1dee7c1edd1370fa8218e01dbc467f690a2c509edf684",
+    "mizoofobia": "0e81ff6479f114a27fb15a95900839df3a5b1d5d866fdea7cde67e1f05852121"
+  }
+}

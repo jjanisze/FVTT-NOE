@@ -1,0 +1,411 @@
+{
+  "schema": "noe-health-finish-approval/v1",
+  "date": "2026-11-29",
+  "approval": "User: Perfect. Approved.",
+  "scope": "Approved direction-2 family design and the 22 previously approved white masters; faithful finish integration authorized.",
+  "frozenPreview": {
+    "path": "dev/icons/health-pass/approved-finish-preview.html",
+    "sha256": "6ec2009cdf76c661b3bb407893f1b60a5b9b5d08223fc6f63140cd54b74e04d3"
+  },
+  "geometry": {
+    "referenceCssPixels": 44,
+    "canvasPixels": 256,
+    "glyphInsetFraction": 0.08,
+    "glyphBoxFraction": 0.84,
+    "relativeFamilyGlyphScale": 1,
+    "preserveOriginalCanvasAndAlphaMargins": true,
+    "cornerCutFraction": 0.17,
+    "innerPlateInsetCssPixels": 1,
+    "outline": "continuous",
+    "chorobyOuterPolygon": [
+      [
+        0.17,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0.83
+      ],
+      [
+        0.83,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0.17
+      ]
+    ],
+    "fobieOuterPolygon": [
+      [
+        0,
+        0
+      ],
+      [
+        0.83,
+        0
+      ],
+      [
+        1,
+        0.17
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0.17,
+        1
+      ],
+      [
+        0,
+        0.83
+      ]
+    ]
+  },
+  "colours": {
+    "choroby": {
+      "glyph": "#dedaa6",
+      "rim": "#a8ab75",
+      "ground": "#24271f"
+    },
+    "fobie": {
+      "glyph": "#e1b5cb",
+      "rim": "#b87b9c",
+      "ground": "#30202d"
+    }
+  },
+  "lightPreviewColours": {
+    "choroby": {
+      "glyph": "#5d6025",
+      "rim": "#777a42",
+      "ground": "#ececda"
+    },
+    "fobie": {
+      "glyph": "#713854",
+      "rim": "#98617d",
+      "ground": "#f2e5ef"
+    }
+  },
+  "whiteMasters": [
+    {
+      "itemId": "health-20261129-hemofilia",
+      "candidateId": "batch157-hemofilia",
+      "files": [
+        {
+          "path": "icons/choroby/hemofilia.svg",
+          "sha256": "0dc04a6deb08013797dfe1aa8a100948f3a551429c539e7c6a348870ec31a959"
+        },
+        {
+          "path": "icons/choroby/hemofilia.webp",
+          "sha256": "d7ed5e754be5d9194ad04fc9ebed845b2bab5ecd003bd01f475182a88513fa81"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-niewydolnosc-krazenia",
+      "candidateId": "batch157-niewydolnosc-krazenia",
+      "files": [
+        {
+          "path": "icons/choroby/niewydolnosc-krazenia.svg",
+          "sha256": "d0def38e4c9313590b19a30f8f5b1ae2095854a6513e1b8f7832a36231c84d6d"
+        },
+        {
+          "path": "icons/choroby/niewydolnosc-krazenia.webp",
+          "sha256": "8082086d8fcc3ce697fb56f381253b98f9376ef0af56ffb87fa226527bfce725"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-zaburzenia-blednika",
+      "candidateId": "batch157-zaburzenia-blednika",
+      "files": [
+        {
+          "path": "icons/choroby/zaburzenia-blednika.svg",
+          "sha256": "7118be08da93e0166ca3dad4afa55dd60cfbd65ecadd62b337eef91eed6c746f"
+        },
+        {
+          "path": "icons/choroby/zaburzenia-blednika.webp",
+          "sha256": "bae4c703adca617d57f41fb8fc13eeea614a128ad266636642e97c508dc2e0b1"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-szczurza-goraczka",
+      "candidateId": "batch158-szczurza-goraczka",
+      "files": [
+        {
+          "path": "icons/choroby/szczurza-goraczka.svg",
+          "sha256": "b13e3c766e3055b4634b2038cbdc1ec34a2d5fafdc8098d7913d16c60d9e048a"
+        },
+        {
+          "path": "icons/choroby/szczurza-goraczka.webp",
+          "sha256": "fe5683dbde5ec8807e0dfbc96aec9d0ea553c7e74f2ce22f68388b209cf4bcdf"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-zakazna",
+      "candidateId": "batch159-zakazna",
+      "files": [
+        {
+          "path": "icons/choroby/zakazna.svg",
+          "sha256": "ae5c083a5af025a446c94310546bc629d605dd561277d8757f3f7447f7502a24"
+        },
+        {
+          "path": "icons/choroby/zakazna.webp",
+          "sha256": "f8f425905d9d61613545e5f66de48696ae5d37c045d32cd5e966d6d263e40886"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-schizofrenia-paranoidalna",
+      "candidateId": "batch158-schizofrenia-paranoidalna",
+      "files": [
+        {
+          "path": "icons/choroby/schizofrenia-paranoidalna.svg",
+          "sha256": "7aef3a726848e2bd536e510acb6e4d457d6a4d5994d1ae68d5391a5b2e42fbaa"
+        },
+        {
+          "path": "icons/choroby/schizofrenia-paranoidalna.webp",
+          "sha256": "0f2a019f1a8f5a76942ffa58dc97895b43db801100e3a097f0bff84c2b81b606"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-akrofobia",
+      "candidateId": "batch160-akrofobia",
+      "files": [
+        {
+          "path": "icons/fobie/akrofobia.svg",
+          "sha256": "3f2a0406ca610c02269907bbb668e133f53d1f2c9dd10402ab2c54004cf89fca"
+        },
+        {
+          "path": "icons/fobie/akrofobia.webp",
+          "sha256": "c8db3b799b94d77983918aaedbf13e859f91f9b44bc8cc3e7ba492871245a7ea"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-arachnofobia",
+      "candidateId": "batch162-arachnofobia",
+      "files": [
+        {
+          "path": "icons/fobie/arachnofobia.svg",
+          "sha256": "ef87da9ef4990356e5b21d2f88923130b1c330ee1cd65f5e5efa4a859b940f22"
+        },
+        {
+          "path": "icons/fobie/arachnofobia.webp",
+          "sha256": "abf3890d0eca2c47dc43705635fed4223b21e41d6668eca4b33bff85bae2fddc"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-klaustrofobia",
+      "candidateId": "batch160-klaustrofobia",
+      "files": [
+        {
+          "path": "icons/fobie/klaustrofobia.svg",
+          "sha256": "dc89a8a5cd74dd5d5248d25f54ae32474b96d8c84de03104aafec75dc83e7924"
+        },
+        {
+          "path": "icons/fobie/klaustrofobia.webp",
+          "sha256": "7762abf71c7f3dcca2bd76cf16e129d6b51eaa6307ae8aa2b748f3ff34ce22ca"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-nyktofobia",
+      "candidateId": "batch160-nyktofobia",
+      "files": [
+        {
+          "path": "icons/fobie/nyktofobia.svg",
+          "sha256": "f1ea6e48f42059508b0877b7018dd9fff849ce0a87deaebeebcd628fdc5b2d5e"
+        },
+        {
+          "path": "icons/fobie/nyktofobia.webp",
+          "sha256": "402c9ae924ee6c25b47f6a4d3685ad4c71b892c46203f0193e8d307e457618fe"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-pirofobia",
+      "candidateId": "batch161-pirofobia",
+      "files": [
+        {
+          "path": "icons/fobie/pirofobia.svg",
+          "sha256": "ebe30761114c05a137153bc87c4c514bbc5ba369c813837036efdb3acc613ce4"
+        },
+        {
+          "path": "icons/fobie/pirofobia.webp",
+          "sha256": "8779fcfe86504d94cf167eea5b3cd1a201f6a22c66c97dd513a42433156da3ed"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-robofobia",
+      "candidateId": "batch161-robofobia",
+      "files": [
+        {
+          "path": "icons/fobie/robofobia.svg",
+          "sha256": "fde3056fcac6d595a6c991b7bf5a1042612c8bc23fda3bab8d561694618a47c3"
+        },
+        {
+          "path": "icons/fobie/robofobia.webp",
+          "sha256": "a7d07399daf65e77c53b7d7ade12e217e213b876dd2b75d183973f97b60f35e3"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-mizoofobia",
+      "candidateId": "batch162-mizoofobia",
+      "files": [
+        {
+          "path": "icons/fobie/mizoofobia.svg",
+          "sha256": "6be98efbf03e1d0368949311e742885b1bd875ec54f1a384b3c1680f5348cd80"
+        },
+        {
+          "path": "icons/fobie/mizoofobia.webp",
+          "sha256": "a4ec96fc1aefbec3b91f67aaf938ae6eb47d91fdb0432ef2bca4b01d20559cb0"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-syndrom-draculi",
+      "candidateId": "batch165-syndrom-draculi",
+      "files": [
+        {
+          "path": "icons/choroby/syndrom-draculi.svg",
+          "sha256": "b82723b2a4a24a2f8431c80f31812d94913eff5ff3cf518003bec9c50cd637b9"
+        },
+        {
+          "path": "icons/choroby/syndrom-draculi.webp",
+          "sha256": "e52738c2ee82e4435b3507d1719cd4103cc2f6f1fbe2603a7ae0c251262dfeba"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-syndrom-thurmana",
+      "candidateId": "batch166-syndrom-thurmana",
+      "files": [
+        {
+          "path": "icons/choroby/syndrom-thurmana.svg",
+          "sha256": "a8c5e25e06d63867b4369dad96c7ede90a240224e228eaf4d321b7d601c8528a"
+        },
+        {
+          "path": "icons/choroby/syndrom-thurmana.webp",
+          "sha256": "f26aeef9b3a6a7e44f4af4a08c0fea5bfd55042c05425819a08b4f8f9d208bb2"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-paranoja",
+      "candidateId": "batch166-paranoja",
+      "files": [
+        {
+          "path": "icons/choroby/paranoja.svg",
+          "sha256": "d9346822ec64f5e2452f620cc196eb73a19b97130e48af7e42ab805ba46f387a"
+        },
+        {
+          "path": "icons/choroby/paranoja.webp",
+          "sha256": "f103d943fa9bb61e6efcfa1d9fd7a0f264b7ba2a5f2bd492e5664752f57a28e0"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-popromienna",
+      "candidateId": "batch165-popromienna",
+      "files": [
+        {
+          "path": "icons/choroby/popromienna.svg",
+          "sha256": "67dccd0a79240da4bd6d62528a4baccda79ff61216dd143f379a7c54580257dc"
+        },
+        {
+          "path": "icons/choroby/popromienna.webp",
+          "sha256": "c07e16eae51d874821d762475205fac90ef291b6da2137748ee44d502831253d"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-death-breath",
+      "candidateId": "batch165-death-breath",
+      "files": [
+        {
+          "path": "icons/choroby/death-breath.svg",
+          "sha256": "0052ce2605b04f454f690dad112032e1f168e890fd57b015715a00c283520e67"
+        },
+        {
+          "path": "icons/choroby/death-breath.webp",
+          "sha256": "b6856f3403199abe0f4b4200c4e6e795975d2934f72ac43e8ff0a4ab31d94053"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-rodentofobia",
+      "candidateId": "batch166-rodentofobia",
+      "files": [
+        {
+          "path": "icons/fobie/rodentofobia.svg",
+          "sha256": "e2f9895b4d265e9f4ebc36f944c049f23af305dcbad6080a91fc9174f4c808f6"
+        },
+        {
+          "path": "icons/fobie/rodentofobia.webp",
+          "sha256": "d15f65f3fc3c60f318ba58ebdaf9f76038d6b10861e83fbc35c755068c1ce37c"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-osteoporoza",
+      "candidateId": "batch168-osteoporoza",
+      "files": [
+        {
+          "path": "icons/choroby/osteoporoza.svg",
+          "sha256": "7dad23876ec68b6a924bbe0d0c1d6a3d9b51b8ed5e106eab4f10b3092c3bdbe0"
+        },
+        {
+          "path": "icons/choroby/osteoporoza.webp",
+          "sha256": "4a69e1f99c09311a039163ed239570a6ce4a2457de2d15c875a0367aeaf0d38e"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-mutkofobia",
+      "candidateId": "batch160-mutkofobia",
+      "files": [
+        {
+          "path": "icons/fobie/mutkofobia.svg",
+          "sha256": "f97adbc3fab09b8ebbb438fdec6fbe8cbb686adb325cec1e430d88869adb54bc"
+        },
+        {
+          "path": "icons/fobie/mutkofobia.webp",
+          "sha256": "b8935d17baa4452c416c452bbeaf1641d355507cfc99fdff155f068d4bceaed3"
+        }
+      ]
+    },
+    {
+      "itemId": "health-20261129-szalenstwo-bostonskie",
+      "candidateId": "batch170-szalenstwo-bostonskie",
+      "files": [
+        {
+          "path": "icons/choroby/szalenstwo-bostonskie.svg",
+          "sha256": "44817e7bc84aebc97a1aabdc9815e247a5ee4c587917ac399d560eacb1e98b00"
+        },
+        {
+          "path": "icons/choroby/szalenstwo-bostonskie.webp",
+          "sha256": "107770788dfc7baeacec8fd7a41fc2124ef97bd645117b2951723fb92eda635a"
+        }
+      ]
+    }
+  ],
+  "rasterExportsProduced": false,
+  "runtimeFinishIntegrated": false,
+  "implementationHandoff": "HANDOFF_health_icon_finishes.md",
+  "previousFinishApprovalsUnchanged": 782
+}

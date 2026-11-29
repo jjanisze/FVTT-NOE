@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-29",
+  "installed": [
+    {
+      "itemId": "health-20261129-szalenstwo-bostonskie",
+      "candidateId": "batch170-szalenstwo-bostonskie",
+      "feedback": {
+        "itemId": "health-20261129-szalenstwo-bostonskie",
+        "decision": "approve",
+        "candidateId": "batch170-szalenstwo-bostonskie",
+        "notes": "Too cartoony / simple, and anatomically incorrect. Put a little bit more effort in.",
+        "updatedAt": "2026-11-29T19:07:03.789Z"
+      },
+      "files": [
+        {
+          "path": "icons/choroby/szalenstwo-bostonskie.svg",
+          "sha256": "44817e7bc84aebc97a1aabdc9815e247a5ee4c587917ac399d560eacb1e98b00"
+        },
+        {
+          "path": "icons/choroby/szalenstwo-bostonskie.webp",
+          "sha256": "107770788dfc7baeacec8fd7a41fc2124ef97bd645117b2951723fb92eda635a"
+        }
+      ]
+    }
+  ],
+  "exactApprovedPixels": true,
+  "feedbackUnchanged": true
+}

@@ -1,0 +1,84 @@
+{
+  "batch": 159,
+  "date": "2026-11-29",
+  "variant": "B",
+  "purpose": "Choroby / Fobie review concepts",
+  "subjects": [
+    {
+      "key": "szczurza-goraczka",
+      "name": "Szczurza gorączka",
+      "cell": 1,
+      "target": "icons/choroby/szczurza-goraczka.svg",
+      "catalogKey": "szczurzaGoraczka",
+      "kind": "disease",
+      "source": "NOE s. 111",
+      "itemId": "health-20261129-szczurza-goraczka",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/szczurza-goraczka.svg",
+        "icons/choroby/szczurza-goraczka.webp"
+      ],
+      "concept": "Gorączkowy szczur",
+      "request": "ONE simple realistic RAT HEAD in side profile beside ONE broad THERMOMETER BULB and stout straight stem, with exactly TWO broad heat strokes above. Natural pointed snout and rounded ear, sparse eye cut. No cute face, fine whiskers, numerals or writing."
+    },
+    {
+      "key": "zakazna",
+      "name": "Choroba zakaźna",
+      "cell": 2,
+      "target": "icons/choroby/zakazna.svg",
+      "catalogKey": "zakazna",
+      "kind": "disease",
+      "source": "NOE s. 111",
+      "itemId": "health-20261129-zakazna",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/zakazna.svg",
+        "icons/choroby/zakazna.webp"
+      ],
+      "concept": "Drobnoustrój w kropli",
+      "request": "ONE large broad DROP contains ONE simple stout oval BACTERIUM cut in black, with exactly FOUR thick short protrusions and TWO large white internal dots. Bold sparse infection symbol, no labels, tiny spikes, delicate microscope detail, gore or extra droplets."
+    },
+    {
+      "key": "death-breath",
+      "name": "Death Breath",
+      "cell": 3,
+      "target": "icons/choroby/death-breath.svg",
+      "catalogKey": "deathBreath",
+      "kind": "disease",
+      "source": "NOE s. 111",
+      "itemId": "health-20261129-death-breath",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/death-breath.svg",
+        "icons/choroby/death-breath.webp"
+      ],
+      "concept": "Oddech śmierci",
+      "request": "ONE complete simple HUMAN SKULL SYMBOL with broad eye holes and one block jaw beside exactly THREE short thick CURVED BREATH STROKES. Compact sober fictional infection emblem. No teeth detail, gore, severed body, injury, fine smoke, writing or decorative frame."
+    },
+    {
+      "key": "schizofrenia-paranoidalna",
+      "name": "Schizofrenia paranoidalna",
+      "cell": 4,
+      "target": "icons/choroby/schizofrenia-paranoidalna.svg",
+      "catalogKey": "schizofreniaParanoidalna",
+      "kind": "disease",
+      "source": "WKK · wariant Paranoi",
+      "itemId": "health-20261129-schizofrenia-paranoidalna",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/schizofrenia-paranoidalna.svg",
+        "icons/choroby/schizofrenia-paranoidalna.webp"
+      ],
+      "concept": "Echo głosu",
+      "request": "ONE simple neutral HUMAN HEAD PROFILE beside ONE broad EMPTY SPEECH BUBBLE whose thick outline has ONE offset ECHO CONTOUR. No letters, words or face in the bubble, restrained neutral posture. Symbolic perception/voice, no split-personality mask, violence, scary grin or tiny detail."
+    }
+  ],
+  "partialAtlas": true,
+  "emptyCells": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ]
+}

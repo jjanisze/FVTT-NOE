@@ -1,0 +1,16 @@
+{
+  "batch": 157,
+  "validatedMasks": 9,
+  "prospectiveDeliveryTargets": 0,
+  "candidateHashes": {
+    "hemofilia": "3eb1e9aede9a31d28ce272f17996c02c3d85b2f5f61658e2acb95fb5d56fac69",
+    "niewydolnosc-krazenia": "1740548990058ac3fd3bfe59a75711d29f1f5948065b65a2e93ba69c9a99ec23",
+    "syndrom-draculi": "59d3032a670285ca84eb377321f5d282606ea4c7dde251a3868bfe66f54f32c1",
+    "syndrom-thurmana": "6d0652e0a7777d2e9e9b4b5cf1ddaa36557ba93a8db7a4bf667ca797e4fcb762",
+    "szalenstwo-bostonskie": "7ccdc75957fbcc8a60d4593d2a02fe7426ee927ddcb339dfcb305bae03448454",
+    "osteoporoza": "9324885a78cc072d359935013825b3e8075c40e0d7612532aa8b56c506b8ef29",
+    "paranoja": "707f093c7b2ced7efb3da5a9ab0d96cbe36e3333ce6df4eda45123e25c03a7bc",
+    "zaburzenia-blednika": "481680b6cba6a3c9d4d11b9494ae25700c9d72ce225b0a791297b54be5fa5941",
+    "popromienna": "f713ff37bde168813626ad6dbb047ded781b6b245414c00683189ef96989c398"
+  }
+}

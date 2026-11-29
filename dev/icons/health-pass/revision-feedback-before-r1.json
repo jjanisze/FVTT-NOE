@@ -1,0 +1,65 @@
+{
+  "health-20261129-syndrom-draculi": {
+    "itemId": "health-20261129-syndrom-draculi",
+    "decision": "revise",
+    "candidateId": "batch157-syndrom-draculi",
+    "notes": "Make the figure turn directly away from the light - back of the head towards the light, and a hand trying to block it. ",
+    "updatedAt": "2026-11-29T17:46:30.415Z"
+  },
+  "health-20261129-syndrom-thurmana": {
+    "itemId": "health-20261129-syndrom-thurmana",
+    "decision": "revise",
+    "candidateId": "batch156-syndrom-thurmana",
+    "notes": "Inside the empty head draw a cymbal-banging monkey",
+    "updatedAt": "2026-11-29T17:47:57.736Z"
+  },
+  "health-20261129-szalenstwo-bostonskie": {
+    "itemId": "health-20261129-szalenstwo-bostonskie",
+    "decision": "revise",
+    "candidateId": "batch156-szalenstwo-bostonskie",
+    "notes": "I think more symbollic - a head, shaped kind of like a cartoon bomb, with a short lit fuse ",
+    "updatedAt": "2026-11-29T17:48:38.030Z"
+  },
+  "health-20261129-osteoporoza": {
+    "itemId": "health-20261129-osteoporoza",
+    "decision": "revise",
+    "candidateId": "batch156-osteoporoza",
+    "notes": "Make the crack lengthwise rather than accross. ",
+    "updatedAt": "2026-11-29T17:51:46.819Z"
+  },
+  "health-20261129-paranoja": {
+    "itemId": "health-20261129-paranoja",
+    "decision": "revise",
+    "candidateId": "batch157-paranoja",
+    "notes": "There should be eyes where the person ISN'T looking. (They're everywhere except where you look, man!)",
+    "updatedAt": "2026-11-29T17:52:51.631Z"
+  },
+  "health-20261129-popromienna": {
+    "itemId": "health-20261129-popromienna",
+    "decision": "revise",
+    "candidateId": "batch156-popromienna",
+    "notes": "Add glowing rays",
+    "updatedAt": "2026-11-29T17:53:26.728Z"
+  },
+  "health-20261129-death-breath": {
+    "itemId": "health-20261129-death-breath",
+    "decision": "revise",
+    "candidateId": "batch158-death-breath",
+    "notes": "Almost. Widen the mouth a bit, and make it look more like a cloud coming out from the mouth than a sharpened speech bubble. ",
+    "updatedAt": "2026-11-29T18:04:01.797Z"
+  },
+  "health-20261129-mutkofobia": {
+    "itemId": "health-20261129-mutkofobia",
+    "decision": "revise",
+    "candidateId": "batch160-mutkofobia",
+    "notes": "Add pupils, a small closed mouth, and veins on the head",
+    "updatedAt": "2026-11-29T18:05:26.032Z"
+  },
+  "health-20261129-rodentofobia": {
+    "itemId": "health-20261129-rodentofobia",
+    "decision": "revise",
+    "candidateId": "batch160-rodentofobia",
+    "notes": "Make the rat a little bit fiercer, and add a hand that it's biting",
+    "updatedAt": "2026-11-29T18:07:16.927Z"
+  }
+}

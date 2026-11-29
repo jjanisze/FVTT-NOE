@@ -106,6 +106,10 @@ export function familyOf({ pack, doc, uuid, embedded, classOf, professions }) {
  * `match` is tested against the white master's path; `consumer` names where it is wired.
  */
 export const CONFIG_SUBJECTS = [
+  { match: /^icons\/(choroby|fobie)\//, file: "scripts/config/health-icons.mjs", family: "shared", size: CONTENT, why: "tożsamość choroby lub bodźca fobii; panel i tworzenie postaci używają zatwierdzonych białych glifów" },
+  { match: /^icons\/defaults\//, file: "scripts/config/default-artwork.mjs", family: "shared", size: CONTENT, why: "współdzielona neutralna grafika dokumentu i kategorii; natywne selektory czytają zatwierdzony biały SVG" },
+  { match: /^icons\/cechy\//, file: "scripts/config/terminology.mjs", family: "shared", size: CONTENT, why: "współdzielona Cecha postaci w CONFIG.DND5E.abilities; natywny interfejs nadal czyta biały SVG" },
+  { source: "icons/armor/pancerz-lekki.svg", file: "scripts/config/proficiency-icons-data.mjs", family: "armor", size: CONTENT, why: "glif wiersza biegłości lekkiego pancerza; interfejs czyta biały SVG" },
   { match: /^icons\/activities\//, family: "utility", size: CONTENT, runtimeGlobal: true, why: "czynność broni (tryby ognia, przeładowanie) — operacja przy sprzęcie" },
   { match: /^icons\/actions\//, family: "utility", size: CONTENT, runtimeGlobal: true, why: "współdzielona czynność podstawowa" },
   ...["bagnet", "granatnik", "srutowka-podlufowa"].map(id => ({ source: `icons/addons/${id}.svg`, file: "scripts/weapons/addons.mjs", family: "utility", size: CONTENT, why: "obraz aktywności ataku dodanej przez osprzęt broni" })),

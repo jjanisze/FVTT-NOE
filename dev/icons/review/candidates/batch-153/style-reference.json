@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "source": "icons/abilities/szkolenie-w-broni.webp",
+      "sha256": "caf2fca43bf269d552252b4444c6a1623ed813df884ffeeeb5fc5b4440bca49b"
+    },
+    {
+      "source": "icons/proficiencies/umiejetnosci.webp",
+      "sha256": "320107cddcd2ba94f71294d2102b9825fed5e3cb11a959422f3c61cc5dc7abbc"
+    },
+    {
+      "source": "icons/items/loot/manierka.png",
+      "sha256": "65245927e39b160f027365980989861e68865dbe3f3b5fac5f254fc2a6b90508"
+    }
+  ]
+}

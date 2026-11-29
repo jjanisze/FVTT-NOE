@@ -1,0 +1,92 @@
+{
+  "batch": 168,
+  "date": "2026-11-29",
+  "variant": "B",
+  "purpose": "Three remaining GM health icon revisions",
+  "partialAtlas": true,
+  "emptyCells": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "subjects": [
+    {
+      "key": "szalenstwo-bostonskie",
+      "name": "Szaleństwo bostońskie",
+      "cell": 1,
+      "itemId": "health-20261129-szalenstwo-bostonskie",
+      "target": "icons/choroby/szalenstwo-bostonskie.svg",
+      "prospectiveTargets": [
+        "icons/choroby/szalenstwo-bostonskie.svg",
+        "icons/choroby/szalenstwo-bostonskie.webp"
+      ],
+      "deliveryTargets": [],
+      "request": "Keep the selected round human fuse-head silhouette and lit fuse EXACTLY. Add an IRRITABLE SCOWL using ONE stout sharply tilted EYEBROW above ONE small narrow BLACK EYE, and ONE short BLACK CLOSED-LIP FROWN low on the face. Face looks mean and impatient, symbolic short temper, not a smile. Exactly three broad facial marks, no teeth, tongue, second eye, beard, extra head, flame cloud or fine details.",
+      "revisionOf": {
+        "feedback": {
+          "itemId": "health-20261129-szalenstwo-bostonskie",
+          "decision": "revise",
+          "candidateId": "batch166-szalenstwo-bostonskie",
+          "notes": "Add a mean expression on the face. This is basically \"short temper - the illness\"",
+          "updatedAt": "2026-11-29T18:26:34.990Z"
+        },
+        "candidateId": "batch166-szalenstwo-bostonskie",
+        "selectedSource": "candidates/batch-166/szalenstwo-bostonskie.png",
+        "sourceSha256": "211e2897310b0dda3e2b21583c11d1639745f858e8f38e0ebf21b33f792cba7c"
+      }
+    },
+    {
+      "key": "osteoporoza",
+      "name": "Osteoporoza",
+      "cell": 2,
+      "itemId": "health-20261129-osteoporoza",
+      "target": "icons/choroby/osteoporoza.svg",
+      "prospectiveTargets": [
+        "icons/choroby/osteoporoza.svg",
+        "icons/choroby/osteoporoza.webp"
+      ],
+      "deliveryTargets": [],
+      "request": "Keep the selected complete long BONE, both broad symmetrical double-lobed ends, narrow shaft and diagonal pose. Fill EVERY former circular hole solid WHITE: absolutely NO DOTS OR HOLES remain. Put ONE clean broad DIAGONAL ZIGZAG CRACK ACROSS the central shaft at an oblique angle, never running lengthwise. Plain balanced medical bone symbol, no central vertical slit, disconnected pieces, extra shapes, blood or fine cracks.",
+      "revisionOf": {
+        "feedback": {
+          "itemId": "health-20261129-osteoporoza",
+          "decision": "revise",
+          "candidateId": "batch165-osteoporoza",
+          "notes": "Ok, the lendthwise crack does not work. This looks like a cock and balls, especially 166. Let's go with a diagonal crack, and remove the dots. ",
+          "updatedAt": "2026-11-29T18:27:35.640Z"
+        },
+        "candidateId": "batch165-osteoporoza",
+        "selectedSource": "candidates/batch-165/osteoporoza.png",
+        "sourceSha256": "6d26493cee641bfe716fdc9143edb11a6abab6c194aa8cfbb78cbc20298617e5"
+      }
+    },
+    {
+      "key": "mutkofobia",
+      "name": "Mutkofobia",
+      "cell": 3,
+      "itemId": "health-20261129-mutkofobia",
+      "target": "icons/fobie/mutkofobia.svg",
+      "prospectiveTargets": [
+        "icons/fobie/mutkofobia.svg",
+        "icons/fobie/mutkofobia.webp"
+      ],
+      "deliveryTargets": [],
+      "request": "Keep the selected three-pupilled mutant face, enlarged bald dome and two broad Y-shaped veins. Restore the ORIGINAL NOSE from Image 2 as a clear small protruding profile shape and one simple black nostril/under-nose cut BELOW the three eyes. Place the CLOSED MOUTH noticeably LOWER on the lower face, leaving ample white space between nose and mouth and a small chin below. Preserve all other proportions, eye positions, pupils, veins and ear. No open mouth, teeth, smile, fine wrinkles or extra features.",
+      "revisionOf": {
+        "feedback": {
+          "itemId": "health-20261129-mutkofobia",
+          "decision": "revise",
+          "candidateId": "batch166-mutkofobia",
+          "notes": "And you lost the nose. Restore the nose, move the mouth downwards. ",
+          "updatedAt": "2026-11-29T18:28:49.158Z"
+        },
+        "candidateId": "batch166-mutkofobia",
+        "selectedSource": "candidates/batch-166/mutkofobia.png",
+        "sourceSha256": "ea3f467ca45e09292940ec0c66689a001d4a0aed6a0743dd06a4e5711d0a759b"
+      }
+    }
+  ]
+}

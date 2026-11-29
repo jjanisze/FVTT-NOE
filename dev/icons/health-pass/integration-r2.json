@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-29",
+  "newlyDelivered": 6,
+  "totalDelivered": 19,
+  "receipt": "reviewed-installed-r2.json",
+  "diseaseMappings": 11,
+  "phobiaMappings": 8,
+  "revisedSubjects": 3,
+  "newRevisionCandidates": 6,
+  "revisionBatches": [
+    167,
+    168
+  ],
+  "correctionBatches": [
+    169
+  ],
+  "remainingReviewCards": 3,
+  "candidateValidatorPairs": 1176,
+  "reviewLoadedImages": 76,
+  "reviewBrokenImages": 0,
+  "npmTest": "pass",
+  "finishTestsPassed": 12,
+  "finishManifestSubjects": 853,
+  "finishAssignmentGaps": 0,
+  "previousFinishApprovals": 782,
+  "plannedFinishes": 71,
+  "existingFinishRastersChecked": 787,
+  "sandbox": {
+    "detailedGlyphs": 19,
+    "stripGlyphs": 19,
+    "decodedImages": 38,
+    "imageSize": 32,
+    "identitiesAligned": true,
+    "creationRolledGlyphs": 4,
+    "creationSelectedGlyphs": 2,
+    "ownedEffectsChecked": 10,
+    "disabledEffectPreserved": true,
+    "customEffectArtPreserved": true,
+    "scratchActorDeleted": true
+  },
+  "poligon": {
+    "clientRefreshed": true,
+    "diseaseMappings": 11,
+    "phobiaMappings": 8,
+    "existingOwnedEffectsChecked": 2,
+    "effectImagesUpdated": 1,
+    "mechanicsAndDisabledStatePreserved": true,
+    "stationProbe": "lazaret/ikony-chorob-fobii",
+    "stationReseeded": false
+  },
+  "screenshot": "logs/recording-prep/health-icons-20261129-r2.png",
+  "packBuild": false,
+  "campaignReloadOrMigration": false
+}

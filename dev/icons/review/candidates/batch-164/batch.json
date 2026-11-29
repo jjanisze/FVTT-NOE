@@ -1,0 +1,47 @@
+{
+  "batch": 164,
+  "date": "2026-11-29",
+  "purpose": "Spider eight-leg correction",
+  "variant": "correction",
+  "partialAtlas": true,
+  "emptyCells": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "subjects": [
+    {
+      "key": "arachnofobia-a",
+      "name": "Arachnofobia · korekta anatomii",
+      "cell": 1,
+      "deliveryTargets": [],
+      "request": "Use case: stylized-concept. Create ONE SQUARE 3x3 ATLAS of simple PURE WHITE glyphs on PURE BLACK, exactly three active cells in the TOP ROW, six lower cells completely empty black. TOP ROW ONLY: 1) ONE large natural TARANTULA seen directly from above, 2) an adult open hand recoiling from a small natural TARANTULA seen directly from above, 3) a plain human head profile beside a small natural TARANTULA hanging from a short stout thread. CRITICAL ANATOMY: ALL TARANTULAS HAVE EIGHT LONG LEGS, FOUR PAIRS. Each side has FOUR separately visible legs: TWO legs sweep UPWARD and TWO legs sweep DOWNWARD. This means TWO upper-left, TWO lower-left, TWO upper-right, TWO lower-right, with EIGHT DISTINCT TIPS. Draw four mirrored pairs at four different attachment levels, with large gaps separating every leg. The leg pair nearest the head points nearly vertically upward; the next pair diagonally upward; the third pair diagonally downward; the fourth pair nearly vertically downward. All eight tips must be visible, do not hide any behind the body or neighbouring objects. Two body sections: a small cephalothorax and one larger oval abdomen, no antennae or pedipalps. This is a biological arachnid, NOT a six-legged insect. Bold WHITE silhouettes with very few BLACK cuts, serious utilitarian game icon style, designed to read at 16px. Natural adult hand proportions, one thumb and four fingers, featureless head profile. No eyes, hair, fine joints or textures on the tarantulas. Keep every complete icon centered within the middle 60% of its equal square cell, large empty BLACK margins all around. No grid, labels, text, numbers, colour, gray, shading, gradients, grain, thin lines, cute faces, logos or frames. Cells 4,5,6,7,8,9 remain entirely BLACK.",
+      "parentBatch": 160,
+      "originalSource": "dev/icons/review/candidates/batch-160/arachnofobia.png",
+      "originalSha256": "790351e14b6966325257447307492e099736ee46e9b556e5f99b8ab54f2ef375"
+    },
+    {
+      "key": "arachnofobia-b",
+      "name": "Arachnofobia · korekta anatomii",
+      "cell": 2,
+      "deliveryTargets": [],
+      "request": "Use case: stylized-concept. Create ONE SQUARE 3x3 ATLAS of simple PURE WHITE glyphs on PURE BLACK, exactly three active cells in the TOP ROW, six lower cells completely empty black. TOP ROW ONLY: 1) ONE large natural TARANTULA seen directly from above, 2) an adult open hand recoiling from a small natural TARANTULA seen directly from above, 3) a plain human head profile beside a small natural TARANTULA hanging from a short stout thread. CRITICAL ANATOMY: ALL TARANTULAS HAVE EIGHT LONG LEGS, FOUR PAIRS. Each side has FOUR separately visible legs: TWO legs sweep UPWARD and TWO legs sweep DOWNWARD. This means TWO upper-left, TWO lower-left, TWO upper-right, TWO lower-right, with EIGHT DISTINCT TIPS. Draw four mirrored pairs at four different attachment levels, with large gaps separating every leg. The leg pair nearest the head points nearly vertically upward; the next pair diagonally upward; the third pair diagonally downward; the fourth pair nearly vertically downward. All eight tips must be visible, do not hide any behind the body or neighbouring objects. Two body sections: a small cephalothorax and one larger oval abdomen, no antennae or pedipalps. This is a biological arachnid, NOT a six-legged insect. Bold WHITE silhouettes with very few BLACK cuts, serious utilitarian game icon style, designed to read at 16px. Natural adult hand proportions, one thumb and four fingers, featureless head profile. No eyes, hair, fine joints or textures on the tarantulas. Keep every complete icon centered within the middle 60% of its equal square cell, large empty BLACK margins all around. No grid, labels, text, numbers, colour, gray, shading, gradients, grain, thin lines, cute faces, logos or frames. Cells 4,5,6,7,8,9 remain entirely BLACK.",
+      "parentBatch": 161,
+      "originalSource": "dev/icons/review/candidates/batch-161/arachnofobia.png",
+      "originalSha256": "dfaa895701c90f586ba480f44176911dd296bdb4ee5b09f4b2124f142db5e687"
+    },
+    {
+      "key": "arachnofobia-c",
+      "name": "Arachnofobia · korekta anatomii",
+      "cell": 3,
+      "deliveryTargets": [],
+      "request": "Use case: stylized-concept. Create ONE SQUARE 3x3 ATLAS of simple PURE WHITE glyphs on PURE BLACK, exactly three active cells in the TOP ROW, six lower cells completely empty black. TOP ROW ONLY: 1) ONE large natural TARANTULA seen directly from above, 2) an adult open hand recoiling from a small natural TARANTULA seen directly from above, 3) a plain human head profile beside a small natural TARANTULA hanging from a short stout thread. CRITICAL ANATOMY: ALL TARANTULAS HAVE EIGHT LONG LEGS, FOUR PAIRS. Each side has FOUR separately visible legs: TWO legs sweep UPWARD and TWO legs sweep DOWNWARD. This means TWO upper-left, TWO lower-left, TWO upper-right, TWO lower-right, with EIGHT DISTINCT TIPS. Draw four mirrored pairs at four different attachment levels, with large gaps separating every leg. The leg pair nearest the head points nearly vertically upward; the next pair diagonally upward; the third pair diagonally downward; the fourth pair nearly vertically downward. All eight tips must be visible, do not hide any behind the body or neighbouring objects. Two body sections: a small cephalothorax and one larger oval abdomen, no antennae or pedipalps. This is a biological arachnid, NOT a six-legged insect. Bold WHITE silhouettes with very few BLACK cuts, serious utilitarian game icon style, designed to read at 16px. Natural adult hand proportions, one thumb and four fingers, featureless head profile. No eyes, hair, fine joints or textures on the tarantulas. Keep every complete icon centered within the middle 60% of its equal square cell, large empty BLACK margins all around. No grid, labels, text, numbers, colour, gray, shading, gradients, grain, thin lines, cute faces, logos or frames. Cells 4,5,6,7,8,9 remain entirely BLACK.",
+      "parentBatch": 162,
+      "originalSource": "dev/icons/review/candidates/batch-162/arachnofobia.png",
+      "originalSha256": "6f2be805b75e16e3332a5c3dd583d4783385bebd513a2ed375f4cd05f04a36c5"
+    }
+  ]
+}

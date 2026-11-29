@@ -1,0 +1,11 @@
+{
+  "batch": 136,
+  "validatedMasks": 4,
+  "prospectiveDeliveryTargets": 0,
+  "candidateHashes": {
+    "tasma_klejaca": "57b9793e1d64afd3ff394461c8d2e037d7c5dd16889217e0176f0d520610dc74",
+    "lusterko_z_klapka": "6d934fb38e588d906d6d14221e706b511a13b9e0659f5a2f05250095f0fdacda",
+    "kulki_stalowe": "f95d6a15e28d8d4bbbb2b3967b68ddabd3f9ef0abb2761cf0b69351ee8b57f23",
+    "zapalniczka_plastikowa": "c10cb93bc7e7f6d9e25a7e8e568de93d9931759dae53c0e04e4d6ec46e32ee68"
+  }
+}

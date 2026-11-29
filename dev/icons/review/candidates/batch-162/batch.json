@@ -1,0 +1,161 @@
+{
+  "batch": 162,
+  "date": "2026-11-29",
+  "variant": "C",
+  "purpose": "Choroby / Fobie review concepts",
+  "subjects": [
+    {
+      "key": "akrofobia",
+      "name": "Akrofobia",
+      "cell": 1,
+      "target": "icons/fobie/akrofobia.svg",
+      "catalogKey": "akrofobia",
+      "kind": "phobia",
+      "source": "NOE s. 112",
+      "itemId": "health-20261129-akrofobia",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/fobie/akrofobia.svg",
+        "icons/fobie/akrofobia.webp"
+      ],
+      "concept": "Spojrzenie w dół",
+      "request": "ONE large alert EYE above ONE simple steep LEDGE with a long vertical DROP and exactly TWO short broad depth strokes. Wide black negative-space void makes the height clear. No person falling, arrow, text, tiny scenery or elaborate eye detail."
+    },
+    {
+      "key": "arachnofobia",
+      "name": "Arachnofobia",
+      "cell": 2,
+      "target": "icons/fobie/arachnofobia.svg",
+      "catalogKey": "arachnofobia",
+      "kind": "phobia",
+      "source": "NOE s. 112",
+      "itemId": "health-20261129-arachnofobia",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/fobie/arachnofobia.svg",
+        "icons/fobie/arachnofobia.webp"
+      ],
+      "concept": "Pająk na nici",
+      "request": "ONE small EIGHT-LEGGED SPIDER hangs from ONE short thick vertical THREAD beside ONE simple neutral HUMAN HEAD PROFILE turning away. Clear broad separation; spare anatomy and natural proportions. No fine web, cute spider face, extra eyes, injury or thin strands."
+    },
+    {
+      "key": "klaustrofobia",
+      "name": "Klaustrofobia",
+      "cell": 3,
+      "target": "icons/fobie/klaustrofobia.svg",
+      "catalogKey": "klaustrofobia",
+      "kind": "phobia",
+      "source": "NOE s. 112",
+      "itemId": "health-20261129-klaustrofobia",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/fobie/klaustrofobia.svg",
+        "icons/fobie/klaustrofobia.webp"
+      ],
+      "concept": "Wąskie wyjście",
+      "request": "ONE broad partly CLOSED INDUSTRIAL DOOR leaves a narrow black opening containing ONE small complete ADULT SILHOUETTE. Full head and feet inside opening, one simple thick door handle. Clear confined-space symbol, no locks, prison bars, writing or fine perspective."
+    },
+    {
+      "key": "mutkofobia",
+      "name": "Mutkofobia",
+      "cell": 4,
+      "target": "icons/fobie/mutkofobia.svg",
+      "catalogKey": "mutkofobia",
+      "kind": "phobia",
+      "source": "NOE s. 112",
+      "itemId": "health-20261129-mutkofobia",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/fobie/mutkofobia.svg",
+        "icons/fobie/mutkofobia.webp"
+      ],
+      "concept": "Spojrzenie na mutanta",
+      "request": "ONE large alert HUMAN EYE faces ONE small fictional MUTANT HEAD IN PROFILE with a distinctly BULGING CRANIAL DOME and one broad asymmetrical ear. Clear black separation, restrained sparse cuts, intact skin. No gore, cruel caricature, fangs, tiny texture or horror illustration."
+    },
+    {
+      "key": "nyktofobia",
+      "name": "Nyktofobia",
+      "cell": 5,
+      "target": "icons/fobie/nyktofobia.svg",
+      "catalogKey": "nyktofobia",
+      "kind": "phobia",
+      "source": "NOE s. 112",
+      "itemId": "health-20261129-nyktofobia",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/fobie/nyktofobia.svg",
+        "icons/fobie/nyktofobia.webp"
+      ],
+      "concept": "Lęk w ciemności",
+      "request": "ONE complete generic ADULT sits curled with knees raised inside ONE wide thick ARCH OUTLINE, hands held close to chest and head upright. Natural adult anatomy, large empty black space above and around figure. No chains, injury, stars, lamps, tiny fingers or cartoon expression."
+    },
+    {
+      "key": "pirofobia",
+      "name": "Pirofobia",
+      "cell": 6,
+      "target": "icons/fobie/pirofobia.svg",
+      "catalogKey": "pirofobia",
+      "kind": "phobia",
+      "source": "NOE s. 112",
+      "itemId": "health-20261129-pirofobia",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/fobie/pirofobia.svg",
+        "icons/fobie/pirofobia.webp"
+      ],
+      "concept": "Spojrzenie na ogień",
+      "request": "ONE complete stout MATCH with ONE broad simple FLAME stands beside ONE large alert EYE. Two distinct broad elements, large negative-space cuts, no text, tiny eye detail, embers, smoke particles or injury."
+    },
+    {
+      "key": "robofobia",
+      "name": "Robofobia",
+      "cell": 7,
+      "target": "icons/fobie/robofobia.svg",
+      "catalogKey": "robofobia",
+      "kind": "phobia",
+      "source": "NOE s. 112",
+      "itemId": "health-20261129-robofobia",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/fobie/robofobia.svg",
+        "icons/fobie/robofobia.webp"
+      ],
+      "concept": "Odruch obronny przed maszyną",
+      "request": "ONE complete natural ADULT OPEN PALM held defensively toward ONE large boxy ROBOT CAMERA OPTIC. Coherent thumb and four fingers, short complete wrist, one large round lens and two broad housing cuts. Clear black gap. No injury, weapon, extra fingers, tiny cables or cartoon robot face."
+    },
+    {
+      "key": "rodentofobia",
+      "name": "Rodentofobia",
+      "cell": 8,
+      "target": "icons/fobie/rodentofobia.svg",
+      "catalogKey": "rodentofobia",
+      "kind": "phobia",
+      "source": "NOE s. 112",
+      "itemId": "health-20261129-rodentofobia",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/fobie/rodentofobia.svg",
+        "icons/fobie/rodentofobia.webp"
+      ],
+      "concept": "Odruch przed szczurem",
+      "request": "ONE simple realistic RAT HEAD in side profile faces ONE natural adult OPEN HAND recoiling away. Coherent short wrist, thumb and four fingers, clear black gap. Rat has one rounded ear and pointed muzzle. No injury, bite, thermometer, tiny fur, cute face or extra fingers."
+    },
+    {
+      "key": "mizoofobia",
+      "name": "Mizoofobia",
+      "cell": 9,
+      "target": "icons/fobie/mizoofobia.svg",
+      "catalogKey": "mizoofobia",
+      "kind": "phobia",
+      "source": "WKK · lęk przed bliskością zwierząt",
+      "itemId": "health-20261129-mizoofobia",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/fobie/mizoofobia.svg",
+        "icons/fobie/mizoofobia.webp"
+      ],
+      "concept": "Zwierzęta w pobliżu",
+      "request": "Exactly TWO ordinary animal HEAD PROFILES, ONE DOG and ONE CAT, beside ONE large alert EYE above them. Calm natural animals, one broad ear per head, sparse eye cuts, no attack, disease, germs, teeth, fine fur, whiskers or cute mascot."
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "batch": 137,
+  "date": "2026-11-27",
+  "purpose": "Missing backpack, ability and light-armour glyphs",
+  "variant": "A",
+  "subjects": [
+    {
+      "key": "sila",
+      "name": "Siła (SIŁ)",
+      "target": "icons/cechy/sila.svg",
+      "request": "One tightly clenched human fist with short broad forearm, three large knuckle separations; strong neutral adult anatomy, no face.",
+      "cell": 1,
+      "itemId": "kit-20261127-sila",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/sila.svg",
+        "icons/cechy/sila.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "zrecznosc",
+      "name": "Zręczność (ZRC)",
+      "target": "icons/cechy/zrecznosc.svg",
+      "request": "One natural adult hand delicately pinching a large coin between thumb and index finger, three other fingers grouped into a broad silhouette.",
+      "cell": 2,
+      "itemId": "kit-20261127-zrecznosc",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/zrecznosc.svg",
+        "icons/cechy/zrecznosc.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "kondycja",
+      "name": "Kondycja (KON)",
+      "target": "icons/cechy/kondycja.svg",
+      "request": "One bold anatomical heart silhouette with two large vessel stubs and a single broad stitched scar, only two chunky stitches.",
+      "cell": 3,
+      "itemId": "kit-20261127-kondycja",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/kondycja.svg",
+        "icons/cechy/kondycja.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "inteligencja",
+      "name": "Inteligencja (INT)",
+      "target": "icons/cechy/inteligencja.svg",
+      "request": "One stout screwdriver crossed with a compact spanner, recognizable working tools with broad open-ended jaw; no generic cog.",
+      "cell": 4,
+      "itemId": "kit-20261127-inteligencja",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/inteligencja.svg",
+        "icons/cechy/inteligencja.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "madrosc",
+      "name": "Mądrość (MDR)",
+      "target": "icons/cechy/madrosc.svg",
+      "request": "One calm watchful human eye, broad almond silhouette, large pupil cutout and one thick upper lid, no lashes or mystical rays.",
+      "cell": 5,
+      "itemId": "kit-20261127-madrosc",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/madrosc.svg",
+        "icons/cechy/madrosc.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "charyzma",
+      "name": "Charyzma (CHA)",
+      "target": "icons/cechy/charyzma.svg",
+      "request": "Two natural adult hands in a firm handshake, broad simplified fingers and wrists, one clear central separation; no sleeves with tiny details.",
+      "cell": 6,
+      "itemId": "kit-20261127-charyzma",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/charyzma.svg",
+        "icons/cechy/charyzma.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    },
+    {
+      "key": "pancerz-lekki",
+      "name": "Pancerz lekki",
+      "target": "icons/armor/pancerz-lekki.svg",
+      "request": "EMPTY modern padded motorcycle JACKET with full sleeves, short waist, broad lapels and two simple shoulder pads; one large front zip gap. No medieval cuirass, stitched leather, tactical vest, body or head.",
+      "cell": 7,
+      "itemId": "kit-20261127-pancerz-lekki",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/armor/pancerz-lekki.svg",
+        "icons/armor/pancerz-lekki.webp"
+      ],
+      "context": "Confirmed open request in MISSING.md, 2026-11-27; review both variants at inventory sizes before delivery."
+    }
+  ],
+  "partialAtlas": true,
+  "emptyCells": [
+    8,
+    9
+  ]
+}

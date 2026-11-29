@@ -1,0 +1,10 @@
+{
+  "batch": 164,
+  "validatedMasks": 3,
+  "prospectiveDeliveryTargets": 0,
+  "candidateHashes": {
+    "arachnofobia-a": "7d1bbac4b79cfb1114eedef108f1e07b6ce36b6cc144574766476a33702bc179",
+    "arachnofobia-b": "99356234d3ae519a04f387a94e91c3b7cc74c1e053ab9cd586a4fd166e3807ed",
+    "arachnofobia-c": "60d71927c2105571ed3b58e0f7c4a5c97a212aaf6515826e2864a92329df7e48"
+  }
+}

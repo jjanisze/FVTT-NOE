@@ -1,0 +1,95 @@
+{
+  "batch": 153,
+  "date": "2026-11-28",
+  "purpose": "Default artwork: three distinct concepts per subject",
+  "variant": "C",
+  "partialAtlas": true,
+  "emptyCells": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "subjects": [
+    {
+      "key": "character",
+      "name": "Domyślna postać · wędrowiec",
+      "concept": "Szlak i szal",
+      "cell": 1,
+      "target": "icons/defaults/character.svg",
+      "prospectiveTargets": [
+        "icons/defaults/character.svg",
+        "icons/defaults/character.webp"
+      ],
+      "deliveryTargets": [],
+      "itemId": "default-20261128-character",
+      "request": "ONE generic adult WASTELAND TRAVELLER as a frontal upper-torso BUST, plain short scarf around the neck, a pair of simple protective GOGGLES resting ON THE FOREHEAD, ONE broad pack strap over each shoulder. Ordinary close-cropped hair and featureless calm face, practical jacket with two large collar cuts. No face mask, armour, weapon, beard, spiky hair, fantasy styling or tiny details.",
+      "context": "CONFIG.DND5E.defaultArtwork.Actor.character",
+      "currentSource": "systems/dnd5e/icons/svg/actors/character.svg"
+    },
+    {
+      "key": "npc",
+      "name": "Domyślny BN · mieszkaniec pustkowi",
+      "concept": "Kaptur przeciwdeszczowy",
+      "cell": 2,
+      "target": "icons/defaults/npc.svg",
+      "prospectiveTargets": [
+        "icons/defaults/npc.svg",
+        "icons/defaults/npc.webp"
+      ],
+      "deliveryTargets": [],
+      "itemId": "default-20261128-npc",
+      "request": "ONE anonymous ordinary adult WASTELAND INHABITANT as a frontal head-and-shoulders BUST wearing a plain practical rounded RAIN HOOD attached to a short jacket. Open face is a single calm featureless oval with one nose cut, broad hood opening and one large jacket fastening cut. Clearly ordinary rainwear, no pointed hood, assassin mask, cloak, weapon, backpack, fantasy species, beard or sinister cartoon eyes.",
+      "context": "CONFIG.DND5E.defaultArtwork.Actor.npc",
+      "currentSource": "systems/dnd5e/icons/svg/actors/npc.svg"
+    },
+    {
+      "key": "encounter",
+      "name": "Domyślne spotkanie · zasadzka",
+      "concept": "Punkt oporu",
+      "cell": 3,
+      "target": "icons/defaults/encounter.svg",
+      "prospectiveTargets": [
+        "icons/defaults/encounter.svg",
+        "icons/defaults/encounter.webp"
+      ],
+      "deliveryTargets": [],
+      "itemId": "default-20261128-encounter",
+      "request": "ONE low improvised ROAD BARRICADE of exactly THREE broad SANDBAGS, two at the base and one above. ONE complete simple modern CARBINE lies diagonally along the top, intact stock and barrel extend beyond the bags but remain inside the cell, clear broad negative-space separation. Sparse broad silhouettes only. No people, firing, bullets, swords, flag, text, tiny stitching, sand texture or scenery.",
+      "context": "CONFIG.DND5E.defaultArtwork.Actor.encounter",
+      "currentSource": "systems/dnd5e/icons/svg/actors/encounter.svg"
+    },
+    {
+      "key": "class",
+      "name": "Domyślna Klasa · rola ocaleńca",
+      "concept": "Uprząż ocaleńca",
+      "cell": 4,
+      "target": "icons/defaults/class.svg",
+      "prospectiveTargets": [
+        "icons/defaults/class.svg",
+        "icons/defaults/class.webp"
+      ],
+      "deliveryTargets": [],
+      "itemId": "default-20261128-class",
+      "request": "ONE simple complete UPPER-TORSO UTILITY SHOULDER HARNESS shown frontally WITHOUT a body: exactly TWO broad vertical straps join ONE broad horizontal chest strap, one large plain RECTANGULAR BLANK ROLE PATCH centered on the chest strap. ONE large blank DOG TAG hangs below on a short stout loop. Broad empty black interior and at most two large strap cuts. No armour, tactical plate, weapon, head, uniform rank, letters, numbers, tiny buckles or chain links.",
+      "context": "CONFIG.DND5E.defaultArtwork.Item.class",
+      "currentSource": "systems/dnd5e/icons/svg/items/class.svg"
+    },
+    {
+      "key": "profession",
+      "name": "Domyślna Profesja · fach",
+      "concept": "Fach w ręku",
+      "cell": 5,
+      "target": "icons/defaults/profession.svg",
+      "prospectiveTargets": [
+        "icons/defaults/profession.svg",
+        "icons/defaults/profession.webp"
+      ],
+      "deliveryTargets": [],
+      "itemId": "default-20261128-profession",
+      "request": "ONE natural ADULT HAND with one short complete rolled work-shirt cuff holds ONE plain rectangular OCCUPATIONAL ID CARD between a coherent thumb and four fingers. Show only hand, cuff and card, simple broad anatomy, card has ONE large blank black name bar and one broad corner cut. No portrait, letters, numbers, rank, dog tag, helmet, full person, fine fingernails or extra fingers.",
+      "context": "CONFIG.DND5E.defaultArtwork.Item.subclass",
+      "currentSource": "systems/dnd5e/icons/svg/items/subclass.svg"
+    }
+  ]
+}

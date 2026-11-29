@@ -1,0 +1,11 @@
+{
+  "batch": 158,
+  "validatedMasks": 4,
+  "prospectiveDeliveryTargets": 0,
+  "candidateHashes": {
+    "szczurza-goraczka": "78a56c6c53bf35c262c68c2426700bd64522492aad98e5ae9b0ef66f8044f6cc",
+    "zakazna": "ea2046e8dabecbaa62aa1992239f7af9bc32f93797d36963537d27f9fe92cbef",
+    "death-breath": "581edb16c5e804ecfa3467d74ac8b1dbc5ad47cdc731692904425fa739eff1e7",
+    "schizofrenia-paranoidalna": "c3a084c3ade50fb7134966806a2ff9c8161e44bd9bd39a1698236ea4438fb788"
+  }
+}

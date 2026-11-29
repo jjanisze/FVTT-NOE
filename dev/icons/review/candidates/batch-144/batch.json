@@ -1,0 +1,140 @@
+{
+  "batch": 144,
+  "date": "2026-11-28",
+  "purpose": "Second GM animal revision",
+  "variant": "B",
+  "subjects": [
+    {
+      "key": "sila",
+      "name": "Siła (SIŁ)",
+      "target": "icons/cechy/sila.svg",
+      "itemId": "kit-20261127-sila",
+      "cell": 1,
+      "request": "BULL: same recognizable horns and face, but one side of the forehead and jaw has sparse exposed smooth skin, the opposite side has a much longer uneven tangled fur fringe. Broad bare-skin contour cuts and coarse asymmetric tufts, no symmetrical mane or cuts pretending fur can scar.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/sila.svg",
+        "icons/cechy/sila.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-sila",
+          "decision": "revise",
+          "candidateId": "batch141-sila",
+          "notes": "Give it asymmetric, patchy fur.",
+          "updatedAt": "2026-11-27T23:37:13.603Z"
+        },
+        "candidateId": "batch141-sila",
+        "selectedSource": "candidates/batch-141/sila.png",
+        "sourceSha256": "b6c151059ee6d96833a4fc9fe48af962fb52a4c4cb5a2efdea560b1b062b3280"
+      }
+    },
+    {
+      "key": "zrecznosc",
+      "name": "Zręczność (ZRC)",
+      "target": "icons/cechy/zrecznosc.svg",
+      "itemId": "kit-20261127-zrecznosc",
+      "cell": 2,
+      "request": "CAT: preserve the selected facial proportions and two ears, but add a longer ragged fringe on one cheek, a short bald notch on the opposite jaw, a crooked forehead tuft and two broad missing-fur gaps. Rough, matted and asymmetrical rather than fluffy or cartoon-cute.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/zrecznosc.svg",
+        "icons/cechy/zrecznosc.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-zrecznosc",
+          "decision": "revise",
+          "candidateId": "batch141-zrecznosc",
+          "notes": "Give it a more ragged appearance",
+          "updatedAt": "2026-11-27T23:37:51.779Z"
+        },
+        "candidateId": "batch141-zrecznosc",
+        "selectedSource": "candidates/batch-141/zrecznosc.png",
+        "sourceSha256": "4a86b1b93fa0eb0484cb8cd1bf54c5e62dfcfd6da00b399a3a75cfff44d730f8"
+      }
+    },
+    {
+      "key": "kondycja",
+      "name": "Kondycja (KON)",
+      "target": "icons/cechy/kondycja.svg",
+      "itemId": "kit-20261127-kondycja",
+      "cell": 3,
+      "request": "BEAR: remove ALL scars drawn across hair. Show TWO asymmetric smooth hairless patches interrupting the cheek and forehead fur, using broad curved negative-space borders. Add one small blunt raised boil on the exposed cheek skin. Keep the same recognisable rounded-ear bear face and two eyes; ragged fur surrounds bare skin, no slash marks or gore.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/kondycja.svg",
+        "icons/cechy/kondycja.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-kondycja",
+          "decision": "revise",
+          "candidateId": "batch141-kondycja",
+          "notes": "The image generator placed a scar mark across the fur. Obviously that doesn't work, as any scars are covered by fur and fur itself can't scar - needs bald patches, maybe a boil.",
+          "updatedAt": "2026-11-27T23:39:04.032Z"
+        },
+        "candidateId": "batch141-kondycja",
+        "selectedSource": "candidates/batch-141/kondycja.png",
+        "sourceSha256": "847090bc13afb4f069d9a1d1a34e1bf23e988dd2edffc5ff2db8e91504b48039"
+      }
+    },
+    {
+      "key": "inteligencja",
+      "name": "Inteligencja (INT)",
+      "target": "icons/cechy/inteligencja.svg",
+      "itemId": "kit-20261127-inteligencja",
+      "cell": 4,
+      "request": "FOX: same selected fox face, but an exaggerated smoothly domed swollen cranium rises prominently between the long pointed ears; enlarge the two watchful eyes and eye sockets substantially while keeping the fox nose and muzzle small. Clearly intelligent megacephalic mutant silhouette, still recognisably a fox. Sparse broad cuts only; no glasses, extra eyes, brain texture or cartoon sparkle.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/inteligencja.svg",
+        "icons/cechy/inteligencja.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-inteligencja",
+          "decision": "revise",
+          "candidateId": "batch141-inteligencja",
+          "notes": "Give it a more bulging cranium and bigger eyes. Lean into the brainy mutant trope a bit.",
+          "updatedAt": "2026-11-27T23:39:34.696Z"
+        },
+        "candidateId": "batch141-inteligencja",
+        "selectedSource": "candidates/batch-141/inteligencja.png",
+        "sourceSha256": "e094c0f80fc7ff349534da9ebabe825d9011ff06758bb725b8651651ed4f595d"
+      }
+    },
+    {
+      "key": "madrosc",
+      "name": "Mądrość (MDR)",
+      "target": "icons/cechy/madrosc.svg",
+      "itemId": "kit-20261127-madrosc",
+      "cell": 5,
+      "request": "OWL: same original frontal owl face and two big eye disks, but severe asymmetrical ragged plumage: chipped irregular brow tufts, one partly bare side of the head bounded by a broad negative-space notch, and several coarse broken neck-feather tips of unequal lengths. Rugged survivor, sparse large shapes, no extra eyes or decorative scars.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/madrosc.svg",
+        "icons/cechy/madrosc.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-madrosc",
+          "decision": "revise",
+          "candidateId": "batch141-madrosc",
+          "notes": "Give it a more ragged appearance",
+          "updatedAt": "2026-11-27T23:40:07.983Z"
+        },
+        "candidateId": "batch141-madrosc",
+        "selectedSource": "candidates/batch-141/madrosc.png",
+        "sourceSha256": "e910af39cd87e9311a12efecec89a75369c6eb01ada01941a25fc77e34875290"
+      }
+    }
+  ],
+  "partialAtlas": true,
+  "emptyCells": [
+    6,
+    7,
+    8,
+    9
+  ]
+}

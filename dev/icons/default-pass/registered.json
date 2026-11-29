@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-28",
+  "batches": [
+    151,
+    152,
+    153
+  ],
+  "subjects": 5,
+  "candidates": 15,
+  "generator": "OpenAI built-in image_gen",
+  "generationCalls": 3,
+  "olderCardsPreserved": 630,
+  "olderCardsUnchanged": true,
+  "feedbackUnchanged": true,
+  "feedbackSha256": "2e61c5303ee8065f21c28e76b2e3d3d2a99223c4e19cf6bf2a4a72c5a78c9932",
+  "inspectionSizes": [
+    64,
+    32,
+    24,
+    16
+  ],
+  "installed": 0
+}

@@ -1,0 +1,12 @@
+{
+  "batch": 153,
+  "validatedMasks": 5,
+  "prospectiveDeliveryTargets": 0,
+  "candidateHashes": {
+    "character": "1b1c67098ab412dc42070efb12bafe876a317eeadbadd91b9bf7fe477270b637",
+    "npc": "31017149906d2709f41a1a346467bc9fbbbae3d61f7d997543f65d82844216b5",
+    "encounter": "d0656330a62991756a70795966111989d7a7e5ab42eb3a2f4387b7fdebc84f5c",
+    "class": "d4a0e9e7d316ef49ace05beeea5d5cf2cd4bd0f5d4a4f9f4379a368be4faf7b3",
+    "profession": "744f42a9410f848c087ce939cea1d5a8e4dba030f4dd07b33edf5d6308da1800"
+  }
+}

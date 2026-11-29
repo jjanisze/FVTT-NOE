@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-29",
+  "detailedGlyphs": 2,
+  "stripGlyphs": 2,
+  "decodedImages": 4,
+  "allApprovedAssetsDecoded": 21,
+  "imageSize": 32,
+  "identitiesAligned": true,
+  "ownedEffectsChecked": 1,
+  "ownedEffectArtCorrect": true,
+  "pendingDiseaseKeepsFallback": true,
+  "creationRolledGlyphs": 4,
+  "creationRolledSources": [
+    "modules/neuroshima-2026-overrides/icons/choroby/osteoporoza.svg",
+    "modules/neuroshima-2026-overrides/icons/choroby/syndrom-draculi.svg",
+    "modules/neuroshima-2026-overrides/icons/fobie/mutkofobia.svg",
+    "modules/neuroshima-2026-overrides/icons/fobie/rodentofobia.svg"
+  ],
+  "creationSelectedGlyphs": 2,
+  "creationSelectedSources": [
+    "modules/neuroshima-2026-overrides/icons/choroby/osteoporoza.svg",
+    "modules/neuroshima-2026-overrides/icons/fobie/mutkofobia.svg"
+  ],
+  "screenshot": "logs/recording-prep/health-icons-20261129-r3.png"
+}

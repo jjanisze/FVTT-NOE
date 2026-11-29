@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-28",
+  "round": 5,
+  "installed": [
+    {
+      "itemId": "kit-20261127-inteligencja",
+      "candidateId": "batch149-inteligencja",
+      "source": "candidates/batch-149/inteligencja.png",
+      "feedback": {
+        "itemId": "kit-20261127-inteligencja",
+        "decision": "approve",
+        "candidateId": "batch149-inteligencja",
+        "notes": "Try to lean into the protruding bulging mutated cranium a little bit more. ",
+        "updatedAt": "2026-11-29T02:38:27.867Z"
+      },
+      "files": [
+        {
+          "path": "icons/cechy/inteligencja.svg",
+          "sha256": "559f8788c6c8874759a62fad992f2fa97d9b294f987ed9e53ac26e7eec214b94"
+        },
+        {
+          "path": "icons/cechy/inteligencja.webp",
+          "sha256": "f545edc42bed0f52224a1afc5b84cb30f0574552fa3c2b6403841162316a2ac9"
+        }
+      ]
+    }
+  ],
+  "feedbackPreserved": true,
+  "feedbackSha256": "5ee5661cd2e91227c28b32d64fda8d8c5e134f00494af0416bea0cf48c6f87b7",
+  "installedTotal": 38,
+  "remainingSubjects": 0
+}

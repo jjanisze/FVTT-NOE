@@ -57,6 +57,7 @@ import { registerDronyOsd, dronyOsdApi } from "./actors/drony-osd.mjs";
 import { registerDronyNaprawa, dronyNaprawaApi } from "./actors/drony-naprawa.mjs";
 import { registerMaszyny, maszynyApi } from "./combat/maszyny.mjs";
 import { registerCharacterDefaults } from "./actors/character-defaults.mjs";
+import { registerDefaultArtwork } from "./config/default-artwork.mjs";
 import { registerClassState } from "./actors/class-state.mjs";
 import { registerActions, actionsApi } from "./actors/actions.mjs";
 import { registerEkonomiaLinijka } from "./combat/ekonomia-linijka.mjs";
@@ -272,6 +273,7 @@ Hooks.once("init", () => {
   // Phase 1: CONFIG overrides
   registerSettings();
   registerTerminology();
+  registerDefaultArtwork();
   registerSkills();
   registerTools();
   registerToolProficiency();

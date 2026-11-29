@@ -1,0 +1,16 @@
+{
+  "kit-20261127-kondycja": {
+    "itemId": "kit-20261127-kondycja",
+    "decision": "revise",
+    "candidateId": "current",
+    "notes": "Let's try a different approach for the bear - poke out it's eye! Give it a blank, healed wound instead of the left eye.",
+    "updatedAt": "2026-11-28T00:46:45.109Z"
+  },
+  "kit-20261127-inteligencja": {
+    "itemId": "kit-20261127-inteligencja",
+    "decision": "revise",
+    "candidateId": "batch143-inteligencja",
+    "notes": "move the ears apart to accomodate the skull, and shape it more sensibly.",
+    "updatedAt": "2026-11-27T23:58:59.890Z"
+  }
+}

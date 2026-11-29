@@ -1,0 +1,7 @@
+{
+  "key": "sila",
+  "reference": "raw/style-reference.png",
+  "output": "raw/standalone-sila.png",
+  "prompt": "Use case: stylized-concept. Asset type: ONE standalone solid-white inventory glyph on perfectly clean solid BLACK, square canvas. Subject: STRENGTH represented by ONE thick ribbed reinforcing-steel rod that has been forcibly BENT into an ASYMMETRICAL OPEN ELBOW. One long leg runs diagonally from lower left into a tight 100-degree angular bend; the other leg is visibly shorter and rises to the upper right. The two blunt cut ends are VERY FAR APART. The rod has THREE broad attached diagonal rebar ribs along the outside edge, each a stout tab, so it reads as construction rebar. Broad solid WHITE body, only two or three large black cuts for the elbow and rib divisions. SIMPLE BOLD SHAPE, recognizable at 16-24 pixels. Match the attached shipped loot glyphs for white mass and restrained cutouts ONLY. Generous 20-percent black margin on every side. Do not draw a U, arch, horseshoe, magnet, capped poles, lightning bolt, arrow, hands, tools, circle, face, texture, shading, gray, fine scratches, tiny lines, labels, words, logo, grid or border. Only ONE visibly deformed ribbed steel rod with unequal legs. No other icons.",
+  "reason": "The original U-shaped rod reads as a magnet at inventory size; use an asymmetric bent rebar silhouette."
+}

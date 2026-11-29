@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-29",
+  "batches": [
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162
+  ],
+  "subjects": 22,
+  "candidates": 53,
+  "diseases": 13,
+  "diseaseVariants": 2,
+  "phobias": 9,
+  "phobiaVariants": 3,
+  "generator": "OpenAI built-in image_gen",
+  "generationCalls": 9,
+  "correctedCandidates": 3,
+  "rejectedCorrectionBatches": [
+    163
+  ],
+  "finalCorrectionBatch": 164,
+  "olderCardsPreserved": 635,
+  "olderCardsUnchanged": true,
+  "feedbackUnchanged": true,
+  "feedbackSha256": "5ee5661cd2e91227c28b32d64fda8d8c5e134f00494af0416bea0cf48c6f87b7",
+  "installed": 0
+}

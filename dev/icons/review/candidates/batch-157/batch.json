@@ -1,0 +1,161 @@
+{
+  "batch": 157,
+  "date": "2026-11-29",
+  "variant": "B",
+  "purpose": "Choroby / Fobie review concepts",
+  "subjects": [
+    {
+      "key": "hemofilia",
+      "name": "Hemofilia",
+      "cell": 1,
+      "target": "icons/choroby/hemofilia.svg",
+      "catalogKey": "hemofilia",
+      "kind": "disease",
+      "source": "NOE s. 109",
+      "itemId": "health-20261129-hemofilia",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/hemofilia.svg",
+        "icons/choroby/hemofilia.webp"
+      ],
+      "concept": "Opatrunek i krople",
+      "request": "ONE thick simple PRESSURE BANDAGE strip crossing a short complete abstract forearm segment, beside exactly TWO large falling BLOOD DROPS. Broad bandage overlap cut, intact skin, no wound, gore, cut, needle or tiny fabric lines."
+    },
+    {
+      "key": "niewydolnosc-krazenia",
+      "name": "Niewydolność krążenia",
+      "cell": 2,
+      "target": "icons/choroby/niewydolnosc-krazenia.svg",
+      "catalogKey": "niewydolnoscKrazenia",
+      "kind": "disease",
+      "source": "NOE s. 109",
+      "itemId": "health-20261129-niewydolnosc-krazenia",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/niewydolnosc-krazenia.svg",
+        "icons/choroby/niewydolnosc-krazenia.webp"
+      ],
+      "concept": "Słaby rytm serca",
+      "request": "ONE bold familiar HEART SYMBOL with ONE thick interrupted ECG zigzag cut across its centre: two broad line segments stop either side of one clear black gap. Strong complete heart outline, no numerals, thin pulse grid, gore or anatomy."
+    },
+    {
+      "key": "syndrom-draculi",
+      "name": "Syndrom Draculi",
+      "cell": 3,
+      "target": "icons/choroby/syndrom-draculi.svg",
+      "catalogKey": "syndromDraculi",
+      "kind": "disease",
+      "source": "NOE s. 109",
+      "itemId": "health-20261129-syndrom-draculi",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/syndrom-draculi.svg",
+        "icons/choroby/syndrom-draculi.webp"
+      ],
+      "concept": "Twarz chroniona przed światłem",
+      "request": "ONE plain neutral ADULT HEAD IN SIDE PROFILE facing away from ONE SUN DISC with FOUR broad rays; ONE raised forearm shields the brow. Minimal face and natural adult proportions, broad clear gaps. No vampire, bat, fangs, heroic hood, injury or tiny rays."
+    },
+    {
+      "key": "syndrom-thurmana",
+      "name": "Syndrom Thurmana",
+      "cell": 4,
+      "target": "icons/choroby/syndrom-thurmana.svg",
+      "catalogKey": "syndromThurmana",
+      "kind": "disease",
+      "source": "NOE s. 110",
+      "itemId": "health-20261129-syndrom-thurmana",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/syndrom-thurmana.svg",
+        "icons/choroby/syndrom-thurmana.webp"
+      ],
+      "concept": "Niepełny wzór myślenia",
+      "request": "ONE neutral HUMAN HEAD PROFILE containing exactly THREE thick simple interconnected neural NODES, with ONE link visibly interrupted by a broad gap. Large circles and stout links, sparse diagram within intact head. No letters, puzzle-piece logo, fine circuitry, exposed brain or cartoon expression."
+    },
+    {
+      "key": "szalenstwo-bostonskie",
+      "name": "Szaleństwo bostońskie",
+      "cell": 5,
+      "target": "icons/choroby/szalenstwo-bostonskie.svg",
+      "catalogKey": "szalenstwoBostonskie",
+      "kind": "disease",
+      "source": "NOE s. 110",
+      "itemId": "health-20261129-szalenstwo-bostonskie",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/szalenstwo-bostonskie.svg",
+        "icons/choroby/szalenstwo-bostonskie.webp"
+      ],
+      "concept": "Napięcie i pięść",
+      "request": "ONE complete natural adult CLENCHED FIST with short intact wrist inside ONE thick CIRCULAR TENSION ARC, with a single broad jagged break above the knuckles. Coherent thumb over four folded fingers, sparse cuts, no head, weapon, target, injury, blood or fine knuckles."
+    },
+    {
+      "key": "osteoporoza",
+      "name": "Osteoporoza",
+      "cell": 6,
+      "target": "icons/choroby/osteoporoza.svg",
+      "catalogKey": "osteoporoza",
+      "kind": "disease",
+      "source": "NOE s. 110",
+      "itemId": "health-20261129-osteoporoza",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/osteoporoza.svg",
+        "icons/choroby/osteoporoza.webp"
+      ],
+      "concept": "Pęknięta kość",
+      "request": "ONE stout LONG BONE SYMBOL broken cleanly into TWO complete large pieces separated by a broad diagonal black gap. Two broad round voids indicate fragility. No splinters, skin, blood, gore, fine cracks or texture."
+    },
+    {
+      "key": "paranoja",
+      "name": "Paranoja",
+      "cell": 7,
+      "target": "icons/choroby/paranoja.svg",
+      "catalogKey": "paranoja",
+      "kind": "disease",
+      "source": "NOE s. 110",
+      "itemId": "health-20261129-paranoja",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/paranoja.svg",
+        "icons/choroby/paranoja.webp"
+      ],
+      "concept": "Poczucie obserwacji",
+      "request": "ONE plain neutral ADULT HEAD PROFILE turning slightly back toward ONE large WATCHFUL EYE behind it. Two distinct complete elements, sparse face, broad negative space. Symbolic vigilance, no threatening villain, grin, weapon, split personality, extra face or tiny details."
+    },
+    {
+      "key": "zaburzenia-blednika",
+      "name": "Zaburzenia błędnika",
+      "cell": 8,
+      "target": "icons/choroby/zaburzenia-blednika.svg",
+      "catalogKey": "zaburzeniaBledinka",
+      "kind": "disease",
+      "source": "NOE s. 111",
+      "itemId": "health-20261129-zaburzenia-blednika",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/zaburzenia-blednika.svg",
+        "icons/choroby/zaburzenia-blednika.webp"
+      ],
+      "concept": "Utrata równowagi",
+      "request": "ONE neutral complete HUMAN HEAD tilted slightly above ONE tilted thick BALANCE BAR with one simple central fulcrum. Two short broad sway strokes, sparse face, complete broad shapes. No whole person falling, injury, stars, cartoon dizzy eyes or fine scale ticks."
+    },
+    {
+      "key": "popromienna",
+      "name": "Choroba popromienna",
+      "cell": 9,
+      "target": "icons/choroby/popromienna.svg",
+      "catalogKey": "popromienna",
+      "kind": "disease",
+      "source": "NOE s. 111",
+      "itemId": "health-20261129-popromienna",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/popromienna.svg",
+        "icons/choroby/popromienna.webp"
+      ],
+      "concept": "Kontakt ze skażeniem",
+      "request": "ONE natural ADULT HAND cupped beneath ONE large RADIATION TREFOIL. Exactly one coherent thumb and four fingers, a short complete wrist, bold symbol separated from hand by black space. No barrel, labels, injury, gore, extra fingers or tiny veins."
+    }
+  ]
+}

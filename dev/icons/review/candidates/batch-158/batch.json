@@ -1,0 +1,84 @@
+{
+  "batch": 158,
+  "date": "2026-11-29",
+  "variant": "A",
+  "purpose": "Choroby / Fobie review concepts",
+  "subjects": [
+    {
+      "key": "szczurza-goraczka",
+      "name": "Szczurza gorączka",
+      "cell": 1,
+      "target": "icons/choroby/szczurza-goraczka.svg",
+      "catalogKey": "szczurzaGoraczka",
+      "kind": "disease",
+      "source": "NOE s. 111",
+      "itemId": "health-20261129-szczurza-goraczka",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/szczurza-goraczka.svg",
+        "icons/choroby/szczurza-goraczka.webp"
+      ],
+      "concept": "Szczur i temperatura",
+      "request": "ONE naturally proportioned RAT in compact side profile beside ONE complete thick MEDICAL THERMOMETER with a broad bulb and one large inner temperature bar. Rat has one ear, four coherent paws and one complete curling tail. No fine fur, tiny scale ticks, numerals or cute mascot."
+    },
+    {
+      "key": "zakazna",
+      "name": "Choroba zakaźna",
+      "cell": 2,
+      "target": "icons/choroby/zakazna.svg",
+      "catalogKey": "zakazna",
+      "kind": "disease",
+      "source": "NOE s. 111",
+      "itemId": "health-20261129-zakazna",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/zakazna.svg",
+        "icons/choroby/zakazna.webp"
+      ],
+      "concept": "Droga zakażenia",
+      "request": "Exactly TWO plain HUMAN HEAD PROFILES face each other with exactly THREE LARGE separate round transmission DROPLETS between their mouths. Broad neutral heads, minimal face cuts, complete shapes and generous black gaps. No clouds of specks, text, needles, gore or cartoon sneezing."
+    },
+    {
+      "key": "death-breath",
+      "name": "Death Breath",
+      "cell": 3,
+      "target": "icons/choroby/death-breath.svg",
+      "catalogKey": "deathBreath",
+      "kind": "disease",
+      "source": "NOE s. 111",
+      "itemId": "health-20261129-death-breath",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/death-breath.svg",
+        "icons/choroby/death-breath.webp"
+      ],
+      "concept": "Zakaźny oddech",
+      "request": "ONE plain HUMAN HEAD PROFILE exhales ONE compact broad THREE-LOBED BREATH CLOUD containing ONE simple BLACK SKULL silhouette with large eye holes. Head and cloud separated clearly. Fictional undead infection badge, no open wound, exposed tissue, blood, smoke texture or tiny droplets."
+    },
+    {
+      "key": "schizofrenia-paranoidalna",
+      "name": "Schizofrenia paranoidalna",
+      "cell": 4,
+      "target": "icons/choroby/schizofrenia-paranoidalna.svg",
+      "catalogKey": "schizofreniaParanoidalna",
+      "kind": "disease",
+      "source": "WKK · wariant Paranoi",
+      "itemId": "health-20261129-schizofrenia-paranoidalna",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/choroby/schizofrenia-paranoidalna.svg",
+        "icons/choroby/schizofrenia-paranoidalna.webp"
+      ],
+      "concept": "Echo percepcji",
+      "request": "Exactly TWO simple neutral HUMAN HEAD PROFILES overlap with a broad black separating cut, one shifted slightly behind the other like a perceptual ECHO. ONE small simple eye symbol sits in the foreground head. Calm anonymous shapes; no anger, weapon, villain, caricature, violence or fine face detail."
+    }
+  ],
+  "partialAtlas": true,
+  "emptyCells": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ]
+}

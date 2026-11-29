@@ -1,0 +1,207 @@
+{
+  "date": "2026-11-28",
+  "round": 2,
+  "installed": [
+    {
+      "itemId": "kit-20261127-butelka_smaru",
+      "candidateId": "batch139-butelka_smaru",
+      "source": "candidates/batch-139/butelka_smaru.png",
+      "feedback": {
+        "itemId": "kit-20261127-butelka_smaru",
+        "decision": "approve",
+        "candidateId": "batch139-butelka_smaru",
+        "notes": "Not clear it's a solid grease lubricant. Stylize it as a polish TOWOT can. ",
+        "updatedAt": "2026-11-27T23:35:16.086Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/butelka_smaru.svg",
+          "sha256": "beeb168d5dae6482c1bb6c73fc410cdd0289480e49a9f049c19affc9d345d446"
+        },
+        {
+          "path": "icons/items/loot/butelka_smaru.webp",
+          "sha256": "58508b0c7c2d16ef106f23689cecef5a3b46dd526316c91df9a9a77817fc1266"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-flaszka_oleju",
+      "candidateId": "batch139-flaszka_oleju",
+      "source": "candidates/batch-139/flaszka_oleju.png",
+      "feedback": {
+        "itemId": "kit-20261127-flaszka_oleju",
+        "decision": "approve",
+        "candidateId": "batch139-flaszka_oleju",
+        "notes": "Too medieval-ish. Make it contemporary.",
+        "updatedAt": "2026-11-27T23:35:24.254Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/flaszka_oleju.svg",
+          "sha256": "c5120f6ab211dd2b5546dc723de098eefecd6c56aa8a187a9d8ca02fecddf71e"
+        },
+        {
+          "path": "icons/items/loot/flaszka_oleju.webp",
+          "sha256": "800c31951c4a65b8a0dbfcdd8c4c2d8d362a9a199be71e2209127e55c30a51a9"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-nozyczki",
+      "candidateId": "batch139-nozyczki",
+      "source": "candidates/batch-139/nozyczki.png",
+      "feedback": {
+        "itemId": "kit-20261127-nozyczki",
+        "decision": "approve",
+        "candidateId": "batch139-nozyczki",
+        "notes": "",
+        "updatedAt": "2026-11-27T23:35:32.606Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/nozyczki.svg",
+          "sha256": "5c48a30052c105175c3181592cd1bd18166c6aac00ba364054b8343fb0338873"
+        },
+        {
+          "path": "icons/items/loot/nozyczki.webp",
+          "sha256": "e918b95422b38ac1ec3ad9441c03a39d6b22045e80b423ef02882cdfe2207008"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-suwak_logarytmiczny",
+      "candidateId": "batch140-suwak_logarytmiczny",
+      "source": "candidates/batch-140/suwak_logarytmiczny.png",
+      "feedback": {
+        "itemId": "kit-20261127-suwak_logarytmiczny",
+        "decision": "approve",
+        "candidateId": "batch140-suwak_logarytmiczny",
+        "notes": "Try to make it more readable.",
+        "updatedAt": "2026-11-27T23:35:53.536Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/suwak_logarytmiczny.svg",
+          "sha256": "88e4bda33885d6f403bbaac68faffeeb89b12af779e48a360f369900ff881f3f"
+        },
+        {
+          "path": "icons/items/loot/suwak_logarytmiczny.webp",
+          "sha256": "060a122983c0bfd10cc6d5e04a2f28507cabff61c5b0d8b1ad00daf784492862"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-termometr",
+      "candidateId": "batch140-termometr",
+      "source": "candidates/batch-140/termometr.png",
+      "feedback": {
+        "itemId": "kit-20261127-termometr",
+        "decision": "approve",
+        "candidateId": "batch140-termometr",
+        "notes": "Add a scale, increase the readability.",
+        "updatedAt": "2026-11-27T23:36:02.642Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/termometr.svg",
+          "sha256": "1fd147a75b45693174d243d382fa6d8b4ac69ed33f6fe94e6e315d479baaeb59"
+        },
+        {
+          "path": "icons/items/loot/termometr.webp",
+          "sha256": "4d3475fb32deb5f4b47407368b0c8cbf138822986410f87cdc19fc6b6230c7ce"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-waga_stolowa",
+      "candidateId": "batch139-waga_stolowa",
+      "source": "candidates/batch-139/waga_stolowa.png",
+      "feedback": {
+        "itemId": "kit-20261127-waga_stolowa",
+        "decision": "approve",
+        "candidateId": "batch139-waga_stolowa",
+        "notes": "Remember - contemporary, not old fashioned. Think drug dealer's pocket electric scale, not an old timey one.",
+        "updatedAt": "2026-11-27T23:36:11.289Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/waga_stolowa.svg",
+          "sha256": "ac48456329e6a33de8a7ba84a916e0fea7eca2deaee90bc8fa90af9a0002045d"
+        },
+        {
+          "path": "icons/items/loot/waga_stolowa.webp",
+          "sha256": "3c89dcd541ae63418bf161d5bb44af4c53cdd710c52b555055a95b351ec528cd"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-odrdzewiacz",
+      "candidateId": "batch140-odrdzewiacz",
+      "source": "candidates/batch-140/odrdzewiacz.png",
+      "feedback": {
+        "itemId": "kit-20261127-odrdzewiacz",
+        "decision": "approve",
+        "candidateId": "batch140-odrdzewiacz",
+        "notes": "The icon mixes a 2d with 3d view. Go with the slightly angled 3d view, correct the flat handle and connect the spout and redo.",
+        "updatedAt": "2026-11-27T23:36:33.516Z"
+      },
+      "files": [
+        {
+          "path": "icons/items/loot/odrdzewiacz.svg",
+          "sha256": "3c1f02974cab675fab964cb6e125e1e29ca5c2cb01d59f9a139a190b81b534bc"
+        },
+        {
+          "path": "icons/items/loot/odrdzewiacz.webp",
+          "sha256": "f3cad45014458ac6d812343a684cbac026db0e3c885aafdc0abf17adf508fd39"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-charyzma",
+      "candidateId": "batch141-charyzma",
+      "source": "candidates/batch-141/charyzma.png",
+      "feedback": {
+        "itemId": "kit-20261127-charyzma",
+        "decision": "approve",
+        "candidateId": "batch141-charyzma",
+        "notes": "On second thought, let's keep the animal - but make it post-apo themed. Maybe a little bit mutated and shaggy. Edit the original image from reference - we want a close match.",
+        "updatedAt": "2026-11-27T23:40:30.913Z"
+      },
+      "files": [
+        {
+          "path": "icons/cechy/charyzma.svg",
+          "sha256": "55282074babcb12d2c5c1553bb9f279ff0f38badb34e9e1bfd78d0fcb8c03be0"
+        },
+        {
+          "path": "icons/cechy/charyzma.webp",
+          "sha256": "86ea94ce812c2c9e6fef0756e7f7e2a007667f8e10f511cc0af69037d30dc3ed"
+        }
+      ]
+    },
+    {
+      "itemId": "kit-20261127-pancerz-lekki",
+      "candidateId": "batch140-pancerz-lekki",
+      "source": "candidates/batch-140/pancerz-lekki.png",
+      "feedback": {
+        "itemId": "kit-20261127-pancerz-lekki",
+        "decision": "approve",
+        "candidateId": "batch140-pancerz-lekki",
+        "notes": "One sleeve and make it SLIGHTLY more like a motorcycle armored jacket (elbow guard).",
+        "updatedAt": "2026-11-27T23:41:26.861Z"
+      },
+      "files": [
+        {
+          "path": "icons/armor/pancerz-lekki.svg",
+          "sha256": "e3a04b942b68d1d59fd56efd352e090816749d654659e1c9f58aac047c2be1f7"
+        },
+        {
+          "path": "icons/armor/pancerz-lekki.webp",
+          "sha256": "3f9050d2f859ff6c3cc36973d7c32cf27b7bc48e8aa111cd39b2dd226da08a13"
+        }
+      ]
+    }
+  ],
+  "feedbackPreserved": true,
+  "feedbackSha256": "732ff3ff2f8c73dcf51764550f17bb13fcb41656e35d74213691ad4246a245d3",
+  "remainingRevisions": 5
+}

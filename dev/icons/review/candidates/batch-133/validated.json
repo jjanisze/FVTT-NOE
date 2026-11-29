@@ -1,0 +1,16 @@
+{
+  "batch": 133,
+  "validatedMasks": 9,
+  "prospectiveDeliveryTargets": 0,
+  "candidateHashes": {
+    "suwak_logarytmiczny": "fc3b654e5f3a23cc78d1db1c286d8e8035f9168b287bef65bfe17da07c9a1465",
+    "termometr": "96a99f2d374597142a5c3f50d6d718a8074d439e50e9936b24cd144a384b9041",
+    "waga_stolowa": "0a9b36a2aad11aae825d2349210d320debc58cb4daaff1297a5a6eb769be7162",
+    "lina_5m": "82b169897851a0a52403a46462803dc4ba090d6f5b8bfc491636a15ce3c7d35c",
+    "denaturat": "b32fe2ecee76188abec009a6b0d579c924d2d9bd34df6639be6f462a1dade84f",
+    "odrdzewiacz": "74379dec023c66f0cb947f7635f25d838dca673cfec496201d6d11039b2ef628",
+    "lina_15m": "d8ad08696be08bf4503ff4904bcdc6efb01a7e6da4b7039ddec86eef447a6ae3",
+    "ksiazka": "fe866f2bad857d259b8df6f6445c45dd83d6ae6522236be7be150de0983181eb",
+    "super_klej": "91c2065503b6f00d6311ae310d2d1253dfc30351ba750cd40639aac137c075e3"
+  }
+}

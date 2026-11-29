@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-29",
+  "world": "agent-tworzenie-20261127",
+  "approvedIcons": 13,
+  "diseaseEntries": 6,
+  "phobiaEntries": 7,
+  "detailedGlyphs": 13,
+  "stripGlyphs": 13,
+  "decodedImages": 26,
+  "imageSize": 32,
+  "identitiesAligned": true,
+  "creationRolledGlyphs": 4,
+  "creationSelectedGlyphs": 2,
+  "ownedEffects": 5,
+  "disabledEffectPreserved": true,
+  "customEffectArtPreserved": true,
+  "screenshot": "logs/recording-prep/health-icons-20261129-r1.png"
+}

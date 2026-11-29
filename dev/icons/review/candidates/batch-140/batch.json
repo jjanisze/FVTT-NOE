@@ -1,0 +1,212 @@
+{
+  "batch": 140,
+  "date": "2026-11-28",
+  "purpose": "GM-requested revisions",
+  "variant": "B",
+  "subjects": [
+    {
+      "key": "butelka_smaru",
+      "name": "Butelka smaru",
+      "target": "icons/items/loot/butelka_smaru.svg",
+      "cell": 1,
+      "itemId": "kit-20261127-butelka_smaru",
+      "request": "Polish workshop TOWOT solid-grease can: squat wide metal tub, its thick round lid propped against its side, open top with one broad peak of stiff grease. Bold physical forms, no text or logo, nozzle or squeeze bottle.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/butelka_smaru.svg",
+        "icons/items/loot/butelka_smaru.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-butelka_smaru",
+          "decision": "revise",
+          "candidateId": "batch129-butelka_smaru",
+          "notes": "Not clear it's a solid grease lubricant. Stylize it as a polish TOWOT can. ",
+          "updatedAt": "2026-11-27T22:49:15.051Z"
+        },
+        "candidateId": "batch129-butelka_smaru",
+        "selectedSource": "candidates/batch-129/butelka_smaru.png",
+        "sourceSha256": "0a90d0d927632a75fc9080ee6686f13045046da4b8f3bc73bdebdb34c898d442"
+      }
+    },
+    {
+      "key": "flaszka_oleju",
+      "name": "Flaszka oleju",
+      "target": "icons/items/loot/flaszka_oleju.svg",
+      "cell": 2,
+      "itemId": "kit-20261127-flaszka_oleju",
+      "request": "CONTEMPORARY oil container: flattened oval plastic bottle with a short screw cap and a clearly moulded side grip indentation, one large blank label panel. No pottery jug, stopper, long applicator nozzle or antique outline.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/flaszka_oleju.svg",
+        "icons/items/loot/flaszka_oleju.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-flaszka_oleju",
+          "decision": "revise",
+          "candidateId": "batch131-flaszka_oleju",
+          "notes": "Too medieval-ish. Make it contemporary.",
+          "updatedAt": "2026-11-27T22:54:18.205Z"
+        },
+        "candidateId": "batch131-flaszka_oleju",
+        "selectedSource": "candidates/batch-131/flaszka_oleju.png",
+        "sourceSha256": "baafd904651450f1b126f6c07cdfba88baf0214f4b04c44f35ff65f9b5493a88"
+      }
+    },
+    {
+      "key": "nozyczki",
+      "name": "Nożyczki",
+      "target": "icons/items/loot/nozyczki.svg",
+      "cell": 3,
+      "itemId": "kit-20261127-nozyczki",
+      "request": "Sturdy contemporary SCISSORS in side view, one larger oval finger loop and one smaller round thumb loop, two broad sharp blades slightly open with a clear pivot. Natural tool geometry, no extra holes, tangled handles or decorative form.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/nozyczki.svg",
+        "icons/items/loot/nozyczki.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-nozyczki",
+          "decision": "revise",
+          "candidateId": "batch131-nozyczki",
+          "notes": "",
+          "updatedAt": "2026-11-27T22:54:51.054Z"
+        },
+        "candidateId": "batch131-nozyczki",
+        "selectedSource": "candidates/batch-131/nozyczki.png",
+        "sourceSha256": "a2d0f0dc67bbac98aed521af11a3005815ce56ca1e684a322108e142e89c1b25"
+      }
+    },
+    {
+      "key": "suwak_logarytmiczny",
+      "name": "Suwak logarytmiczny",
+      "target": "icons/items/loot/suwak_logarytmiczny.svg",
+      "cell": 4,
+      "itemId": "kit-20261127-suwak_logarytmiczny",
+      "request": "Mechanical SLIDE RULE at a shallow 15-degree diagonal: broad double-rail body, a long central slide clearly projects from the LEFT end and ONE large square cursor window sits near the RIGHT. Only four wide edge ticks, broad separations, no fine engraving or numbers.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/suwak_logarytmiczny.svg",
+        "icons/items/loot/suwak_logarytmiczny.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-suwak_logarytmiczny",
+          "decision": "revise",
+          "candidateId": "batch134-suwak_logarytmiczny",
+          "notes": "Try to make it more readable.",
+          "updatedAt": "2026-11-27T22:55:18.223Z"
+        },
+        "candidateId": "batch134-suwak_logarytmiczny",
+        "selectedSource": "candidates/batch-134/suwak_logarytmiczny.png",
+        "sourceSha256": "a982a7e75507aebd164acdda014d65a7194ae43d5c4a8c127d42e7f64b785586"
+      }
+    },
+    {
+      "key": "termometr",
+      "name": "Termometr",
+      "target": "icons/items/loot/termometr.svg",
+      "cell": 5,
+      "itemId": "kit-20261127-termometr",
+      "request": "Analog THERMOMETER in slight diagonal view: large round bulb, stout glass stem, one thick continuous inner channel and FIVE bold widely separated scale notches along one side. Strong distinction between liquid column and scale, no small numerals.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/termometr.svg",
+        "icons/items/loot/termometr.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-termometr",
+          "decision": "revise",
+          "candidateId": "batch134-termometr",
+          "notes": "Add a scale, increase the readability.",
+          "updatedAt": "2026-11-27T22:55:38.923Z"
+        },
+        "candidateId": "batch134-termometr",
+        "selectedSource": "candidates/batch-134/termometr.png",
+        "sourceSha256": "6f09bd07bfa4c8d39c358ca433da2b5db1656f1fc399a0aaf01ba05aeb8a04c0"
+      }
+    },
+    {
+      "key": "waga_stolowa",
+      "name": "Waga stołowa",
+      "target": "icons/items/loot/waga_stolowa.svg",
+      "cell": 6,
+      "itemId": "kit-20261127-waga_stolowa",
+      "request": "MODERN compact ELECTRONIC POCKET SCALE in three-quarter view, rectangular hinged cover open behind the flat weighing platform, one broad LCD window and two large buttons at the front. Low thin body, broad plain forms; no balance pans, chains or antique apparatus.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/waga_stolowa.svg",
+        "icons/items/loot/waga_stolowa.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-waga_stolowa",
+          "decision": "revise",
+          "candidateId": "batch134-waga_stolowa",
+          "notes": "Remember - contemporary, not old fashioned. Think drug dealer's pocket electric scale, not an old timey one.",
+          "updatedAt": "2026-11-27T22:56:20.370Z"
+        },
+        "candidateId": "batch134-waga_stolowa",
+        "selectedSource": "candidates/batch-134/waga_stolowa.png",
+        "sourceSha256": "2a6e70d002de2e67377122e86eceb20075443b521cf510ba81bccf5c9b99d614"
+      }
+    },
+    {
+      "key": "odrdzewiacz",
+      "name": "Odrdzewiacz (1 l)",
+      "target": "icons/items/loot/odrdzewiacz.svg",
+      "cell": 7,
+      "itemId": "kit-20261127-odrdzewiacz",
+      "request": "Rectangular rust-remover can in consistent THREE-QUARTER view from the opposite side, stout integral moulded handle has matching perspective and thickness, short capped pouring neck joins the shoulder with an uninterrupted solid base. ONE large plain label cut. No floating spout or flat side-view handle.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/items/loot/odrdzewiacz.svg",
+        "icons/items/loot/odrdzewiacz.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-odrdzewiacz",
+          "decision": "revise",
+          "candidateId": "batch134-odrdzewiacz",
+          "notes": "The icon mixes a 2d with 3d view. Go with the slightly angled 3d view, correct the flat handle and connect the spout and redo.",
+          "updatedAt": "2026-11-27T22:58:08.997Z"
+        },
+        "candidateId": "batch134-odrdzewiacz",
+        "selectedSource": "candidates/batch-134/odrdzewiacz.png",
+        "sourceSha256": "597bd254ce388aedc27b5084379caca597eea9c657aba1572d82e7c6ed1ad2a8"
+      }
+    },
+    {
+      "key": "pancerz-lekki",
+      "name": "Pancerz lekki",
+      "target": "icons/armor/pancerz-lekki.svg",
+      "cell": 8,
+      "itemId": "kit-20261127-pancerz-lekki",
+      "request": "Close variation of selected modern motorcycle JACKET: retain collar, body and padded shoulder silhouette. Exactly ONE long sleeve on image RIGHT with a clear broad elbow-protection patch; other arm is absent, ending at one open sleeveless shoulder. Only slight armour reinforcement, no head, body, two sleeves or medieval ornament.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/armor/pancerz-lekki.svg",
+        "icons/armor/pancerz-lekki.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-pancerz-lekki",
+          "decision": "revise",
+          "candidateId": "batch137-pancerz-lekki",
+          "notes": "One sleeve and make it SLIGHTLY more like a motorcycle armored jacket (elbow guard).",
+          "updatedAt": "2026-11-27T23:08:52.693Z"
+        },
+        "candidateId": "batch137-pancerz-lekki",
+        "selectedSource": "candidates/batch-137/pancerz-lekki.png",
+        "sourceSha256": "47c2cd839e9847f5b1122362a5d20095260eb191b6ddea3fa4a60b87b8fa0b94"
+      }
+    }
+  ],
+  "partialAtlas": true,
+  "emptyCells": [
+    9
+  ]
+}

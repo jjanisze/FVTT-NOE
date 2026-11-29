@@ -1,0 +1,68 @@
+{
+  "batch": 146,
+  "date": "2026-11-28",
+  "purpose": "Third GM animal revision",
+  "variant": "B",
+  "subjects": [
+    {
+      "key": "kondycja",
+      "name": "Kondycja (KON)",
+      "target": "icons/cechy/kondycja.svg",
+      "itemId": "kit-20261127-kondycja",
+      "cell": 1,
+      "request": "ORIGINAL BEAR from reference cell 1: the eye on the VIEWER'S LEFT is absent and covered by OLD COMPLETELY CLOSED HEALED SKIN. Use a slightly broader smooth bare-skin region replacing the entire left eye and socket detail, with at most one broad curved boundary contour. The region itself is BLANK: no black pupil, iris, hole, stitch, wink or eyelid slit. Preserve the right eye and all other original facial features and outline. No eye-patch accessory, boils, scar across fur, blood or open wound.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/kondycja.svg",
+        "icons/cechy/kondycja.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-kondycja",
+          "decision": "revise",
+          "candidateId": "current",
+          "notes": "Let's try a different approach for the bear - poke out it's eye! Give it a blank, healed wound instead of the left eye.",
+          "updatedAt": "2026-11-28T00:46:45.109Z"
+        },
+        "candidateId": "current",
+        "selectedSource": "candidates/batch-137/raw/current-kondycja.svg",
+        "sourceSha256": "5fe464dba74ee02064e55bc3641a5d543613fa9631ac0764ce71fddd0f67f0ab"
+      }
+    },
+    {
+      "key": "inteligencja",
+      "name": "Inteligencja (INT)",
+      "target": "icons/cechy/inteligencja.svg",
+      "itemId": "kit-20261127-inteligencja",
+      "cell": 2,
+      "request": "SELECTED BRAINY FOX from reference cell 2: keep the large eyes, original fox muzzle and enlarged brain case, but spread both ears farther apart and angle them slightly outward. Attach each ear by a broad anatomically coherent base at the outer temples. Give the cranial vault a wider gently flattened oval dome with natural sloping transitions to the sides of the head. It must look like ONE integrated mutant fox skull, not a separate round lump squeezed between close-set ears. Preserve the frontal face and broad graphic cutouts; no extra face details or human anatomy.",
+      "deliveryTargets": [],
+      "prospectiveTargets": [
+        "icons/cechy/inteligencja.svg",
+        "icons/cechy/inteligencja.webp"
+      ],
+      "revisionOf": {
+        "feedback": {
+          "itemId": "kit-20261127-inteligencja",
+          "decision": "revise",
+          "candidateId": "batch143-inteligencja",
+          "notes": "move the ears apart to accomodate the skull, and shape it more sensibly.",
+          "updatedAt": "2026-11-27T23:58:59.890Z"
+        },
+        "candidateId": "batch143-inteligencja",
+        "selectedSource": "candidates/batch-143/inteligencja.png",
+        "sourceSha256": "cf43d71243a5d0797075ce079dc7328609c307d33675bc135c27084c96e32108"
+      }
+    }
+  ],
+  "partialAtlas": true,
+  "emptyCells": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ]
+}

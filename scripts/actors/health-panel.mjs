@@ -43,6 +43,7 @@ import {
   getChemia, chemiaKeyByName, chemiaForDisease, chemiaItemData
 } from "../config/chemia-data.mjs";
 import { effectsFor } from "../config/disease-effects.mjs";
+import { healthGlyph } from "../ui/health-icons.mjs";
 import { addExhaustion, poziomWyczerpania } from "../config/exhaustion.mjs";
 import { KARA_ZA_WYCZERPANIE } from "../config/rekonwalescencja-rules.mjs";
 import { dzienSwiata, sekundyDoby, formatWorldDate, formatWorldTime } from "../world-clock.mjs";
@@ -768,13 +769,16 @@ function _buildDiseaseRow(actor, entry, editable) {
 
   /* --- summary line --- */
   const head = _el("div", "neuro-health-head");
+  const identity = _el("div", "neuro-health-identity");
+  identity.insertAdjacentHTML("beforeend", healthGlyph("disease", entry.key));
 
   const name = _el("input", "neuro-health-name");
   name.type = "text";
   name.value = entry.name;
   name.disabled = !editable;
   name.addEventListener("change", ev => _patchDisease(actor, entry.id, { name: ev.target.value }));
-  head.appendChild(name);
+  identity.appendChild(name);
+  head.appendChild(identity);
 
   // Stage pips — clicking pip N sets that stage; clicking the active one steps back.
   if (staged) {
@@ -992,13 +996,16 @@ function _buildPhobiaRow(actor, entry, editable) {
   if (entry.broken) li.classList.add("is-broken");
 
   const head = _el("div", "neuro-health-head");
+  const identity = _el("div", "neuro-health-identity");
+  identity.insertAdjacentHTML("beforeend", healthGlyph("phobia", entry.key));
 
   const name = _el("input", "neuro-health-name");
   name.type = "text";
   name.value = entry.name;
   name.disabled = !editable;
   name.addEventListener("change", ev => _patchPhobia(actor, entry.id, { name: ev.target.value }));
-  head.appendChild(name);
+  identity.appendChild(name);
+  head.appendChild(identity);
 
   const state = _el("span", "neuro-health-stage-label",
     entry.broken ? "Przełamana" : entry.active ? "Lęk!" : "Spokój");
@@ -1146,6 +1153,7 @@ export function buildHealthStrip(actor) {
 
   for (const entry of choroby) {
     const row = _el("div", "neuro-health-striprow");
+    row.insertAdjacentHTML("beforeend", healthGlyph("disease", entry.key));
     const stage = hasStageLadder(entry) ? DISEASE_STAGES[entry.stage] : null;
     const dot = _el("span", "neuro-health-stripdot");
     dot.style.background = stage?.color ?? "#7f8c8d";
@@ -1173,6 +1181,7 @@ export function buildHealthStrip(actor) {
 
   for (const entry of fobie) {
     const row = _el("div", "neuro-health-striprow");
+    row.insertAdjacentHTML("beforeend", healthGlyph("phobia", entry.key));
     const dot = _el("span", "neuro-health-stripdot");
     dot.style.background = entry.active ? "#8e44ad" : entry.broken ? "#27ae60" : "#7f8c8d";
     row.appendChild(dot);

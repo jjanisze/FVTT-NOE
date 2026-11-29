@@ -1,0 +1,16 @@
+{
+  "kit-20261127-kondycja": {
+    "itemId": "kit-20261127-kondycja",
+    "decision": "revise",
+    "candidateId": "batch146-kondycja",
+    "notes": "Try giving it an X of sorts where the missing eye is supposed to be.",
+    "updatedAt": "2026-11-28T01:10:35.118Z"
+  },
+  "kit-20261127-inteligencja": {
+    "itemId": "kit-20261127-inteligencja",
+    "decision": "revise",
+    "candidateId": "batch145-inteligencja",
+    "notes": "Not bad - but the head needs some detail. Maybe some folds or vasculature or something.",
+    "updatedAt": "2026-11-28T01:11:02.229Z"
+  }
+}
