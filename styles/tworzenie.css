@@ -594,8 +594,8 @@ button.neuro-tw-sklep__nazwa:focus-visible { outline: var(--noe-border-select) s
 /* ---- Krok 7: Choroba i fobia ---- */
 [data-neuro-tw-opcja] { cursor: pointer; }
 [data-neuro-tw-opcja] > input[type="radio"] { justify-self: center; }
-/* Wybór: przełącznik, glif (32 px, `.noe-glyph--sm`) albo znak odmowy, opis. */
-.neuro-tw-szt.neuro-tw-chf__opcja { grid-template-columns: auto 32px 1fr; }
+/* Wybór: przełącznik, glif (wiersz 44 px, jak karty Sztuczek w kroku 4) albo znak odmowy, opis. */
+.neuro-tw-szt.neuro-tw-chf__opcja { grid-template-columns: auto var(--noe-glyph-row) 1fr; }
 .neuro-tw-chf__brak { display: inline-grid; place-items: center; color: var(--noe-text-muted); font-size: var(--noe-fs-16); }
 /* Rozstrzygnięcie: jedno pole Cechy (premia albo kara), lek, przycisk — podpisane, w jednym rzędzie. */
 .neuro-tw-chf__decyzja {

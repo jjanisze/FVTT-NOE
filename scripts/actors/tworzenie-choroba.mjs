@@ -117,7 +117,7 @@ function _htmlRodzaj(app, rodzaj, st, stan, cechy, zablokowany) {
       </label>`).join("");
     // RAW (s. 109, 112) i autor systemu (2026-11-29): dobrowolny rzut wiąże — kto rzucił i odmawia obu, traci 1 punkt Cechy.
     const opcjaOdmowy = o.obowiazkowa ? "" : `<label class="neuro-tw-szt neuro-tw-chf__opcja${odmowa ? " neuro-tw-szt--wybrana" : ""}" data-neuro-tw-opcja="${rodzaj}" data-neuro-tw-odmowa-opcja="${rodzaj}">
-        ${radio(ODMOWA, odmowa)}<span class="noe-glyph noe-glyph--sm neuro-tw-chf__brak"><i class="fa-solid fa-ban" inert></i></span>
+        ${radio(ODMOWA, odmowa)}<span class="noe-glyph neuro-tw-chf__brak"><i class="fa-solid fa-ban" inert></i></span>
         <div class="neuro-tw-szt__tresc"><strong class="neuro-tw-szt__nazwa">Żadna z dwóch: −1 do Cechy</strong>
           <span class="neuro-tw__opis">Rzut był dobrowolny, ale wiąże: odmowa obu kosztuje 1 punkt wybranej Cechy (${R.s}).</span></div>
       </label>`;
