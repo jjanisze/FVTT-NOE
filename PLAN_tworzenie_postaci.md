@@ -1,7 +1,7 @@
 # PLAN — Tworzenie postaci zgodne z NOE (RAW)
 
 > Status: **ZATWIERDZONY; E0–E8 wykonane** (2026-11-28, §4 i §8), z przebudową pregenów (D15, D30) i jednym oknem od
-> początku do końca (D31); przegląd MG w toku — pierwsze poprawki 2026-11-29 (D32, §8 „Po przeglądzie E8”). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
+> początku do końca (D31); przegląd MG w toku — poprawki 2026-11-29 (D32–D35, §8 „Po przeglądzie E8” i „runda 2”). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
 > §7) i wagi zawartości plecaków (D27–D29).
 > **Priorytet (MG 2026-11-26):** tworzenie postaci idzie **pierwsze**, przed K1–K5 z `PLAN_beta.md` §0, a termin
 > kandydata przesuwa się o tyle, ile trzeba. Powód: tworzenie to pierwsza rzecz, z którą styka się każdy gracz.
@@ -98,7 +98,10 @@ tego planu (poprawka w E1).
 | D29 | (2026-11-27) **„Trzy przebrania” oszusta to WKK Przebranie**, lżejsze od Kostiumu z podręcznika (trzy Kostiumy ważyłyby cały plecak). |
 | D30 | (2026-11-28) **Pregeni to wzorcowi przedstawiciele klas**, nie kopie alfy: Cechy reprezentatywne dla profesji, bez skrajnego min-maxu, legalne — wymaganie klasy i pełne 27 punktów. Stare statystyki tylko poglądowo (§8 E7). |
 | D31 | (2026-11-28) **Jedno okno od początku do końca**, jak w kreatorach gier: wybory dnd5e (klasa, Pochodzenie, Sztuczka, awanse do poziomu startowego) w treści kroku zamiast osobnego okna awansu, stopka [Wstecz]/[Dalej] w każdym kroku, pytania i wybory na później kartą w oknie. Osobne okna zostają tylko tam, gdzie są rzadkie, a ich usunięcie kosztowne albo ryzykowne (§4 E8). |
-| D32 | (2026-11-29) **Krok Cechy: dwie zakładki** — **Szablon** (zestawy z s. 48 w kolejności A Wszechstronny, C Wyspecjalizowany, B Skrajny; rozdane pod klasę wg Gotowych wartości według klas, s. 49, od Cechy najwyżej cenionej; zamiana przeciągnięciem wartości na inną Cechę albo klik-klik) i **Przydział ręczny** (zakup za 27 pkt). „Gotowe wg klasy” to szablon A — bez osobnej zakładki. Przy „tylko zakup” (D2) w Szablonie zostaje sam A. |
+| D32 | (2026-11-29) **Krok Cechy: dwie zakładki** — **Szablon** (zestawy z s. 48 — nazwy i kolejność: D33; rozdane pod klasę wg Gotowych wartości według klas, s. 49, od Cechy najwyżej cenionej; zamiana przeciągnięciem wartości na inną Cechę albo klik-klik) i **Przydział ręczny** (zakup za 27 pkt). „Gotowe wg klasy” to szablon A — bez osobnej zakładki. Przy „tylko zakup” (D2) w Szablonie zostaje sam A. |
+| D33 | (2026-11-29) **Nazwy szablonów idą za rozrzutem wartości** (podręcznik ma tylko litery): C Wszechstronny (15/12/12/12/12/10 — najbardziej wyrównany), A Wyspecjalizowany (15/14/13/12/10/8 — pośrodku; to też Gotowe wartości według klas, s. 49), B Skrajny (15/15/15/8/8/8). W oknie w tej kolejności; na start wybrany A. |
+| D34 | (2026-11-29) **Zapis okna awansu w trakcie tworzenia to nie obrażenia.** Cofnięcie klasy zdejmuje jej PW i postać spada do 0 — umieranie (Stopień Zranienia, Nieprzytomność z Powaleniem, Krwawienie, karta „Umiera”) i krew modułu Splatter tego nie widzą. Wyjątek obejmuje tylko zapis z opcją `isAdvancement` (stawia ją wyłącznie menedżer awansu dnd5e) na postaci w trakcie tworzenia; obrażenia w trakcie tworzenia i awans po zatwierdzeniu działają jak zawsze. |
+| D35 | (2026-11-29) **Koniec tworzenia zamyka okno i pokazuje kartę**, gdy w oknie nic już nie czeka: poziom startowy osiągnięty i żaden wybór na później (Ulubiona broń, Mój biom, Wychuchana spluwa) nie jest pusty. Inaczej okno zostaje na Podsumowaniu. [Cofnij zatwierdzenie (MG)] jest też na szepcie po zatwierdzeniu, bo okna zwykle już nie ma (a zatwierdza najczęściej gracz u siebie). |
 
 ### Domyślne agenta (MG może zmienić; `PLAN_przeglad.md` §7)
 
@@ -830,3 +833,40 @@ Testy: Quench `tworzenie-okno` (nowe: krok ItemGrant bez nagłówka i po polsku;
 i klik-klik, C i B rozdane wg s. 49, [+] w tym samym miejscu po spełnieniu wymagania), `tworzenie-zasady` (`zamienCechy`).
 Prawdziwe przeciągnięcie myszą (CDP) sprawdzone na żywo. e2e `tworzenie-postaci`: Brutal przez szablon A. Zrzuty:
 `logs/tworzenie/rev/`.
+
+### Po przeglądzie E8, runda 2 — 2026-11-29
+
+1. **[Zmień klasę] po Cechach „zabijał” postać** — Zranienie, Nieprzytomność, Powalenie, Krwawienie i krew pod żetonem.
+   Przyczyna: cofnięcie klasy przez menedżera dnd5e (`HitPointsAdvancement.reverse`) odejmuje PW klasy, a umieranie
+   (`combat/umieranie.mjs`) widziało „PW > 0 → 0”; Splatter chlapie z `options.oldHpVal`. Wyjątek (D34):
+   `awansWTworzeniu(actor, options)` — `isAdvancement` (tylko `AdvancementManager#complete` przez `performBulkUpdate`)
+   i postać w trakcie tworzenia; umieranie pomija wtedy gałąź PW, a hak `preUpdateActor` (rejestrowany w `setup`, po
+   Splatterze) zdejmuje `oldHpVal`. Nic więcej nie jest wyłączone: zwykły spadek PW w trakcie tworzenia i awans poza
+   tworzeniem umierają jak dotąd (test). Poza tworzeniem cofnięcie poziomu do 0 PW nadal uruchamia umieranie — świadomie
+   zostawione, tego samego sygnału można użyć, jeśli MG zechce.
+2. **Nazwy szablonów były zamienione** — Wszechstronny (A) nie był najbardziej wyrównany. D33: C Wszechstronny,
+   A Wyspecjalizowany, B Skrajny, w tej kolejności; na start A. Test sprawdza, że kolejność okna to rosnący rozrzut.
+3. **Premia z Pochodzenia: pola do edycji, które nic nie zmieniały.** dnd5e rysuje wartość ASI jako `<input type=number>`;
+   przy stałej premii (bez punktów) pole nie miało `readonly`, wpis wracał po zapisie. Teraz każda wartość ASI to odczyt
+   (`readonly`, bez fokusu i zaznaczania — `actors/awans-okno.mjs` 5); stała premia bez ramek i tła: Cechy z premią
+   wyraźne z „+1”, reszta przygaszona — bez dodatkowego tekstu.
+4. **Rozwój Cechy ze Sztuczki**: wartość zmieniają tylko [−]/[+] (dnd5e piszą do pola sami — `readonly` im nie
+   przeszkadza); Cecha zablokowana (poza listą Sztuczki) albo na limicie — wyszarzona i bez przycisków, kłódka zostaje.
+   [−]/[+] siedziały pod środkiem liczby: siatka dnd5e daje im dwa rzędy (wartość i „+1”), a w oknie tworzenia były
+   w nich wyśrodkowane — teraz stoją w rzędzie wartości. Klasy stanu dochodzą w haku po narysowaniu, więc bez przejść
+   CSS (inaczej każdy [+] przygaszał Cechy na oczach).
+5. **Sklep: długie nazwy wychodziły z wiersza** („Kusza automatyczna pistoletowa”). Lista to kolumna flex z
+   przewijaniem, a `min-height` wiersza zastępowało minimum z treści — wiersz kurczył się do 32 px przy nazwie 33 px.
+   `flex-shrink: 0`; zmierzone na żywo (38 px).
+6. **Wzrost i waga na karcie** — już są: krok Wygląd zapisuje `details.height`/`weight` (oraz wiek, płeć, opis), karta
+   pokazuje je w Biografii (Wzrost, Waga). Sylwetka zostaje tylko w stanie tworzenia (dnd5e nie ma takiego pola).
+7. **Okno po zatwierdzeniu** — D35: gdy nic nie czeka, zamyka się samo i pokazuje kartę (także po ostatnim awansie
+   startowym); [Cofnij zatwierdzenie (MG)] na szepcie.
+
+Otwarte — do decyzji MG: podgląd przedmiotu w sklepie (5.1), przedmioty poza budżetem (5.3), inny budżet startowy (5.4).
+
+Testy: Quench `tworzenie-okno` (nowe: PW do 0 z awansu w trakcie tworzenia bez umierania i krwi, z kontrolami;
+[Zmień klasę] po klasie z PW; szablony C · A · B wg rozrzutu; zatwierdzenie zamyka okno i pokazuje kartę, cofnięcie
+z szeptu; zatwierdzenie z wyborem na później zostawia okno; start na 2. poziomie zamyka się po awansie), `awans-okno`
+(Premia z Pochodzenia i Rozwój Cechy: odczyt, przygaszone/wyszarzone, [+] na wysokości liczby i działa). e2e
+`tworzenie-postaci`: awanse do poziomu startowego kończą się zamknięciem okna.

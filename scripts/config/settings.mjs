@@ -51,7 +51,7 @@ export function kolorNeuroshimy() {
 /** Sposoby ustalania Cech w świecie (D2, s. 48). */
 export const SPOSOBY_CECH_SWIATA = Object.freeze({
   oba: "Oba: szablon albo przydział ręczny za 27 punktów",
-  zestaw: "Tylko szablony A, C, B",
+  zestaw: "Tylko szablony C, A, B",
   zakup: "Tylko przydział ręczny za 27 punktów"
 });
 

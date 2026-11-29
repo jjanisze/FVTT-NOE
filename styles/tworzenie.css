@@ -314,7 +314,7 @@
 .neuro-tw-cechy__uwagi { display: flex; flex-wrap: wrap; gap: var(--noe-sp-2); }
 .neuro-tw__bledy:empty { display: none; }
 
-/* Szablony: A · C · B w równych kolumnach na całą szerokość, nazwa i wartości w dwóch liniach. */
+/* Szablony: C · A · B w równych kolumnach na całą szerokość, nazwa i wartości w dwóch liniach. */
 .neuro-tw-cechy__zestawy {
   display: grid;
   grid-auto-flow: column;
@@ -454,6 +454,9 @@
   gap: var(--noe-sp-3);
   /* Gęsto: lista ma ~300 pozycji, wiersz to przycisk i odstęp (nie 52 px wiersza karty). */
   min-height: calc(var(--noe-control-h) + var(--noe-sp-2));
+  /* Lista przewija się (flex w kolumnie): bez tego wiersz z nazwą w dwóch liniach kurczy się do `min-height`, a nazwa
+     wychodzi na sąsiada („Kusza automatyczna pistoletowa”, Uwaga MG 2026-11-29). */
+  flex-shrink: 0;
   padding: var(--noe-sp-1) var(--noe-sp-3);
   border-bottom: var(--noe-border) solid var(--noe-line);
 }

@@ -22,7 +22,8 @@ import {
   otworzTworzenie, stanTworzenia, krokiPostaci, pigulkiPotrzebne, FLAG_TWORZENIE, __testing as T
 } from "../actors/tworzenie-postaci.mjs";
 import { CLASS_IDS } from "../config/classes-data.mjs";
-import { CECHY, GOTOWE_CECHY } from "../config/tworzenie-data.mjs";
+import { CECHY, GOTOWE_CECHY, ZESTAWY_CECH } from "../config/tworzenie-data.mjs";
+import { rozpocznijTworzenie } from "../actors/tworzenie-stan.mjs";
 import { POCHODZENIA, ZACHOWANIA, abilitiesOf } from "../config/pochodzenia-data.mjs";
 import * as TC from "../actors/tworzenie-cechy.mjs";
 import * as TP from "../actors/tworzenie-pochodzenie.mjs";
@@ -169,6 +170,65 @@ export function registerTworzenieOknoTests(quench) {
         expect(krokiPostaci(pc)[0].zrobiony).to.equal(false);
         expect(stanTworzenia(pc).zrobione).to.not.include("klasa");
         await waitFor(() => app.element.querySelector("[data-action=wybierzKlase]")?.disabled === false, { label: "wybór klasy znów dostępny" });
+      });
+
+      // Uwaga MG 2026-11-29: cofnięcie klasy zdejmowało PW klasy i postać „umierała” — Zranienie, Nieprzytomność,
+      // Powalenie, Krwawienie i krew pod żetonem. Zapis okna awansu w trakcie tworzenia to nie obrażenia.
+      const pw = (actor, value, options = {}) => actor.update({ "system.attributes.hp.value": value }, options);
+      const nieprzytomny = actor => actor.statuses.has("unconscious");
+      const stopien = actor => actor.getFlag(MODULE_ID, "zranienie")?.level ?? 0;
+      const chwila = () => new Promise(r => setTimeout(r, 600)); // `updateActor` u MG jest asynchroniczny
+
+      it("PW do 0 z okna awansu (isAdvancement) w trakcie tworzenia: bez umierania i krwi; obrażenia i postać spoza tworzenia — jak zawsze", async function () {
+        this.timeout(20000);
+        const hp = { system: { attributes: { hp: { value: 10, max: 10 } } } };
+        const tworzona = await scratchActor({ name: `${SCRATCH_PREFIX} tworzenie pw awans`, ...hp });
+        await rozpocznijTworzenie(tworzona);
+        const gotowa = await scratchActor({ name: `${SCRATCH_PREFIX} pw awans poza tworzeniem`, ...hp });
+
+        await pw(tworzona, 0, { isAdvancement: true });
+        await chwila();
+        expect(nieprzytomny(tworzona), "awans w tworzeniu — bez Nieprzytomności").to.equal(false);
+        expect(stopien(tworzona), "awans w tworzeniu — bez Stopnia Zranienia").to.equal(0);
+        // Krew: Splatter liczy ją z `oldHpVal` — znika tylko z zapisu awansu w trakcie tworzenia.
+        const zAwansu = { isAdvancement: true, oldHpVal: 10 };
+        T.bezKrwiPrzyAwansie(tworzona, {}, zAwansu);
+        expect(zAwansu, "awans w tworzeniu").to.not.have.property("oldHpVal");
+        for (const [actor, opcje, opis] of [[tworzona, { oldHpVal: 10 }, "obrażenia"], [gotowa, { isAdvancement: true, oldHpVal: 10 }, "poza tworzeniem"]]) {
+          T.bezKrwiPrzyAwansie(actor, {}, opcje);
+          expect(opcje.oldHpVal, opis).to.equal(10);
+        }
+
+        await pw(tworzona, 10);
+        await pw(tworzona, 0);
+        await waitFor(() => nieprzytomny(tworzona), { label: "obrażenia w trakcie tworzenia — umiera" });
+        await pw(gotowa, 0, { isAdvancement: true });
+        await waitFor(() => nieprzytomny(gotowa), { label: "awans poza tworzeniem — umiera jak dotąd" });
+      });
+
+      it("[Zmień klasę] po klasie z PW: dnd5e zdejmuje PW do 0, a postać nie umiera", async function () {
+        this.timeout(40000);
+        const gracz = prowadzMenedzery();
+        try {
+          const pc = await scratchActor({ name: `${SCRATCH_PREFIX} tworzenie cofniecie pw` });
+          await otworzTworzenie(pc);
+          const app = okno(pc);
+          otwarte.push(app);
+          await waitFor(() => app?.rendered, { label: "okno narysowane" });
+          void app._uruchomKlase("brutal");
+          await waitFor(() => app.menedzer === null && krokiPostaci(pc)[0].zrobiony, { label: "Brutal z PW", timeout: 20000 });
+          expect(pc.system.attributes.hp.value, "PW klasy").to.be.above(0);
+          await app._cofnijKlase();
+          await waitFor(() => pc.itemTypes.class.length === 0 && app.menedzer === null, { label: "klasa cofnięta", timeout: 20000 });
+          expect(pc.system._source.attributes.hp.value, "PW klasy zdjęte").to.equal(0);
+          await chwila();
+          expect(nieprzytomny(pc), "bez Nieprzytomności").to.equal(false);
+          expect(pc.statuses.has("prone"), "bez Powalenia").to.equal(false);
+          expect(stopien(pc), "bez Stopnia Zranienia").to.equal(0);
+          expect(pc.getFlag(MODULE_ID, "umieranie")?.karta ?? null, "bez karty „Umiera”").to.equal(null);
+        } finally {
+          await gracz.stop();
+        }
       });
 
     });
@@ -365,9 +425,10 @@ export function registerTworzenieOknoTests(quench) {
         for (const c of CECHY) expect(pc.system._source.abilities[c].max, `${c}.max`).to.equal(18);
       });
 
-      it("[Zatwierdź] w stopce pyta w oknie (D31): „Jeszcze nie” nic nie zmienia, „Zatwierdź” kończy tworzenie", async function () {
+      it("[Zatwierdź] w stopce pyta w oknie (D31): „Jeszcze nie” nic nie zmienia, „Zatwierdź” kończy tworzenie — okno się zamyka, karta na wierzchu", async function () {
         this.timeout(30000);
         const { pc, app } = await naPodsumowaniu("d31 zatwierdz");
+        otwarte.push(pc.sheet);
         const b = () => app.element.querySelector(".neuro-tw__stopka [data-action=zatwierdzTworzenie]");
         expect(b(), "[Zatwierdź] w stopce").to.exist;
         b().click();
@@ -377,9 +438,39 @@ export function registerTworzenieOknoTests(quench) {
         await odpowiedz(app, "tak", "Zatwierdź tworzenie");
         await waitFor(() => stanTworzenia(pc)?.zakonczono === true, { label: "zatwierdzone" });
         expect(dialogV2Otwarty("Zatwierdź tworzenie"), "bez okna dialogu").to.equal(false);
+        // MG 2026-11-29: w oknie nic już nie czeka (1. poziom, bez wyborów na później) — okno samo się zamyka.
+        expect(TPS.tworzenieGotowe(pc)).to.equal(true);
+        await waitFor(() => !app.rendered && pc.sheet.rendered, { label: "okno zamknięte, karta otwarta" });
+        expect(ui.activeWindow, "karta na wierzchu (`bringToFront`)").to.equal(pc.sheet);
+        // [Cofnij zatwierdzenie (MG)] na szepcie — okno jest zamknięte, MG cofa stamtąd.
+        const szept = game.messages.contents.findLast(m => m.flags?.[MODULE_ID]?.[TPS.__testing.KARTA_ZATWIERDZENIA]?.actorUuid === pc.uuid);
+        expect(szept, "szept z flagą").to.exist;
+        const html = await szept.renderHTML();
+        const cofnij = html.querySelector(`[${TPS.__testing.ATR_COFNIJ}]`);
+        if (!game.user.isGM) return expect(cofnij, "gracz nie widzi").to.not.exist;
+        expect(cofnij, "MG widzi").to.exist;
+        cofnij.click();
+        await waitFor(() => dialogV2Otwarty("Cofnij zatwierdzenie"), { label: "pytanie bez okna — dialog" });
+        const dlg = [...foundry.applications.instances.values()].find(a => a.rendered && a.constructor.name === "DialogV2" && String(a.title).startsWith("Cofnij zatwierdzenie"));
+        dlg.element.querySelector("[data-action=yes]").click();
+        await waitFor(() => stanTworzenia(pc)?.zakonczono === false && okno(pc)?.rendered, { label: "cofnięte, okno na Podsumowaniu" });
+        otwarte.push(okno(pc));
+        for (const c of CECHY) expect(pc.system._source.abilities[c].max, `${c}.max`).to.equal(18);
       });
 
-      it("start na 2. poziomie: po zatwierdzeniu [Awansuj na poziom 2], potem „osiągnięty”", async function () {
+      it("[Zatwierdź] z wyborem na później: okno zostaje na Podsumowaniu (wybór jest tylko tu)", async function () {
+        this.timeout(30000);
+        const ulubiona = { name: `${SCRATCH_PREFIX} Ulubiona broń`, type: "feat", flags: { [MODULE_ID]: { abilityId: "ulubiona-bron-twardziel" } } };
+        const { pc, app } = await naPodsumowaniu("zatwierdz z wyborem", { items: [ulubiona] });
+        app.element.querySelector(".neuro-tw__stopka [data-action=zatwierdzTworzenie]").click();
+        await odpowiedz(app, "tak", "Zatwierdź tworzenie");
+        await waitFor(() => app.element?.querySelector("[data-neuro-tw-zatwierdzone]"), { label: "widok zatwierdzony" });
+        expect(TPS.tworzenieGotowe(pc)).to.equal(false);
+        expect(app.rendered, "okno zostaje").to.equal(true);
+        expect(app.element.querySelector("[data-neuro-tw-wybor-pozniej=ulubiona]"), "wybór do ustawienia").to.exist;
+      });
+
+      it("start na 2. poziomie: po zatwierdzeniu okno zostaje z [Awansuj na poziom 2]; po awansie zamyka się samo", async function () {
         this.timeout(30000);
         const { pc, app } = await naPodsumowaniu("start na 2", { poziom: 2 });
         expect((await TPS.zatwierdzTworzenie(pc, { bezPytania: true })).ok).to.equal(true);
@@ -403,7 +494,9 @@ export function registerTworzenieOknoTests(quench) {
         }
         await waitFor(() => app.menedzer === null, { label: "okno awansu zamknięte", timeout: 8000 });
         await waitFor(() => Number(pc.itemTypes.class[0].system.levels) === 2, { label: "poziom 2" });
-        await waitFor(() => app.element.querySelector("[data-neuro-tw-poziom-ok]"), { label: "poziom osiągnięty" });
+        // Ostatni awans startowy i nic na później — okno się zamyka, karta na wierzch (MG 2026-11-29).
+        otwarte.push(pc.sheet);
+        await waitFor(() => !app.rendered && pc.sheet.rendered, { label: "poziom osiągnięty — okno zamknięte, karta otwarta" });
       });
 
       it("„nie ustawiono” przy zdolności na karcie (Uwaga qy1geur4) — znika, gdy wybór jest", async function () {
@@ -531,14 +624,20 @@ export function registerTworzenieOknoTests(quench) {
         for (const c of CECHY) expect(pc.system._source.abilities[c].value, c).to.equal(GOTOWE_CECHY.spec[c]);
       });
 
-      it("zakładki Szablon | Przydział ręczny (D2): szablony A · C · B; przy „tylko zakup” sam A (s. 49)", function () {
+      it("zakładki Szablon | Przydział ręczny (D2): szablony C · A · B od wyrównanego do skrajnego (D33); przy „tylko zakup” sam A (s. 49)", function () {
         expect(TC.zakladkiCech("oba")).to.deep.equal(["zestaw", "zakup"]);
         expect(TC.zakladkiCech("zestaw")).to.deep.equal(["zestaw"]);
         expect(TC.zakladkiCech("zakup")).to.deep.equal(["zestaw", "zakup"]);
-        expect(TC.szablonyCech("oba").map(z => z.id)).to.deep.equal(["A", "C", "B"]);
-        expect(TC.szablonyCech("zestaw").map(z => z.id)).to.deep.equal(["A", "C", "B"]);
+        expect(TC.szablonyCech("oba").map(z => z.id)).to.deep.equal(["C", "A", "B"]);
+        expect(TC.szablonyCech("zestaw").map(z => z.id)).to.deep.equal(["C", "A", "B"]);
         expect(TC.szablonyCech("zakup").map(z => z.id)).to.deep.equal(["A"]);
-        expect(TC.__testing._opisMetody("gotowe"), "Losowa postać i zapisy sprzed D32").to.equal("szablon A (Wszechstronny)");
+        // Nazwy idą za rozrzutem: Wszechstronny ma najbardziej wyrównane wartości, Skrajny — najmniej.
+        const rozrzut = id => { const v = ZESTAWY_CECH[id]; const sr = v.reduce((a, b) => a + b, 0) / v.length; return v.reduce((a, b) => a + (b - sr) ** 2, 0); };
+        const ids = TC.SZABLONY.map(z => z.id);
+        expect([...ids].sort((a, b) => rozrzut(a) - rozrzut(b)), "kolejność okna = rosnący rozrzut").to.deep.equal(ids);
+        expect(TC.SZABLONY.map(z => z.label)).to.deep.equal(["Wszechstronny", "Wyspecjalizowany", "Skrajny"]);
+        expect(TC.__testing._opisMetody("gotowe"), "Losowa postać i zapisy sprzed D32").to.equal("szablon A (Wyspecjalizowany)");
+        expect(TC.__testing._opisMetody("zestaw:C")).to.equal("szablon C (Wszechstronny)");
         expect(TC.__testing._opisMetody("zestaw:B")).to.equal("szablon B (Skrajny)");
       });
 
@@ -547,7 +646,8 @@ export function registerTworzenieOknoTests(quench) {
         const { pc, app } = await naCechach("brutal", "tworzenie cechy wymaganie");
         expect([...app.element.querySelectorAll(".neuro-tw-cechy__sposoby .noe-tab")].map(b => b.textContent.trim()))
           .to.deep.equal(["Szablon", "Przydział ręczny"]);
-        expect([...app.element.querySelectorAll("[data-action=zestawCech]")].map(b => b.dataset.zestaw)).to.deep.equal(["A", "C", "B"]);
+        expect([...app.element.querySelectorAll("[data-action=zestawCech]")].map(b => b.dataset.zestaw)).to.deep.equal(["C", "A", "B"]);
+        expect(app.element.querySelector("[data-action=zestawCech].is-active")?.dataset.zestaw, "na start A — tabela z s. 49").to.equal("A");
         expect(app.element.querySelector("select"), "bez list wyboru").to.not.exist;
         const zeton = c => app.element.querySelector(`[data-neuro-tw-zeton=${c}]`);
         const uloz = () => app.element.querySelector("[data-action=ulozPodKlase]");

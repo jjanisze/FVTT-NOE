@@ -7,7 +7,11 @@
  *   - **Wybory na później**: zdolności, których wybór może zostać pusty po tworzeniu — Ulubiona broń (lista modeli)
  *     i Mój biom (ulubione biomy) — z przyciskiem do ich własnego okna. Pusty wybór nie blokuje [Zatwierdź].
  *   - **[Zatwierdź]**: Fuks na start (1, Rtęć 0 — `fuksyStartowe`), limit Cech wraca do 20 (`max` → `null`),
- *     `zakonczono`, szept do MG. MG może [Cofnij zatwierdzenie] (Fuks zostaje — zdejmuje go okno Fuksów).
+ *     `zakonczono`, szept do MG. MG może [Cofnij zatwierdzenie] (Fuks zostaje — zdejmuje go okno Fuksów) — w oknie
+ *     i na szepcie, bo okno po zatwierdzeniu zwykle się zamyka.
+ *   - **Koniec** (MG 2026-11-29): gdy po [Zatwierdź] albo po ostatnim awansie startowym nic już w oknie nie czeka
+ *     (`tworzenieGotowe`: poziom startowy osiągnięty, żaden wybór na później), okno samo się zamyka i pokazuje kartę.
+ *     Inaczej zostaje na Podsumowaniu — tam są [Awansuj] i wybory.
  *   - **Start na N. poziomie** (s. 59): po zatwierdzeniu okno prowadzi awanse 2…N tym samym menedżerem dnd5e, poziom po
  *     poziomie (PW z Kolorem — `actors/pw.mjs`, D19; Sztuczki na 4/8/12 z wymaganiami — E3b).
  *   - **Księga po zatwierdzeniu** (§3.1): zmiana Cech z każdego awansu (Rozwój Cechy, Ćwiczenie czyni mistrza na 4/8/12)
@@ -155,9 +159,44 @@ function _onRenderSheet(app, html) {
   }
 }
 
-export function registerPodsumowanie() {
+export function registerPodsumowanie({ otworz } = {}) {
   Hooks.on("dnd5e.preAdvancementManagerComplete", _onPreAdvancementComplete);
   for (const hookName of ["renderActorSheet", "renderCharacterActorSheet"]) Hooks.on(hookName, _onRenderSheet);
+  Hooks.on("renderChatMessageHTML", (message, html) => _onRenderSzept(message, html, otworz));
+}
+
+/* -------------------------------------------- */
+/*  Szept „tworzenie zatwierdzone”: [Cofnij] MG  */
+/* -------------------------------------------- */
+
+const KARTA_ZATWIERDZENIA = "tworzenieZatwierdzone";
+const ATR_COFNIJ = "data-neuro-tw-cofnij-zatwierdzenie";
+
+/**
+ * [Cofnij zatwierdzenie (MG)] na szepcie po [Zatwierdź]. Okno po zatwierdzeniu zwykle się zamyka (`tworzenieGotowe`),
+ * a zatwierdza najczęściej gracz u siebie — MG nie miał w ogóle drogi do cofnięcia. Gracz przycisku nie widzi.
+ * @param {(actor: Actor, o: object) => Promise} [otworz]  okno tworzenia (wstrzyknięte — bez importu w kółko)
+ */
+function _onRenderSzept(message, html, otworz) {
+  const dane = message.flags?.[MODULE_ID]?.[KARTA_ZATWIERDZENIA];
+  if (!dane) return;
+  const el = html instanceof HTMLElement ? html : html?.[0];
+  const b = el?.querySelector(`[${ATR_COFNIJ}]`);
+  if (!b) return;
+  if (!game.user.isGM) return b.remove();
+  b.addEventListener("click", async ev => {
+    ev.preventDefault();
+    const actor = fromUuidSync(dane.actorUuid);
+    if (!actor) return ui.notifications.warn("Tej postaci już nie ma.");
+    if (!stanTworzenia(actor)?.zakonczono) return ui.notifications.info(`${actor.name}: tworzenie nie jest zatwierdzone.`);
+    const ok = await potwierdzWOknie(null, {
+      tytul: `Cofnij zatwierdzenie — ${actor.name}`, ikona: "fa-solid fa-rotate-left",
+      tresc: "<p>Limit Cech wróci do 18, a kroki tworzenia otworzą się znowu. Fuks na start zostaje — zdejmiesz go w oknie Fuksów.</p>",
+      tak: "Cofnij zatwierdzenie", nie: "Zostaw", domyslnie: "nie"
+    });
+    if (!ok || !(await cofnijZatwierdzenie(actor))) return;
+    await otworz?.(actor, { krok: "podsumowanie" });
+  });
 }
 
 /* -------------------------------------------- */
@@ -231,6 +270,15 @@ function _htmlWybory(actor, zablokowany) {
 /** Poziom postaci (suma poziomów klas). */
 function _poziom(actor) {
   return (actor?.itemTypes?.class ?? []).reduce((n, c) => n + (Number(c.system?.levels) || 0), 0);
+}
+
+/**
+ * Tworzenie zatwierdzone i w oknie nie ma już nic do zrobienia: poziom startowy osiągnięty (awanse 2…N za nami) i żaden
+ * wybór na później nie czeka. Wtedy okno zamyka się samo i pokazuje kartę (MG 2026-11-29).
+ */
+export function tworzenieGotowe(actor) {
+  const stan = stanTworzenia(actor);
+  return !!stan?.zakonczono && _poziom(actor) >= (stan.poziomDocelowy ?? 1) && !wyboryNaPozniej(actor).length;
 }
 
 function _htmlZatwierdzone(app, stan) {
@@ -321,7 +369,9 @@ export async function zatwierdzTworzenie(actor, { bezPytania = false, app = null
     whisper: doKogo,
     content: `<p><i class="fa-solid fa-flag-checkered"></i> <strong>${esc(actor.name)}</strong> — tworzenie zatwierdzone:
       ${esc(CLASSES[klasa]?.label ?? "—")}, ${CECHY.map(c => `${SKROTY_CECH[c]} ${actor.system._source.abilities?.[c]?.value ?? "?"}`).join(" · ")}.
-      Fuks na start: ${fuksy}.${(stan.poziomDocelowy ?? 1) > 1 ? ` Start na ${stan.poziomDocelowy}. poziomie — awanse w oknie.` : ""}</p>`
+      Fuks na start: ${fuksy}.${(stan.poziomDocelowy ?? 1) > 1 ? ` Start na ${stan.poziomDocelowy}. poziomie — awanse w oknie.` : ""}</p>
+      ${button("Cofnij zatwierdzenie (MG)", { icon: "fa-solid fa-rotate-left", attrs: { [ATR_COFNIJ]: true } })}`,
+    flags: { [MODULE_ID]: { [KARTA_ZATWIERDZENIA]: { actorUuid: actor.uuid } } }
   });
   return { ok: true, blad: null };
 }
@@ -347,8 +397,10 @@ async function _awansuj(app) {
     if (app.rendered) app.render();
     return;
   }
-  await app._czekajNaMenedzera(manager, async () => { if (app.rendered) app.render(); },
-    { krok: "podsumowanie", opis: "Awans" });
+  await app._czekajNaMenedzera(manager, async () => {
+    if (tworzenieGotowe(actor)) return app.doKarty?.();
+    if (app.rendered) app.render();
+  }, { krok: "podsumowanie", opis: "Awans" });
 }
 
 export const AKCJE_PODSUMOWANIA = Object.freeze({
@@ -356,6 +408,7 @@ export const AKCJE_PODSUMOWANIA = Object.freeze({
     if (this.menedzer) return;
     const r = await zatwierdzTworzenie(this.actor, { app: this });
     if (!r.ok && r.blad) ui.notifications.warn(r.blad);
+    if (r.ok && tworzenieGotowe(this.actor)) return this.doKarty();
     this.widok = "podsumowanie";
     this.render();
   },
@@ -387,4 +440,4 @@ export const AKCJE_PODSUMOWANIA = Object.freeze({
   }
 });
 
-export const __testing = Object.freeze({ wpisyAwansu, onPreAdvancementComplete: _onPreAdvancementComplete, MARK_NIE_USTAWIONO });
+export const __testing = Object.freeze({ wpisyAwansu, onPreAdvancementComplete: _onPreAdvancementComplete, MARK_NIE_USTAWIONO, KARTA_ZATWIERDZENIA, ATR_COFNIJ });

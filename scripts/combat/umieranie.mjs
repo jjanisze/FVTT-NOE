@@ -56,6 +56,7 @@ import { obronaOf, attackMessageFor, isMeleeAttack } from "./trafienie.mjs";
 import { seqScrollText } from "../weapons/sequencer.mjs";
 import { jestObiektem } from "../config/obiekty-rules.mjs";
 import { maStopnieZranienia, rodzajTowarzysza } from "../actors/towarzysze.mjs";
+import { awansWTworzeniu } from "../actors/tworzenie-stan.mjs";
 import { wylacz, wlacz } from "./maszyny.mjs";
 import { rollInfo } from "../config/chat-message-data.mjs";
 import { krokNaprzod, tikRaz } from "./tiki.mjs";
@@ -181,8 +182,9 @@ async function _onUpdateActor(actor, changes, options) {
   const prosba = foundry.utils.getProperty(changes, `flags.${MODULE_ID}.${PROSBA}`);
   if (prosba?.nonce) await _wykonajProsbe(actor, prosba);
 
-  // PW: stare z dnd5e (`AttributesFields.preUpdateHP` → `options.dnd5e.hp`), nowe z dokumentu.
-  if (foundry.utils.hasProperty(changes, "system.attributes.hp.value")) {
+  // PW: stare z dnd5e (`AttributesFields.preUpdateHP` → `options.dnd5e.hp`), nowe z dokumentu. Okno awansu przy
+  // tworzeniu postaci (cofnięcie klasy zdejmuje jej PW) to nie zejście do 0 — `awansWTworzeniu`.
+  if (foundry.utils.hasProperty(changes, "system.attributes.hp.value") && !awansWTworzeniu(actor, options)) {
     const przed = options?.dnd5e?.hp?.value;
     const po = _pw(actor);
     if (Number.isFinite(przed)) {

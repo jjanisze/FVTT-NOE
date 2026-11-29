@@ -12,6 +12,10 @@
  *  4. **Mój biom** (Zwiadowca): krok pokazywał tylko liczbę („Brak → 2”). Biomy wybiera się tu, w kroku; zapis do flagi
  *     `biomy` (jak w oknie z karty — `actors/party-travel.mjs`) następuje przy zakończeniu awansu, nie w trakcie
  *     (menedżer pracuje na kopii aktora, więc przerwany awans niczego nie zostawia).
+ *  5. **Cechy** (Premia do Cech Bazowych z Pochodzenia, Rozwój Cechy ze Sztuczki — Uwaga MG 2026-11-29). dnd5e rysuje
+ *     wartość jako pole liczbowe: przy stałej premii pole dało się edytować, a wpis i tak wracał. Wartość to teraz odczyt
+ *     (bez fokusu, bez zaznaczania) — zmieniają ją tylko [−]/[+]. Stała premia nie ma ramek: Cechy z premią w kolorze,
+ *     reszta przygaszona. Cecha zablokowana (poza listą Sztuczki) albo na limicie — wyszarzona, bez [−]/[+].
  *
  * Punkty zaczepienia: prototypy przepływów dnd5e (jak `kobalt-advancement.mjs`), hooki `render<Przepływ>` i akcje menedżera.
  */
@@ -223,6 +227,43 @@ async function zapiszBiomy(manager) {
 }
 
 /* -------------------------------------------- */
+/*  5. Cechy: odczyt, nie pole                    */
+/* -------------------------------------------- */
+
+/**
+ * Klasy stanu na liście Cech przepływu ASI. Czyta to, co dnd5e już narysował (szablon
+ * `advancement-ability-score-control.hbs`), zanim pole stanie się odczytem: `readonly` od dnd5e znaczy „zablokowana albo
+ * na limicie”, kłódka w `.delta` — zablokowana, tekst w `.delta` („+1”) — zmieniona w tym kroku.
+ *  - lista bez przycisków (`neuro-asi--staly`): stała premia, nic do zrobienia;
+ *  - `neuro-asi--zmieniona`: Cecha, którą ten krok podnosi;
+ *  - `neuro-asi--niedostepna`: przy rozdawaniu punktów — kłódka albo limit, a nic nie przydzielono.
+ * @param {HTMLElement} lista  `.ability-scores`
+ */
+export function oznaczCechyAsi(lista) {
+  const staly = !lista.querySelector("button.control-button");
+  lista.classList.toggle("neuro-asi--staly", staly);
+  for (const li of lista.querySelectorAll("li[data-score]")) {
+    const pole = li.querySelector("input[type=number]");
+    if (!pole) continue;
+    const zmieniona = !!li.querySelector(".delta")?.textContent.trim();
+    const zablokowana = !!li.querySelector(".delta .fa-lock");
+    li.classList.toggle("neuro-asi--zmieniona", zmieniona);
+    li.classList.toggle("neuro-asi--niedostepna", !staly && !zmieniona && (zablokowana || pole.readOnly));
+    // Odczyt: [−]/[+] dnd5e piszą do pola same (`valueAsNumber`) — `readonly` im nie przeszkadza, a pole idzie do
+    // formularza (w przeciwieństwie do `disabled`).
+    pole.readOnly = true;
+    pole.tabIndex = -1;
+    pole.setAttribute("aria-readonly", "true");
+  }
+}
+
+function onRenderCechy(_flow, element) {
+  const root = element instanceof HTMLElement ? element : element?.[0];
+  const lista = root?.querySelector(".ability-scores");
+  if (lista) oznaczCechyAsi(lista);
+}
+
+/* -------------------------------------------- */
 /*  Rejestracja                                   */
 /* -------------------------------------------- */
 
@@ -232,5 +273,6 @@ export function registerAwansOkno() {
   patchOstrzezenieONiepelnym();
   Hooks.on("renderTraitFlow", onRenderBieglosci);
   Hooks.on("renderScaleValueFlow", onRenderBiomy);
+  Hooks.on("renderAbilityScoreImprovementFlow", onRenderCechy);
   Hooks.on("dnd5e.advancementManagerComplete", zapiszBiomy);
 }

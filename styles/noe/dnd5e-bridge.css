@@ -1226,3 +1226,50 @@
   box-shadow: none;
   border-radius: var(--noe-r-chip);
 }
+
+/* Cechy w kroku ASI — Premia do Cech Bazowych, Rozwój Cechy (Uwaga MG 2026-11-29; `actors/awans-okno.mjs` 5).
+   Wartość to odczyt, nie pole: bez ramki pola, fokusu i zaznaczania — zmieniają ją tylko [−]/[+]. Przyciski stoją
+   w rzędzie wartości: dnd5e daje im dwa rzędy (wartość i „+1” pod nią), więc wyśrodkowane spadały pod środek liczby. */
+.noe.advancement.manager .advancement.flow[data-type="AbilityScoreImprovement"] .ability-scores li {
+  grid-template-areas: "label label label label" "minus value value plus" ". delta delta .";
+}
+.noe.advancement.manager .advancement.flow[data-type="AbilityScoreImprovement"] .ability-scores li > button.control-button {
+  align-self: center;
+}
+/* Klasy stanu dochodzą w haku po narysowaniu — z przejściem (0,25 s) każdy [+] przygaszałby i chował przyciski na oczach. */
+.noe.advancement.manager .advancement.flow[data-type="AbilityScoreImprovement"] .ability-scores li > * {
+  transition: none;
+}
+.noe.advancement.manager .advancement.flow[data-type="AbilityScoreImprovement"] .ability-scores li > input[type="number"] {
+  pointer-events: none;
+  user-select: none;
+  cursor: default;
+  border-color: transparent;
+  outline: none;
+  box-shadow: none;
+  background: var(--noe-inset);
+  color: var(--noe-text);
+  font-family: var(--noe-font-num);
+  font-variant-numeric: tabular-nums;
+}
+.noe.advancement.manager .advancement.flow[data-type="AbilityScoreImprovement"] .ability-scores li > .delta {
+  font-family: var(--noe-font-num);
+  color: var(--noe-ok);
+}
+/* Stała premia: nic do zrobienia — bez tła odczytu; Cechy z premią wyraźne, reszta przygaszona. */
+.noe.advancement.manager .advancement.flow[data-type="AbilityScoreImprovement"] .ability-scores.neuro-asi--staly li > input[type="number"] {
+  background: transparent;
+}
+.noe.advancement.manager .advancement.flow[data-type="AbilityScoreImprovement"] .ability-scores.neuro-asi--staly li:not(.neuro-asi--zmieniona) > :is(label, input) {
+  color: var(--noe-text-muted);
+}
+/* Zablokowana (poza listą Sztuczki) albo na limicie: wyszarzona, bez [−]/[+]; kłódka zostaje. */
+.noe.advancement.manager .advancement.flow[data-type="AbilityScoreImprovement"] .ability-scores li.neuro-asi--niedostepna > :is(label, input, .delta) {
+  color: var(--noe-text-disabled);
+}
+.noe.advancement.manager .advancement.flow[data-type="AbilityScoreImprovement"] .ability-scores li.neuro-asi--niedostepna > input[type="number"] {
+  background: transparent;
+}
+.noe.advancement.manager .advancement.flow[data-type="AbilityScoreImprovement"] .ability-scores li.neuro-asi--niedostepna > button.control-button {
+  visibility: hidden;
+}

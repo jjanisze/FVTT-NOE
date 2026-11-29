@@ -1,9 +1,10 @@
 /**
  * Neuroshima 5e — krok 2 okna „Tworzenie postaci”: Cechy Bazowe (NOE s. 48–49; PLAN_tworzenie_postaci.md E2, D32).
  *
- * Dwie zakładki (D32, MG 2026-11-29): **Szablon** — zestawy z s. 48 w kolejności A Wszechstronny, C Wyspecjalizowany,
- * B Skrajny, rozdane pod klasę wg Gotowych wartości według klas (s. 49: najwyższa wartość do Cechy, którą klasa ceni
- * najwyżej; szablon A to dokładnie ta tabela); wartości zamienia się przeciągnięciem na inną Cechę albo kliknięciem
+ * Dwie zakładki (D32, MG 2026-11-29): **Szablon** — zestawy z s. 48 od najbardziej wyrównanego do najbardziej
+ * skrajnego: C Wszechstronny, A Wyspecjalizowany, B Skrajny (D33 — podręcznik ich nie nazywa), rozdane pod klasę wg
+ * Gotowych wartości według klas (s. 49: najwyższa wartość do Cechy, którą klasa ceni najwyżej; szablon A to dokładnie
+ * ta tabela, więc to on jest wybrany na start); wartości zamienia się przeciągnięciem na inną Cechę albo kliknięciem
  * jednej, potem drugiej. **Przydział ręczny** — zakup za 27 pkt (8–15, licznik punktów). Ustawienie świata D2
  * (`tworzenieSposobyCech`): „tylko zestawy” chowa Przydział ręczny; „tylko zakup” zostawia z szablonów sam A — tabelę
  * z s. 49, która kosztuje dokładnie 27 punktów.
@@ -36,12 +37,19 @@ const SPOSOBY = Object.freeze({
   zakup: "Przydział ręczny"
 });
 
-/** Szablony (zestawy z s. 48) w kolejności okna: od wszechstronnego do skrajnego (MG 2026-11-29). */
+/**
+ * Szablony (zestawy z s. 48) w kolejności okna: od najbardziej wyrównanego do najbardziej skrajnego (D33, MG 2026-11-29).
+ * Nazwy są nasze — podręcznik ma tylko litery. Rozrzut wartości: C 15/12/12/12/12/10 najmniejszy, A 15…8 pośrodku,
+ * B 15/15/15/8/8/8 największy.
+ */
 export const SZABLONY = Object.freeze([
-  Object.freeze({ id: "A", label: "Wszechstronny" }),
-  Object.freeze({ id: "C", label: "Wyspecjalizowany" }),
+  Object.freeze({ id: "C", label: "Wszechstronny" }),
+  Object.freeze({ id: "A", label: "Wyspecjalizowany" }),
   Object.freeze({ id: "B", label: "Skrajny" })
 ]);
+
+/** Szablon na start: A — Gotowe wartości według klas (s. 49); jest w każdym ustawieniu świata. */
+const SZABLON_NA_START = "A";
 
 /** Typ danych przeciąganej wartości — własny, żeby płótno, pasek makr i karty go nie czytały. */
 const TYP_ZETONU = "application/x-neuro-tw-cecha";
@@ -85,14 +93,14 @@ export function szkicCech(app) {
     const s = app.szkicCech;
     if (!zakladki.includes(s.sposob)) s.sposob = zakladki[0];
     if (!szablony.includes(s.zestaw)) {
-      s.zestaw = szablony[0];
+      s.zestaw = SZABLON_NA_START;
       s.rozkladZestawu = domyslnyRozklad(s.zestaw, klasa);
     }
     return s;
   }
   const stan = stanTworzenia(actor);
   const s = {
-    klasa, sposob: zakladki[0], zestaw: szablony[0], rozkladZestawu: domyslnyRozklad(szablony[0], klasa),
+    klasa, sposob: zakladki[0], zestaw: SZABLON_NA_START, rozkladZestawu: domyslnyRozklad(SZABLON_NA_START, klasa),
     zakup: pustyZakup(), wybrana: null
   };
   const [metoda, klucz] = String(stan?.metodaCech ?? "").split(":");

@@ -31,6 +31,15 @@ export function wTrakcieTworzenia(actor) {
   return !!s && !s.zakonczono;
 }
 
+/**
+ * Zapis okna awansu dnd5e (`isAdvancement` — tylko `AdvancementManager` go stawia) na postaci w trakcie tworzenia.
+ * Cofnięcie klasy zdejmuje jej PW i postać spada do 0 — to nie obrażenia: umieranie, Stopień Zranienia i krew z
+ * modułu Splatter tego nie widzą (Uwaga MG 2026-11-29). Poza tworzeniem i poza oknem awansu — wszystko jak zawsze.
+ */
+export function awansWTworzeniu(actor, options) {
+  return options?.isAdvancement === true && wTrakcieTworzenia(actor);
+}
+
 /** Klasa, pod którą idzie tworzenie (identyfikator pierwszej klasy postaci) albo `null`. */
 export function klasaTworzenia(actor) {
   const klasy = actor?.itemTypes?.class ?? [];

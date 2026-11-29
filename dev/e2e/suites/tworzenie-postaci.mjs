@@ -319,24 +319,32 @@ async function resztaIDalej({ nazwa }) {
   return opt.textContent.trim();
 }
 
-/** Player: [Awansuj na poziom k] until the start level (the walker drives each manager). */
+/**
+ * Player: [Awansuj na poziom k] until the start level (the walker drives each manager). After the last one the window
+ * closes by itself and shows the sheet, unless a choice for later is still empty (GM 2026-11-29) — never re-render it then.
+ */
 async function awanse({ nazwa }) {
   const a = game.actors.getName(nazwa);
   const app = game.neuroshima.tworzenie.okno(a);
   app.widok = "podsumowanie";
   await app.render();
   const poziom = () => a.itemTypes.class.reduce((n, c) => n + (Number(c.system.levels) || 0), 0);
-  for (let i = 0; i < 6 && !app.element.querySelector("[data-neuro-tw-poziom-ok]"); i++) {
+  const osiagniety = () => !app.rendered || !!app.element?.querySelector("[data-neuro-tw-poziom-ok]");
+  for (let i = 0; i < 6 && !osiagniety(); i++) {
     const przed = poziom();
-    const b = await __e2e.until(() => app.element.querySelector('[data-action="awansujStart"]:not([disabled])') || app.element.querySelector("[data-neuro-tw-poziom-ok]"), { message: "[Awansuj]", timeoutMs: 20_000 });
-    if (b.dataset?.action !== "awansujStart") break;
+    const b = await __e2e.until(() => !app.rendered || app.element.querySelector('[data-action="awansujStart"]:not([disabled])') || app.element.querySelector("[data-neuro-tw-poziom-ok]"), { message: "[Awansuj]", timeoutMs: 20_000 });
+    if (b?.dataset?.action !== "awansujStart") break;
     b.click();
     await __e2e.until(() => poziom() > przed && !app.menedzer, { message: `level ${przed + 1}`, timeoutMs: 60_000 });
-    await app.render();
     await __e2e.sleep(400);
+    if (app.rendered) await app.render();
   }
   const ks = game.neuroshima.tworzenie.stan(a)?.ksiega ?? [];
-  return { poziom: poziom(), ok: !!app.element.querySelector("[data-neuro-tw-poziom-ok]"), awans: ks.filter(w => w.zrodlo === "awans").length };
+  return {
+    poziom: poziom(), zamkniete: !app.rendered, karta: !!a.sheet?.rendered,
+    ok: app.rendered ? !!app.element.querySelector("[data-neuro-tw-poziom-ok]") : !!a.sheet?.rendered,
+    awans: ks.filter(w => w.zrodlo === "awans").length
+  };
 }
 
 export default {
@@ -468,7 +476,7 @@ export default {
       await p1.eval(zatwierdz, { nazwa: LOSOWA });
       const r = await p1.eval(awanse, { nazwa: LOSOWA });
       t.equal(r.poziom, 4, "level 4");
-      t.equal(r.ok, true, "„4. poziom osiągnięty”");
+      t.equal(r.ok, true, "level reached: the window closed onto the sheet, or „4. poziom osiągnięty” with a choice left", r);
       await t.screenshot("Gracz 1", "Losowa — poziom 4");
     });
 

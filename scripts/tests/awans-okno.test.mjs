@@ -172,5 +172,67 @@ export function registerAwansOknoTests(quench) {
         } finally { await zamknij(); }
       });
     });
+
+    // Uwaga MG 2026-11-29: pola Premii z Pochodzenia dawały się edytować (wpis i tak wracał), Rozwój Cechy ze Sztuczki
+    // miał pole tekstowe dla +1/+2, zablokowane Cechy różniły się tylko kłódką, a [−]/[+] siedziały pod środkiem liczby.
+    describe("Cechy w awansie: odczyt, nie pole (awans-okno 5)", function () {
+      let mgr = null;
+      const zamknij = async () => { if (mgr?.rendered) await mgr.close({ skipConfirmation: true }); mgr = null; };
+      async function zPaczki(paczka, nazwa) {
+        const pack = game.packs.get(`${MODULE_ID}.${paczka}`);
+        const idx = await pack.getIndex();
+        return (await pack.getDocument(idx.find(i => i.name === nazwa)._id)).toObject();
+      }
+      async function asi(actor, item) {
+        mgr = dnd5e.applications.advancement.AdvancementManager.forNewItem(actor, item);
+        await mgr.render(true);
+        await waitFor(() => mgr.step?.flow?.constructor?.name === "AbilityScoreImprovementFlow" && mgr.step.flow.element?.querySelector(".ability-scores li[data-score]"),
+          { label: "krok Cech" });
+        return mgr.step.flow.element.querySelector(".ability-scores");
+      }
+      const li = (lista, c) => lista.querySelector(`li[data-score=${c}]`);
+      const odczyt = pole => pole.readOnly && pole.tabIndex === -1 && getComputedStyle(pole).pointerEvents === "none"
+        && getComputedStyle(pole).userSelect === "none";
+
+      it("Premia z Pochodzenia: bez przycisków i pól do wpisywania; Cechy z premią wyraźne, reszta przygaszona", async function () {
+        this.timeout(20000);
+        const actor = await scratchActor({ name: `${SCRATCH_PREFIX} asi pochodzenie` });
+        try {
+          const tlo = await zPaczki("pochodzenia", "Asgard");
+          const lista = await asi(actor, tlo);
+          expect(lista.classList.contains("neuro-asi--staly"), "stała premia").to.equal(true);
+          expect(lista.querySelector("button.control-button"), "bez [−]/[+]").to.not.exist;
+          for (const pole of lista.querySelectorAll("input[type=number]")) expect(odczyt(pole), pole.name).to.equal(true);
+          const zPremia = [...lista.querySelectorAll("li.neuro-asi--zmieniona")].map(x => x.dataset.score).sort();
+          expect(zPremia, "Asgard: +1 KON, +1 INT").to.deep.equal(["con", "int"]);
+          const kolor = c => getComputedStyle(li(lista, c).querySelector("input")).color;
+          expect(kolor("str"), "bez premii — przygaszona").to.not.equal(kolor("con"));
+          expect(getComputedStyle(li(lista, "con").querySelector("input")).backgroundColor, "bez tła pola").to.equal("rgba(0, 0, 0, 0)");
+        } finally { await zamknij(); }
+      });
+
+      it("Rozwój Cechy ze Sztuczki: wartość tylko przyciskami, zablokowane wyszarzone bez [−]/[+], przyciski na wysokości liczby", async function () {
+        this.timeout(20000);
+        const actor = await scratchActor({ name: `${SCRATCH_PREFIX} asi sztuczka` });
+        try {
+          const lista = await asi(actor, await zPaczki("sztuczki", "Samuraj")); // SIŁ albo ZRC, reszta zablokowana
+          expect(lista.classList.contains("neuro-asi--staly")).to.equal(false);
+          for (const pole of lista.querySelectorAll("input[type=number]")) expect(odczyt(pole), pole.name).to.equal(true);
+          expect([...lista.querySelectorAll("li.neuro-asi--niedostepna")].map(x => x.dataset.score).sort()).to.deep.equal(["cha", "con", "int", "wis"]);
+          for (const b of li(lista, "con").querySelectorAll("button.control-button")) expect(getComputedStyle(b).visibility, "zablokowana — bez przycisków").to.equal("hidden");
+          expect(li(lista, "con").querySelector(".fa-lock"), "kłódka zostaje").to.exist;
+          const srodek = el => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
+          const plus = li(lista, "str").querySelector("button.plus");
+          expect(Math.abs(srodek(plus) - srodek(li(lista, "str").querySelector("input"))), "[+] na wysokości liczby").to.be.below(1.5);
+          const przed = Number(li(lista, "str").querySelector("input").value);
+          plus.click();
+          // dnd5e wpisuje wartość od razu, a przerysowuje po zapisie — czekamy na przerysowany wiersz.
+          await waitFor(() => mgr.step.flow.element.querySelector("li[data-score=str].neuro-asi--zmieniona"), { label: "SIŁ +1 po przerysowaniu" });
+          const po = mgr.step.flow.element.querySelector(".ability-scores");
+          expect(Number(li(po, "str").querySelector("input").value), "[+] działa przy polu tylko do odczytu").to.equal(przed + 1);
+          expect(odczyt(li(po, "str").querySelector("input")), "po przerysowaniu dalej odczyt").to.equal(true);
+        } finally { await zamknij(); }
+      });
+    });
   });
 }

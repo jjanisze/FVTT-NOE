@@ -38,7 +38,7 @@ import {
 import { esc, button, chip } from "../ui/noe.mjs";
 import {
   MODULE_ID, FLAG_TWORZENIE, tworzenieDotyczy, stanTworzenia, faktyPostaci, krokiPostaci, zapiszStan,
-  rozpocznijTworzenie, ksiegaPostaci
+  rozpocznijTworzenie, ksiegaPostaci, awansWTworzeniu
 } from "./tworzenie-stan.mjs";
 import { htmlCechy, podepnijCechy, AKCJE_CECH } from "./tworzenie-cechy.mjs";
 import { htmlPochodzenie, podepnijPochodzenie, AKCJE_POCHODZENIA, registerTworzeniePochodzenie } from "./tworzenie-pochodzenie.mjs";
@@ -597,7 +597,13 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
   }
 
   static #onOtworzKarte() {
-    this.actor.sheet?.render(true);
+    return pokazKarte(this.actor);
+  }
+
+  /** Koniec tworzenia — w oknie nic już nie czeka (`tworzenieGotowe`): okno się zamyka, karta na wierzch (MG 2026-11-29). */
+  async doKarty() {
+    await this.close();
+    await pokazKarte(this.actor);
   }
 
   static async #onPrzerwij() {
@@ -657,6 +663,15 @@ export async function otworzTworzenie(actor, { krok, losowa = false } = {}) {
     if (losowa) app.losowaNaStart = true;
   }
   return app.render({ force: true });
+}
+
+/** Karta postaci otwarta i na wierzchu — także zwinięta albo przykryta innym oknem. */
+export async function pokazKarte(actor) {
+  const sheet = actor?.sheet;
+  if (!sheet) return;
+  if (sheet.minimized) await sheet.maximize();
+  await sheet.render({ force: true });
+  sheet.bringToFront?.();
 }
 
 /** Okno tworzenia postaci (jeśli otwarte w tym kliencie). */
@@ -790,16 +805,27 @@ function _onRenderActorDirectory(_app, html) {
   actions.append(b);
 }
 
+/**
+ * Krew modułu Splatter przy cofnięciu klasy w trakcie tworzenia (Uwaga MG 2026-11-29): Splatter w swoim
+ * `preUpdateActor` zapisuje PW sprzed zmiany w `options.oldHpVal` i po zapisie chlapie, gdy PW spadły. Bez tego pola
+ * nie chlapie. Zdejmujemy je tylko z zapisu okna awansu na postaci w trakcie tworzenia (`awansWTworzeniu`) — hak
+ * rejestrowany w `setup`, więc po haku Splattera (ten wpina się przy ładowaniu skryptu, przed `init`).
+ */
+function _bezKrwiPrzyAwansie(actor, _changes, options) {
+  if (options && awansWTworzeniu(actor, options)) delete options.oldHpVal;
+}
+
 /* -------------------------------------------- */
 /*  Rejestracja                                  */
 /* -------------------------------------------- */
 
 export function registerTworzeniePostaci() {
+  Hooks.once("setup", () => Hooks.on("preUpdateActor", _bezKrwiPrzyAwansie));
   for (const hookName of ["renderActorSheet", "renderCharacterActorSheet"]) Hooks.on(hookName, _onRenderActorSheet);
   Hooks.on("renderActorDirectory", _onRenderActorDirectory);
   registerTworzeniePochodzenie();
   registerWymaganiaPostaci();
-  registerPodsumowanie();
+  registerPodsumowanie({ otworz: otworzTworzenie });
   // Pigułki i otwarte okno idą za stanem postaci.
   Hooks.on("updateActor", actor => {
     const app = _okna.get(actor.id);
@@ -835,4 +861,4 @@ export const tworzenieApi = Object.freeze({
   losowa: losowaZApi, okno: oknoTworzenia, KROKI
 });
 
-export const __testing = Object.freeze({ TworzeniePostaci, wierszeKlasy, pigulkiPotrzebne, oknoTworzenia });
+export const __testing = Object.freeze({ TworzeniePostaci, wierszeKlasy, pigulkiPotrzebne, oknoTworzenia, bezKrwiPrzyAwansie: _bezKrwiPrzyAwansie });

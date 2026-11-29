@@ -45,13 +45,14 @@ domyślnych kompendiów SRD dnd5e (te reprezentują fantasy, nie post-apo).
    ulubione biomy (Mój biom) — ze stopką **Przerwij** · **Wstecz** · **Dalej**/**Zakończ**; po **Zakończ** okno samo
    przechodzi do Cech. Jeśli w kroku czegoś nie wybierzesz, okno zapyta, zanim pójdziesz dalej. **Przerwij**, inny
    krok albo zamknięcie okna w trakcie wyborów pyta, czy je porzucić (postać zostaje wtedy bez zmian).
-   Postać startuje z pełnymi PW wg Neuroshimy (np. Twardziel 16 + mod. KON). Profesję wybierasz w tym
+   Postać startuje z pełnymi PW wg Neuroshimy (np. Twardziel 16 + mod. KON). **Zmień klasę** zdejmuje te PW
+   razem z klasą — w trakcie tworzenia to nie obrażenia, więc postać nie zaczyna umierać. Profesję wybierasz w tym
    samym oknie, gdy klasa ją daje (3. poziom) — nie przeciągasz jej osobno. Biegłości klasy i profesji
    (umiejętności, zestawy narzędzi, instrumenty, kategorie broni) okno nadaje samo — stałe i do wyboru;
    jeśli któraś nic nie dodała (już ją miałeś), gracz i MG dostają szept z listą. Druga klasa daje tylko
    to, co podręcznik przewiduje przy wieloklasowości.
-3. **Cechy** (SIŁ/ZRC/KON/INT/MDR/CHA) ustalasz w kroku 2 okna. **Szablon**: A Wszechstronny, C Wyspecjalizowany
-   albo B Skrajny, rozdany pod klasę według Gotowych wartości według klas (s. 49) — wartości zamieniasz, przeciągając
+3. **Cechy** (SIŁ/ZRC/KON/INT/MDR/CHA) ustalasz w kroku 2 okna. **Szablon**: C Wszechstronny, A Wyspecjalizowany
+   albo B Skrajny (od najbardziej wyrównanych wartości do najbardziej skrajnych), rozdany pod klasę według Gotowych wartości według klas (s. 49) — wartości zamieniasz, przeciągając
    jedną na inną Cechę albo klikając jedną, potem drugą. **Przydział ręczny**: zakup za 27 punktów (8–15). Okno nie
    zapisze Cech, które nie spełniają wymagania klasy (np. Brutal: SIŁ 15), i mówi dlaczego przy tej Cesze. Do
    zatwierdzenia tworzenia żadna Cecha nie przekroczy 18: premia ponad 18 przepada, a krok wyboru premii ostrzega o
@@ -90,7 +91,9 @@ domyślnych kompendiów SRD dnd5e (te reprezentują fantasy, nie post-apo).
    **Podsumowanie** (krok 8): czego brakuje (z przejściem do kroku), Cechy ze źródłami premii, choroba i fobia, sprzęt
    oraz **wybory na później** — Ulubiona broń, Mój biom i Wychuchana spluwa, jeśli zostały puste (przycisk **Ustaw**;
    nie blokują zatwierdzenia, ale zdolność bez wyboru nie działa — na karcie ma żółty znacznik „nie ustawiono”). **Zatwierdź tworzenie** daje Fuksa na start (Rtęć: bez), zdejmuje
-   limit 18 (od teraz 20) i zamyka kroki; MG może to cofnąć. Postać startująca wyżej (narzędzie **Nowa postać**,
+   limit 18 (od teraz 20) i zamyka kroki; jeśli nic więcej nie czeka (poziom startowy osiągnięty, wybory na później
+   ustawione), okno zamyka się samo i pokazuje kartę. MG może zatwierdzenie cofnąć — przyciskiem w oknie albo na
+   szepcie, który dostaje po zatwierdzeniu. Postać startująca wyżej (narzędzie **Nowa postać**,
    poziom N) po zatwierdzeniu awansuje w tym samym oknie poziom po poziomie (**Awansuj na poziom …**); sprzęt dostała
    już z budżetem +100 gb za poziom. Kolor kampanii zmienia PW przy każdym awansie (Rdza −2, Rtęć −3, Stal +1,
    Chrom +2).
