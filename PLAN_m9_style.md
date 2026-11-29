@@ -470,6 +470,14 @@ zero luk**; manekin i ramka celu są jawnymi wyjątkami. [Decyzja](dev/icons/m9-
   i kampanii przebudowane i zwalidowane.** [Decyzja](dev/icons/m9-pass/finish-approval.json),
   [sprawdzenia](dev/icons/m9-pass/rollout-verification.json). Profil v1 zachowany w `dev/icons/finish/profiles/`.
 
+**Aktualizacja 2026-11-29 — profil `noe-m9-r08`:** r07-v2 plus dwie rodziny `disease` i `phobia` (rola `health`,
+`healthPlates`): zatwierdzone przez MG tabliczki Chorób (oliwkowa, ścięte naroża lewe górne i prawe dolne) i Fobii
+(różowa, prawe górne i lewe dolne) — obrys, tło wcięte o 1 px przy 44 px, glif 84% na 8% wcięcia, cały kanwas
+mastera ([zatwierdzenie](dev/icons/health-pass/finish-approval.json)). Pozostałe rodziny, kolory i geometria bez
+zmian; 782 zatwierdzenia przeniesione na r08 po sprawdzeniu mastera, receptury i eksportu
+([pokwitowanie](dev/icons/health-pass/profile-r08-carry-forward.json)), 22 nowe eksporty zatwierdzone
+([pokwitowanie](dev/icons/health-pass/finish-integration-r08.json)). Manifest: 856 tematów, 24 rodziny.
+
 `dev/finish/manifest.json`, schemat `noe-finish-manifest/v1`, jeden wpis na temat:
 
 | Pole | Znaczenie |

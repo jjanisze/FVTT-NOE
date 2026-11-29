@@ -61,8 +61,8 @@ and wired into health views, creation cards and applicable owned disease effects
 Poligon client was refreshed; its legacy rat-fever and Paranoja effects now have the
 selected artwork. Szaleństwo bostońskie A170 closes the queue. The GM's notes,
 older candidates and all 22 approvals are preserved. There are no missing health glyphs.
-Distinct disease/phobia finishes are now approved, retaining the approved shapes.
-Exports and runtime routing are assigned to the creation agent in the
+Distinct disease/phobia finishes are approved, retaining the approved shapes, and live since
+2026-11-29 (profile `noe-m9-r08`, `icons/finished/{disease,phobia}/`) — see the
 [integration handoff](../../HANDOFF_health_icon_finishes.md).
 [Prompts, exact delivery receipts and checks](health-pass/README.md).
 Targets: `icons/choroby/<subject-key>.svg` + `.webp` and `icons/fobie/<subject-key>.svg` +

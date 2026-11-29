@@ -1,5 +1,17 @@
 # Choroby / Fobie: approved finishes and creation integration — 2026-11-29
 
+> **Done 2026-11-29 (creation agent).** Profile `noe-m9-r08` adds the `disease` and `phobia` families
+> (`healthPlates` in `dev/icons/finish/style-profile.json`, raster role `health` in `dev/finish/raster.py`). The 22
+> exports are in `icons/finished/{disease,phobia}/` (128 px, lossless WEBP), approved and bound to their pixels
+> ([receipt](dev/icons/health-pass/finish-integration-r08.json)); the 782 earlier approvals were carried forward only
+> after their master, recipe hash and export were verified unchanged
+> ([receipt](dev/icons/health-pass/profile-r08-carry-forward.json)), and `build:finish --check` re-rendered all of
+> them against the approved pixels. `getHealthIcon()` now returns the finished plate (`whiteHealthIcon()` keeps the
+> master), so the panel, the Stan strip, creation step 7 and disease effects share one result; existing effects pick
+> up the plate on the GM's next load, custom art and a manual disable stay. Quench `choroby` covers it.
+> Compared with the frozen preview at 16/24/32/44/64 px: same shapes, colours and scale. The rest of this file is
+> the original handoff.
+
 The GM approved the final direction-2 treatment and prefers Claude, who is working on
 character creation, to handle finish integration. All 22 white masters are already
 delivered and wired. The new olive/pink plates are approved designs, still shown only

@@ -1,0 +1,200 @@
+{
+  "schema": "noe-finish-approval/v1",
+  "date": "2026-11-29",
+  "status": "approved",
+  "profile": "noe-m9-r08",
+  "profileSha256": "4e6773b6f6681593c5cc15b4626be68927805ba2bd32e461cb0722b5fddb2434",
+  "authorization": "User: Perfect. Approved.",
+  "scope": "Approved direction-2 family design and the 22 previously approved white masters; faithful finish integration authorized.",
+  "design": "dev/icons/health-pass/finish-approval.json",
+  "comparedWithFrozenPreview": {
+    "path": "dev/icons/health-pass/approved-finish-preview.html",
+    "sizes": [
+      16,
+      24,
+      32,
+      44,
+      64
+    ],
+    "result": "same shapes, colours and scale; rim follows the approved 1 px at 44 px"
+  },
+  "subjectCount": 22,
+  "entries": [
+    {
+      "id": "disease/death-breath",
+      "source": "icons/choroby/death-breath.webp",
+      "output": "icons/finished/disease/death-breath.webp",
+      "sourceSha256": "b6856f3403199abe0f4b4200c4e6e795975d2934f72ac43e8ff0a4ab31d94053",
+      "recipeSha256": "a9370da798f9d2fb7b5741144b408f450f1cd7d705ded3a730caca7ebec489da",
+      "outputPixelSha256": "07e20846a220b0fc8aefca7cd46e442fca68d9cd72cb2069fd6ce3d8a929a8db"
+    },
+    {
+      "id": "disease/hemofilia",
+      "source": "icons/choroby/hemofilia.webp",
+      "output": "icons/finished/disease/hemofilia.webp",
+      "sourceSha256": "d7ed5e754be5d9194ad04fc9ebed845b2bab5ecd003bd01f475182a88513fa81",
+      "recipeSha256": "a9370da798f9d2fb7b5741144b408f450f1cd7d705ded3a730caca7ebec489da",
+      "outputPixelSha256": "3bcbc5bc681f956efe710e28ceab358372314957f1d6fad85ad65b88a9d3fcd3"
+    },
+    {
+      "id": "disease/niewydolnosc-krazenia",
+      "source": "icons/choroby/niewydolnosc-krazenia.webp",
+      "output": "icons/finished/disease/niewydolnosc-krazenia.webp",
+      "sourceSha256": "8082086d8fcc3ce697fb56f381253b98f9376ef0af56ffb87fa226527bfce725",
+      "recipeSha256": "a9370da798f9d2fb7b5741144b408f450f1cd7d705ded3a730caca7ebec489da",
+      "outputPixelSha256": "bcc2f7a2cbd4875abc5aa7d326fe7c9dd9b224341cecb38a3f219c41bcf1aab8"
+    },
+    {
+      "id": "disease/osteoporoza",
+      "source": "icons/choroby/osteoporoza.webp",
+      "output": "icons/finished/disease/osteoporoza.webp",
+      "sourceSha256": "4a69e1f99c09311a039163ed239570a6ce4a2457de2d15c875a0367aeaf0d38e",
+      "recipeSha256": "a9370da798f9d2fb7b5741144b408f450f1cd7d705ded3a730caca7ebec489da",
+      "outputPixelSha256": "f255c06a7c88feb66742eb72ee160353cc7f271915c5da9c069fa651c36b86e1"
+    },
+    {
+      "id": "disease/paranoja",
+      "source": "icons/choroby/paranoja.webp",
+      "output": "icons/finished/disease/paranoja.webp",
+      "sourceSha256": "f103d943fa9bb61e6efcfa1d9fd7a0f264b7ba2a5f2bd492e5664752f57a28e0",
+      "recipeSha256": "a9370da798f9d2fb7b5741144b408f450f1cd7d705ded3a730caca7ebec489da",
+      "outputPixelSha256": "1c027374ff1cea024c60e30b28aca2b5901c935cb9bd6ace5547e61f93f837af"
+    },
+    {
+      "id": "disease/popromienna",
+      "source": "icons/choroby/popromienna.webp",
+      "output": "icons/finished/disease/popromienna.webp",
+      "sourceSha256": "c07e16eae51d874821d762475205fac90ef291b6da2137748ee44d502831253d",
+      "recipeSha256": "a9370da798f9d2fb7b5741144b408f450f1cd7d705ded3a730caca7ebec489da",
+      "outputPixelSha256": "b661558b8f4741d276ba960eb6dbadb09d475f1eac5d2d0a795f15c8d2369d1f"
+    },
+    {
+      "id": "disease/schizofrenia-paranoidalna",
+      "source": "icons/choroby/schizofrenia-paranoidalna.webp",
+      "output": "icons/finished/disease/schizofrenia-paranoidalna.webp",
+      "sourceSha256": "0f2a019f1a8f5a76942ffa58dc97895b43db801100e3a097f0bff84c2b81b606",
+      "recipeSha256": "a9370da798f9d2fb7b5741144b408f450f1cd7d705ded3a730caca7ebec489da",
+      "outputPixelSha256": "1d6201d6c0157b88b3381573bda5ca08f9a8d1f923afa1d02d6a771425369d00"
+    },
+    {
+      "id": "disease/syndrom-draculi",
+      "source": "icons/choroby/syndrom-draculi.webp",
+      "output": "icons/finished/disease/syndrom-draculi.webp",
+      "sourceSha256": "e52738c2ee82e4435b3507d1719cd4103cc2f6f1fbe2603a7ae0c251262dfeba",
+      "recipeSha256": "a9370da798f9d2fb7b5741144b408f450f1cd7d705ded3a730caca7ebec489da",
+      "outputPixelSha256": "84799348c9981475546574dec299792db2df09e6926fbee5299ab8f0d71c60b3"
+    },
+    {
+      "id": "disease/syndrom-thurmana",
+      "source": "icons/choroby/syndrom-thurmana.webp",
+      "output": "icons/finished/disease/syndrom-thurmana.webp",
+      "sourceSha256": "f26aeef9b3a6a7e44f4af4a08c0fea5bfd55042c05425819a08b4f8f9d208bb2",
+      "recipeSha256": "a9370da798f9d2fb7b5741144b408f450f1cd7d705ded3a730caca7ebec489da",
+      "outputPixelSha256": "06a174d37294dd8720efee5227f064dbb69ecda08e8c4d52295db48d729a883e"
+    },
+    {
+      "id": "disease/szalenstwo-bostonskie",
+      "source": "icons/choroby/szalenstwo-bostonskie.webp",
+      "output": "icons/finished/disease/szalenstwo-bostonskie.webp",
+      "sourceSha256": "107770788dfc7baeacec8fd7a41fc2124ef97bd645117b2951723fb92eda635a",
+      "recipeSha256": "a9370da798f9d2fb7b5741144b408f450f1cd7d705ded3a730caca7ebec489da",
+      "outputPixelSha256": "9a978544862e3ac75800e23a73f4c07e0cb9df23d61218f2ed9f8b9f817b80e4"
+    },
+    {
+      "id": "disease/szczurza-goraczka",
+      "source": "icons/choroby/szczurza-goraczka.webp",
+      "output": "icons/finished/disease/szczurza-goraczka.webp",
+      "sourceSha256": "fe5683dbde5ec8807e0dfbc96aec9d0ea553c7e74f2ce22f68388b209cf4bcdf",
+      "recipeSha256": "a9370da798f9d2fb7b5741144b408f450f1cd7d705ded3a730caca7ebec489da",
+      "outputPixelSha256": "306758ac73854cdbcfeb2b1964862e697298fc361f4f9287da00779bea405251"
+    },
+    {
+      "id": "disease/zaburzenia-blednika",
+      "source": "icons/choroby/zaburzenia-blednika.webp",
+      "output": "icons/finished/disease/zaburzenia-blednika.webp",
+      "sourceSha256": "bae4c703adca617d57f41fb8fc13eeea614a128ad266636642e97c508dc2e0b1",
+      "recipeSha256": "a9370da798f9d2fb7b5741144b408f450f1cd7d705ded3a730caca7ebec489da",
+      "outputPixelSha256": "e47799a9aa427b197471f2707d13ee43ccecc4befe651866f30c23bbefd206eb"
+    },
+    {
+      "id": "disease/zakazna",
+      "source": "icons/choroby/zakazna.webp",
+      "output": "icons/finished/disease/zakazna.webp",
+      "sourceSha256": "f8f425905d9d61613545e5f66de48696ae5d37c045d32cd5e966d6d263e40886",
+      "recipeSha256": "a9370da798f9d2fb7b5741144b408f450f1cd7d705ded3a730caca7ebec489da",
+      "outputPixelSha256": "020f2cb932ad250fe427fc76732afc2d7e51bb53be30ec261815f365dc648bbf"
+    },
+    {
+      "id": "phobia/akrofobia",
+      "source": "icons/fobie/akrofobia.webp",
+      "output": "icons/finished/phobia/akrofobia.webp",
+      "sourceSha256": "c8db3b799b94d77983918aaedbf13e859f91f9b44bc8cc3e7ba492871245a7ea",
+      "recipeSha256": "b5356e0f24ae0627e18b198d93748b3c10ef636719be81b951dc3c311ccbb020",
+      "outputPixelSha256": "5d65d5db5207635816bb3d5298018b2ece4c5b89a60d2965483a83e343f0c8e7"
+    },
+    {
+      "id": "phobia/arachnofobia",
+      "source": "icons/fobie/arachnofobia.webp",
+      "output": "icons/finished/phobia/arachnofobia.webp",
+      "sourceSha256": "abf3890d0eca2c47dc43705635fed4223b21e41d6668eca4b33bff85bae2fddc",
+      "recipeSha256": "b5356e0f24ae0627e18b198d93748b3c10ef636719be81b951dc3c311ccbb020",
+      "outputPixelSha256": "c8c2415fb2e58492e6e0515ab2477d15947891947cd900a5f4413cb3998f0b7d"
+    },
+    {
+      "id": "phobia/klaustrofobia",
+      "source": "icons/fobie/klaustrofobia.webp",
+      "output": "icons/finished/phobia/klaustrofobia.webp",
+      "sourceSha256": "7762abf71c7f3dcca2bd76cf16e129d6b51eaa6307ae8aa2b748f3ff34ce22ca",
+      "recipeSha256": "b5356e0f24ae0627e18b198d93748b3c10ef636719be81b951dc3c311ccbb020",
+      "outputPixelSha256": "23e2ce7863bc0cb2bb69bfe48fc7b84b4d3b9a2c6797a6235fd799311d96a7aa"
+    },
+    {
+      "id": "phobia/mizoofobia",
+      "source": "icons/fobie/mizoofobia.webp",
+      "output": "icons/finished/phobia/mizoofobia.webp",
+      "sourceSha256": "a4ec96fc1aefbec3b91f67aaf938ae6eb47d91fdb0432ef2bca4b01d20559cb0",
+      "recipeSha256": "b5356e0f24ae0627e18b198d93748b3c10ef636719be81b951dc3c311ccbb020",
+      "outputPixelSha256": "cf9becf811a216d985af83a1a985893fd49d8b443a328037aa1961a57d637c65"
+    },
+    {
+      "id": "phobia/mutkofobia",
+      "source": "icons/fobie/mutkofobia.webp",
+      "output": "icons/finished/phobia/mutkofobia.webp",
+      "sourceSha256": "b8935d17baa4452c416c452bbeaf1641d355507cfc99fdff155f068d4bceaed3",
+      "recipeSha256": "b5356e0f24ae0627e18b198d93748b3c10ef636719be81b951dc3c311ccbb020",
+      "outputPixelSha256": "3b5a561244ac6587bac940ff6f785ba5674d1aab9fb1539cfb84de81cb99fc8e"
+    },
+    {
+      "id": "phobia/nyktofobia",
+      "source": "icons/fobie/nyktofobia.webp",
+      "output": "icons/finished/phobia/nyktofobia.webp",
+      "sourceSha256": "402c9ae924ee6c25b47f6a4d3685ad4c71b892c46203f0193e8d307e457618fe",
+      "recipeSha256": "b5356e0f24ae0627e18b198d93748b3c10ef636719be81b951dc3c311ccbb020",
+      "outputPixelSha256": "f0dd9cd3e949645bb77cedb21bf2289708f6a3bdc0c7dfd841720551887f6949"
+    },
+    {
+      "id": "phobia/pirofobia",
+      "source": "icons/fobie/pirofobia.webp",
+      "output": "icons/finished/phobia/pirofobia.webp",
+      "sourceSha256": "8779fcfe86504d94cf167eea5b3cd1a201f6a22c66c97dd513a42433156da3ed",
+      "recipeSha256": "b5356e0f24ae0627e18b198d93748b3c10ef636719be81b951dc3c311ccbb020",
+      "outputPixelSha256": "cef35142e75c18f4c72c47abe7109368f95bc3de88417914aeb0508f17519c29"
+    },
+    {
+      "id": "phobia/robofobia",
+      "source": "icons/fobie/robofobia.webp",
+      "output": "icons/finished/phobia/robofobia.webp",
+      "sourceSha256": "a7d07399daf65e77c53b7d7ade12e217e213b876dd2b75d183973f97b60f35e3",
+      "recipeSha256": "b5356e0f24ae0627e18b198d93748b3c10ef636719be81b951dc3c311ccbb020",
+      "outputPixelSha256": "660fa14d001018c9b93b667ea5696e57b0e02cd2cbfd73f4a8626ae1d3170750"
+    },
+    {
+      "id": "phobia/rodentofobia",
+      "source": "icons/fobie/rodentofobia.webp",
+      "output": "icons/finished/phobia/rodentofobia.webp",
+      "sourceSha256": "d15f65f3fc3c60f318ba58ebdaf9f76038d6b10861e83fbc35c755068c1ce37c",
+      "recipeSha256": "b5356e0f24ae0627e18b198d93748b3c10ef636719be81b951dc3c311ccbb020",
+      "outputPixelSha256": "10ad0c7cb5bccab54e4ddfcdcede9aa5f290ea8ede5c98f69b12c9fb338ae702"
+    }
+  ]
+}

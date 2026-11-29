@@ -7,6 +7,7 @@ Recipes
     icon / character   source-coloured ground with rounded corners + glyph in the source's glyph colour
     icon / equipment   glyph in the equipment family colour, transparent ground
     icon / operation   glyph in the theme foreground, transparent ground
+    icon / health      Choroby / Fobie plate: clipped-corner rim + ground, glyph in an 84% box (noe-m9-r08)
     banner             crop → uniform scale → optional archival tone; lossy WEBP
 
 Determinism: fixed export parameters; down-scaling is Lanczos on premultiplied alpha.
@@ -97,6 +98,42 @@ def margins(alpha: Image.Image) -> dict:
     return {"left": left, "top": top, "right": alpha.width - right, "bottom": alpha.height - bottom}
 
 
+def health_plate(alpha: Image.Image, recipe: dict, checks: dict) -> Image.Image:
+    """Choroby / Fobie (noe-m9-r08, dev/icons/health-pass/approved-finish-preview.html, route b).
+
+    The frozen CSS: a rim-coloured polygon over the whole tile, the ground polygon (same fractions) in a box
+    inset by 1 CSS px at 44 px, and the glyph — the full master canvas, transparent margins included — scaled
+    into an 84% box at 8% from every side. Drawn at SUPERSAMPLE × the master size, then Lanczos down.
+    """
+    size = alpha.width
+    big = size * SUPERSAMPLE
+    glyph, rim, ground = rgb(recipe["glyph"]), rgb(recipe["rim"]), rgb(recipe["ground"])
+    checks["contrast"] = round(contrast(glyph, ground), 2)
+
+    def polygon(lo: float, hi: float) -> Image.Image:
+        mask = Image.new("L", (big, big), 0)
+        span = hi - lo
+        ImageDraw.Draw(mask).polygon([(lo + x * span, lo + y * span) for x, y in recipe["polygon"]], fill=255)
+        return mask
+
+    inset = big * recipe["innerInset"]
+    box = round(big * recipe["glyphBox"])
+    offset = round(big * recipe["glyphInset"])
+    ink = Image.new("L", (big, big), 0)
+    ink.paste(alpha.resize((box, box), LANCZOS), (offset, offset))
+
+    def layer(color: tuple[int, int, int], mask: Image.Image) -> Image.Image:
+        image = Image.new("RGBA", (big, big), color + (0,))
+        image.putalpha(mask)
+        return image
+
+    # "Over" compositing: an edge pixel keeps its colour and only loses alpha (no dark fringe on the transparent outside).
+    plate = layer(rim, polygon(0, big))
+    plate = Image.alpha_composite(plate, layer(ground, polygon(inset, big - inset)))
+    plate = Image.alpha_composite(plate, layer(glyph, ink))
+    return plate.convert("RGBa").resize((size, size), LANCZOS).convert("RGBA")
+
+
 def render_icon(job: dict, root: Path) -> tuple[Image.Image, dict]:
     master = load_master(root / job["source"])
     recipe = job["recipe"]
@@ -122,6 +159,8 @@ def render_icon(job: dict, root: Path) -> tuple[Image.Image, dict]:
         canvas.paste(Image.new("RGB", (size, size), glyph), (0, 0), alpha)
         image = canvas.convert("RGBA")
         image.putalpha(rounded_mask(size, size * recipe["radiusRatio"]))
+    elif recipe["role"] == "health":
+        image = health_plate(alpha, recipe, checks)
     else:
         image = Image.new("RGBA", (size, size), glyph + (0,))
         image.putalpha(alpha)

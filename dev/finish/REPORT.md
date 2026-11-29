@@ -3,7 +3,7 @@
 Generowane przez `node dev/finish/build-manifest.mjs` — nie edytuj ręcznie. Źródło reguł:
 [families.mjs](families.mjs). Rodzina pochodzi z danych (paczka, typ, flagi modułu), nigdy z nazwy pliku.
 
-Profil: `noe-m9-r07-v2`. Tematów z rodziną: **856** (biały master × rodzina). Stan przeglądu: approved 782, planned 74.
+Profil: `noe-m9-r08`. Tematów z rodziną: **856** (biały master × rodzina). Stan przeglądu: approved 804, planned 52.
 
 | Rodzina | Rola | Tematów |
 | --- | --- | ---: |
@@ -15,7 +15,7 @@ Profil: `noe-m9-r07-v2`. Tematów z rodziną: **856** (biały master × rodzina)
 | zwiadowca | character | 30 |
 | origin | character | 48 |
 | feat | character | 53 |
-| shared | character | 38 |
+| shared | character | 16 |
 | weapon | equipment | 86 |
 | ammo | equipment | 28 |
 | armor | equipment | 18 |
@@ -29,6 +29,8 @@ Profil: `noe-m9-r07-v2`. Tematów z rodziną: **856** (biały master × rodzina)
 | creature | character | 189 |
 | devices | equipment | 67 |
 | documents | equipment | 3 |
+| disease | health | 13 |
+| phobia | health | 9 |
 
 ## Braki — bez przypisania
 

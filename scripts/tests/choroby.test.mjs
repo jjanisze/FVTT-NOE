@@ -26,7 +26,11 @@ import {
 } from "../config/phobias-data.mjs";
 import { CHEMIA, chemiaForDisease } from "../config/chemia-data.mjs";
 import { CHANGE_TYPE } from "../config/effect-changes.mjs";
-import { MODULE_ID } from "./helpers.mjs";
+import { MODULE_ID, SCRATCH_PREFIX, scratchActor, scratchCleanup, waitFor } from "./helpers.mjs";
+import { DISEASE_ICONS, PHOBIA_ICONS, getHealthIcon, whiteHealthIcon, isManagedDiseaseIcon } from "../config/health-icons.mjs";
+import { healthGlyph } from "../ui/health-icons.mjs";
+import { addDisease } from "../actors/health-panel.mjs";
+import { syncDiseaseEffects } from "../actors/disease-effects.mjs";
 
 const SPEED_KEY = "system.attributes.movement.speeds.walk";
 
@@ -91,7 +95,7 @@ function isCovered(key, value, nextPenalties, nextOverrides) {
 
 export function registerDiseaseTests(quench) {
   quench.registerBatch(`${MODULE_ID}.choroby`, context => {
-    const { describe, it, expect } = context;
+    const { describe, it, expect, after } = context;
 
     const ladders = Object.entries(DISEASE_EFFECTS)
       .map(([key, stages]) => [key, Object.keys(stages).map(Number).sort((a, b) => a - b)])
@@ -353,6 +357,52 @@ export function registerDiseaseTests(quench) {
         expect(phobiaSaveDc({ key: "mizoofobia" })).to.equal(16);
         expect(phobiaSaveDc({ key: "akrofobia" })).to.equal(PHOBIA_SAVE.dc);
         expect(phobiaSaveDc({ key: null }), "fobia własna").to.equal(PHOBIA_SAVE.dc);
+      });
+    });
+
+    // Profil noe-m9-r08 (dev/icons/health-pass/finish-approval.json): panel, pasek Stan, krok 7 i efekty choroby
+    // pokazują wykończoną tabliczkę; biały master zostaje źródłem, własna grafika i wyłączenie efektu — nietknięte.
+    describe("Ikony: tabliczki Chorób i Fobii (noe-m9-r08)", function () {
+      after(scratchCleanup);
+      const PREFIX = "modules/neuroshima-2026-overrides/";
+
+      it("każda Choroba i Fobia ma wykończoną tabliczkę, która się wczytuje; biały master zostaje źródłem", async function () {
+        this.timeout(20000);
+        const braki = [];
+        for (const [rodzaj, ikony, folder] of [["choroba", DISEASE_ICONS, "disease"], ["fobia", PHOBIA_ICONS, "phobia"]]) {
+          for (const [key, white] of Object.entries(ikony)) {
+            const src = getHealthIcon(rodzaj, key);
+            if (whiteHealthIcon(rodzaj, key) !== white) braki.push(`${key}: biały master`);
+            if (!src?.startsWith(`${PREFIX}icons/finished/${folder}/`)) { braki.push(`${key}: ${src}`); continue; }
+            const res = await fetch(src, { method: "HEAD" });
+            if (!res.ok) braki.push(`${key}: ${res.status}`);
+          }
+        }
+        expect(Object.keys(DISEASE_ICONS).length + Object.keys(PHOBIA_ICONS).length, "13 Chorób i 9 Fobii").to.equal(22);
+        expect(braki, braki.join("; ")).to.have.length(0);
+        expect(getHealthIcon("fobia", "nieznana"), "własny wpis — bez ikony").to.equal(null);
+        expect(healthGlyph("fobia", "klaustrofobia"), "glif w panelu i kroku 7").to.contain("icons/finished/phobia/klaustrofobia.webp");
+      });
+
+      it("efekt choroby: nowy dostaje tabliczkę; dawny biały master — tabliczkę bez ruszania wyłączenia; własna grafika zostaje", async function () {
+        this.timeout(20000);
+        const pc = await scratchActor({ name: `${SCRATCH_PREFIX} tabliczki chorób` });
+        const efekt = () => pc.effects.find(e => e.getFlag(MODULE_ID, "diseaseEffect"));
+        await addDisease(pc, "syndromThurmana"); // stopień 0 ma zmiany — efekt powstaje (Hemofilia: tylko krwawienie)
+        await syncDiseaseEffects(pc);
+        await waitFor(() => efekt(), { label: "efekt choroby" });
+        const plate = `${PREFIX}icons/finished/disease/syndrom-thurmana.webp`;
+        expect(efekt().img, "nowy efekt").to.equal(plate);
+        expect(isManagedDiseaseIcon(plate), "tabliczka jest grafiką modułu").to.equal(true);
+        // Dawny efekt z białym masterem, wyłączony ręcznie: odświeżenie zmienia tylko obraz.
+        await efekt().update({ img: `${PREFIX}icons/choroby/syndrom-thurmana.svg`, disabled: true });
+        await syncDiseaseEffects(pc);
+        await waitFor(() => efekt()?.img === plate, { label: "biały master → tabliczka" });
+        expect(efekt().disabled, "ręczne wyłączenie zostaje").to.equal(true);
+        // Własna grafika MG nie jest nadpisywana.
+        await efekt().update({ img: "icons/svg/skull.svg" });
+        await syncDiseaseEffects(pc);
+        expect(efekt().img, "własna grafika").to.equal("icons/svg/skull.svg");
       });
     });
   }, { displayName: "Neuroshima: Choroby — drabina stopni" });

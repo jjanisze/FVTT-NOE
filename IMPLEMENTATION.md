@@ -1234,6 +1234,15 @@ Mechanika mieszka osobno od tekstu (`diseases-data.mjs` cytuje podręcznik i nie
 
 ## Changelog
 
+### M9 — Tabliczki Chorób i Fobii (profil noe-m9-r08, 2026-11-29)
+
+`HANDOFF_health_icon_finishes.md`, `PLAN_m9_style.md` §7.2.
+- **Choroby i Fobie z tabliczką**: zatwierdzone przez MG oliwkowe (Choroby) i różowe (Fobie) tabliczki ze ściętymi
+  narożami — w panelu Stan zdrowia, na pasku Stan, w kroku 7 tworzenia postaci i na efektach chorób. Własna grafika
+  efektu i ręczne wyłączenie zostają.
+- **Silnik wykończeń**: profil `noe-m9-r08` (rodziny `disease`, `phobia`, rola `health`), 22 eksporty; 782 wcześniejsze
+  zatwierdzenia przeniesione po sprawdzeniu, że nic się w nich nie zmieniło.
+
 ### K11 — Tworzenie postaci: Rzuty Obronne, podgląd plecaka, czytelny krok 7 (2026-11-29)
 
 `PLAN_tworzenie_postaci.md` §8 „Po przeglądzie E8, runda 4”, D3, D38.

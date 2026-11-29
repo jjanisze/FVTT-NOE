@@ -106,7 +106,9 @@ export function familyOf({ pack, doc, uuid, embedded, classOf, professions }) {
  * `match` is tested against the white master's path; `consumer` names where it is wired.
  */
 export const CONFIG_SUBJECTS = [
-  { match: /^icons\/(choroby|fobie)\//, file: "scripts/config/health-icons.mjs", family: "shared", size: CONTENT, why: "tożsamość choroby lub bodźca fobii; panel i tworzenie postaci używają zatwierdzonych białych glifów" },
+  // noe-m9-r08: zatwierdzone tabliczki (dev/icons/health-pass/finish-approval.json) — każdy katalog ma własną rodzinę.
+  { match: /^icons\/choroby\//, file: "scripts/config/health-icons.mjs", family: "disease", size: CONTENT, why: "tożsamość choroby przewlekłej: oliwkowa tabliczka (panel, pasek Stan, krok 7 tworzenia, efekt choroby)" },
+  { match: /^icons\/fobie\//, file: "scripts/config/health-icons.mjs", family: "phobia", size: CONTENT, why: "tożsamość bodźca fobii: różowa tabliczka (panel, pasek Stan, krok 7 tworzenia)" },
   { match: /^icons\/defaults\//, file: "scripts/config/default-artwork.mjs", family: "shared", size: CONTENT, why: "współdzielona neutralna grafika dokumentu i kategorii; natywne selektory czytają zatwierdzony biały SVG" },
   { match: /^icons\/cechy\//, file: "scripts/config/terminology.mjs", family: "shared", size: CONTENT, why: "współdzielona Cecha postaci w CONFIG.DND5E.abilities; natywny interfejs nadal czyta biały SVG" },
   { source: "icons/armor/pancerz-lekki.svg", file: "scripts/config/proficiency-icons-data.mjs", family: "armor", size: CONTENT, why: "glif wiersza biegłości lekkiego pancerza; interfejs czyta biały SVG" },

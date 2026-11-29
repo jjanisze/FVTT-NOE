@@ -58,5 +58,14 @@ export function recipeFor(profile, family) {
     return { role: "character", name: "character", source: def.source, ground: src.ground, glyph: src.foreground, accent: src.accent };
   }
   if (def.role === "equipment") return { role: "equipment", name: "equipment", glyph: def.accent };
+  if (def.role === "health") {
+    // Choroby / Fobie (noe-m9-r08): tabliczka z jednym ściętym narożem na krzyż — obrys, tło, glif 84% na 8% wcięcia.
+    const plate = profile.healthPlates[def.plate];
+    const g = profile.healthPlates.geometry;
+    return {
+      role: "health", name: `plate-${def.plate}`, glyph: plate.glyph, rim: plate.rim, ground: plate.ground, polygon: plate.polygon,
+      glyphInset: g.glyphInsetFraction, glyphBox: g.glyphBoxFraction, innerInset: g.innerPlateInsetCssPixels / g.referenceCssPixels
+    };
+  }
   return { role: "operation", name: "operation", glyph: profile.theme.foreground };
 }

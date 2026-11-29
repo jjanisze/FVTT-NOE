@@ -1,8 +1,8 @@
 {
   "schema": "noe-icon-style/v1",
-  "id": "noe-m9-r07-v2",
+  "id": "noe-m9-r08",
   "status": "design-approved",
-  "approval": "GM selected 'Use the proposed family treatments (Recommended)' in the M9 graphics workflow.",
+  "approval": "GM selected 'Use the proposed family treatments (Recommended)' in the M9 graphics workflow. 2026-11-29: GM approved the disease/phobia plates — \"Perfect. Approved.\" (dev/icons/health-pass/finish-approval.json).",
   "plan": "PLAN_m9_style.md#locked-style",
   "previewSelection": {
     "sourcePalette": "bone",
@@ -169,6 +169,89 @@
     "documents": {
       "role": "equipment",
       "accent": "#b5b9b6"
+    },
+    "disease": {
+      "role": "health",
+      "plate": "choroby"
+    },
+    "phobia": {
+      "role": "health",
+      "plate": "fobie"
+    }
+  },
+  "healthPlates": {
+    "approval": "dev/icons/health-pass/finish-approval.json",
+    "frozenPreview": "dev/icons/health-pass/approved-finish-preview.html",
+    "geometry": {
+      "referenceCssPixels": 44,
+      "glyphInsetFraction": 0.08,
+      "glyphBoxFraction": 0.84,
+      "innerPlateInsetCssPixels": 1,
+      "cornerCutFraction": 0.17,
+      "outline": "continuous",
+      "preserveOriginalCanvasAndAlphaMargins": true
+    },
+    "choroby": {
+      "glyph": "#dedaa6",
+      "rim": "#a8ab75",
+      "ground": "#24271f",
+      "polygon": [
+        [
+          0.17,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0.83
+        ],
+        [
+          0.83,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0.17
+        ]
+      ]
+    },
+    "fobie": {
+      "glyph": "#e1b5cb",
+      "rim": "#b87b9c",
+      "ground": "#30202d",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          0.83,
+          0
+        ],
+        [
+          1,
+          0.17
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0.17,
+          1
+        ],
+        [
+          0,
+          0.83
+        ]
+      ]
     }
   },
   "treatments": {
@@ -181,7 +264,8 @@
     "activePassiveMixedShareTreatment": true,
     "glyphOpacity": 1,
     "minimumSolidGroundContrast": 10,
-    "lightEquipmentInk": "darker-same-hue-to-maintain-contrast"
+    "lightEquipmentInk": "darker-same-hue-to-maintain-contrast",
+    "health": "family-clipped-plate-rim-ground-glyph"
   },
   "actionCosts": {
     "placement": "row-or-shortcut-label",
@@ -225,6 +309,6 @@
   "stateComposition": "live-overlay-costs-counts-and-state-not-baked-into-content-masters",
   "implementationStatus": "family-rules-approved-full-library-pixel-review-next",
   "assetInstallationApprovedByThisProfile": false,
-  "basedOn": "noe-m9-r07-v1",
-  "approvedOn": "2026-11-17"
+  "basedOn": "noe-m9-r07-v2",
+  "approvedOn": "2026-11-29"
 }
