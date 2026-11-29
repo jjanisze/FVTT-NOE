@@ -419,7 +419,8 @@ export default {
       await p1.eval(okno, { nazwa: BRUTAL });
       await p1.eval(klik, { nazwa: BRUTAL, akcja: "wybierzKlase", attr: 'data-klasa="brutal"', czekaj: "klasa" });
       await p1.eval(okno, { nazwa: BRUTAL, krok: "cechy" });
-      await p1.eval(klik, { nazwa: BRUTAL, akcja: "sposobCech", attr: 'data-sposob="gotowe"' });
+      // Szablon A pod klasę to Gotowe wartości według klas (s. 49) — osobnej zakładki „Gotowe” nie ma (D32).
+      await p1.eval(klik, { nazwa: BRUTAL, akcja: "zestawCech", attr: 'data-zestaw="A"' });
       await p1.eval(klik, { nazwa: BRUTAL, akcja: "zapiszCechy", czekaj: "cechy" });
       await p1.eval(okno, { nazwa: BRUTAL, krok: "pochodzenie" });
       await p1.eval(klik, { nazwa: BRUTAL, akcja: "wybierzPochodzenie" });

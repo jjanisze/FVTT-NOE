@@ -216,7 +216,7 @@ export async function uruchomPochodzenie(app, klucz) {
     return poPochodzeniu(app);
   }
   await app._czekajNaMenedzera(manager, () => poPochodzeniu(app),
-    { krok: "pochodzenie", opis: "Wybory Pochodzenia" });
+    { krok: "pochodzenie" });
 }
 
 /** Po menedżerze tła (dodanie albo cofnięcie): księga z tła na karcie; bez tła — krok cofnięty. */

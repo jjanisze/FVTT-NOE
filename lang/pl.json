@@ -1122,6 +1122,13 @@
         },
         "ChoicesRemaining": "Wybierz jeszcze {count} ({type})"
       },
+      "ItemGrant": {
+        "FIELDS": {
+          "items": {
+            "label": "Przedmioty"
+          }
+        }
+      },
       "ItemChoice": {
         "Action": {
           "SelectGeneric": "Wybierz",

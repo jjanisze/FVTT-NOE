@@ -225,7 +225,7 @@ export async function uruchomSztuczke(app, id, { bezPytania = false } = {}) {
     await poSztuczce(app);
     return true;
   }
-  await app._czekajNaMenedzera(manager, () => poSztuczce(app), { krok: "sztuczka", opis: "Wybory Sztuczki" });
+  await app._czekajNaMenedzera(manager, () => poSztuczce(app), { krok: "sztuczka" });
   return true;
 }
 

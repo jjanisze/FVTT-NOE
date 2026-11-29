@@ -50,12 +50,13 @@ domyślnych kompendiów SRD dnd5e (te reprezentują fantasy, nie post-apo).
    (umiejętności, zestawy narzędzi, instrumenty, kategorie broni) okno nadaje samo — stałe i do wyboru;
    jeśli któraś nic nie dodała (już ją miałeś), gracz i MG dostają szept z listą. Druga klasa daje tylko
    to, co podręcznik przewiduje przy wieloklasowości.
-3. **Cechy** (SIŁ/ZRC/KON/INT/MDR/CHA) ustalasz w kroku 2 okna: gotowy zestaw A, B albo C (rozdany pod klasę — zmiana
-   wartości przy Cesze zamienia ją z inną), zakup za 27 punktów (8–15) albo gotowe wartości według klasy. Okno nie
+3. **Cechy** (SIŁ/ZRC/KON/INT/MDR/CHA) ustalasz w kroku 2 okna. **Szablon**: A Wszechstronny, C Wyspecjalizowany
+   albo B Skrajny, rozdany pod klasę według Gotowych wartości według klas (s. 49) — wartości zamieniasz, przeciągając
+   jedną na inną Cechę albo klikając jedną, potem drugą. **Przydział ręczny**: zakup za 27 punktów (8–15). Okno nie
    zapisze Cech, które nie spełniają wymagania klasy (np. Brutal: SIŁ 15), i mówi dlaczego przy tej Cesze. Do
    zatwierdzenia tworzenia żadna Cecha nie przekroczy 18: premia ponad 18 przepada, a krok wyboru premii ostrzega o
    tym przed jej zatwierdzeniem. Krok Cech można powtórzyć po Pochodzeniu — premia z Pochodzenia zostaje. Zmiana klasy po Cechach
-   otwiera ten krok od nowa: ten sam zestaw rozdany pod nową klasę, do zapisania jeszcze raz. MG może dopuścić tylko
+   otwiera ten krok od nowa: ten sam szablon rozdany pod nową klasę, do zapisania jeszcze raz. MG może dopuścić tylko
    jeden sposób (ustawienie **Tworzenie postaci: Cechy Bazowe**).
 4. **Pochodzenie** wybierasz albo losujesz (k12) w kroku 3: wybory Pochodzenia dodadzą +1/+1 do Cech i jedną z trzech zdolności
    regionu — wybraną albo wylosowaną przyciskiem **Losuj k6**. Zachowanie z Tabeli zachowań (jedno z czterech, k4 albo
@@ -94,7 +95,7 @@ domyślnych kompendiów SRD dnd5e (te reprezentują fantasy, nie post-apo).
    już z budżetem +100 gb za poziom. Kolor kampanii zmienia PW przy każdym awansie (Rdza −2, Rtęć −3, Stal +1,
    Chrom +2).
    **Losowa postać** (przycisk w nagłówku kroku, także pole w narzędziu **Nowa postać**) przechodzi kroki rzutami z
-   podręcznika i szybkimi ścieżkami: klasa k6, Cechy gotowe wg klasy, Pochodzenie k12 ze zdolnością k6 i zachowaniem
+   podręcznika i szybkimi ścieżkami: klasa k6, Cechy szablonem A pod klasę, Pochodzenie k12 ze zdolnością k6 i zachowaniem
    k4, Ćwiczenie czyni mistrza, zestaw (B), sylwetka, wzrost, waga i wiek. Zatrzymuje się tylko tam, gdzie wybór należy
    do ciebie — wybory klasy i premii, przedmiot z wyboru klasy, budżet do wydania, „choroba czy fobia” przy wieku 30–49, wybór z
    wylosowanej pary — i mówi w nagłówku, na co czeka; **Dalej losowo** wznawia. Zatwierdzasz sam.

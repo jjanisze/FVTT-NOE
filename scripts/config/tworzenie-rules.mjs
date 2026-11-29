@@ -180,6 +180,17 @@ export function zamienWartosc(rozklad, cecha, wartosc) {
   return { ...r, [inna]: _int(r[cecha]), [cecha]: v };
 }
 
+/**
+ * Zamiana wartości dwóch Cech (szablon: wartość przeciągnięta na inną Cechę). W odróżnieniu od `zamienWartosc` nie
+ * szuka Cechy po wartości — przy powtórzonych wartościach (szablon B: trzy razy 15) zamienia dokładnie te dwie.
+ * Nieznana Cecha albo ta sama — bez zmian.
+ */
+export function zamienCechy(rozklad, a, b) {
+  const r = rozkladCech(rozklad);
+  if (!CECHY.includes(a) || !CECHY.includes(b) || a === b) return r;
+  return { ...r, [a]: r[b], [b]: r[a] };
+}
+
 /** Rozkład zakupu na start: wszystkie Cechy po 8 (0 pkt). */
 export function pustyZakup() {
   return Object.fromEntries(CECHY.map(c => [c, 8]));

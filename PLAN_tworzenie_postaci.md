@@ -1,7 +1,7 @@
 # PLAN — Tworzenie postaci zgodne z NOE (RAW)
 
 > Status: **ZATWIERDZONY; E0–E8 wykonane** (2026-11-28, §4 i §8), z przebudową pregenów (D15, D30) i jednym oknem od
-> początku do końca (D31) — czeka na przegląd całości przez MG. Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
+> początku do końca (D31); przegląd MG w toku — pierwsze poprawki 2026-11-29 (D32, §8 „Po przeglądzie E8”). Decyzje MG rozstrzygnięte, także plecak (D22: wariant D,
 > §7) i wagi zawartości plecaków (D27–D29).
 > **Priorytet (MG 2026-11-26):** tworzenie postaci idzie **pierwsze**, przed K1–K5 z `PLAN_beta.md` §0, a termin
 > kandydata przesuwa się o tyle, ile trzeba. Powód: tworzenie to pierwsza rzecz, z którą styka się każdy gracz.
@@ -98,6 +98,7 @@ tego planu (poprawka w E1).
 | D29 | (2026-11-27) **„Trzy przebrania” oszusta to WKK Przebranie**, lżejsze od Kostiumu z podręcznika (trzy Kostiumy ważyłyby cały plecak). |
 | D30 | (2026-11-28) **Pregeni to wzorcowi przedstawiciele klas**, nie kopie alfy: Cechy reprezentatywne dla profesji, bez skrajnego min-maxu, legalne — wymaganie klasy i pełne 27 punktów. Stare statystyki tylko poglądowo (§8 E7). |
 | D31 | (2026-11-28) **Jedno okno od początku do końca**, jak w kreatorach gier: wybory dnd5e (klasa, Pochodzenie, Sztuczka, awanse do poziomu startowego) w treści kroku zamiast osobnego okna awansu, stopka [Wstecz]/[Dalej] w każdym kroku, pytania i wybory na później kartą w oknie. Osobne okna zostają tylko tam, gdzie są rzadkie, a ich usunięcie kosztowne albo ryzykowne (§4 E8). |
+| D32 | (2026-11-29) **Krok Cechy: dwie zakładki** — **Szablon** (zestawy z s. 48 w kolejności A Wszechstronny, C Wyspecjalizowany, B Skrajny; rozdane pod klasę wg Gotowych wartości według klas, s. 49, od Cechy najwyżej cenionej; zamiana przeciągnięciem wartości na inną Cechę albo klik-klik) i **Przydział ręczny** (zakup za 27 pkt). „Gotowe wg klasy” to szablon A — bez osobnej zakładki. Przy „tylko zakup” (D2) w Szablonie zostaje sam A. |
 
 ### Domyślne agenta (MG może zmienić; `PLAN_przeglad.md` §7)
 
@@ -797,3 +798,35 @@ Ustalenia:
   sekundę na okno. Hak `afterEach` Quench z dwoma oknami przekraczał domyślne 2 s — ma teraz 10 s.
 - **Esc zamyka wszystkie okna z ramką** (`ClientKeybindings._onDismiss`), menedżera bez ramki pomija — dlatego
   zamknięcie okna tworzenia samo przerywa menedżera, a Esc w trakcie wyborów pyta.
+
+### Po przeglądzie E8 — 2026-11-29
+
+Pierwsze uwagi MG z przeglądu całości:
+
+1. **Krok „Zdolności klasowe” miał dwa paski** — tytuł kroku dnd5e i pod nim karta z własnym nagłówkiem „Items” (klucz
+   `DND5E.ADVANCEMENT.ItemGrant.FIELDS.items.label` bez tłumaczenia). Krok ItemGrant ma zawsze jedną taką kartę, więc
+   nagłówek tylko powtarza tytuł: schowany we wszystkich oknach awansu (`dnd5e-bridge.css`; sekcje kroku wyboru
+   ItemChoice zostają — tam dzielą poziomy), klucz przetłumaczony („Przedmioty”) na potrzeby konfiguracji awansu.
+2. **„Wybory klasy” czytało się jak wybór spośród klas** (wieloklasowość), choć to wybory jednej klasy na 1. poziomie.
+   Opis nad menedżerem to teraz sam podtytuł dnd5e: „Brutal • Poziom 1 • Krok 3 z 5” (tytuł kroku mówi „Klasa”);
+   przedrostek zostaje tylko tam, gdzie podtytuł nie mówi, co się dzieje: „Cofanie klasy/Pochodzenia/Sztuczki — …”,
+   „Awans — …”. Pytanie „Przerwać wybory?” nie składa już zdania z opisu („Awans na poziom 2 nie są skończone”).
+3. **Cechy — D32.** Zestawy A/B/C i „Gotowe: <klasa>” to były w praktyce te same szablony (każdy wiersz Gotowych
+   wartości to zestaw A). Teraz zakładki **Szablon** i **Przydział ręczny**. Szablon: A Wszechstronny · C
+   Wyspecjalizowany · B Skrajny (od zrównoważonego do skrajnego), rozdany pod klasę — najwyższa wartość do Cechy, którą
+   klasa ceni najwyżej w tabeli z s. 49 (`kolejnoscPodKlase`; B i C spełniają tak wymaganie każdej klasy, test
+   `tworzenie-zasady`). Zamiast list wyboru — żetony wartości: przeciągnięcie na inny wiersz zamienia dwie Cechy
+   (`zamienCechy` — dokładnie te dwie, także przy powtórzonych wartościach B), klik-klik robi to samo z klawiatury
+   (Enter/Spacja, Esc zdejmuje wybór) i na ekranach dotykowych, gdzie HTML5 drag & drop nie działa. Dane przeciągania
+   mają własny typ — płótno, pasek makr i karty ich nie przyjmą. [Ułóż pod klasę] wraca do kolejności klasy. Zapisy
+   z metodą „gotowe” ([Losowa postać], dawne zapisy) otwierają się jako szablon A.
+4. **Przydział ręczny: [+] uciekał spod kursora** przy przejściu przez próg wymagania. Zmierzone: przyciski przesuwały
+   się o 13–14 px, bo plakietka zmieniała tekst („Brutal wymaga SIŁ 15 (jest 14)” → „Brutal wymaga 15”), a wiersz tracił
+   lewe obramowanie 2 px. Teraz: kolumny o stałej szerokości (`table-layout: fixed` + `<colgroup>`), plakietka z tym
+   samym tekstem w obu stanach (zmienia się ikona i kolor; pełny powód w podpowiedzi i pod tabelą), obramowanie zawsze
+   (przezroczyste, gdy wymaganie spełnione), liczby licznika punktów o stałej szerokości, `scrollbar-gutter: stable`.
+
+Testy: Quench `tworzenie-okno` (nowe: krok ItemGrant bez nagłówka i po polsku; zakładki i szablony wg D2; przeciągnięcie
+i klik-klik, C i B rozdane wg s. 49, [+] w tym samym miejscu po spełnieniu wymagania), `tworzenie-zasady` (`zamienCechy`).
+Prawdziwe przeciągnięcie myszą (CDP) sprawdzone na żywo. e2e `tworzenie-postaci`: Brutal przez szablon A. Zrzuty:
+`logs/tworzenie/rev/`.

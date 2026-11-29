@@ -94,6 +94,8 @@
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
+  /* Pasek przewijania pojawiający się z dłuższą treścią nie zwęża jej (tabela Cech by się przesunęła). */
+  scrollbar-gutter: stable;
 }
 
 /* Stopka kroku: [Wstecz] · „Krok n z 8” · przyciski kroku · [Dalej] — zawsze w tym samym miejscu. */
@@ -266,6 +268,11 @@
 
 /* ---- Krok 2: Cechy ---- */
 .neuro-tw-cechy__sposoby { margin-bottom: 0; }
+/*
+ * Szerokości kolumn nie zależą od treści (`table-layout: fixed` + `<colgroup>`): przejście przez próg wymagania klasy
+ * zmieniało plakietkę i obramowanie, kolumny się przesuwały, a [+] uciekał spod kursora (MG 2026-11-29).
+ */
+.neuro-tw-cechy:is(.neuro-tw-cechy--zestaw, .neuro-tw-cechy--zakup) { table-layout: fixed; }
 .neuro-tw-cechy {
   width: 100%;
   border-collapse: collapse;
@@ -273,6 +280,11 @@
   border: var(--noe-border) solid var(--noe-line);
   border-radius: var(--noe-r-panel);
 }
+.neuro-tw-cechy__k-cecha { width: 8.5rem; }
+.neuro-tw-cechy__k-baza { width: 9.5rem; }
+.neuro-tw-cechy__k-inne,
+.neuro-tw-cechy__k-mod { width: 3.5rem; }
+.neuro-tw-cechy__k-wynik { width: 4rem; }
 .neuro-tw-cechy th,
 .neuro-tw-cechy td {
   padding: var(--noe-sp-2) var(--noe-sp-3);
@@ -289,14 +301,72 @@
   color: var(--noe-text-muted);
 }
 .neuro-tw-cechy tbody tr:last-child > * { border-bottom: none; }
-.neuro-tw-cechy tr.is-brak > th { border-left: var(--noe-border-select) solid var(--noe-warn); }
+/* Pasek przy brakującej Cesze: obramowanie jest zawsze, zmienia się tylko kolor — nic się nie przesuwa. */
+.neuro-tw-cechy tbody th { border-left: var(--noe-border-select) solid transparent; }
+.neuro-tw-cechy tr.is-brak > th { border-left-color: var(--noe-warn); }
 .neuro-tw-cechy__nazwa { font-family: var(--noe-font-label); font-weight: 700; }
-.neuro-tw-cechy select.noe-input { width: 64px; }
 .neuro-tw-cechy__zakup { display: inline-flex; align-items: center; gap: var(--noe-sp-2); }
 .neuro-tw-cechy__wartosc { display: inline-block; min-width: 2ch; text-align: right; font-size: var(--noe-fs-14); }
+.neuro-tw-cechy__koszt { display: inline-block; min-width: 4ch; }
+/* Licznik punktów: liczby o stałej szerokości — 9 → 11 nie przełamuje opisu obok i nie przesuwa tabeli. */
+.neuro-tw-cechy__licznik strong { display: inline-block; min-width: 2ch; text-align: right; }
 .neuro-tw-cechy__wynik { font-size: var(--noe-fs-16); }
 .neuro-tw-cechy__uwagi { display: flex; flex-wrap: wrap; gap: var(--noe-sp-2); }
-.neuro-tw-cechy__zestawy > .noe-btn { gap: var(--noe-sp-3); white-space: nowrap; }
+.neuro-tw__bledy:empty { display: none; }
+
+/* Szablony: A · C · B w równych kolumnach na całą szerokość, nazwa i wartości w dwóch liniach. */
+.neuro-tw-cechy__zestawy {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: 100%;
+}
+.neuro-tw-cechy__zestawy > .neuro-tw-cechy__szablon {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--noe-sp-1);
+  min-width: 0;
+  height: auto;
+  padding-block: var(--noe-sp-2);
+  white-space: normal;
+  text-align: left;
+}
+.neuro-tw-cechy__opis-szablonu { flex: 1 1 18rem; }
+.neuro-tw-cechy__szablon-nazwa { font-weight: 700; }
+.neuro-tw-cechy__szablon-litera {
+  font-family: var(--noe-font-num);
+  font-size: var(--noe-fs-11);
+  color: var(--noe-text-muted);
+}
+.neuro-tw-cechy__szablon-wartosci { font-size: var(--noe-fs-11); color: var(--noe-text-muted); white-space: nowrap; }
+.neuro-tw-cechy__szablon.is-active .neuro-tw-cechy__szablon-wartosci { color: var(--noe-text); }
+
+/* Wartość szablonu: żeton do przeciągnięcia na inną Cechę (cały wiersz jest celem) albo klik-klik. */
+.neuro-tw-cechy__zeton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--noe-sp-2);
+  min-width: 4.5rem;
+  min-height: var(--noe-control-h);
+  padding: 0 var(--noe-sp-3);
+  background: var(--noe-raised);
+  border: var(--noe-border) solid var(--noe-line);
+  border-radius: var(--noe-r-chip);
+  cursor: grab;
+  user-select: none;
+  transition: border-color var(--noe-t-fast), background-color var(--noe-t-fast);
+}
+.neuro-tw-cechy__zeton > i { color: var(--noe-text-muted); font-size: var(--noe-fs-11); }
+.neuro-tw-cechy__zeton > strong { flex: 1; text-align: right; font-size: var(--noe-fs-16); }
+.neuro-tw-cechy__zeton:hover { border-color: var(--noe-accent); background: var(--noe-hover); }
+.neuro-tw-cechy__zeton:active { cursor: grabbing; }
+.neuro-tw-cechy__zeton.is-wybrany {
+  border-color: var(--noe-accent);
+  box-shadow: inset 0 calc(-1 * var(--noe-border-select)) 0 var(--noe-accent);
+}
+.neuro-tw-cechy__zeton.is-ciagniety { opacity: 0.45; }
+.neuro-tw-cechy tbody tr.is-cel > * { background: color-mix(in srgb, var(--noe-accent) 14%, transparent); }
+.neuro-tw-cechy tbody tr.is-cel .neuro-tw-cechy__zeton { border-color: var(--noe-accent); border-style: dashed; }
 
 /* ---- Krok 3: Pochodzenie ---- */
 .neuro-tw-poch__opis { font-size: var(--noe-fs-12); }

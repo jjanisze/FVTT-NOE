@@ -194,7 +194,8 @@ export function registerTworzenieOknoTests(quench) {
         expect(app.element.querySelector(".neuro-tw__awans")?.contains(m.element), "w treści kroku").to.equal(true);
         expect(m.element.parentElement, "nie w <body>").to.not.equal(document.body);
         expect(widok(app)).to.equal("awans:klasa");
-        expect(app.element.querySelector("[data-neuro-tw-awans-opis]").textContent).to.match(/^Wybory klasy — Twardziel/);
+        // Bez „Wybory klasy” (MG 2026-11-29: czytało się jak wybór spośród klas) — sam podtytuł dnd5e.
+        expect(app.element.querySelector("[data-neuro-tw-awans-opis]").textContent).to.match(/^Twardziel • Poziom 1 • Krok 1 z \d+$/);
         expect(m.element.querySelector("[data-neuro-tw-przerwij-awans]"), "[Przerwij]").to.exist;
         expect(m.element.querySelector("nav [data-action=next]").classList.contains("noe-btn--primary"), "[Dalej] jak w oknie").to.equal(true);
         expect(app.element.querySelector(".neuro-tw__stopka"), "stopka okna to nawigacja menedżera").to.not.exist;
@@ -203,6 +204,31 @@ export function registerTworzenieOknoTests(quench) {
         expect(app.element.contains(m.element), "po przerysowaniu okna").to.equal(true);
         expect(flow.element.isConnected, "krok dnd5e żywy").to.equal(true);
         expect(app.opcjeMenedzera().window).to.deep.equal({ frame: false, positioned: false });
+      });
+
+      it("krok „Zdolności klasowe” (ItemGrant): tytuł kroku i lista, bez drugiego paska „Items”", async function () {
+        this.timeout(30000);
+        const { app, m } = await zMenedzerem("d31 itemgrant", "brutal");
+        for (let i = 0; i < 6 && m.step?.flow?.constructor?.name !== "ItemGrantFlow"; i++) {
+          const avg = m.step.flow.element?.querySelector("dnd5e-checkbox[name=useAverage]");
+          if (avg && !avg.checked) {
+            avg.checked = true;
+            avg.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          const krok = m.step;
+          m.element.querySelector("nav [data-action=next]").click();
+          await waitFor(() => m.step !== krok || pytanie(app), { label: `krok ${i + 2}` });
+          if (pytanie(app)) await odpowiedz(app, "tak", "Niedokończony wybór");
+          await waitFor(() => m.step?.flow?.element?.isConnected, { label: "krok narysowany" });
+        }
+        const flow = m.step.flow.element;
+        expect(m.step.flow.constructor.name).to.equal("ItemGrantFlow");
+        expect(flow.querySelector("h3")?.textContent.trim(), "tytuł kroku nazywa grupę").to.not.equal("");
+        const naglowek = flow.querySelector(".items-section > .items-header");
+        expect(naglowek, "nagłówek dnd5e w szablonie").to.exist;
+        expect(getComputedStyle(naglowek).display, "schowany").to.equal("none");
+        expect(flow.querySelectorAll(".items-section .item").length, "lista zdolności").to.be.at.least(1);
+        expect(game.i18n.localize("DND5E.ADVANCEMENT.ItemGrant.FIELDS.items.label"), "po polsku").to.equal("Przedmioty");
       });
 
       it("„Niedokończony wybór”, [Przerwij] i inny krok pytają w oknie; „Przerwij” — bez klasy, okno na wybranym kroku", async function () {
@@ -367,7 +393,7 @@ export function registerTworzenieOknoTests(quench) {
         // D31: awans w treści Podsumowania, nie w osobnym oknie.
         expect(app.element.contains(m.element), "awans w oknie tworzenia").to.equal(true);
         expect(app.element.querySelector(".neuro-tw__tresc").dataset.widok).to.equal("awans:podsumowanie");
-        expect(app.element.querySelector("[data-neuro-tw-awans-opis]").textContent).to.contain("Awans na poziom 2");
+        expect(app.element.querySelector("[data-neuro-tw-awans-opis]").textContent).to.match(/^Awans — .+ • Poziom 2 • Krok 1 z \d+$/);
         const avg = m.element.querySelector("dnd5e-checkbox[name=useAverage]");
         avg.checked = true;
         avg.dispatchEvent(new Event("change", { bubbles: true }));
@@ -505,24 +531,75 @@ export function registerTworzenieOknoTests(quench) {
         for (const c of CECHY) expect(pc.system._source.abilities[c].value, c).to.equal(GOTOWE_CECHY.spec[c]);
       });
 
-      it("zestaw: wybór przy Cesze zamienia wartości; zakup: wymaganie klasy blokuje zapis z powodem przy Cesze", async function () {
+      it("zakładki Szablon | Przydział ręczny (D2): szablony A · C · B; przy „tylko zakup” sam A (s. 49)", function () {
+        expect(TC.zakladkiCech("oba")).to.deep.equal(["zestaw", "zakup"]);
+        expect(TC.zakladkiCech("zestaw")).to.deep.equal(["zestaw"]);
+        expect(TC.zakladkiCech("zakup")).to.deep.equal(["zestaw", "zakup"]);
+        expect(TC.szablonyCech("oba").map(z => z.id)).to.deep.equal(["A", "C", "B"]);
+        expect(TC.szablonyCech("zestaw").map(z => z.id)).to.deep.equal(["A", "C", "B"]);
+        expect(TC.szablonyCech("zakup").map(z => z.id)).to.deep.equal(["A"]);
+        expect(TC.__testing._opisMetody("gotowe"), "Losowa postać i zapisy sprzed D32").to.equal("szablon A (Wszechstronny)");
+        expect(TC.__testing._opisMetody("zestaw:B")).to.equal("szablon B (Skrajny)");
+      });
+
+      it("szablon: przeciągnięcie i klik-klik zamieniają wartości, C i B rozdane wg s. 49; zakup: wymaganie blokuje zapis, kolumny stoją", async function () {
         this.timeout(20000);
         const { pc, app } = await naCechach("brutal", "tworzenie cechy wymaganie");
-        const sel = app.element.querySelector("select[data-cecha-zestaw=int]");
-        sel.value = "15";
-        sel.dispatchEvent(new Event("change", { bubbles: true }));
-        await waitFor(() => wynik(app, "int") === 15, { label: "INT 15 po zamianie" });
+        expect([...app.element.querySelectorAll(".neuro-tw-cechy__sposoby .noe-tab")].map(b => b.textContent.trim()))
+          .to.deep.equal(["Szablon", "Przydział ręczny"]);
+        expect([...app.element.querySelectorAll("[data-action=zestawCech]")].map(b => b.dataset.zestaw)).to.deep.equal(["A", "C", "B"]);
+        expect(app.element.querySelector("select"), "bez list wyboru").to.not.exist;
+        const zeton = c => app.element.querySelector(`[data-neuro-tw-zeton=${c}]`);
+        const uloz = () => app.element.querySelector("[data-action=ulozPodKlase]");
+        expect(uloz().disabled, "A już pod klasę").to.equal(true);
+        // Przeciągnięcie INT (8) na wiersz SIŁ (15): zamiana. Dane przeciągania mają własny typ.
+        const dt = new DataTransfer();
+        zeton("int").dispatchEvent(new DragEvent("dragstart", { bubbles: true, dataTransfer: dt }));
+        expect([...dt.types]).to.deep.equal([TC.__testing.TYP_ZETONU]);
+        const cel = app.element.querySelector("tr[data-cecha=str] > td:last-child");
+        const over = new DragEvent("dragover", { bubbles: true, cancelable: true, dataTransfer: dt });
+        cel.dispatchEvent(over);
+        expect(over.defaultPrevented, "wiersz przyjmuje upuszczenie").to.equal(true);
+        expect(cel.closest("tr").classList.contains("is-cel"), "cel podświetlony").to.equal(true);
+        cel.dispatchEvent(new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer: dt }));
+        await waitFor(() => wynik(app, "int") === 15, { label: "INT 15 po przeciągnięciu" });
         expect(wynik(app, "str"), "SIŁ dostała 8").to.equal(8);
+        expect(uloz().disabled, "[Ułóż pod klasę] po zamianie").to.equal(false);
         const zapisz = () => app.element.querySelector("[data-action=zapiszCechy]");
         expect(zapisz().disabled, "Brutal bez SIŁ 15").to.equal(true);
-        expect(app.element.querySelector("tr[data-cecha=str] [data-neuro-wymaganie]")?.textContent).to.contain("Brutal wymaga SIŁ 15 (jest 8)");
-        // Zakup od zera: wszystko po 8, wymaganie niespełnione; +1 do SIŁ siedem razy → 15.
+        const wymaganie = () => app.element.querySelector("tr[data-cecha=str] [data-neuro-wymaganie]");
+        expect(wymaganie()?.textContent.trim(), "ten sam tekst co spełnione").to.equal("Brutal wymaga 15");
+        expect(wymaganie()?.dataset.tooltip, "pełny powód w podpowiedzi").to.equal("Brutal wymaga SIŁ 15 (jest 8)");
+        expect(app.element.querySelector("[data-neuro-tw-bledy]")?.textContent).to.contain("Brutal wymaga SIŁ 15 (jest 8)");
+        // Klik-klik (klawiatura, dotyk): SIŁ, potem INT — z powrotem.
+        zeton("str").click();
+        expect(zeton("str").getAttribute("aria-pressed"), "pierwsza wybrana").to.equal("true");
+        zeton("int").click();
+        await waitFor(() => wynik(app, "str") === 15, { label: "SIŁ 15 po klik-klik" });
+        expect(wynik(app, "int")).to.equal(8);
+        expect(uloz().disabled, "z powrotem pod klasę").to.equal(true);
+        expect(document.activeElement?.dataset?.neuroTwZeton, "fokus na Cesze docelowej").to.equal("int");
+        // C i B: najwyższe wartości do Cech, które Brutal ceni najbardziej (s. 49: SIŁ, KON, ZRC, CHA, MDR, INT).
+        app.element.querySelector("[data-action=zestawCech][data-zestaw=C]").click();
+        await waitFor(() => wynik(app, "int") === 10, { label: "szablon C" });
+        expect(CECHY.map(c => wynik(app, c))).to.deep.equal([15, 12, 12, 10, 12, 12]);
+        app.element.querySelector("[data-action=zestawCech][data-zestaw=B]").click();
+        await waitFor(() => wynik(app, "cha") === 8, { label: "szablon B" });
+        expect(CECHY.map(c => wynik(app, c))).to.deep.equal([15, 15, 15, 8, 8, 8]);
+        // Zakup od zera: wszystko po 8, wymaganie niespełnione; +1 do SIŁ siedem razy → 15. Przejście przez próg
+        // nie przesuwa przycisków (MG 2026-11-29: [+] uciekał spod kursora).
         app.element.querySelector("[data-action=sposobCech][data-sposob=zakup]")?.click();
-        await waitFor(() => app.element.querySelector("[data-action=zakupCechy]"), { label: "zakładka Zakup" });
+        await waitFor(() => app.element.querySelector("[data-action=zakupCechy]"), { label: "zakładka Przydział ręczny" });
+        const plus = () => app.element.querySelector("[data-action=zakupCechy][data-cecha=str][data-krok='1']");
+        let przed = null;
         for (let i = 0; i < 7; i++) {
-          app.element.querySelector("[data-action=zakupCechy][data-cecha=str][data-krok='1']").click();
+          if (i === 6) przed = plus().getBoundingClientRect();
+          plus().click();
           await waitFor(() => wynik(app, "str") === 9 + i, { label: `SIŁ ${9 + i}` });
         }
+        const po = plus().getBoundingClientRect();
+        expect([po.x, po.y], "[+] w tym samym miejscu po spełnieniu wymagania").to.deep.equal([przed.x, przed.y]);
+        expect(app.element.querySelector("tr[data-cecha=str] .neuro-tw-cechy__uwagi")?.textContent.trim()).to.equal("Brutal wymaga 15");
         expect(zapisz().disabled, "SIŁ 15 z zakupu").to.equal(false);
         zapisz().click();
         await waitFor(() => stanTworzenia(pc)?.metodaCech === "zakup", { label: "zakup zapisany" });

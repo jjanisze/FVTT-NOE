@@ -372,8 +372,8 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
     if (pytaj) {
       const ok = await potwierdzWOknie(this, {
         tytul: "Przerwać wybory?", ikona: "fa-solid fa-triangle-exclamation",
-        tresc: `<p>${esc(this.opisMenedzera ?? "Wybory")} nie są skończone. Jeśli przerwiesz, to, co wybrano od ich początku,
-          przepadnie, a postać zostanie bez zmian.</p>`,
+        tresc: `<p>Wybory w tym kroku nie są skończone. Jeśli przerwiesz, to, co wybrano od ich początku, przepadnie,
+          a postać zostanie bez zmian.</p>`,
         tak: "Przerwij", nie: "Wróć do wyborów", domyslnie: "nie", wariant: "danger"
       });
       if (!ok) return false;
@@ -509,7 +509,9 @@ class TworzeniePostaci extends foundry.applications.api.ApplicationV2 {
       await this.actor.createEmbeddedDocuments("Item", [dane]);
       return this._poKlasie();
     }
-    await this._czekajNaMenedzera(manager, undefined, { krok: "klasa", opis: "Wybory klasy" });
+    // Bez przedrostka: tytuł kroku mówi „Klasa”, podtytuł dnd5e — „Brutal • Poziom 1 • Krok n z m” (MG 2026-11-29:
+    // „Wybory klasy” czytało się jak wybór spośród klas).
+    await this._czekajNaMenedzera(manager, undefined, { krok: "klasa" });
   }
 
   /**

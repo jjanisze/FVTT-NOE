@@ -733,6 +733,13 @@
   color: var(--noe-text);
 }
 
+/*
+ * Krok awansu „przyznane przedmioty” (ItemGrant): karta ma zawsze jeden nagłówek „Przedmioty” tuż pod tytułem kroku,
+ * który już nazywa grupę („Zdolności klasowe”) — dwa paski jeden pod drugim, drugi pusty w treści (MG 2026-11-29).
+ * Sekcje kroku wyboru (ItemChoice) zostają: tam nagłówki dzielą poziomy.
+ */
+.dnd5e2.advancement.flow[data-type="ItemGrant"] .items-section > .items-header { display: none; }
+
 .noe.dnd5e2 .items-header.noe-section-head > :not(h3),
 .noe .dnd5e2 .items-header.noe-section-head > :not(h3),
 .noe.dnd5e2 .items-section .items-header .item-header,

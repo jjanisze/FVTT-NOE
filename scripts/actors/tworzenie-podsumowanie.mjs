@@ -348,7 +348,7 @@ async function _awansuj(app) {
     return;
   }
   await app._czekajNaMenedzera(manager, async () => { if (app.rendered) app.render(); },
-    { krok: "podsumowanie", opis: `Awans na poziom ${_poziom(actor) + 1}` });
+    { krok: "podsumowanie", opis: "Awans" });
 }
 
 export const AKCJE_PODSUMOWANIA = Object.freeze({

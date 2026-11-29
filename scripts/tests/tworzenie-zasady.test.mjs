@@ -21,7 +21,7 @@ import {
   sylwetkaZRzutu, wzorySylwetki, wzrostIWaga, WZOR_WIEKU, wiekZRzutu, obowiazki, chorobaZRzutu, fobiaZRzutu,
   lekiChoroby, cechyDoNagrody, rozstrzygnijChorobeFobie, budzetSprzetu, nowkaSztuka, kalibryNaReszte,
   resztaNaAmunicje, najtanszyNaboj, KROKI, WERSJA_STANU, nowyStan, normalizujStan, stanKrokow, oznaczZrobiony, cofnijKrok,
-  dozwoloneSposoby, kolejnoscPodKlase, domyslnyRozklad, zamienWartosc, pustyZakup, zmienZakup, zamienWpisy,
+  dozwoloneSposoby, kolejnoscPodKlase, domyslnyRozklad, zamienWartosc, zamienCechy, pustyZakup, zmienZakup, zamienWpisy,
   wpisyPochodzenia, premieKsiegi, zamienRozstrzygniecie, stanChorobyFobii, ocenWyglad
 } from "../config/tworzenie-rules.mjs";
 import {
@@ -310,6 +310,15 @@ export function registerTworzenieZasadyTests(quench) {
         const b = zamienWartosc(domyslnyRozklad("B", "brutal"), "int", 15); // B: dwa razy 15 i 8 — zamiana z pierwszą
         expect(ktoryZestaw(b)).to.equal("B");
         expect(b.int).to.equal(15);
+      });
+
+      it("szablon: zamiana dwóch Cech dokładnie tych dwóch, także przy powtórzonych wartościach (B)", function () {
+        const b = domyslnyRozklad("B", "brutal"); // str, con, dex 15; cha, wis, int 8
+        const r = zamienCechy(b, "dex", "int");
+        expect([r.dex, r.int, r.str, r.con]).to.deep.equal([8, 15, 15, 15]);
+        expect(ktoryZestaw(r)).to.equal("B");
+        expect(zamienCechy(b, "str", "str"), "ta sama").to.deep.equal(b);
+        expect(zamienCechy(b, "str", "xyz"), "nieznana").to.deep.equal(b);
       });
 
       it("zakup: ±1 w granicach 8–15 i budżetu, z powodem", function () {
