@@ -129,6 +129,11 @@ export class Client {
 
   /** Run `fn` (a function; serialised, so no closures) with JSON arguments in this browser. */
   async eval(fn, ...args) {
+    return this.evalWithin(120_000, fn, ...args);
+  }
+
+  /** `eval` with its own budget (ms) — the Quench run outgrew the default 120 s once the batches passed ~1800 tests. */
+  async evalWithin(budgetMs, fn, ...args) {
     // A Document (e.g. what combat.nextTurn() resolves to) or an Application (what sheet.close()
     // resolves to) cannot cross by value — "Object reference chain is too long" — so they come back
     // as their identity.
@@ -138,7 +143,7 @@ export class Client {
       if (v instanceof foundry.applications.api.ApplicationV2) return { application: v.constructor.name, id: v.id };
       return v;
     })()`;
-    const r = await this.send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true, userGesture: true, timeout: 120_000 }, { timeoutMs: 130_000 });
+    const r = await this.send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true, userGesture: true, timeout: budgetMs }, { timeoutMs: budgetMs + 10_000 });
     if (r.exceptionDetails) {
       const d = r.exceptionDetails;
       throw new Error(`[${this.name}] ${(d.exception?.description ?? d.text ?? "").split("\n").slice(0, 4).join(" | ")}`);
@@ -541,7 +546,7 @@ export async function runSuites(ctx, { suites, world, quench = false, logSince =
       await clients.get("gm").eval(async () => { for (const c of [...game.combats]) await c.delete(); }).catch(() => null);
       const t0 = Date.now();
       try {
-        const r = await clients.get("gm").eval(() => game.neuroshima.tests.run());
+        const r = await clients.get("gm").evalWithin(900_000, () => game.neuroshima.tests.run());
         report.quench = { ok: r.failed === 0, total: r.total, passed: r.passed, failed: r.failed, failures: r.failures.slice(0, 20), ms: Date.now() - t0 };
       } catch (err) {
         report.quench = { ok: false, error: err.message, ms: Date.now() - t0 };
