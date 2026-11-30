@@ -134,6 +134,8 @@ async function uwaga() {
 export default {
   name: "poligon",
   clients: ["gm"],
+  // The Uwaga step logs this error on purpose: the report must carry the console the page showed.
+  allowConsoleErrors: [/^e2e: uwaga context probe$/],
 
   async run(t) {
     let ids = [];
